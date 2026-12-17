@@ -9,6 +9,7 @@
 
 /* Local effects */
 @import "./effects.css";
+@import "./apps.css";
 
 /* Configuração de tema - Escola de Artes Gráficas e Design */
 :root {

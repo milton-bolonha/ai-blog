@@ -119,6 +119,7 @@ export const Header = () => {
 
       {/* Desktop navigation */}
       <nav className="hidden md:flex items-center gap-1 lg:gap-2 ml-auto text-xs font-semibold uppercase tracking-wider">
+        <Link href="/#apps" className="px-3.5 py-2 rounded-full text-zinc-300 hover:bg-zinc-800/70 hover:text-white transition-colors">Apps</Link>
         <Link
           href="/"
           className={`px-3.5 py-2 rounded-full transition-colors duration-200 ${

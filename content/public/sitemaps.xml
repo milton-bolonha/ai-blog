@@ -2,18 +2,18 @@
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 	<sitemap>
 		<loc>https://blog-instituto.netlify.app/blog/page-sitemap.xml</loc>
-		<lastmod>2026-09-11T18:27:55.131Z</lastmod>
+		<lastmod>2026-09-23T17:21:45.318Z</lastmod>
 	</sitemap>
 	<sitemap>
 		<loc>https://blog-instituto.netlify.app/blog/post-sitemap.xml</loc>
-		<lastmod>2026-09-11T18:27:55.132Z</lastmod>
+		<lastmod>2026-09-23T17:21:45.319Z</lastmod>
 	</sitemap>
   <sitemap>
 		<loc>https://blog-instituto.netlify.app/blog/stories-sitemap.xml</loc>
-		<lastmod>2026-09-11T18:27:55.132Z</lastmod>
+		<lastmod>2026-09-23T17:21:45.319Z</lastmod>
 	</sitemap>
   <sitemap>
 		<loc>https://blog-instituto.netlify.app/blog/feed-sitemap.xml</loc>
-		<lastmod>2026-09-11T18:27:55.132Z</lastmod>
+		<lastmod>2026-09-23T17:21:45.319Z</lastmod>
 	</sitemap>
 </sitemapindex>

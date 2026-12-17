@@ -1,0 +1,50 @@
+@theme {
+  --color-brand-50: #f0fdfa;
+  --color-brand-100: #ccfbf1;
+  --color-brand-400: #2dd4bf;
+  --color-brand-500: #14b8a6;
+  --color-brand-600: #0d9488;
+  --color-brand-900: #134e4a;
+  --shadow-soft: 0 8px 30px rgb(0 0 0 / 4%);
+  --shadow-float: 0 20px 40px -10px rgb(0 0 0 / 8%);
+  --shadow-inner-soft: inset 0 2px 4px rgb(0 0 0 / 2%);
+}
+
+.graphic-app { height: 100dvh; min-height: 640px; display: flex; flex-direction: column; background: #f8fafc; color: #1e293b; font-family: 'Inter Variable', sans-serif; color-scheme: light; }
+.graphic-app :is(h1, h2, h3, h4) { font-family: inherit; letter-spacing: -0.025em; }
+.graphic-app .app-page-title { font-size: 1rem; font-weight: 800; line-height: 1.4; }
+.graphic-app h2 { font-size: 1.5rem; }
+.graphic-app .pattern-dots { background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 24px 24px; }
+.graphic-app .custom-scrollbar { scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
+.graphic-app .op-input, .graphic-app .op-select { width: 100%; min-width: 0; background-color: white; border: 2px solid #e2e8f0; border-radius: .75rem; padding: .75rem 1rem; font-size: 15px; font-weight: 500; color: #1e293b; transition: border-color .2s, box-shadow .2s; outline: none; box-shadow: 0 1px 2px rgb(0 0 0 / 5%); }
+.graphic-app .op-input:focus, .graphic-app .op-select:focus { border-color: #14b8a6; box-shadow: 0 0 0 4px rgb(20 184 166 / 10%); }
+.graphic-app .op-select { cursor: pointer; appearance: auto; }
+.graphic-app .op-label { display: block; font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: .05em; margin: 0 0 .375rem .25rem; }
+.graphic-app input[type=range] { width: 100%; height: .5rem; background: #e2e8f0; border-radius: .5rem; cursor: pointer; accent-color: #0ea5e9; }
+.graphic-app .no-spinners::-webkit-inner-spin-button, .graphic-app .no-spinners::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.graphic-app button:focus-visible { outline: 2px solid #0d9488 !important; outline-offset: 3px; }
+.graphic-app .app-toolbar { width: max-content; max-width: calc(100% - 2rem); flex-wrap: wrap; justify-content: center; }
+@keyframes scan { 0% { top: -10%; opacity: 0; } 10%, 90% { opacity: 1; } 100% { top: 110%; opacity: 0; } }
+@media (max-width: 640px) {
+  .graphic-app { min-height: 760px; }
+  .graphic-app-modelagem .app-toolbar { width: calc(100% - 1rem); }
+  .graphic-app-modelagem .app-toolbar > div { flex-wrap: wrap; justify-content: center; }
+  .graphic-app-modelagem .app-toolbar .w-px { display: none; }
+  .graphic-app-modelagem .app-workspace > div > button { bottom: 13rem; }
+  .graphic-app-imposicao .app-toolbar button { padding: .5rem .75rem; }
+  .graphic-app-imposicao .app-toolbar > div > div { max-width: 85vw; }
+  .graphic-app-imposicao .app-toolbar { bottom: 10rem; width: calc(100% - 1rem); }
+  .graphic-app-imposicao .app-toolbar > div > div { position: fixed; left: 0; right: 0; width: 100%; max-width: 100%; }
+  .graphic-app .app-metrics { padding: .75rem; flex-wrap: wrap; gap: .5rem; }
+  .graphic-app .app-metrics > div:first-child { width: 100%; gap: 1rem; justify-content: space-between; }
+  .graphic-app .app-metrics .text-4xl { font-size: 1.5rem; }
+  .graphic-app .app-metrics .w-px { display: none; }
+  .graphic-app .app-metrics .gap-3 { gap: .5rem; }
+  .graphic-app .app-metrics .text-right { text-align: left; }
+  .graphic-app .app-workflow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem .75rem; }
+  .graphic-app .app-workflow > div { display: none; }
+  .graphic-app .app-workflow button > span { position: static; margin-top: .75rem; width: auto; }
+  .graphic-app-livro #pdf-blueprint-content { padding: 1rem; overflow-x: auto; }
+  .graphic-app-preflight .p-20 { padding: 2rem 1rem; }
+  .graphic-app-op .p-10 { padding: 1rem; }
+}

@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestão Gráfica: Preflight, Modelagem e Imposição</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- React & ReactDOM -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    
+    <!-- Babel for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Libs para Geração de PDF e Leitura -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- Tailwind Configuration & Custom CSS -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { 50: '#f0fdfa', 100: '#ccfbf1', 400: '#2dd4bf', 500: '#14b8a6', 600: '#0d9488', 900: '#134e4a' }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'Menlo', 'monospace'],
+                    },
+                    boxShadow: {
+                        'soft': '0 8px 30px rgba(0, 0, 0, 0.04)',
+                        'float': '0 20px 40px -10px rgba(0, 0, 0, 0.08)',
+                        'inner-soft': 'inset 0 2px 4px 0 rgba(0, 0, 0, 0.02)',
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .pattern-dots { background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 24px 24px; }
+        .custom-scrollbar::-webkit-scrollbar { width: 8px; height: 8px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Estilos Globais para Inputs - Typeform Style */
+        .op-input {
+            @apply w-full min-w-0 bg-white border-2 border-slate-200 rounded-xl px-4 py-3 text-[15px] font-medium text-slate-800 transition-all duration-200 placeholder-slate-400 outline-none shadow-sm;
+        }
+        .op-input:focus { @apply bg-white border-brand-500 ring-4 ring-brand-500/10 shadow-md; }
+        
+        .op-select {
+            @apply op-input cursor-pointer;
+            -webkit-appearance: none !important;
+            -moz-appearance: none !important;
+            appearance: none !important;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1.2em;
+            padding-right: 2.5rem;
+        }
+        
+        /* Forçando a exibição das setinhas em campos numéricos globais */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: inner-spin-button !important;
+            opacity: 1 !important;
+            display: block !important;
+            height: auto;
+            cursor: pointer;
+        }
+        input[type="number"] { -moz-appearance: number-input; }
+        
+        .op-label { @apply block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5 ml-1; }
+        
+        input[type=range] { @apply w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer; }
+        input[type=range]::-webkit-slider-thumb { @apply appearance-none w-6 h-6 bg-white border-2 border-sky-500 rounded-full shadow-md transition-transform hover:scale-110; }
+
+        @keyframes scan {
+            0% { top: -10%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 110%; opacity: 0; }
+        }
+        
+        /* Remover setas exclusivas para o input de ordenação manual (SVG) */
+        .no-spinners::-webkit-inner-spin-button,
+        .no-spinners::-webkit-outer-spin-button {
+            -webkit-appearance: none !important;
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="text-slate-800 h-screen overflow-hidden flex flex-col antialiased">
+    <div id="root" class="h-full"></div>
+
+    <script type="text/babel">
+        // ---------------------------------------------------------
+        // DADOS E CONSTANTES
+        // ---------------------------------------------------------
+        const PRESET_BRUTOS = [
+            { id: '66x96', name: '66 × 96 cm', w: 96, h: 66 },
+            { id: '64x88', name: '64 × 88 cm', w: 88, h: 64 },
+            { id: '76x112', name: '76 × 112 cm', w: 112, h: 76 },
+            { id: '61x86', name: '61 × 86 cm', w: 86, h: 61 },
+            { id: '72x102', name: '72 × 102 cm', w: 102, h: 72 },
+        ];
+
+        const PREDEFINED_PRODUCTS = [
+            { id: 'cartao', name: 'Cartão de Visitas', wFinal: 94, hFinal: 54, mae: '64x88', fracao: 'F4', brutoW: 440, brutoH: 320, pecasBruto: 24, yieldMae: 96, aprov: 86.5, icon: 'ph-identification-card', color: 'bg-blue-500' },
+            { id: 'flyera5', name: 'Flyer A5', wFinal: 152, hFinal: 214, mae: '66x96', fracao: 'F4', brutoW: 330, brutoH: 480, pecasBruto: 4, yieldMae: 16, aprov: 82.1, icon: 'ph-article', color: 'bg-emerald-500' },
+            { id: 'folhetoa4', name: 'Folheto A4', wFinal: 214, hFinal: 301, mae: '66x96', fracao: 'F4', brutoW: 330, brutoH: 480, pecasBruto: 2, yieldMae: 8, aprov: 81.3, icon: 'ph-newspaper', color: 'bg-indigo-500' },
+            { id: 'folder', name: 'Folder Tríptico', wFinal: 301, hFinal: 214, mae: '66x96', fracao: 'F4', brutoW: 330, brutoH: 480, pecasBruto: 2, yieldMae: 8, aprov: 81.3, icon: 'ph-map-trifold', color: 'bg-amber-500' },
+            { id: 'pasta', name: 'Pasta com Bolsa', wFinal: 446, hFinal: 316, mae: '66x96', fracao: 'F4', brutoW: 330, brutoH: 480, pecasBruto: 1, yieldMae: 4, aprov: 89.0, icon: 'ph-folder-open', color: 'bg-rose-500' },
+            { id: 'envelope', name: 'Envelope Ofício', wFinal: 233, hFinal: 118, mae: '76x112', fracao: 'F4', brutoW: 380, brutoH: 560, pecasBruto: 6, yieldMae: 24, aprov: 77.5, icon: 'ph-envelope-simple', color: 'bg-cyan-500' },
+            { id: 'miolo', name: 'Livro — Miolo (A5)', wFinal: 154, hFinal: 216, mae: '66x96', fracao: 'F4', brutoW: 330, brutoH: 480, pecasBruto: 4, yieldMae: 16, aprov: 84.0, icon: 'ph-book-open', color: 'bg-purple-500' },
+            { id: 'capa', name: 'Livro — Capa (A5)', wFinal: 317, hFinal: 216, mae: '66x96', fracao: 'F4', brutoW: 330, brutoH: 480, pecasBruto: 2, yieldMae: 8, aprov: 86.5, icon: 'ph-book-bookmark', color: 'bg-fuchsia-500' },
+        ];
+
+        const F_SERIES = [1, 2, 4, 8, 16];
+
+        const WORKFLOW_STATES = [
+            { id: 'waiting', label: 'Aguardando', icon: 'ph-clock', activeColor: 'text-slate-800', activeBg: 'bg-slate-800 text-white', ring: 'ring-slate-200' },
+            { id: 'approved', label: 'Aprovado', icon: 'ph-thumbs-up', activeColor: 'text-blue-600', activeBg: 'bg-blue-600 text-white', ring: 'ring-blue-500/30' },
+            { id: 'prepress', label: 'Pré-impressão', icon: 'ph-desktop', activeColor: 'text-purple-600', activeBg: 'bg-purple-600 text-white', ring: 'ring-purple-500/30' },
+            { id: 'printing', label: 'Impressão', icon: 'ph-printer', activeColor: 'text-brand-600', activeBg: 'bg-brand-600 text-white', ring: 'ring-brand-500/30' },
+            { id: 'finishing', label: 'Acabamento', icon: 'ph-scissors', activeColor: 'text-indigo-600', activeBg: 'bg-indigo-600 text-white', ring: 'ring-indigo-500/30' },
+            { id: 'quality', label: 'Qualidade', icon: 'ph-magnifying-glass', activeColor: 'text-amber-600', activeBg: 'bg-amber-600 text-white', ring: 'ring-amber-500/30' },
+            { id: 'delivered', label: 'Entregue', icon: 'ph-package', activeColor: 'text-emerald-600', activeBg: 'bg-emerald-600 text-white', ring: 'ring-emerald-500/30' },
+        ];
+
+        // ---------------------------------------------------------
+        // FUNÇÕES AUXILIARES
+        // ---------------------------------------------------------
+        const getFGrid = (w, h, fValue) => {
+            let cols = 1, rows = 1;
+            let currentW = Math.max(w, h), currentH = Math.min(w, h);
+            let isLandscape = w >= h;
+            for (let i = 0; i < Math.log2(fValue); i++) {
+                if (currentW >= currentH) { currentW /= 2; if (isLandscape) cols *= 2; else rows *= 2; } 
+                else { currentH /= 2; if (isLandscape) rows *= 2; else cols *= 2; }
+            }
+            return { cols, rows, cellW: w / cols, cellH: h / rows };
+        };
+
+        const calculateNesting = (fractW, fractH, itemW, itemH, margins) => {
+            const bleed = (margins.bleed || 0) / 10;
+            const spacing = (margins.spacing || 0) / 10;
+            const gripper = (margins.gripper || 0) / 10;
+            const usableW = fractW, usableH = fractH - gripper;
+
+            const calcFit = (w, h, iw, ih) => {
+                const tw = iw + (bleed * 2), th = ih + (bleed * 2);
+                let c = Math.floor((w + spacing) / (tw + spacing));
+                let r = Math.floor((h + spacing) / (th + spacing));
+                return { cols: Math.max(0, c), rows: Math.max(0, r), total: Math.max(0, c) * Math.max(0, r), itemW: tw, itemH: th };
+            };
+
+            const fit1 = calcFit(usableW, usableH, itemW, itemH);
+            const fit2 = calcFit(usableW, usableH, itemH, itemW);
+            let bestFit = fit1.total >= fit2.total ? 
+                          { ...fit1, orientation: 'normal', originalItemW: itemW, originalItemH: itemH } : 
+                          { ...fit2, orientation: 'rotated', originalItemW: itemH, originalItemH: itemW };
+
+            return { ...bestFit, efficiency: fractW * fractH > 0 ? (bestFit.total * (itemW * itemH) / (fractW * fractH)) * 100 : 0, bleed, spacing, gripper, usableW, usableH };
+        };
+
+        const CheckboxTag = ({ label, defaultChecked = false }) => {
+            const [checked, setChecked] = React.useState(defaultChecked);
+            return (
+                <button type="button" onClick={() => setChecked(!checked)}
+                    className={`px-4 py-2.5 rounded-xl border-2 text-[13px] font-bold transition-all duration-200 flex items-center gap-2 min-w-0 ${
+                        checked 
+                            ? 'bg-slate-800 border-slate-800 text-white shadow-md active:scale-95' 
+                            : 'bg-white border-slate-200 text-slate-500 hover:border-slate-300 hover:bg-slate-50 active:scale-95 shadow-sm'
+                    }`}>
+                    <i className={checked ? "ph-fill ph-check-circle text-lg" : "ph-bold ph-circle text-lg"}></i>
+                    {label}
+                </button>
+            )
+        };
+
+        // ---------------------------------------------------------
+        // VIEWS (TELAS)
+        // ---------------------------------------------------------
+
+        const OnboardingView = ({ onSelectMode }) => {
+            const [showPresets, setShowPresets] = React.useState(false);
+
+            if (showPresets) {
+                return (
+                    <div className="w-full h-full overflow-y-auto custom-scrollbar p-8 md:p-16 flex flex-col items-center bg-[#f8fafc]">
+                        <div className="w-full max-w-6xl mb-12 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+                            <div>
+                                <h1 className="text-4xl font-black text-slate-800 tracking-tight">Catálogo de Produtos</h1>
+                                <p className="text-slate-500 mt-3 text-lg">Selecione um produto pré-definido para preencher automaticamente a OP.</p>
+                            </div>
+                            <button onClick={() => setShowPresets(false)} className="px-5 py-3 bg-white border border-slate-300 text-slate-600 font-bold hover:bg-slate-50 rounded-xl transition-all flex items-center gap-2 shadow-sm">
+                                <i className="ph-bold ph-arrow-left text-xl"></i> Voltar
+                            </button>
+                        </div>
+                        <div className="w-full max-w-6xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                            {PREDEFINED_PRODUCTS.map(prod => (
+                                <div key={prod.id} onClick={() => onSelectMode(prod)} className="bg-white p-6 rounded-[2rem] shadow-soft border border-slate-200 hover:shadow-float hover:border-brand-300 transition-all cursor-pointer group flex flex-col h-full active:scale-95 relative overflow-hidden">
+                                    <div className="absolute top-0 right-0 p-6 opacity-5 pointer-events-none group-hover:scale-150 transition-transform duration-500 group-hover:opacity-10"><i className={`ph-fill ${prod.icon} text-9xl ${prod.color.replace('bg-', 'text-')}`}></i></div>
+                                    <div className={`w-14 h-14 rounded-2xl ${prod.color} text-white flex items-center justify-center text-2xl mb-6 shadow-md group-hover:scale-110 transition-transform relative z-10`}>
+                                        <i className={`ph-fill ${prod.icon}`}></i>
+                                    </div>
+                                    <h3 className="text-xl font-black text-slate-800 mb-2 relative z-10">{prod.name}</h3>
+                                    <div className="mt-auto space-y-3 pt-6 border-t border-slate-100 relative z-10">
+                                        <div className="flex justify-between items-center text-sm"><span className="text-slate-500 font-bold">Final</span><span className="font-mono font-bold text-slate-700 bg-slate-100 px-2 py-1 rounded-md">{prod.wFinal}×{prod.hFinal}</span></div>
+                                        <div className="flex justify-between items-center text-sm"><span className="text-slate-500 font-bold">Bruto</span><span className="font-bold text-slate-700">{prod.mae} ({prod.fracao})</span></div>
+                                        <div className="flex justify-between items-center text-sm"><span className="text-slate-500 font-bold">Aproveitamento</span><span className="font-black text-emerald-600 bg-emerald-50 px-2 py-1 rounded-md">{prod.aprov}%</span></div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                );
+            }
+
+            return (
+                <div className="w-full h-full flex flex-col items-center justify-center p-8 bg-[#f8fafc] pattern-dots">
+                    <div className="w-24 h-24 bg-slate-800 text-white rounded-[2rem] flex items-center justify-center shadow-float shadow-slate-800/20 mb-8">
+                        <i className="ph-fill ph-squares-four text-5xl"></i>
+                    </div>
+                    <h1 className="text-4xl md:text-5xl font-black text-slate-800 tracking-tight text-center mb-4">Novo Projeto Gráfico</h1>
+                    <p className="text-slate-500 text-lg md:text-xl text-center mb-16 max-w-2xl">Como deseja iniciar sua modelagem de produção hoje?</p>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 w-full max-w-5xl">
+                        <button onClick={() => onSelectMode('blank')} className="bg-white p-10 rounded-[2.5rem] border border-slate-200 shadow-soft hover:shadow-float hover:border-slate-300 hover:-translate-y-1 transition-all group flex flex-col items-center text-center">
+                            <div className="w-20 h-20 bg-slate-50 text-slate-400 rounded-3xl flex items-center justify-center text-4xl mb-6 group-hover:bg-slate-800 group-hover:text-white transition-colors">
+                                <i className="ph-duotone ph-file-plus"></i>
+                            </div>
+                            <h2 className="text-2xl font-black text-slate-800 mb-3">Nova OP (Branco)</h2>
+                            <p className="text-slate-500 text-sm leading-relaxed">Inicie um projeto do zero, configurando todos os formatos manualmente.</p>
+                        </button>
+                        
+                        <button onClick={() => setShowPresets(true)} className="bg-white p-10 rounded-[2.5rem] border border-brand-200 shadow-soft shadow-brand-500/10 hover:shadow-float hover:border-brand-400 hover:-translate-y-1 transition-all group flex flex-col items-center text-center">
+                            <div className="w-20 h-20 bg-brand-50 text-brand-500 rounded-3xl flex items-center justify-center text-4xl mb-6 group-hover:bg-brand-500 group-hover:text-white transition-colors">
+                                <i className="ph-duotone ph-squares-four"></i>
+                            </div>
+                            <h2 className="text-2xl font-black text-slate-800 mb-3">Pré-Definidos</h2>
+                            <p className="text-slate-500 text-sm leading-relaxed">Catálogo com formatos do mercado já com aproveitamento calculado.</p>
+                        </button>
+
+                        <button onClick={() => onSelectMode('livro')} className="bg-white p-10 rounded-[2.5rem] border border-indigo-200 shadow-soft shadow-indigo-500/10 hover:shadow-float hover:border-indigo-400 hover:-translate-y-1 transition-all group flex flex-col items-center text-center">
+                            <div className="w-20 h-20 bg-indigo-50 text-indigo-500 rounded-3xl flex items-center justify-center text-4xl mb-6 group-hover:bg-indigo-500 group-hover:text-white transition-colors">
+                                <i className="ph-duotone ph-book-open"></i>
+                            </div>
+                            <h2 className="text-2xl font-black text-slate-800 mb-3">Calculadora de Livros</h2>
+                            <p className="text-slate-500 text-sm leading-relaxed">Gere dimensões exatas e blueprint PDF de capas para encadernação.</p>
+                        </button>
+                    </div>
+                </div>
+            );
+        };
+
+        const OrdemProducaoView = ({ presetData }) => {
+            const [currentStep, setCurrentStep] = React.useState('waiting');
+            const stepIndex = WORKFLOW_STATES.findIndex(s => s.id === currentStep);
+
+            const initialNome = presetData ? presetData.name : '';
+            const initialDimW = presetData ? presetData.wFinal : '';
+            const initialDimH = presetData ? presetData.hFinal : '';
+            const initialMae = presetData ? presetData.mae.replace('x', ' × ') + ' cm' : '66 × 96 cm';
+
+            return (
+                <div className="w-full h-full overflow-y-auto custom-scrollbar bg-[#f8fafc] px-4 md:px-12 pt-28 pb-32">
+                    <div className="max-w-[1000px] mx-auto space-y-12"> 
+                        
+                        {/* Header OP */}
+                        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-4">
+                            <div>
+                                <h1 className="text-4xl md:text-5xl font-black text-slate-800 tracking-tight flex items-center gap-4">
+                                    <div className="w-16 h-16 bg-slate-800 text-white rounded-2xl shadow-md flex items-center justify-center">
+                                        <i className="ph-bold ph-clipboard-text text-3xl"></i>
+                                    </div>
+                                    Ordem de Produção
+                                </h1>
+                            </div>
+                            <div className="flex gap-4 w-full md:w-auto">
+                                <button className="px-6 py-3.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold rounded-xl text-[15px] transition-all shadow-sm active:scale-95 flex items-center gap-2">
+                                    <i className="ph-bold ph-floppy-disk text-lg"></i> Rascunho
+                                </button>
+                                <button className="px-8 py-3.5 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl text-[15px] transition-all shadow-md active:scale-95 flex items-center gap-2">
+                                    <i className="ph-bold ph-paper-plane-right text-lg"></i> Emitir OP
+                                </button>
+                            </div>
+                        </div>
+
+                        {/* Stepper Workflow */}
+                        <div className="bg-white p-10 rounded-[2.5rem] border border-slate-200 shadow-soft">
+                            <label className="block text-center text-xs font-black text-slate-400 uppercase tracking-[0.2em] mb-10">Status do Fluxo de Trabalho</label>
+                            
+                            <div className="relative flex justify-between w-full max-w-4xl mx-auto items-center">
+                                <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-1.5 bg-slate-100 rounded-full z-0"></div>
+                                <div className="absolute left-0 top-1/2 -translate-y-1/2 h-1.5 bg-brand-500 rounded-full z-0 transition-all duration-500 ease-out" 
+                                     style={{ width: `${(stepIndex / (WORKFLOW_STATES.length - 1)) * 100}%` }}></div>
+
+                                {WORKFLOW_STATES.map((state, idx) => {
+                                    const isActive = state.id === currentStep;
+                                    const isPast = idx <= stepIndex;
+                                    return (
+                                        <div key={state.id} onClick={() => setCurrentStep(state.id)} className="relative z-10 flex flex-col items-center cursor-pointer group">
+                                            <div className={`w-14 h-14 md:w-16 md:h-16 rounded-2xl flex items-center justify-center transition-all duration-300 border-4 bg-white
+                                                ${isActive ? `${state.activeBg} ring-4 ${state.ring} border-white shadow-lg scale-110` : 
+                                                  isPast ? 'bg-brand-500 border-brand-500 text-white shadow-md' : 
+                                                  'border-slate-200 text-slate-300 group-hover:border-slate-300 group-hover:text-slate-500'}`}>
+                                                <i className={`${isActive || isPast ? 'ph-fill' : 'ph-bold'} ${idx < stepIndex ? 'ph-check' : state.icon} text-xl md:text-2xl`}></i>
+                                            </div>
+                                            <span className={`absolute top-20 text-[9px] md:text-[10px] font-black uppercase tracking-wider text-center transition-colors w-24
+                                                ${isActive ? state.activeColor : isPast ? 'text-slate-800' : 'text-slate-400 group-hover:text-slate-500'}`}>
+                                                {state.label}
+                                            </span>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                            <div className="h-10"></div>
+                        </div>
+
+                        {/* Blocos de Formulário */}
+                        <div className="space-y-8">
+                            
+                            {/* Identificação */}
+                            <div className="bg-white p-8 md:p-10 rounded-[2.5rem] border-t-8 border-t-blue-500 shadow-soft border border-slate-200 relative overflow-hidden bg-gradient-to-b from-blue-50/20 to-transparent">
+                                <h3 className="text-xl font-black text-slate-800 mb-8 flex items-center gap-3 relative z-10"><i className="ph-fill ph-identification-card text-blue-500 text-2xl"></i> Identificação & Rastreabilidade</h3>
+                                <div className="grid grid-cols-1 md:grid-cols-12 gap-6 relative z-10">
+                                    <div className="md:col-span-4 flex flex-col">
+                                        <label className="op-label text-blue-600">Nº da OP</label>
+                                        <input type="text" className="op-input bg-white border-blue-200 text-blue-900 font-mono text-lg font-bold placeholder-blue-300" value="#OP-202607-001" readOnly />
+                                    </div>
+                                    <div className="md:col-span-4 flex flex-col">
+                                        <label className="op-label">Data de Entrada</label>
+                                        <input type="date" className="op-input" defaultValue={new Date().toISOString().split('T')[0]} />
+                                    </div>
+                                    <div className="md:col-span-4 flex flex-col">
+                                        <label className="op-label text-red-500">Prioridade</label>
+                                        <select className="op-select font-bold text-slate-700">
+                                            <option>Normal</option>
+                                            <option className="text-amber-600">Urgente</option>
+                                            <option className="text-red-600">HOT JOB</option>
+                                        </select>
+                                    </div>
+                                    <div className="md:col-span-8 flex flex-col">
+                                        <label className="op-label">Cliente / Razão Social</label>
+                                        <input type="text" className="op-input" placeholder="Nome do cliente ou empresa..." />
+                                    </div>
+                                    <div className="md:col-span-4 flex flex-col">
+                                        <label className="op-label">Nº Pedido/Orçamento</label>
+                                        <input type="text" className="op-input font-mono" placeholder="Ex: ORC-9982" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Produto */}
+                            <div className="bg-white p-8 md:p-10 rounded-[2.5rem] border-t-8 border-t-emerald-500 shadow-soft border border-slate-200 relative overflow-hidden bg-gradient-to-b from-emerald-50/20 to-transparent">
+                                <h3 className="text-xl font-black text-slate-800 mb-8 flex items-center gap-3 relative z-10"><i className="ph-fill ph-package text-emerald-500 text-2xl"></i> Especificação do Produto</h3>
+                                <div className="grid grid-cols-1 md:grid-cols-12 gap-6 relative z-10">
+                                    <div className="md:col-span-8 flex flex-col">
+                                        <label className="op-label">Nome do Produto</label>
+                                        <input type="text" className="op-input text-lg font-bold" placeholder="Ex: Flyer Promocional A5" defaultValue={initialNome} />
+                                    </div>
+                                    <div className="md:col-span-4 flex flex-col">
+                                        <label className="op-label text-emerald-600">Tiragem Final</label>
+                                        <input type="number" className="op-input bg-emerald-50 border-emerald-200 text-emerald-800 text-2xl font-black !py-2 placeholder-emerald-300" placeholder="0" />
+                                    </div>
+                                    
+                                    <div className="md:col-span-12 bg-white/50 p-6 rounded-[1.5rem] border border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-8">
+                                        <div className="flex flex-col">
+                                            <label className="op-label flex items-center gap-2"><i className="ph-bold ph-arrows-in-line text-sm text-slate-400"></i> Dimensão Final / Fechada (mm)</label>
+                                            <div className="flex items-center gap-3 mt-1">
+                                                <input type="number" placeholder="Larg" defaultValue={initialDimW} className="op-input text-center font-mono text-lg" />
+                                                <span className="text-slate-300 font-black text-xl">×</span>
+                                                <input type="number" placeholder="Alt" defaultValue={initialDimH} className="op-input text-center font-mono text-lg" />
+                                            </div>
+                                        </div>
+                                        <div className="flex flex-col">
+                                            <label className="op-label flex items-center gap-2"><i className="ph-bold ph-arrows-out-line text-sm text-slate-400"></i> Dimensão Aberta (mm)</label>
+                                            <div className="flex items-center gap-3 mt-1">
+                                                <input type="number" placeholder="Larg" className="op-input text-center font-mono text-lg" />
+                                                <span className="text-slate-300 font-black text-xl">×</span>
+                                                <input type="number" placeholder="Alt" className="op-input text-center font-mono text-lg" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Material */}
+                            <div className="bg-white p-8 md:p-10 rounded-[2.5rem] border-t-8 border-t-amber-500 shadow-soft border border-slate-200 relative overflow-hidden bg-gradient-to-b from-amber-50/20 to-transparent">
+                                <h3 className="text-xl font-black text-slate-800 mb-8 flex items-center gap-3 relative z-10"><i className="ph-fill ph-stack text-amber-500 text-2xl"></i> Material</h3>
+                                <div className="grid grid-cols-1 md:grid-cols-12 gap-6 relative z-10">
+                                    <div className="md:col-span-6 flex flex-col">
+                                        <label className="op-label">Substrato (Papel/Mídia)</label>
+                                        <input list="materiais-list" className="op-input" placeholder="Selecione ou digite..." />
+                                        <datalist id="materiais-list">
+                                            <option value="Couché Fosco"></option><option value="Couché Brilho"></option><option value="Offset"></option><option value="Supremo"></option><option value="Kraft"></option>
+                                        </datalist>
+                                    </div>
+                                    <div className="md:col-span-3 flex flex-col">
+                                        <label className="op-label">Gramatura</label>
+                                        <div className="relative">
+                                            <input type="number" className="op-input font-bold pr-12" placeholder="250" />
+                                            <span className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-sm">g/m²</span>
+                                        </div>
+                                    </div>
+                                    <div className="md:col-span-3 flex flex-col">
+                                        <label className="op-label">Formato (Mãe)</label>
+                                        <select className="op-select font-bold text-slate-700" defaultValue={initialMae}>
+                                            <option>66 × 96 cm</option><option>64 × 88 cm</option><option>76 × 112 cm</option><option>61 × 86 cm</option><option>72 × 102 cm</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Cores & Verniz */}
+                            <div className="bg-white p-8 md:p-10 rounded-[2.5rem] border-t-8 border-t-fuchsia-500 shadow-soft border border-slate-200 relative overflow-hidden bg-gradient-to-b from-fuchsia-50/20 to-transparent">
+                                <h3 className="text-xl font-black text-slate-800 mb-8 flex items-center gap-3 relative z-10"><i className="ph-fill ph-palette text-fuchsia-500 text-2xl"></i> Especificação Gráfica</h3>
+                                <div className="grid grid-cols-1 md:grid-cols-12 gap-6 relative z-10">
+                                    <div className="md:col-span-4 flex flex-col">
+                                        <label className="op-label">Cores F/V</label>
+                                        <select className="op-select font-black text-lg text-slate-700">
+                                            <option>4x4 (Colorido F/V)</option>
+                                            <option>4x0 (Colorido Frente)</option>
+                                            <option>4x1 (Cor F, P&B V)</option>
+                                            <option>1x1 (P&B F/V)</option>
+                                            <option>1x0 (P&B Frente)</option>
+                                        </select>
+                                    </div>
+                                    <div className="md:col-span-8 flex flex-col">
+                                        <label className="op-label">Verniz / Enobrecimento</label>
+                                        <input type="text" className="op-input" placeholder="Ex: Verniz Localizado UV, Verniz Total Fosco..." />
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Acabamento */}
+                            <div className="bg-white p-8 md:p-10 rounded-[2.5rem] border-t-8 border-t-indigo-500 shadow-soft border border-slate-200 relative overflow-hidden bg-gradient-to-b from-indigo-50/20 to-transparent">
+                                <h3 className="text-xl font-black text-slate-800 mb-8 flex items-center gap-3 relative z-10"><i className="ph-fill ph-scissors text-indigo-500 text-2xl"></i> Acabamento</h3>
+                                <div className="flex flex-wrap gap-3 relative z-10">
+                                    <CheckboxTag label="Corte Reto Padrão" defaultChecked={true} />
+                                    <CheckboxTag label="Faca Especial (Corte/Vinco)" />
+                                    <CheckboxTag label="Laminação BOPP Fosca" />
+                                    <CheckboxTag label="Laminação BOPP Brilho" />
+                                    <CheckboxTag label="Laminação Soft Touch" />
+                                    <CheckboxTag label="Hot Stamping" />
+                                    <CheckboxTag label="Relevo Seco" />
+                                    <CheckboxTag label="Grampo Canoa" />
+                                    <CheckboxTag label="Lombada Quadrada PUR" />
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const PreflightView = () => {
+            const [file, setFile] = React.useState(null);
+            const [isDragging, setIsDragging] = React.useState(false);
+            const [analysisState, setAnalysisState] = React.useState('idle'); 
+            const [progress, setProgress] = React.useState(0);
+            const [zoom, setZoom] = React.useState(1);
+            const [activePillar, setActivePillar] = React.useState(null);
+            const [showRisks, setShowRisks] = React.useState(false);
+
+            const handleDrop = (e) => {
+                e.preventDefault();
+                setIsDragging(false);
+                if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                    startAnalysis(e.dataTransfer.files[0]);
+                }
+            };
+
+            const startAnalysis = (uploadedFile) => {
+                setFile(uploadedFile);
+                setAnalysisState('analyzing');
+                setProgress(0);
+                setZoom(1);
+                setShowRisks(false);
+                
+                const interval = setInterval(() => {
+                    setProgress(p => {
+                        if (p >= 100) {
+                            clearInterval(interval);
+                            setAnalysisState('result');
+                            return 100;
+                        }
+                        return p + 15;
+                    });
+                }, 400);
+            };
+
+            const reset = () => {
+                setFile(null);
+                setAnalysisState('idle');
+            };
+
+            // Mocks baseados no tipo de arquivo
+            const isImage = file && file.type && file.type.startsWith('image/');
+            const score = isImage ? 85 : 72;
+            const healthStatus = score >= 80 ? 'success' : score >= 60 ? 'warning' : 'error';
+            
+            const pillarsData = {
+                arquivo: { title: 'Arquivo', icon: isImage ? 'ph-file-image' : 'ph-file-pdf', status: 'success', details: isImage ? ['Formato Válido', 'Sem corrupção', 'Metadados EXIF OK'] : ['Versão: PDF 1.4 (PDF/X-1a)', 'TrimBox: OK', 'BleedBox: OK'] },
+                conteudo: { title: 'Conteúdo', icon: 'ph-shapes', status: isImage ? 'success' : 'warning', details: isImage ? ['Camada única rasterizada'] : ['Fontes Incorporadas', 'Transparência Ativa'] },
+                cor: { title: 'Cor', icon: 'ph-palette', status: isImage ? 'warning' : 'error', details: isImage ? ['Espaço de Cor: RGB (Requer Conversão)', 'Perfil: sRGB'] : ['Espaço: CMYK com objetos RGB', 'Overprint Incorreto', 'Carga de Tinta (TAC): 340%'] },
+                imagens: { title: 'Imagens / Resolução', icon: 'ph-image', status: 'warning', details: isImage ? ['Resolução Efetiva: 150 DPI (Abaixo do Ideal)', 'Compressão: JPEG Max'] : ['Logo.png: 150 DPI', 'Fundo.tif: 300 DPI'] },
+                producao: { title: 'Produção', icon: 'ph-printer', status: 'success', details: ['Formato compatível', 'Margens de pinça seguras'] },
+            };
+
+            const risks = isImage ? [
+                { level: 'high', pilar: 'Cor', issue: 'Imagem RGB', risk: 'Perda de saturação.', action: 'Converter para CMYK.' },
+                { level: 'medium', pilar: 'Resolução', issue: '150 DPI', risk: 'Bordas pixelizadas.', action: 'Aprovar com restrições.' }
+            ] : [
+                { level: 'high', pilar: 'Cor', issue: 'Overprint em Texto Branco', risk: 'Texto invisível na chapa.', action: 'Remover Overprint.' },
+                { level: 'high', pilar: 'Cor', issue: 'Imagens RGB Inseridas', risk: 'Cores distorcidas.', action: 'Converter objetos.' }
+            ];
+
+            if (analysisState === 'idle') {
+                return (
+                    <div className="w-full h-full overflow-y-auto custom-scrollbar bg-[#f8fafc] px-4 md:px-12 pt-28 pb-32">
+                        <div className="max-w-[1000px] mx-auto space-y-10">
+                            <div>
+                                <h1 className="text-4xl font-black text-slate-800 tracking-tight flex items-center gap-4">
+                                    <div className="w-14 h-14 bg-purple-500 text-white rounded-2xl shadow-md flex items-center justify-center">
+                                        <i className="ph-bold ph-stethoscope text-3xl"></i>
+                                    </div>
+                                    Preflight 4.0
+                                </h1>
+                                <p className="text-slate-500 text-lg ml-[72px] mt-1">Diagnóstico Especialista e Saúde de Produção.</p>
+                            </div>
+
+                            <div 
+                                className={`w-full bg-white border-2 border-dashed rounded-[2.5rem] flex flex-col items-center justify-center p-20 transition-all duration-300 ${isDragging ? 'border-purple-500 bg-purple-50 shadow-inner' : 'border-slate-300 hover:border-purple-400 hover:bg-slate-50 shadow-soft'}`}
+                                onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
+                                onDragLeave={() => setIsDragging(false)}
+                                onDrop={handleDrop}
+                            >
+                                <div className="w-24 h-24 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center text-5xl mb-6 shadow-sm">
+                                    <i className="ph-duotone ph-cloud-arrow-up"></i>
+                                </div>
+                                <h3 className="text-2xl font-black text-slate-800 mb-2">Arraste o arquivo (PDF ou Imagem) aqui</h3>
+                                <p className="text-slate-500 mb-8 max-w-md text-center">Nossa IA analisará estrutura, cores, fontes, layout e construirá a Matriz de Riscos da sua peça.</p>
+                                
+                                <label className="px-8 py-4 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-xl transition-all shadow-md active:scale-95 cursor-pointer flex items-center gap-2">
+                                    <i className="ph-bold ph-magnifying-glass-plus text-xl"></i> Procurar Arquivo
+                                    <input type="file" className="hidden" accept=".pdf,.jpg,.jpeg,.png,.tif,.tiff" onChange={(e) => e.target.files[0] && startAnalysis(e.target.files[0])} />
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                );
+            }
+
+            if (analysisState === 'analyzing') {
+                return (
+                    <div className="w-full h-full flex flex-col items-center justify-center bg-[#f8fafc] pattern-dots">
+                        <div className="bg-white p-12 rounded-[2.5rem] shadow-float border border-slate-100 flex flex-col items-center max-w-lg w-full text-center">
+                            <div className="w-24 h-24 bg-purple-50 rounded-full border-4 border-purple-100 flex items-center justify-center mb-6 animate-pulse">
+                                <i className={`ph-duotone ${isImage ? 'ph-image' : 'ph-file-pdf'} text-5xl text-purple-500`}></i>
+                            </div>
+                            <h2 className="text-xl font-black text-slate-800 mb-6">{file?.name}</h2>
+                            <div className="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                                <div className="h-full bg-purple-600 transition-all duration-300 rounded-full" style={{ width: `${progress}%` }}></div>
+                            </div>
+                            <p className="text-slate-400 font-bold mt-4 text-sm uppercase tracking-widest">Inspecionando {isImage ? 'Pixels e Resolução' : 'Estrutura Vetorial'}...</p>
+                        </div>
+                    </div>
+                );
+            }
+
+            if (analysisState === 'result') {
+                return (
+                    <div className="w-full h-full overflow-hidden bg-[#f8fafc] pattern-dots flex flex-col relative">
+                        
+                        {/* Zoom Controls (Figma Style) */}
+                        <div className="absolute top-24 right-8 flex flex-col gap-2 bg-white/80 backdrop-blur rounded-xl p-1 shadow-sm border border-slate-200 z-50">
+                            <button onClick={()=>setZoom(z=>Math.min(3, z+0.2))} className="w-10 h-10 flex items-center justify-center hover:bg-slate-100 rounded-lg text-slate-600 transition-colors"><i className="ph-bold ph-magnifying-glass-plus text-lg"></i></button>
+                            <button onClick={()=>setZoom(1)} className="w-10 h-10 flex items-center justify-center hover:bg-slate-100 rounded-lg text-slate-600 transition-colors"><i className="ph-bold ph-corners-out text-lg"></i></button>
+                            <button onClick={()=>setZoom(z=>Math.max(0.2, z-0.2))} className="w-10 h-10 flex items-center justify-center hover:bg-slate-100 rounded-lg text-slate-600 transition-colors"><i className="ph-bold ph-magnifying-glass-minus text-lg"></i></button>
+                        </div>
+                        
+                        {/* Center Object Viewer */}
+                        <div className="flex-1 w-full h-full flex items-center justify-center overflow-auto custom-scrollbar relative p-12">
+                            <div style={{ transform: `scale(${zoom})`, transformOrigin: 'center' }} className="transition-transform duration-200 ease-out flex items-center justify-center">
+                                {isImage && file ? (
+                                    <img src={URL.createObjectURL(file)} className="max-w-[80vw] max-h-[80vh] object-contain drop-shadow-2xl rounded-sm" />
+                                ) : (
+                                    <div className="w-[400px] h-[550px] bg-white shadow-2xl flex flex-col items-center justify-center border border-slate-200 relative overflow-hidden">
+                                        <i className="ph-duotone ph-file-pdf text-9xl text-slate-200"></i>
+                                        <span className="mt-4 font-bold text-slate-400 font-mono text-center px-6 break-words">{file ? file.name : 'Document'}</span>
+                                        <div className="absolute top-0 right-0 w-16 h-16 bg-rose-50 border-l border-b border-rose-100 flex items-center justify-center rounded-bl-3xl">
+                                            <span className="font-black text-rose-500 text-xs">PDF</span>
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+
+                        {/* Bottom Dock (App-Style Analysis) */}
+                        <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 bg-white/95 backdrop-blur-xl shadow-float border border-slate-200 p-2 rounded-2xl flex items-center gap-1 z-40">
+                            
+                            {/* Score */}
+                            <div className="px-4 flex items-center gap-3 border-r border-slate-200 mr-2">
+                                <div className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-black ${healthStatus === 'success' ? 'bg-emerald-500' : healthStatus === 'warning' ? 'bg-amber-500' : 'bg-rose-500'}`}>
+                                    {score}
+                                </div>
+                                <div className="flex flex-col">
+                                    <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">Health</span>
+                                    <span className="text-sm font-bold text-slate-700">{score}/100</span>
+                                </div>
+                            </div>
+                            
+                            {/* Pillars Icons */}
+                            <div className="flex gap-1" onMouseLeave={() => setActivePillar(null)}>
+                                {Object.entries(pillarsData).map(([key, pillar]) => (
+                                    <div key={key} className="relative group" onMouseEnter={() => setActivePillar(key)}>
+                                        <button className={`w-12 h-12 rounded-xl flex items-center justify-center text-xl transition-all ${pillar.status === 'success' ? 'hover:bg-emerald-50 text-emerald-500' : pillar.status === 'warning' ? 'bg-amber-50 text-amber-600' : 'bg-rose-50 text-rose-600'}`}>
+                                            <i className={`ph-fill ${pillar.icon}`}></i>
+                                        </button>
+                                        
+                                        {/* Popover Hover */}
+                                        <div className={`absolute bottom-full left-1/2 -translate-x-1/2 mb-4 w-64 bg-white shadow-float border border-slate-200 rounded-2xl p-4 transition-all duration-200 origin-bottom ${activePillar === key ? 'opacity-100 scale-100' : 'opacity-0 scale-95 pointer-events-none'}`}>
+                                            <h4 className="font-bold text-slate-800 mb-3 border-b border-slate-100 pb-2 flex items-center gap-2">
+                                                <i className={`ph-fill ${pillar.icon} ${pillar.status === 'success' ? 'text-emerald-500' : pillar.status === 'warning' ? 'text-amber-500' : 'text-rose-500'}`}></i> {pillar.title}
+                                            </h4>
+                                            <ul className="space-y-2">
+                                                {pillar.details.map((item, i) => <li key={i} className="text-xs text-slate-600 flex items-start gap-1"><i className="ph-bold ph-caret-right text-slate-400 mt-0.5"></i> <span className="leading-tight">{item}</span></li>)}
+                                            </ul>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                            
+                            <div className="h-8 w-px bg-slate-200 mx-2"></div>
+                            
+                            {/* Risks Action Button */}
+                            <div className="relative group ml-1">
+                                <button onClick={() => setShowRisks(!showRisks)} className={`px-5 py-3 rounded-xl font-bold text-sm flex items-center gap-2 transition-colors ${healthStatus === 'error' ? 'bg-rose-50 text-rose-600 hover:bg-rose-100' : healthStatus === 'warning' ? 'bg-amber-50 text-amber-600 hover:bg-amber-100' : 'bg-emerald-50 text-emerald-600 hover:bg-emerald-100'}`}>
+                                    <i className="ph-fill ph-warning-diamond text-lg"></i> {risks.length} Riscos
+                                </button>
+                                
+                                {showRisks && (
+                                    <div className="absolute bottom-full right-0 mb-4 w-[340px] bg-white shadow-float border border-slate-200 rounded-2xl p-5 max-h-96 overflow-y-auto custom-scrollbar z-50">
+                                        <div className="flex justify-between items-center mb-4">
+                                            <h4 className="font-black text-slate-800 flex items-center gap-2"><i className="ph-fill ph-warning-diamond text-rose-500"></i> Matriz de Riscos</h4>
+                                            <button onClick={() => setShowRisks(false)} className="text-slate-400 hover:text-slate-700"><i className="ph-bold ph-x"></i></button>
+                                        </div>
+                                        <div className="space-y-3">
+                                            {risks.map((risk, idx) => (
+                                                <div key={idx} className="bg-slate-50 border border-slate-100 p-3 rounded-xl flex flex-col gap-1.5">
+                                                    <div className="flex items-center justify-between">
+                                                        <span className="text-[10px] font-black uppercase text-slate-500 px-2 py-0.5 bg-slate-200 rounded">{risk.pilar}</span>
+                                                        <span className={`text-[10px] font-black uppercase tracking-wider ${risk.level === 'high' ? 'text-rose-500' : 'text-amber-500'}`}>{risk.level}</span>
+                                                    </div>
+                                                    <span className="text-sm font-bold text-slate-800 leading-tight">{risk.issue}</span>
+                                                    <span className="text-xs text-rose-500 leading-tight">Risco: {risk.risk}</span>
+                                                    <span className="text-xs text-emerald-600 font-bold leading-tight mt-1 border-t border-slate-200 pt-1">Ação: {risk.action}</span>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+
+                            <button onClick={reset} className="ml-2 w-12 h-12 flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-xl transition-colors">
+                                <i className="ph-bold ph-x text-lg"></i>
+                            </button>
+
+                        </div>
+                    </div>
+                );
+            }
+
+            return null;
+        };
+
+        const ModelagemView = ({ piece, setPiece }) => {
+            const totalW = piece.width + (piece.bleedLeft * 2); 
+            const totalH = piece.height + (piece.bleedLeft * 2);
+            const safeW = isNaN(totalW) || totalW <= 0 ? 100 : totalW;
+            const safeH = isNaN(totalH) || totalH <= 0 ? 100 : totalH;
+
+            const handleExportJSON = () => {
+                const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(piece, null, 2));
+                const downloadAnchorNode = document.createElement('a');
+                downloadAnchorNode.setAttribute("href", dataStr);
+                downloadAnchorNode.setAttribute("download", "modelo_peca.json");
+                document.body.appendChild(downloadAnchorNode);
+                downloadAnchorNode.click();
+                downloadAnchorNode.remove();
+            };
+            
+            return (
+                <div className="w-full h-full overflow-hidden bg-[#f8fafc] pattern-dots flex flex-col relative">
+                    
+                    <div className="flex-1 w-full h-full flex flex-col items-center justify-center relative pt-20 pb-32">
+                        {/* Top Horizontal Legend */}
+                        <div className="absolute top-28 flex gap-6 text-[11px] font-bold text-slate-500 uppercase tracking-widest bg-white/80 backdrop-blur-md px-6 py-3 rounded-full border border-slate-200 shadow-sm z-10">
+                            <span className="flex items-center gap-2"><span className="w-4 h-4 bg-red-100 border-2 border-red-500 rounded-sm"></span> Sangria (BleedBox)</span>
+                            <span className="flex items-center gap-2"><span className="w-4 h-4 bg-sky-100 border-2 border-sky-500 rounded-sm"></span> Corte (TrimBox)</span>
+                            <span className="flex items-center gap-2"><span className="w-4 h-4 border-2 border-dashed border-sky-800 rounded-sm"></span> Segurança (SafeArea)</span>
+                        </div>
+
+                        {/* Abstract SVG Preview Center */}
+                        <div className="w-full h-full max-w-4xl max-h-[70vh] flex items-center justify-center drop-shadow-2xl">
+                            {safeW > 0 && safeH > 0 && (
+                                <svg viewBox={`0 0 ${safeW + 40} ${safeH + 40}`} className="w-full h-full overflow-visible transition-all duration-300">
+                                    <defs>
+                                        <pattern id="diagonalHatch" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                                            <line x1="0" y1="0" x2="0" y2="6" stroke="#fca5a5" strokeWidth="1.5" opacity="0.6"/>
+                                        </pattern>
+                                    </defs>
+                                    
+                                    <g transform="translate(20, 20)">
+                                        <rect x="0" y="0" width={safeW} height={safeH} fill="url(#diagonalHatch)" stroke="#ef4444" strokeWidth="1" strokeDasharray="4,2" rx="1" />
+                                        <rect x={piece.bleedLeft} y={piece.bleedLeft} width={piece.width} height={piece.height} fill="#e0f2fe" stroke="#0ea5e9" strokeWidth="2" rx="0.5" />
+                                        
+                                        {/* Safe Area protection */}
+                                        {piece.width - (piece.safeArea*2) > 0 && piece.height - (piece.safeArea*2) > 0 && (
+                                            <rect x={piece.bleedLeft + piece.safeArea} y={piece.bleedLeft + piece.safeArea} width={piece.width - (piece.safeArea*2)} height={piece.height - (piece.safeArea*2)} fill="transparent" stroke="#0369a1" strokeWidth="0.8" strokeDasharray="2,2" rx="0.5" />
+                                        )}
+                                        
+                                        <line x1={piece.bleedLeft} y1={safeH + 8} x2={piece.bleedLeft + piece.width} y2={safeH + 8} stroke="#64748b" strokeWidth="0.8" />
+                                        <text x={piece.bleedLeft + (piece.width/2)} y={safeH + 16} fontSize="5" fill="#334155" textAnchor="middle" fontWeight="bold">Trim {piece.width}mm</text>
+                                        <line x1={-8} y1={piece.bleedLeft} x2={-8} y2={piece.bleedLeft + piece.height} stroke="#64748b" strokeWidth="0.8" />
+                                        <text x={-10} y={piece.bleedLeft + (piece.height/2)} fontSize="5" fill="#334155" textAnchor="middle" transform={`rotate(-90, -10, ${piece.bleedLeft + (piece.height/2)})`} fontWeight="bold">Trim {piece.height}mm</text>
+                                        
+                                        {piece.grain !== 'indiferente' && (
+                                            <g transform={`translate(${safeW/2}, ${safeH/2})`}>
+                                                <line x1={piece.grain === 'horizontal' ? -15 : 0} y1={piece.grain === 'vertical' ? -15 : 0} 
+                                                      x2={piece.grain === 'horizontal' ? 15 : 0} y2={piece.grain === 'vertical' ? 15 : 0} 
+                                                      stroke="#0ea5e9" strokeWidth="1.5" strokeDasharray="3,1" opacity="0.5" />
+                                                <text x="0" y={piece.grain === 'horizontal' ? -3 : 20} fontSize="4" fill="#0284c7" textAnchor="middle" opacity="0.6" fontWeight="bold">
+                                                    FIBRA {piece.grain.toUpperCase()}
+                                                </text>
+                                            </g>
+                                        )}
+                                    </g>
+                                </svg>
+                            )}
+                        </div>
+                    </div>
+
+                    {/* Export Button */}
+                    <button onClick={handleExportJSON} className="absolute bottom-32 right-12 px-5 py-3 bg-slate-800 text-white rounded-xl shadow-float flex items-center gap-2 font-bold hover:scale-105 transition-transform">
+                        <i className="ph-bold ph-export"></i> Exportar JSON
+                    </button>
+
+                    {/* Bottom Toolbar Menu (The "App Feel") */}
+                    <div className="absolute bottom-12 left-1/2 transform -translate-x-1/2 bg-white/95 backdrop-blur-xl shadow-float border border-slate-200 p-2 rounded-2xl flex items-center gap-2 z-40">
+                        
+                        <div className="flex items-center gap-2 md:gap-3 px-4">
+                            <div className="flex flex-col">
+                                <label className="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase">Larg (mm)</label>
+                                <input type="number" className="w-14 md:w-16 bg-slate-50 border border-slate-200 rounded-lg px-1 md:px-2 py-1.5 text-xs md:text-sm font-mono text-center outline-none focus:border-brand-500" value={piece.width} onChange={e=>setPiece({...piece, width: Number(e.target.value)})} />
+                            </div>
+                            <span className="text-slate-300 font-black mt-4">×</span>
+                            <div className="flex flex-col">
+                                <label className="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase">Alt (mm)</label>
+                                <input type="number" className="w-14 md:w-16 bg-slate-50 border border-slate-200 rounded-lg px-1 md:px-2 py-1.5 text-xs md:text-sm font-mono text-center outline-none focus:border-brand-500" value={piece.height} onChange={e=>setPiece({...piece, height: Number(e.target.value)})} />
+                            </div>
+                            
+                            <div className="h-6 w-px bg-slate-200 mx-1 md:mx-2"></div>
+
+                            <div className="flex flex-col">
+                                <label className="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase">Sangria</label>
+                                <input type="number" className="w-14 md:w-16 bg-slate-50 border border-slate-200 rounded-lg px-1 md:px-2 py-1.5 text-xs md:text-sm font-mono text-center outline-none focus:border-brand-500" value={piece.bleedLeft} onChange={e=>{
+                                    const v = Number(e.target.value);
+                                    setPiece({...piece, bleedTop: v, bleedRight: v, bleedBottom: v, bleedLeft: v});
+                                }} />
+                            </div>
+
+                            <div className="flex flex-col hidden sm:flex">
+                                <label className="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase">Segura</label>
+                                <input type="number" className="w-14 md:w-16 bg-slate-50 border border-slate-200 rounded-lg px-1 md:px-2 py-1.5 text-xs md:text-sm font-mono text-center outline-none focus:border-brand-500" value={piece.safeArea} onChange={e=>setPiece({...piece, safeArea: Number(e.target.value)})} />
+                            </div>
+
+                            <div className="flex flex-col hidden lg:flex">
+                                <label className="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase">Qtd</label>
+                                <input type="number" className="w-16 md:w-20 bg-slate-50 border border-slate-200 rounded-lg px-1 md:px-2 py-1.5 text-xs md:text-sm font-mono text-center outline-none focus:border-brand-500" value={piece.quantity} onChange={e=>setPiece({...piece, quantity: Number(e.target.value)})} />
+                            </div>
+
+                            <div className="flex flex-col hidden lg:flex">
+                                <label className="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase">Corte</label>
+                                <select className="w-24 bg-slate-50 border border-slate-200 rounded-lg px-1 md:px-2 py-1.5 text-xs md:text-sm font-bold text-slate-600 outline-none focus:border-brand-500" value={piece.cutType || 'guillotine'} onChange={e=>setPiece({...piece, cutType: e.target.value})}>
+                                    <option value="guillotine">Guilhotina</option>
+                                    <option value="die">Faca/Vinco</option>
+                                </select>
+                            </div>
+                            
+                            <div className="h-6 w-px bg-slate-200 mx-1 md:mx-2"></div>
+                            
+                            {/* Rotação e Fibra */}
+                            <button onClick={() => setPiece({...piece, rotationAllowed: !piece.rotationAllowed})} className={`w-10 h-10 rounded-xl flex items-center justify-center text-lg transition-colors ${piece.rotationAllowed ? 'bg-emerald-50 text-emerald-600' : 'bg-slate-100 text-slate-400'}`} title={piece.rotationAllowed ? "Rotação Permitida" : "Rotação Proibida"}>
+                                <i className="ph-bold ph-arrows-clockwise"></i>
+                            </button>
+                            <button onClick={() => {
+                                const next = piece.grain === 'indiferente' ? 'horizontal' : piece.grain === 'horizontal' ? 'vertical' : 'indiferente';
+                                setPiece({...piece, grain: next});
+                            }} className={`w-10 h-10 rounded-xl flex items-center justify-center text-lg transition-colors ${piece.grain === 'horizontal' ? 'bg-sky-50 text-sky-600' : piece.grain === 'vertical' ? 'bg-purple-50 text-purple-600' : 'bg-slate-100 text-slate-400'}`} title={`Fibra: ${piece.grain}`}>
+                                <i className={`ph-bold ${piece.grain === 'horizontal' ? 'ph-arrows-left-right' : piece.grain === 'vertical' ? 'ph-arrows-down-up' : 'ph-arrows-left-right'}`}></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const ImposicaoView = ({ fValue, setFValue, margins, setMargins, selectedBruto, setSelectedBruto, selectedFinal, setSelectedFinal, customBruto, setCustomBruto, customFinal, setCustomFinal, activeBruto, activeFinal, fGrid, nestingResult, showSettings, setShowSettings, activeMenu, setActiveMenu }) => {
+            
+            const [orderingMode, setOrderingMode] = React.useState('crescent');
+            const [orderMap, setOrderMap] = React.useState({});
+
+            // Gera o mapa de numeração das peças
+            React.useEffect(() => {
+                if (orderingMode === 'custom') return;
+                const newMap = {};
+                const cols = nestingResult.cols;
+                const rows = nestingResult.rows;
+                const total = cols * rows;
+                for (let r = 0; r < rows; r++) {
+                    for (let c = 0; c < cols; c++) {
+                        if (orderingMode === 'crescent') {
+                            newMap[`${r}-${c}`] = (r * cols) + c + 1;
+                        } else if (orderingMode === 'decrescent') {
+                            newMap[`${r}-${c}`] = total - ((r * cols) + c);
+                        }
+                    }
+                }
+                setOrderMap(newMap);
+            }, [nestingResult.rows, nestingResult.cols, orderingMode]);
+
+            // Lógica de Ordem Manual (Input direto nos bloquinhos)
+            const handleOrderChange = (nr, nc, newValue) => {
+                const val = newValue === '' ? '' : parseInt(newValue, 10);
+                const newMap = {...orderMap};
+                
+                if (val !== '') {
+                    // Prevenir duplicatas fazendo swap
+                    const existingKey = Object.keys(newMap).find(k => newMap[k] === val);
+                    if (existingKey && existingKey !== `${nr}-${nc}`) {
+                        newMap[existingKey] = newMap[`${nr}-${nc}`] || '';
+                    }
+                }
+                newMap[`${nr}-${nc}`] = val;
+                setOrderMap(newMap);
+            };
+
+            const renderSVG = () => {
+                const totalW = activeBruto.w;
+                const totalH = activeBruto.h;
+                const cellW = fGrid.cellW;
+                const cellH = fGrid.cellH;
+                
+                return (
+                    <svg viewBox={`0 0 ${totalW} ${totalH}`} className="max-w-full max-h-full drop-shadow-2xl transition-all duration-300">
+                        <rect x="0" y="0" width={totalW} height={totalH} fill="#f8fafc" stroke="#cbd5e1" strokeWidth="0.5" />
+                        
+                        {Array.from({ length: fGrid.rows }).map((_, r) => 
+                            Array.from({ length: fGrid.cols }).map((_, c) => (
+                                <g key={`${r}-${c}`} transform={`translate(${c * cellW}, ${r * cellH})`}>
+                                    <rect x="0" y="0" width={cellW} height={cellH} fill="none" stroke="#94a3b8" strokeWidth="0.5" strokeDasharray="2,2" />
+                                    
+                                    {r === 0 && c === 0 && (
+                                        <g transform={`translate(${margins.gripper/10}, 0)`}>
+                                            {Array.from({ length: nestingResult.rows }).map((_, nr) => 
+                                                Array.from({ length: nestingResult.cols }).map((_, nc) => {
+                                                    const itemW = nestingResult.itemW;
+                                                    const itemH = nestingResult.itemH;
+                                                    const x = nc * (itemW + nestingResult.spacing);
+                                                    const y = nr * (itemH + nestingResult.spacing);
+                                                    
+                                                    const originalW = nestingResult.orientation === 'normal' ? (activeFinal.wFinal/10 || activeFinal.w || 0) : (activeFinal.hFinal/10 || activeFinal.h || 0);
+                                                    const originalH = nestingResult.orientation === 'normal' ? (activeFinal.hFinal/10 || activeFinal.h || 0) : (activeFinal.wFinal/10 || activeFinal.w || 0);
+                                                    
+                                                    const num = orderMap[`${nr}-${nc}`] || '';
+                                                    const r = Math.min(originalW, originalH) * 0.2;
+
+                                                    return (
+                                                        <g key={`item-${nr}-${nc}`} transform={`translate(${x}, ${y})`} className="transition-opacity">
+                                                            <rect x="0" y="0" width={itemW} height={itemH} fill="#fca5a5" fillOpacity="0.3" stroke="#ef4444" strokeWidth="0.2" strokeDasharray="1,1" />
+                                                            <rect x={nestingResult.bleed} y={nestingResult.bleed} width={originalW} height={originalH} fill="#bae6fd" stroke={orderingMode === 'custom' ? "#f59e0b" : "#0ea5e9"} strokeWidth={orderingMode === 'custom' ? 1 : 0.5} />
+                                                            
+                                                            {r > 0 && (
+                                                                <g>
+                                                                    <circle cx={nestingResult.bleed + originalW / 2} cy={nestingResult.bleed + originalH / 2} r={r} fill={orderingMode === 'custom' ? "#fef3c7" : "#e0f2fe"} stroke={orderingMode === 'custom' ? "#b45309" : "#0ea5e9"} strokeWidth="0.5" />
+                                                                    
+                                                                    {orderingMode === 'custom' ? (
+                                                                        <foreignObject x={nestingResult.bleed + originalW / 2 - r} y={nestingResult.bleed + originalH / 2 - r*0.6} width={r*2} height={r*1.2}>
+                                                                            <input type="number" value={num} className="no-spinners"
+                                                                                onChange={(e) => handleOrderChange(nr, nc, e.target.value)}
+                                                                                onFocus={(e) => e.target.select()}
+                                                                                style={{ width: '100%', height: '100%', background: 'transparent', border: 'none', textAlign: 'center', fontSize: `${r*0.6}px`, fontWeight: 'bold', color: '#b45309', outline: 'none', padding: 0, margin: 0 }} />
+                                                                        </foreignObject>
+                                                                    ) : (
+                                                                        <text x={nestingResult.bleed + originalW / 2} y={nestingResult.bleed + originalH / 2 + (r*0.1)} fill="#0369a1" fontSize={r} textAnchor="middle" dominantBaseline="middle" fontWeight="bold" style={{pointerEvents: 'none'}}>
+                                                                            {num}
+                                                                        </text>
+                                                                    )}
+                                                                </g>
+                                                            )}
+                                                        </g>
+                                                    );
+                                                })
+                                            )}
+                                        </g>
+                                    )}
+                                </g>
+                            ))
+                        )}
+                    </svg>
+                );
+            };
+
+            return (
+                <div className="w-full h-full overflow-hidden bg-[#f8fafc] pattern-dots flex flex-col relative" onClick={() => setActiveMenu(null)}>
+                    
+                    {/* Botão Flutuante de Configurações */}
+                    <button onClick={(e) => { e.stopPropagation(); setShowSettings(!showSettings); }} className="absolute top-24 right-8 z-[70] w-14 h-14 bg-white border border-slate-200 rounded-2xl shadow-float flex items-center justify-center text-slate-600 hover:text-brand-500 hover:bg-slate-50 transition-colors">
+                        <i className={`ph-bold text-2xl ${showSettings ? 'ph-x' : 'ph-sliders'}`}></i>
+                    </button>
+
+                    <div className="flex-1 w-full h-full p-4 pt-24 pb-32 flex items-center justify-center relative z-10">
+                        {renderSVG()}
+                    </div>
+
+                    {/* Drop-ups Menus Centrais */}
+                    <div className="absolute bottom-28 left-1/2 transform -translate-x-1/2 bg-white/95 backdrop-blur-xl shadow-float border border-slate-200 p-2 rounded-2xl flex items-center gap-1 z-40">
+                        <div className="relative">
+                            <button onClick={(e) => {e.stopPropagation(); setActiveMenu(activeMenu === 'b' ? null : 'b')}} className="px-5 py-3 rounded-xl text-sm font-bold flex items-center gap-2 text-slate-600 hover:bg-slate-100 transition-colors"><i className="ph-bold ph-arrows-out-simple text-lg"></i> Bruto</button>
+                            {activeMenu === 'b' && (
+                                <div className="absolute bottom-full left-0 mb-3 w-56 bg-white p-2 rounded-2xl shadow-float border border-slate-200">
+                                    {PRESET_BRUTOS.map(b=><button key={b.id} onClick={()=>{setSelectedBruto(b.id); setActiveMenu(null);}} className={`block w-full text-left px-4 py-3 text-sm font-medium hover:bg-slate-50 rounded-xl transition-colors ${selectedBruto===b.id ? 'bg-sky-50 text-sky-600' : ''}`}>{b.name}</button>)}
+                                    <button onClick={()=>{setSelectedBruto('custom'); setShowSettings(true); setActiveMenu(null);}} className={`block w-full text-left px-4 py-3 text-sm font-medium hover:bg-slate-50 rounded-xl border-t border-slate-100 mt-1 transition-colors ${selectedBruto==='custom' ? 'bg-sky-50 text-sky-600' : ''}`}>Personalizado...</button>
+                                </div>
+                            )}
+                        </div>
+                        <div className="h-6 w-px bg-slate-200 mx-1"></div>
+                        <div className="relative">
+                            <button onClick={(e) => {e.stopPropagation(); setActiveMenu(activeMenu === 'f' ? null : 'f')}} className="px-5 py-3 rounded-xl text-sm font-bold flex items-center gap-2 text-slate-600 hover:bg-slate-100 transition-colors"><i className="ph-bold ph-scissors text-lg"></i> Fração F{fValue}</button>
+                            {activeMenu === 'f' && (
+                                <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-72 bg-white p-2 rounded-2xl shadow-float border border-slate-200 flex gap-1">
+                                    {F_SERIES.map(f=><button key={f} onClick={()=>{setFValue(f); setActiveMenu(null);}} className={`flex-1 py-3 text-sm font-bold rounded-xl transition-colors ${fValue===f ? 'bg-sky-500 text-white shadow-md' : 'text-slate-600 hover:bg-slate-50'}`}>F{f}</button>)}
+                                </div>
+                            )}
+                        </div>
+                        <div className="h-6 w-px bg-slate-200 mx-1"></div>
+                        <div className="relative">
+                            <button onClick={(e) => {e.stopPropagation(); setActiveMenu(activeMenu === 'fn' ? null : 'fn')}} className="px-5 py-3 rounded-xl text-sm font-bold flex items-center gap-2 text-slate-600 hover:bg-slate-100 transition-colors"><i className="ph-bold ph-bounding-box text-lg"></i> Final</button>
+                            {activeMenu === 'fn' && (
+                                <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-64 bg-white p-2 rounded-2xl shadow-float border border-slate-200">
+                                    {PREDEFINED_PRODUCTS.map(f=><button key={f.id} onClick={()=>{setSelectedFinal(f.id); setActiveMenu(null);}} className={`block w-full text-left px-4 py-3 text-sm font-medium hover:bg-slate-50 rounded-xl transition-colors ${selectedFinal===f.id ? 'bg-sky-50 text-sky-600' : ''}`}>{f.name}</button>)}
+                                    <button onClick={()=>{setSelectedFinal('custom'); setShowSettings(true); setActiveMenu(null);}} className={`block w-full text-left px-4 py-3 text-sm font-medium hover:bg-slate-50 rounded-xl border-t border-slate-100 mt-1 transition-colors ${selectedFinal==='custom' ? 'bg-sky-50 text-sky-600' : ''}`}>Personalizado...</button>
+                                </div>
+                            )}
+                        </div>
+                        <div className="h-6 w-px bg-slate-200 mx-1"></div>
+                        
+                        {/* Seletor de Ordem */}
+                        <div className="relative">
+                            <button onClick={(e) => {e.stopPropagation(); setActiveMenu(activeMenu === 'order' ? null : 'order')}} className={`px-5 py-3 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors ${orderingMode === 'custom' ? 'bg-amber-50 text-amber-600' : orderingMode === 'decrescent' ? 'bg-purple-50 text-purple-600' : 'text-slate-600 hover:bg-slate-100'}`}>
+                                <i className={`ph-bold ${orderingMode === 'crescent' ? 'ph-sort-ascending' : orderingMode === 'decrescent' ? 'ph-sort-descending' : 'ph-keyboard'} text-lg`}></i> 
+                                <span className="hidden md:inline">Ordem: </span>{orderingMode === 'crescent' ? 'Crescente' : orderingMode === 'decrescent' ? 'Decrescente' : 'Manual'}
+                            </button>
+                            {activeMenu === 'order' && (
+                                <div className="absolute bottom-full right-0 mb-3 w-52 bg-white p-2 rounded-2xl shadow-float border border-slate-200 flex flex-col gap-1">
+                                    <button onClick={()=>{setOrderingMode('crescent'); setActiveMenu(null);}} className={`text-left px-4 py-3 text-sm font-bold rounded-xl transition-colors ${orderingMode==='crescent' ? 'bg-slate-100 text-slate-800' : 'text-slate-600 hover:bg-slate-50'}`}><i className="ph-bold ph-sort-ascending mr-2"></i> Crescente</button>
+                                    <button onClick={()=>{setOrderingMode('decrescent'); setActiveMenu(null);}} className={`text-left px-4 py-3 text-sm font-bold rounded-xl transition-colors ${orderingMode==='decrescent' ? 'bg-purple-50 text-purple-600' : 'text-slate-600 hover:bg-slate-50'}`}><i className="ph-bold ph-sort-descending mr-2"></i> Decrescente</button>
+                                    <button onClick={()=>{setOrderingMode('custom'); setActiveMenu(null);}} className={`text-left px-4 py-3 text-sm font-bold rounded-xl transition-colors ${orderingMode==='custom' ? 'bg-amber-50 text-amber-600' : 'text-slate-600 hover:bg-slate-50'}`}><i className="ph-bold ph-keyboard mr-2"></i> Manual (Digitar)</button>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+
+                    {/* Painel Lateral Direito (Ajustes Finos) */}
+                    <div className={`absolute top-0 right-0 h-full w-80 bg-white/95 backdrop-blur-xl shadow-2xl border-l border-slate-200 transform transition-transform duration-300 z-[65] overflow-y-auto ${showSettings ? 'translate-x-0' : 'translate-x-full'}`} onClick={(e) => e.stopPropagation()}>
+                        <div className="p-8 pt-32 space-y-8">
+                            <h3 className="text-xl font-black text-slate-800 flex items-center gap-3 mb-6 pb-4 border-b border-slate-200"><i className="ph-fill ph-faders text-sky-500"></i> Ajustes Técnicos</h3>
+
+                            {selectedBruto === 'custom' && (
+                                <div className="space-y-3 bg-slate-50 p-5 rounded-2xl border border-slate-200 shadow-sm">
+                                    <label className="op-label text-slate-600">Bruto Personalizado (cm)</label>
+                                    <div className="flex gap-3">
+                                        <input type="number" placeholder="Larg" className="op-input !py-2.5 !px-3" value={customBruto.w} onChange={e=>setCustomBruto({...customBruto, w: Number(e.target.value)})} />
+                                        <input type="number" placeholder="Alt" className="op-input !py-2.5 !px-3" value={customBruto.h} onChange={e=>setCustomBruto({...customBruto, h: Number(e.target.value)})} />
+                                    </div>
+                                </div>
+                            )}
+
+                            {selectedFinal === 'custom' && (
+                                <div className="space-y-3 bg-slate-50 p-5 rounded-2xl border border-slate-200 shadow-sm">
+                                    <label className="op-label text-slate-600">Final Personalizado (cm)</label>
+                                    <div className="flex gap-3">
+                                        <input type="number" placeholder="Larg" className="op-input !py-2.5 !px-3" value={customFinal.w} onChange={e=>setCustomFinal({...customFinal, w: Number(e.target.value)})} />
+                                        <input type="number" placeholder="Alt" className="op-input !py-2.5 !px-3" value={customFinal.h} onChange={e=>setCustomFinal({...customFinal, h: Number(e.target.value)})} />
+                                    </div>
+                                </div>
+                            )}
+
+                            <div className="space-y-8 pt-4">
+                                <div className="space-y-3">
+                                    <div className="flex justify-between items-center"><label className="op-label !mb-0 text-slate-600">Sangria Comum (Bleed)</label><span className="text-xs font-mono font-bold bg-sky-100 text-sky-700 px-2 py-1 rounded-md">{margins.bleed} mm</span></div>
+                                    <input type="range" min="0" max="10" value={margins.bleed} onChange={e=>setMargins({...margins, bleed: Number(e.target.value)})} />
+                                </div>
+                                <div className="space-y-3">
+                                    <div className="flex justify-between items-center"><label className="op-label !mb-0 text-slate-600">Gap/Espaçamento</label><span className="text-xs font-mono font-bold bg-sky-100 text-sky-700 px-2 py-1 rounded-md">{margins.spacing} mm</span></div>
+                                    <input type="range" min="0" max="20" value={margins.spacing} onChange={e=>setMargins({...margins, spacing: Number(e.target.value)})} />
+                                </div>
+                                <div className="space-y-3">
+                                    <div className="flex justify-between items-center"><label className="op-label !mb-0 text-rose-500">Pinça / Máquina</label><span className="text-xs font-mono font-bold bg-rose-100 text-rose-700 px-2 py-1 rounded-md">{margins.gripper} mm</span></div>
+                                    <input type="range" min="0" max="25" value={margins.gripper} onChange={e=>setMargins({...margins, gripper: Number(e.target.value)})} />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Rodapé Estatístico */}
+                    <div className="absolute bottom-0 left-0 w-full bg-white border-t border-slate-200 p-4 z-50 flex justify-between items-center px-10 shadow-soft">
+                        <div className="flex items-center gap-10">
+                            <div className="flex items-baseline gap-3">
+                                <span className="font-black text-sky-500 text-4xl">{Math.round(nestingResult.efficiency)}%</span>
+                                <span className="text-[11px] text-slate-400 font-bold tracking-widest uppercase">Aproveitamento</span>
+                            </div>
+                            <div className="h-10 w-px bg-slate-200"></div>
+                            <div className="flex items-baseline gap-3">
+                                <span className="text-4xl font-black text-slate-800">{nestingResult.total}</span>
+                                <span className="text-[11px] text-slate-400 font-bold uppercase tracking-widest">Peças na Fração F{fValue}</span>
+                            </div>
+                        </div>
+                        <div className="text-right flex flex-col justify-center">
+                            <span className="text-[10px] font-bold tracking-widest text-slate-400 uppercase mb-1">Corte Faca c/ Sangria (mm)</span>
+                            <span className="font-mono text-xl font-bold text-slate-700">{nestingResult.itemW.toFixed(1)} × {nestingResult.itemH.toFixed(1)}</span>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const BookCalculatorView = ({ onBack }) => {
+            const [calcData, setCalcData] = React.useState({ binding: 'capa-dura', interior: 'preto-branco', paper: 'branco', direction: 'esq-dir', trim: '152.4x228.6', pages: 300 });
+            const [results, setResults] = React.useState(null);
+            const [isGenerating, setIsGenerating] = React.useState(false);
+
+            const calculateDimensions = () => {
+                const [w, h] = calcData.trim.split('x').map(Number);
+                const pages = Number(calcData.pages);
+                const paperThickness = calcData.paper === 'branco' ? 0.0572 : 0.0635; 
+                const spine = pages * paperThickness;
+                const bleed = 3.17;
+                const hinge = calcData.binding === 'capa-dura' ? 10 : 0;
+                const wrap = calcData.binding === 'capa-dura' ? 15 : 0;
+                const totalHeight = h + (wrap * 2) + (bleed * 2);
+                const totalWidth = (w * 2) + spine + (hinge * 2) + (wrap * 2) + (bleed * 2);
+
+                setResults([
+                    { id: 1, desc: 'Capa completa', w: totalWidth.toFixed(2), h: totalHeight.toFixed(2) },
+                    { id: 2, desc: 'Capa (Tamanho de Acabamento)', w: (w + 5).toFixed(2), h: (h + 6).toFixed(2) },
+                    { id: 3, desc: 'Margem (Sangria)', w: bleed.toFixed(2), h: bleed.toFixed(2) },
+                    { id: 4, desc: 'Embalagem (Capa Dura)', w: wrap, h: wrap },
+                    { id: 5, desc: 'Articulação (Hinge)', w: hinge, h: totalHeight.toFixed(2) },
+                    { id: 6, desc: 'Lombada (Spine)', w: spine.toFixed(2), h: (h + 6).toFixed(2) },
+                    { id: 7, desc: 'Área segura da lombada', w: Math.max(0, spine - 3.17).toFixed(2), h: (h - 0.35).toFixed(2) },
+                    { id: 8, desc: 'Margem da lombada', w: 1.59, h: 1.59 },
+                    { id: 9, desc: 'Margem do código de barras', w: 6.35, h: 9.52 },
+                ]);
+            };
+
+            const generatePDF = async () => {
+                setIsGenerating(true);
+                try {
+                    const element = document.getElementById('pdf-blueprint-content');
+                    const canvas = await html2canvas(element, { scale: 2, useCORS: true, logging: false });
+                    const imgData = canvas.toDataURL('image/png');
+                    const { jsPDF } = window.jspdf;
+                    const pdf = new jsPDF('p', 'mm', 'a4');
+                    const pdfWidth = pdf.internal.pageSize.getWidth();
+                    const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+                    
+                    pdf.setFont("helvetica", "bold");
+                    pdf.setFontSize(22);
+                    pdf.text("Blueprint de Capa de Livro", 15, 20);
+                    pdf.setFontSize(10);
+                    pdf.setFont("helvetica", "normal");
+                    pdf.text(`Formato: ${calcData.trim}mm | Páginas: ${calcData.pages} | Papel: ${calcData.paper} | Encadernação: ${calcData.binding}`, 15, 28);
+                    
+                    pdf.addImage(imgData, 'PNG', 0, 35, pdfWidth, pdfHeight);
+                    pdf.save(`blueprint-livro-${calcData.pages}p.pdf`);
+                } catch (err) {
+                    console.error("Erro ao gerar PDF:", err);
+                } finally {
+                    setIsGenerating(false);
+                }
+            };
+
+            return (
+                <div className="w-full h-full overflow-y-auto custom-scrollbar bg-[#f8fafc] px-4 md:px-12 pt-12 pb-32">
+                    <div className="max-w-[1200px] mx-auto">
+                        <button onClick={onBack} className="mb-6 px-5 py-3 text-slate-500 font-bold hover:bg-slate-200/50 rounded-xl transition-colors flex items-center gap-2 w-fit">
+                            <i className="ph-bold ph-arrow-left text-xl"></i> Voltar ao Início
+                        </button>
+                        
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                            <div className="lg:col-span-4 bg-white rounded-[2rem] p-8 shadow-soft border border-slate-200 h-fit space-y-6">
+                                <h2 className="text-2xl font-black text-slate-800 mb-8 flex items-center gap-3"><i className="ph-fill ph-book-open text-indigo-500"></i> Calculadora de Livro</h2>
+                                
+                                <div className="flex flex-col">
+                                    <label className="op-label text-slate-600">Tipo de encadernação</label>
+                                    <select className="op-select" value={calcData.binding} onChange={e => setCalcData({...calcData, binding: e.target.value})}>
+                                        <option value="capa-dura">Capa dura (Case Laminate)</option>
+                                        <option value="capa-comum">Capa comum (Paperback)</option>
+                                    </select>
+                                </div>
+                                <div className="flex flex-col">
+                                    <label className="op-label text-slate-600">Tipo de conteúdo interno</label>
+                                    <select className="op-select" value={calcData.interior} onChange={e => setCalcData({...calcData, interior: e.target.value})}>
+                                        <option value="preto-branco">Preto e branco</option>
+                                        <option value="cor-premium">Cor premium</option>
+                                        <option value="cor-padrao">Cor padrão</option>
+                                    </select>
+                                </div>
+                                <div className="flex flex-col">
+                                    <label className="op-label text-slate-600">Tipo de papel</label>
+                                    <select className="op-select" value={calcData.paper} onChange={e => setCalcData({...calcData, paper: e.target.value})}>
+                                        <option value="branco">Papel branco</option>
+                                        <option value="creme">Papel creme</option>
+                                    </select>
+                                </div>
+                                <div className="flex flex-col">
+                                    <label className="op-label text-slate-600">Dimensões finais (mm)</label>
+                                    <select className="op-select" value={calcData.trim} onChange={e => setCalcData({...calcData, trim: e.target.value})}>
+                                        <option value="139.7x215.9">139,7 × 215,9 mm</option>
+                                        <option value="152.4x228.6">152,4 × 228,6 mm</option>
+                                        <option value="155.96x233.93">155,96 × 233,93 mm</option>
+                                        <option value="177.8x254">177,8 × 254 mm</option>
+                                        <option value="209.55x279.4">209,55 × 279,4 mm</option>
+                                    </select>
+                                </div>
+                                <div className="flex flex-col">
+                                    <label className="op-label text-slate-600">Número de páginas</label>
+                                    <input type="number" min="24" className="op-input font-bold" value={calcData.pages} onChange={e => setCalcData({...calcData, pages: e.target.value})} />
+                                </div>
+
+                                <button onClick={calculateDimensions} className="w-full mt-4 bg-slate-800 hover:bg-slate-900 text-white font-bold py-4 rounded-xl transition-all shadow-md active:scale-95 flex justify-center items-center gap-2">
+                                    <i className="ph-bold ph-calculator text-xl"></i> Calcular Medidas
+                                </button>
+                                {results && (
+                                    <button onClick={generatePDF} disabled={isGenerating} className="w-full bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-4 rounded-xl transition-all shadow-md active:scale-95 flex justify-center items-center gap-2 disabled:opacity-70">
+                                        <i className={`ph-bold ${isGenerating ? 'ph-spinner animate-spin' : 'ph-file-pdf'} text-xl`}></i> {isGenerating ? 'Gerando PDF...' : 'Baixar Blueprint (PDF)'}
+                                    </button>
+                                )}
+                            </div>
+
+                            <div className="lg:col-span-8">
+                                {results && (
+                                    <div id="pdf-blueprint-content" className="bg-white p-10 rounded-[2rem] shadow-soft border border-slate-200">
+                                        <h3 className="text-2xl font-black text-slate-800 mb-6">Especificações e Medidas (mm)</h3>
+                                        <table className="w-full text-sm text-left mb-10 border-collapse">
+                                            <thead>
+                                                <tr className="border-b border-slate-200 text-slate-500">
+                                                    <th className="py-3 px-2">ID</th>
+                                                    <th className="py-3 px-2">Descrição</th>
+                                                    <th className="py-3 px-2">Largura</th>
+                                                    <th className="py-3 px-2">Altura</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {results.map(r => (
+                                                    <tr key={r.id} className="border-b border-slate-100 hover:bg-slate-50">
+                                                        <td className="py-3 px-2 font-bold text-slate-800"><span className="bg-slate-200 w-7 h-7 rounded-full inline-flex items-center justify-center">{r.id}</span></td>
+                                                        <td className="py-3 px-2 font-medium">{r.desc}</td>
+                                                        <td className="py-3 px-2 font-mono text-slate-600">{r.w}</td>
+                                                        <td className="py-3 px-2 font-mono text-slate-600">{r.h}</td>
+                                                    </tr>
+                                                ))}
+                                            </tbody>
+                                        </table>
+                                        <img src="image_21ab82.png" alt="Blueprint da Capa" className="w-full rounded-xl border border-slate-200 shadow-sm" />
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        // ---------------------------------------------------------
+        // MAIN APP COMPONENT
+        // ---------------------------------------------------------
+        const App = () => {
+            const [currentView, setCurrentView] = React.useState('onboarding');
+            const [presetData, setPresetData] = React.useState(null);
+
+            // Modelagem state
+            const [piece, setPiece] = React.useState({ width: 90, height: 50, bleedTop: 3, bleedRight: 3, bleedBottom: 3, bleedLeft: 3, safeArea: 3, grain: 'indiferente', rotationAllowed: true, duplex: true, quantity: 1000, cutType: 'guillotine' });
+
+            // Imposição state
+            const [selectedBruto, setSelectedBruto] = React.useState(PRESET_BRUTOS[0].id);
+            const [customBruto, setCustomBruto] = React.useState({ w: 0, h: 0 });
+            const [fValue, setFValue] = React.useState(4);
+            const [selectedFinal, setSelectedFinal] = React.useState(PREDEFINED_PRODUCTS[1].id);
+            const [customFinal, setCustomFinal] = React.useState({ w: 0, h: 0 });
+            const [margins, setMargins] = React.useState({ bleed: 3, spacing: 2, gripper: 10 });
+            const [showSettings, setShowSettings] = React.useState(false);
+            const [activeMenu, setActiveMenu] = React.useState(null); 
+
+            const activeBruto = selectedBruto === 'custom' ? { ...customBruto, id: 'custom', name: 'Personalizado' } : PRESET_BRUTOS.find(b => b.id === selectedBruto);
+            const activeFinal = selectedFinal === 'custom' ? { ...customFinal, id: 'custom', name: 'Personalizado' } : PREDEFINED_PRODUCTS.find(f => f.id === selectedFinal);
+            const fGrid = getFGrid(activeBruto.w, activeBruto.h, fValue);
+            const nestingResult = calculateNesting(fGrid.cellW, fGrid.cellH, activeFinal ? (activeFinal.wFinal/10 || activeFinal.w || 0) : 0, activeFinal ? (activeFinal.hFinal/10 || activeFinal.h || 0) : 0, margins);
+
+            const handlePresetSelect = (preset) => {
+                if (preset === 'blank') {
+                    setPresetData(null);
+                    setCurrentView('op');
+                } else if (preset === 'livro') {
+                    setCurrentView('livro');
+                } else {
+                    setPresetData(preset);
+                    setSelectedBruto(preset.mae);
+                    setFValue(Number(preset.fracao.replace('F', '')));
+                    setSelectedFinal(preset.id);
+                    setCurrentView('op');
+                }
+            };
+
+            return (
+                <div className="flex flex-col h-full bg-slate-50 relative">
+                    {/* Toolbar Superior Global (Só aparece fora de onboarding e livro) */}
+                    {currentView !== 'onboarding' && currentView !== 'livro' && (
+                        <div className="absolute top-6 left-1/2 transform -translate-x-1/2 bg-white/95 backdrop-blur-xl shadow-float border border-slate-200 p-2 rounded-2xl flex items-center gap-2 z-[80] transition-all">
+                            <button onClick={() => setCurrentView('op')} className={`px-5 py-2.5 rounded-xl text-[14px] font-bold flex items-center gap-2 transition-all duration-300 ${currentView === 'op' ? 'bg-slate-800 text-white shadow-md' : 'text-slate-500 hover:bg-slate-100'}`}><i className="ph-bold ph-clipboard-text text-lg"></i> OP</button>
+                            <button onClick={() => setCurrentView('preflight')} className={`px-5 py-2.5 rounded-xl text-[14px] font-bold flex items-center gap-2 transition-all duration-300 ${currentView === 'preflight' ? 'bg-purple-600 text-white shadow-md' : 'text-slate-500 hover:bg-slate-100'}`}><i className="ph-bold ph-stethoscope text-lg"></i> Preflight</button>
+                            <button onClick={() => setCurrentView('modelagem')} className={`px-5 py-2.5 rounded-xl text-[14px] font-bold flex items-center gap-2 transition-all duration-300 ${currentView === 'modelagem' ? 'bg-brand-500 text-white shadow-md' : 'text-slate-500 hover:bg-slate-100'}`}><i className="ph-bold ph-cube text-lg"></i> Modelagem</button>
+                            <button onClick={() => setCurrentView('imposicao')} className={`px-5 py-2.5 rounded-xl text-[14px] font-bold flex items-center gap-2 transition-all duration-300 ${currentView === 'imposicao' ? 'bg-sky-500 text-white shadow-md' : 'text-slate-500 hover:bg-slate-100'}`}><i className="ph-bold ph-bounding-box text-lg"></i> Imposição</button>
+                            
+                            <div className="h-6 w-px bg-slate-200 mx-1"></div>
+                            <button onClick={() => setCurrentView('onboarding')} className="px-4 py-2.5 rounded-xl text-slate-400 hover:text-slate-800 hover:bg-slate-100 transition-colors" title="Início / Onboarding"><i className="ph-bold ph-squares-four text-lg"></i></button>
+                        </div>
+                    )}
+
+                    <div className="flex-1 relative overflow-hidden">
+                        {currentView === 'onboarding' && <OnboardingView onSelectMode={handlePresetSelect} />}
+                        {currentView === 'op' && <OrdemProducaoView presetData={presetData} />}
+                        {currentView === 'livro' && <BookCalculatorView onBack={() => setCurrentView('onboarding')} />}
+                        {currentView === 'preflight' && <PreflightView />}
+                        {currentView === 'modelagem' && <ModelagemView piece={piece} setPiece={setPiece} />}
+                        {currentView === 'imposicao' && (
+                            <ImposicaoView 
+                                fValue={fValue} setFValue={setFValue} margins={margins} setMargins={setMargins}
+                                selectedBruto={selectedBruto} setSelectedBruto={setSelectedBruto}
+                                selectedFinal={selectedFinal} setSelectedFinal={setSelectedFinal}
+                                customBruto={customBruto} setCustomBruto={setCustomBruto}
+                                customFinal={customFinal} setCustomFinal={setCustomFinal}
+                                activeBruto={activeBruto} activeFinal={activeFinal}
+                                fGrid={fGrid} nestingResult={nestingResult}
+                                showSettings={showSettings} setShowSettings={setShowSettings}
+                                activeMenu={activeMenu} setActiveMenu={setActiveMenu}
+                            />
+                        )}
+                    </div>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>

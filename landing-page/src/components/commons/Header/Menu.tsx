@@ -58,6 +58,7 @@ export const Menu = ({ isVisible, onClose }: MenuProps) => {
           </div>
         </div>
         <nav className="flex flex-col gap-1 text-sm p-1 font-semibold uppercase tracking-wider">
+          <Link href="/#apps" onClick={onClose} className="w-full text-center py-3 rounded-full text-zinc-200 hover:bg-zinc-800 hover:text-[#ffd400] transition-colors">Apps</Link>
           <Link
             href="/"
             onClick={onClose}

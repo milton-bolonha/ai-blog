@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useRouter } from "next/router";
 import dynamic from "next/dynamic";
 import { Inicio } from "@/components/Home/Inicio";
 import { IntroSection } from "@/components/Home/IntroSection";
@@ -25,6 +26,7 @@ import homeData from "../../public/home.json";
 import { ImmersiveModal } from "@/components/commons/ImmersiveModal";
 import { Header } from "@/components/commons/Header";
 import { FloatingObjects } from "@/components/Home/FloatingObjects";
+import { AppsSection } from "@/components/Home/AppsSection";
 
 const sectionFallback = () => (
   <div className="min-h-[50vh] w-full" aria-hidden />
@@ -100,6 +102,7 @@ const HomeContent = ({
 }: HomeProps) => {
   const { t } = useLanguage();
   const [currentSlide, setCurrentSlide] = useState(0);
+  const router = useRouter();
 
   const isMobile = useMediaQuery("(max-width: 768px)");
   const themeLayout =
@@ -116,9 +119,17 @@ const HomeContent = ({
     "o-que-faco",
     "planos",
     "contato",
+    "apps",
+    "cta",
   ];
 
   const [isLoaded, setIsLoaded] = useState(false);
+
+  useEffect(() => {
+    if (layoutMode !== "horizontal") return;
+    const index = sections.indexOf(router.asPath.split("#")[1]);
+    if (index >= 0) setCurrentSlide(index);
+  }, [router.asPath, layoutMode]);
 
   useEffect(() => {
     const timer = setTimeout(() => setIsLoaded(true), 100);
@@ -251,6 +262,10 @@ const HomeContent = ({
             </SectionWrapper>
 
             {/* Slide 9: CTA Final */}
+            <SectionWrapper id="apps" vPadding="py-0">
+              <AppsSection />
+            </SectionWrapper>
+
             <SectionWrapper id="cta" vPadding="pt-0 pb-0">
               <ProductionCTASection />
             </SectionWrapper>
