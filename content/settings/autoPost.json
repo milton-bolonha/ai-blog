@@ -7,7 +7,8 @@
   "timezone": "UTC-08:00 (Los Angeles, Pacific Time)",
   "aiUrlSource": [
     {
-      "href": "https://www.upwork.com/blog"
+      "label": "Ghent Workgroup — pré-impressão e PDF",
+      "href": "https://gwg.org/latest-news/"
     }
   ],
   "newPost": false

@@ -1,34 +1,24 @@
 {
   "hero": {
-    "badge": "Over Two Decades of Experience • Professional Training",
-    "title": "Graphic Production & Art Finishing",
-    "subtitle": "Digital & Offset Printing. Master pre-press, color management, file preflight and production automation with real-world print shop practices.",
+    "badge": "Print production manual",
+    "title": "Print-Ready Artwork for Designers",
+    "subtitle": "A practical manual for digital and offset printing, with educational apps and production templates.",
     "cta": {
-      "primary": "Enroll Now",
-      "secondary": "Course Syllabus"
+      "primary": "Get the manual",
+      "secondary": "Explore the kits"
     },
     "stats": [
       {
-        "value": "+20",
-        "label": "Years in Industry",
-        "info": "More than two decades training design and pre-press professionals"
-      },
-      {
-        "value": "+4",
-        "label": "Method Pillars",
-        "info": "Production order, pre-press, printing and finishing — the full print cycle"
-      },
-      {
-        "value": "+100",
-        "label": "Lives Impacted",
-        "info": "Professionals and teams who advanced their careers with this pedagogical material"
+        "value": "I/O",
+        "label": "Instituto Organizacionista",
+        "info": "Educational materials for print production"
       }
     ],
     "photo": {
       "url": "/img/foto-perfil-png.png",
-      "alt": "School of Graphic Arts and Design",
-      "width": 500,
-      "height": 600
+      "alt": "Cover of Arte-Final para Designers",
+      "width": 1334,
+      "height": 2000
     }
   }
 }

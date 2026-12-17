@@ -26,8 +26,14 @@ ins {
   max-width: 100%;
   margin: 0 auto;
 }
-.ads {
-  overflow: hidden;
+.blog-ad-unit {
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+  // The SDK measures the full-width inner div. Pending iframe sizes must not move the article.
+  &:not([data-filled]) { height: 0; overflow: hidden; }
+  &[data-filled] { margin-block: 1rem; }
+  > small { display: block; text-align: center; }
 }
 
 pre,
@@ -48,12 +54,6 @@ code {
   }
 }
 
-#rampjs_slot1,
-#rampjs_slot5 {
-  height: auto;
-  overflow: auto;
-}
-
 .draft-mode-wrapper {
   border-top: 3px solid rgb(126, 88, 7);
   border-bottom: 3px solid rgb(126, 88, 7);
@@ -69,12 +69,6 @@ code {
     color: #624013;
     font-weight: 600;
   }
-}
-.ads-inner-post {
-  margin: 20px auto 40px;
-  width: 300px;
-  height: 300px;
-  display: block;
 }
 .restricted-page {
   display: flex;
@@ -440,12 +434,6 @@ code {
     }
   }
 }
-.ads-row {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  margin: 50px auto;
-}
 
 .news-one-wrapper {
   display: grid;
@@ -596,10 +584,6 @@ code {
     }
   }
 }
-.styckyadshome {
-  position: sticky;
-  top: 10px;
-}
 .main-index-grid {
   display: flex;
   flex-direction: row;
@@ -619,13 +603,6 @@ code {
   @media (max-width: 960px) {
     margin: 20px auto;
     max-width: 300px;
-  }
-}
-header {
-  @media (max-width: 960px) {
-    position: sticky;
-    top: 0;
-    z-index: 999999;
   }
 }
 .CookieConsent {

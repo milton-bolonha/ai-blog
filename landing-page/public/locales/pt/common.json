@@ -1,27 +1,27 @@
 {
   "home": {
-    "titleNormal": "Formação Profissional em",
-    "titleBold": "Artes Gráficas & Design",
+    "titleNormal": "Manual de arte-final",
+    "titleBold": "Impressão digital e offset",
     "subtitle": "Mais de 20 anos de experiência preparando profissionais para dominar pré-impressão, gráfica digital, offset e fechamento técnico de arquivos.",
     "cta": {
-      "letsTalk": "Falar com Consultor",
-      "viewProjects": "Ver Formação",
-      "title": "Conheça nossos",
-      "description": "Domine pré-impressão, fechamento de arquivos, impressão digital, offset e automação em uma formação prática e voltada para o mercado.",
-      "button": "Quero me Inscrever Agora"
+      "letsTalk": "Falar com a escola",
+      "viewProjects": "Comparar os kits",
+      "title": "Conheça o manual",
+      "description": "Aprenda a preparar o arquivo, conferir a cor e acompanhar a impressão.",
+      "button": "Quero o livro"
     },
-    "scroll": "Role para explorar o curso",
+    "scroll": "Explore o manual",
     "about": {
       "title": "A Escola",
       "description": "Formamos designers e arte-finalistas com capacidade técnica para atuar em gráficas, agências e estúdios sem erros e sem retrabalho.",
       "cta": "Conhecer a Metodologia"
     },
     "projects": {
-      "title": "Módulos do Curso",
+      "title": "Conteúdo do livro",
       "subtitle": "Conheça nossos",
       "description": "Do básico ao avançado com foco total nas necessidades e exigências do mercado gráfico real.",
-      "viewAll": "Ver Conteúdo Programático",
-      "projectNumber": "Módulo",
+      "viewAll": "Ver o catálogo",
+      "projectNumber": "Tema",
       "project1": "Pré-impressão e fechamento técnico: sangrias, marcas de corte, registros, cores e PDF/X.",
       "project2": "Tratamento de imagens e gerenciamento de cor: CMYK, RGB, perfis ICC e controle de ganho de ponto.",
       "project3": "Impressão digital, offset e automação com PitStop Pro e Enfocus Switch."
@@ -30,20 +30,19 @@
       "title": "Por que escolher nossa escola?",
       "subtitle": "Diferenciais de mais de duas décadas de prática",
       "list": [
-        "100% Foco no Mercado Gráfico",
-        "Aulas ao Vivo e Acesso a Gravações",
-        "Projetos Práticos de Produção Real",
-        "Certificação Profissional Reconhecida"
+        "Manual de impressão digital e offset",
+        "Apps pedagógicos",
+        "Moldes e fichas de produção"
       ]
     },
     "contact": {
       "title": "Pronto para dominar a produção gráfica?",
-      "subtitle": "Entre em contato com nossa equipe pedagógica para garantir sua vaga na próxima turma.",
+      "subtitle": "Tire dúvidas sobre o manual, os apps e os kits.",
       "form": {
         "name": "Seu Nome Completo",
         "email": "Seu E-mail",
         "message": "Mensagem ou Dúvida",
-        "submit": "Enviar Inscrição / Contato",
+        "submit": "Enviar mensagem",
         "sending": "Enviando...",
         "success": "Mensagem enviada com sucesso! Entraremos em contato em breve.",
         "error": "Ocorreu um erro ao enviar. Por favor, tente novamente."
@@ -93,17 +92,19 @@
       "backendTechs": "Adobe Acrobat Pro | PitStop Pro | Enfocus Switch",
       "deployTechs": "Impressão Digital | Impressão Offset | Acabamentos Especiais"
     },
-    "cta": "Quero Conhecer o Curso"
+    "cta": "Conhecer o manual"
   },
   "navigation": {
     "home": "Início",
-    "about": "A Escola",
-    "projects": "O Curso",
-    "blog": "Artigos",
-    "contact": "Inscrição"
+    "about": "O livro",
+    "projects": "Catálogo",
+    "blog": "Blog",
+    "contact": "Contato"
   },
   "floatingButton": {
-    "contactMe": "Fale com o Consultor"
+    "contactMe": "Falar com a escola",
+    "openMenu": "Abrir opções de contato",
+    "closeMenu": "Fechar opções de contato"
   },
   "notFound": {
     "title": "Página não encontrada",
@@ -119,5 +120,10 @@
   "faq": {
     "title": "Perguntas Frequentes",
     "response": "Resposta"
+  },
+  "auth": {
+    "signIn": "Entrar",
+    "signOut": "Sair",
+    "loggedIn": "Sessão iniciada"
   }
 }

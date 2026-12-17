@@ -2,7 +2,7 @@ const fs = require("fs-extra");
 const { collectionNames, readMDFiles } = require("./read-editorial-files.mjs");
 const { parse } = require("node-html-parser");
 const path = require("path");
-const slugify = require("slugify");
+const { getCategoryLinks } = require("./category-groups.cjs");
 const showdown = require("showdown");
 
 const defaultContentFolder = path.resolve(__dirname, "../../../content");
@@ -28,7 +28,7 @@ function mdDatas(allMDdata) {
         frontmatter: ps?.frontmatter,
         slug: ps?.slug,
         date: ps?.frontmatter.date || new Date(),
-        featuredImage: ps?.frontmatter.image || "cover.jpg",
+        featuredImage: ps?.frontmatter.image || null,
         innerImgs: innerImgs || [],
         headings: innerHeadingstext || [],
         content: ps?.content,
@@ -59,15 +59,7 @@ async function createJsonAllMDFiles(contentFolder = defaultContentFolder) {
   const allAIauthorsData = files.filter(file => file.parentFolder === "ai_authors");
   const allPromptsData = files.filter(file => file.parentFolder === "ai_drafts");
 
-  const postsCategories = [
-    ...new Set(
-      allPostsData.flatMap((file) =>
-        file.frontmatter.categories.map((category) =>
-          slugify(category).toLowerCase()
-        )
-      )
-    ),
-  ];
+  const postsCategories = getCategoryLinks(allPostsData).map(({ href }) => href);
 
   const allPagesDataJSON = JSON.stringify({ allPages: allPagesData });
   const allPostsDataJSON = JSON.stringify({

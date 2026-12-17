@@ -1,5 +1,6 @@
 import { CopyButton } from "@/components/commons/CopyButton";
 import React, { useState } from "react";
+import { BOOK_SLUG, CONTACT_EMAIL, purchaseMessage, WHATSAPP_URL } from "@/lib/contacts";
 import { submitContact } from "@/lib/submit-contact";
 import { FaEnvelope, FaWhatsapp, FaClipboardList } from "react-icons/fa";
 
@@ -15,35 +16,31 @@ export interface ContactSectionProps {
   contacts?: Contact[];
   title?: string;
   formTitle?: string;
+  initialMessage?: string;
+  heading?: "h1" | "h2";
 }
 
 export default function ContactSection({
   contacts = [
-    {
-      name: "WhatsApp Pedagógico: (16) 99999-9999",
-      link: "https://wa.me/5516999999999",
-      isWhatsapp: true,
-    },
-    {
-      name: "E-mail: arte@instituto.app",
-      link: "arte@instituto.app",
-      isMail: true,
-    },
+    { name: CONTACT_EMAIL, link: CONTACT_EMAIL, isMail: true },
+    ...(WHATSAPP_URL ? [{ name: "WhatsApp da escola", link: WHATSAPP_URL, isWhatsapp: true }] : []),
   ],
+  heading: Heading = "h2",
   title = "Garanta Seu Exemplar",
   formTitle = "Fale com a Equipe",
+  initialMessage = purchaseMessage(BOOK_SLUG),
 }: ContactSectionProps) {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    message: "",
+    message: initialMessage,
   });
-  const [activePanel, setActivePanel] = useState<"whatsapp" | "email" | "form">(
-    "whatsapp",
-  );
-
   const whatsappContact = contacts.find((contact) => contact.isWhatsapp);
   const emailContact = contacts.find((contact) => contact.isMail);
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [activePanel, setActivePanel] = useState<"whatsapp" | "email" | "form">(
+    whatsappContact ? "whatsapp" : "form",
+  );
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -53,13 +50,15 @@ export default function ContactSection({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (status === "sending") return;
+    setStatus("sending");
 
     try {
       await submitContact(formData, process.env.NEXT_PUBLIC_NETLIFY_FUNCTION_URL);
-      alert("Mensagem enviada com sucesso! Nossa equipe entrará em contato.");
+      setStatus("success");
       setFormData({ name: "", email: "", message: "" });
     } catch {
-      alert("Ocorreu um erro. Por favor, tente novamente mais tarde.");
+      setStatus("error");
     }
   };
 
@@ -81,44 +80,43 @@ export default function ContactSection({
             </span>
           </div>
 
-          <h2
+          <Heading
             className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-zinc-950"
             style={{ fontFamily: "Federo, serif" }}
           >
             {title}
-          </h2>
+          </Heading>
           <p className="text-base text-zinc-600 max-w-2xl mx-auto font-sans">
-            Fale com a gente, material
-            complementar incluso e condições especiais de lançamento.
+            Tire dúvidas sobre a compra do livro, os apps pedagógicos e o conteúdo de cada kit.
           </p>
         </div>
 
         <div className="mx-auto w-full max-w-3xl">
           <div className="relative min-h-107.5 rounded-3xl border border-gray-200 bg-white/95 p-6 pb-24 shadow-lg md:p-10 md:pb-24">
-            {activePanel === "whatsapp" && (
-              <div className="flex min-h-82.5 flex-col items-center justify-center text-center">
-                <FaWhatsapp className="mb-5 text-5xl text-green-600" />
+            {activePanel === "whatsapp" && whatsappContact && (
+              <form action={whatsappContact.link} method="get" target="_blank" rel="noopener noreferrer"
+                className="flex min-h-82.5 flex-col items-start justify-center">
+                <FaWhatsapp aria-hidden="true" className="mb-4 text-4xl text-green-600" />
                 <h3
                   className="text-2xl font-bold text-zinc-950"
                   style={{ fontFamily: "Federo, serif" }}
                 >
                   Atendimento pelo WhatsApp
                 </h3>
-                <p className="mt-3 max-w-md text-sm leading-relaxed text-zinc-600">
-                  Tire dúvidas sobre o conteúdo, o material complementar e as
-                  formas de aquisição.
-                </p>
-                {whatsappContact && (
-                  <a
-                    href={whatsappContact.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-7 inline-flex items-center gap-3 rounded-full bg-[#09090b] px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-[#ffd400] transition-colors hover:bg-[#ffd400] hover:text-black"
-                  >
-                    Abrir WhatsApp
-                  </a>
-                )}
-              </div>
+                <label htmlFor="whatsapp-message" className="mt-5 mb-2 text-sm font-bold text-zinc-800">
+                  Sua mensagem
+                </label>
+                <textarea id="whatsapp-message" name="text" rows={3} required
+                  value={formData.message}
+                  onChange={event => setFormData({ ...formData, message: event.target.value })}
+                  placeholder="O que você gostaria de saber sobre o livro ou os kits?"
+                  className="w-full rounded-xl border border-zinc-400 bg-white p-3.5 text-base text-zinc-900 focus-visible:outline-2 focus-visible:outline-zinc-900" />
+                <p className="mt-2 text-sm text-zinc-600">Você pode editar a mensagem antes de continuar.</p>
+                <button type="submit" disabled={!formData.message.trim()}
+                  className="mt-5 inline-flex items-center gap-3 rounded-full bg-[#09090b] px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-[#ffd400] transition-colors hover:bg-[#ffd400] hover:text-black disabled:opacity-50">
+                  Continuar no WhatsApp
+                </button>
+              </form>
             )}
 
             {activePanel === "email" && (
@@ -136,7 +134,7 @@ export default function ContactSection({
                 </p>
                 {emailContact && (
                   <div className="mt-7 flex items-center gap-3 rounded-xl bg-zinc-100 px-4 py-3 text-sm font-medium text-zinc-900">
-                    <span>{emailContact.link}</span>
+                    <a href={`mailto:${emailContact.link}${formData.message ? "?body=" + encodeURIComponent(formData.message) : ""}`} className="underline">{emailContact.link}</a>
                     <CopyButton textToCopy={emailContact.link} />
                   </div>
                 )}
@@ -201,7 +199,7 @@ export default function ContactSection({
                       htmlFor="message"
                       className="block text-xs uppercase tracking-wider font-bold text-zinc-700 mb-2 font-sans"
                     >
-                      Dúvidas ou Área de Atuação:
+                      Sua mensagem
                     </label>
                     <textarea
                       id="message"
@@ -216,10 +214,15 @@ export default function ContactSection({
                   </div>
                   <button
                     type="submit"
+                    disabled={status === "sending"}
                     className="w-full bg-[#09090b] text-[#ffd400] hover:bg-[#ffd400] hover:text-black font-bold py-4 px-6 rounded-xl transition-all duration-300 shadow-md uppercase tracking-wider text-xs"
                   >
-                    Quero Meu Exemplar
+                    {status === "sending" ? "Enviando…" : "Enviar mensagem"}
                   </button>
+                  <p role="status" className="text-sm text-zinc-700">
+                    {status === "success" && "Mensagem enviada. A equipe responderá pelo e-mail informado."}
+                    {status === "error" && <>Falha no envio. Tente novamente ou escreva para <a className="underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</>}
+                  </p>
                 </form>
               </div>
             )}
@@ -228,14 +231,14 @@ export default function ContactSection({
               className="absolute bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-2xl border border-zinc-300 bg-white/95 p-2 shadow-xl backdrop-blur-sm"
               aria-label="Opções de contato"
             >
-              <button
+              {whatsappContact && <button
                 type="button"
                 onClick={() => setActivePanel("whatsapp")}
                 aria-label="Abrir WhatsApp"
                 className={`flex h-12 w-12 items-center justify-center rounded-xl transition-all duration-200 hover:-translate-y-1 hover:shadow-md ${activePanel === "whatsapp" ? "bg-green-600 text-white shadow-md" : "text-zinc-500 hover:bg-green-50 hover:text-green-600"}`}
               >
                 <FaWhatsapp className="text-xl" />
-              </button>
+              </button>}
               <button
                 type="button"
                 onClick={() => setActivePanel("email")}

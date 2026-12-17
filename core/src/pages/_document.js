@@ -1,8 +1,8 @@
 import React from "react";
 import Document, { Html, Head, Main, NextScript } from "next/document";
 
-import logos from "@/content/settings/logos.json";
 import theme from "@/content/settings/theme.json";
+import general from "@/content/settings/general.json";
 
 export default class MyDocument extends Document {
   static async getInitialProps(ctx) {
@@ -21,13 +21,8 @@ export default class MyDocument extends Document {
 
   render() {
     return (
-      <Html lang="en-US">
+      <Html lang={Intl.getCanonicalLocales(general.i18n)[0]}>
         <Head>
-          <link
-            rel="icon"
-            href={logos.faviconLogo || "/blog/brandimages/favicon.ico"}
-            sizes="any"
-          />
           <link rel="preconnect" href="https://fonts.googleapis.com" />
           <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
           <link href="https://fonts.googleapis.com/css2?family=Federo&family=Tenor+Sans&display=swap" rel="stylesheet" />

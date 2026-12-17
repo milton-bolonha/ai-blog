@@ -12,6 +12,7 @@ import {
 } from 'react-icons/si';
 
 interface TechnicalSidebarProps {
+    cityId: string;
     specs: TechnicalSpec[];
     images: string[];
     title: string;
@@ -22,10 +23,10 @@ interface TechnicalSidebarProps {
 }
 
 // Subcomponent to handle individual post card logic, specifically robust image error handling
-const RelatedPostCard = ({ post }: { post: PostSummary }) => {
+const RelatedPostCard = ({ post, cityId }: { post: PostSummary; cityId: string }) => {
     return (
         <Link
-            href={`/catalogo/${post.slug}`}
+            href={`/cities/${cityId}/${post.slug}/`}
             className="block group relative rounded-xl overflow-hidden bg-[#e6d8cc] border border-[#1d2d44]/15 hover:border-[#D47E30] transition-all duration-300 shadow-sm"
         >
             <div className="h-32 w-full relative">
@@ -52,7 +53,7 @@ const RelatedPostCard = ({ post }: { post: PostSummary }) => {
     );
 };
 
-export const TechnicalSidebar = ({ specs, images, title, link, technologies, relatedPosts, category }: TechnicalSidebarProps) => {
+export const TechnicalSidebar = ({ cityId, specs, images, title, link, technologies, relatedPosts, category }: TechnicalSidebarProps) => {
 
     const getTechIcon = (tech: string) => {
         const lower = tech.toLowerCase().trim();
@@ -127,7 +128,7 @@ export const TechnicalSidebar = ({ specs, images, title, link, technologies, rel
                         </h3>
                         <div className="space-y-4">
                             {relatedPosts.map((post) => (
-                                <RelatedPostCard key={post.slug} post={post} />
+                                <RelatedPostCard key={post.slug} post={post} cityId={cityId} />
                             ))}
                         </div>
                     </div>

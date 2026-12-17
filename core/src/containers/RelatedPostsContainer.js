@@ -1,5 +1,6 @@
 import React from "react";
 import RelatedPosts from "@/components/RelatedPosts";
+import { postImagePath } from "../lib/post-image.cjs";
 import slugify from "slugify";
 const RelatedPostsContainer = ({
   mainPostSlug,
@@ -27,7 +28,7 @@ const RelatedPostsContainer = ({
             <RelatedPosts
               categorySlug={categorySlug}
               slug={rp.slug}
-              image={rp?.frontmatter?.image}
+              image={postImagePath(rp.frontmatter.image)}
               category={rp?.frontmatter?.categories[0]}
               title={titleRp}
               key={rind}

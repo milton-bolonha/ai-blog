@@ -8,14 +8,7 @@
         "icon": "email",
         "label": "arte@instituto.app",
         "url": "mailto:arte@instituto.app"
-      },
-      {
-        "type": "whatsapp",
-        "url": "https://wa.me/5516999999999",
-        "icon": "whatsapp",
-        "label": "WhatsApp: (16) 99999-9999"
       }
     ]
   }
 }
-

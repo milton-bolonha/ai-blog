@@ -1,4 +1,5 @@
 import React from "react";
+import Head from "next/head";
 import { Layout } from "@/components/commons/Layout";
 // import { SmoothScroll } from "@/components/commons/SmoothScroll";
 import { ThemeProvider } from "@/components/commons/ThemeProvider";
@@ -25,15 +26,22 @@ function App({ Component, pageProps }: AppProps) {
     };
   }, [router.events]);
 
+  const page = <>
+    <Head>
+      <meta key="og:locale" property="og:locale" content="pt_BR" />
+      <meta key="og:type" property="og:type" content="website" />
+      <meta key="og:site_name" property="og:site_name" content="Escola de Artes Gráficas e Design" />
+      <meta key="twitter:card" name="twitter:card" content="summary_large_image" />
+    </Head>
+    <Layout><Component {...pageProps} /></Layout>
+  </>;
+
   // Se não há chave do Clerk, renderiza sem autenticação
   if (!PUBLISHABLE_KEY) {
     return (
       <LanguageProvider>
         <ThemeProvider attribute="class" defaultTheme="dark" forcedTheme="dark">
-          <Layout>
-            {/* <SmoothScroll /> */}
-            <Component {...pageProps} />
-          </Layout>
+          {page}
         </ThemeProvider>
       </LanguageProvider>
     );
@@ -65,10 +73,7 @@ function App({ Component, pageProps }: AppProps) {
             },
           }}
         >
-          <Layout>
-            {/* <SmoothScroll /> */}
-            <Component {...pageProps} />
-          </Layout>
+          {page}
         </ClerkProvider>
       </ThemeProvider>
     </LanguageProvider>

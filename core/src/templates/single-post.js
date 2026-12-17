@@ -1,11 +1,12 @@
 import React, { useState } from "react";
-import useLocation from "../services/use-location";
+import useLocation, { hasLocationPlaceholder } from "../services/use-location";
 import { usePathname, useSearchParams } from "next/navigation";
 import { parse } from "node-html-parser";
+import { postImagePath } from "../lib/post-image.cjs";
 
 import business from "@/content/settings/business.json";
 import general from "@/content/settings/general.json";
-import googleIntegration from "@/src/lib/public-google-settings";
+import { trackBlogClick } from "@/src/lib/public-google-settings";
 
 import SeoContainer from "@/containers/SeoContainer";
 import PostContainer from "@/containers/PostContainer";
@@ -14,7 +15,6 @@ import FooterContainer from "@/containers/FooterContainer";
 import DraftMode from "@/components/DraftMode";
 
 const SinglePost = ({ post, killSEO = false, draftMode = false }) => {
-  const [btnGClick, setBtnGClick] = useState(null);
   const [expandedPost, setExpandedPost] = useState(null);
   const promoVisitState = useSearchParams()?.getAll("ref").length === 1;
   const readMore = promoVisitState ? expandedPost === post.slug : null;
@@ -22,7 +22,8 @@ const SinglePost = ({ post, killSEO = false, draftMode = false }) => {
   const doc = parse(post.content);
   const route = usePathname() || "/";
   const pathname = route === "/" ? "home" : route.replace(/^\/|\/$/g, "");
-  const { city, state } = useLocation(`${general?.siteUrl}/geolocation`);
+  const needsLocation = hasLocationPlaceholder(post.frontmatter.title);
+  const { city, state } = useLocation(needsLocation && `${general?.siteUrl}/geolocation`);
   // console.log("doc::::");
   // console.log(doc);
 
@@ -35,60 +36,24 @@ const SinglePost = ({ post, killSEO = false, draftMode = false }) => {
   );
   title = title?.replace("{{state}}", state || "California");
 
-  const postHeadings =
-    doc?.querySelectorAll("h2").length > 0
-      ? doc?.querySelectorAll("h2")
-      : doc?.querySelectorAll("h3");
-
-  let headingsTexts = [];
-  postHeadings?.forEach((e) => (headingsTexts += e?.innerText + ", "));
-
-  // ads terms
-  const terms = headingsTexts?.slice(0, -1);
-  let termsString;
-  let adsTerms;
-  if (post?.frontmatter?.tag) {
-    adsTerms = post?.frontmatter?.tag.toString();
-  } else {
-    adsTerms = postHeadings;
-  }
-
-  if (
-    adsTerms === "Test Term 1, Test Term 2, Test Term 3, Test Term 4" ||
-    adsTerms === "" ||
-    !adsTerms
-  ) {
-    termsString = terms;
-  } else {
-    termsString = adsTerms;
-  }
+  const rawTags = post.frontmatter.tags ?? post.frontmatter.tag ?? [];
+  const tags = Array.isArray(rawTags) ? rawTags : [rawTags];
+  const image = postImagePath(post.frontmatter.image);
 
   const infos = {
     slug: "/" + post?.slug,
     title: killSEO ? "NO SEO" : `${title} - ${business?.brandName}`,
-    description: excerpt || post?.frontmatter?.description,
+    headline: title,
+    category: post.frontmatter.categories?.[0],
+    description: post.frontmatter.description || excerpt,
     author: post?.frontmatter?.author || business?.brandName,
-    featuredImage: post?.frontmatter?.image?.includes("http")
-      ? post?.frontmatter?.image
-      : `${general?.siteUrl}/posts/${post?.frontmatter?.image}`,
+    authorType: post.frontmatter.authorType,
+    featuredImage: image ? new URL(image, general.siteUrl).href : undefined,
     datePublished: post?.frontmatter?.date || general?.publishedDate,
-    keywords: termsString || post?.frontmatter?.tag || business?.brandKeywords,
+    keywords: tags.length ? tags : business.brandKeywords,
     questions: [],
     topology: "post",
-    articleUrl: `${general?.siteUrl}/${post.slug}`,
-    articleBody: doc,
-  };
-  const adClient =
-    googleIntegration?.adsClientID === "" ||
-    googleIntegration?.adsClientID === "ca-pub-"
-      ? false
-      : true;
-
-  const gtagCounter = (id) => {
-    if (btnGClick === null && typeof window !== "undefined" && adClient) {
-      window.gtag?.("event", id);
-      setBtnGClick(null);
-    }
+    articleBody: doc.structuredText,
   };
 
   return (
@@ -107,13 +72,13 @@ const SinglePost = ({ post, killSEO = false, draftMode = false }) => {
         // hasMenu={index?.hasMenu}
         // scheduleLink={index.calendlyLink}
         gtag={"gtag"}
-        gtagCounter={gtagCounter}
+        gtagCounter={trackBlogClick}
         pathname={pathname}
       />
 
       <PostContainer
         siteKeywords={business.brandKeywords}
-        highlightImage={post?.frontmatter?.image || null}
+        highlightImage={image}
         authorImg={"imgHolder"}
         date={post?.frontmatter?.date || null}
         author={post?.frontmatter?.author || business?.brandName}
@@ -129,10 +94,11 @@ const SinglePost = ({ post, killSEO = false, draftMode = false }) => {
         promoVisitState={promoVisitState}
         setReadMore={setReadMore}
         readMore={readMore}
-        tag={post?.frontmatter?.tag || []}
+        tag={tags}
         excerpt={excerpt}
         parseContent={doc}
-        relatedPosts={[]}
+        readingPath={post.readingPath}
+        relatedPosts={post.relatedPosts}
         city={city}
         state={state}
         killSEO={killSEO}

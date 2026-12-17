@@ -64,8 +64,8 @@ Version: 0.1.0-journal.1
 @import url('https://fonts.googleapis.com/css2?family=Federo&family=Tenor+Sans&display=swap');
 
 body, html, .boilerplate-times {
-  background-color: #ffffff !important;
-  color: #09090b !important;
+  background-color: var(--blog-paper);
+  color: var(--blog-ink);
   font-family: 'Tenor Sans', sans-serif !important;
 }
 
@@ -80,38 +80,13 @@ p, span, li, a, td, th, input, button {
 }
 
 a {
-  color: #09090b;
+  color: var(--blog-ink);
   transition: color 0.3s ease;
   &:hover {
-    color: #d4af37 !important;
+    text-decoration: underline;
   }
 }
 
-// Header & Navigation (Matching Index Landing Page)
-header, .header-wrapper, .main-header {
-  padding-top: 5px !important;
-  background-color: #09090b !important;
-  color: #ffffff !important;
-  border-bottom: 2px solid #27272a !important;
-  border: none !important;
-  
-  hr {
-    display: none !important;
-  }
-
-  a, span, li {
-    color: #f4f4f5 !important;
-    font-family: 'Tenor Sans', sans-serif !important;
-    font-size: 14px !important;
-    font-weight: 600 !important;
-    text-decoration: none !important;
-    transition: color 0.3s ease !important;
-    
-    &:hover {
-      color: #d4af37 !important;
-    }
-  }
-}
 
 // Post Title Hover Animation & Distinct Color
 h2.title, .post-title, .caption .title, a.post-link h2, a.post-link {

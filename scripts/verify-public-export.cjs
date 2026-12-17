@@ -1,6 +1,6 @@
 const fs = require("node:fs");
 const path = require("node:path");
-const parseFrontmatter = require("../shared/parse-frontmatter.mjs").default;
+const parseFrontmatter = require("../core/src/lib/parse-frontmatter.mjs").default;
 
 const repository = path.resolve(__dirname, "..");
 const textExtensions = new Set([".html", ".htm", ".js", ".json", ".map", ".xml", ".txt", ".md", ".webmanifest"]);

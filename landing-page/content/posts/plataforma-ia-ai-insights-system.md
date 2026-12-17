@@ -19,7 +19,7 @@ featuredImage: "/img/ai-insights.jpg"
 category: "AI"
 public: true
 featured: true
-published: true
+published: false
 technologies:
   - Next.js 16
   - React 19

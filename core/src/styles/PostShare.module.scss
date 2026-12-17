@@ -1,0 +1,45 @@
+.networks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: .75rem;
+}
+
+.networks svg { display: block; }
+.networks :focus-visible {
+  box-shadow: 0 0 0 2px currentColor;
+  border-radius: 50%;
+}
+.mobile :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.mobile {
+  clear: both;
+  margin-top: .75rem;
+}
+.mobile button {
+  min-height: 44px;
+  border: 1px solid currentColor;
+  border-radius: .4rem;
+  padding: .5rem .85rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: .88rem;
+  cursor: pointer;
+}
+.mobile [role="status"]:not(:empty) {
+  margin-top: .5rem;
+  font-size: .88rem;
+}
+.mobile input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: .25rem;
+  padding: .5rem;
+  font: inherit;
+}

@@ -236,13 +236,22 @@ npm install
 
 4. Run the app:
 
-**Development**:
+**Desenvolvimento local**
 
-The website will be available at `http://localhost:3000`.
+Na raiz do repositório, inicie a landing e o blog juntos.
 
 ```bash
 npm run dev
 ```
+
+| Área | Endereço local |
+| --- | --- |
+| Landing da escola | [Página inicial](http://localhost:3000/) |
+| Blog de arte-final | [Blog](http://localhost:3001/blog/) |
+| Trilha e tutoriais | [Trilha de leitura](http://localhost:3001/blog/trilha/) · [Tutoriais](http://localhost:3001/blog/tutoriais/) |
+| Livro, apps e materiais dos kits | [Catálogo](http://localhost:3000/catalogo/) |
+
+A landing, o catálogo e os apps ficam na porta 3000. Os atalhos para artigos, trilha e tutoriais abrem o core na porta 3001 e o navegador mostra essa porta. Na publicação estática, o domínio da escola reúne a landing em `/` e o export do core em `/blog/`.
 
 **Build**:
 
@@ -844,6 +853,8 @@ This documentation provides guidance for users and editors on how to use the pos
    - In the admin panel, select the "Posts" option from the menu.
 
 ### Creating a New Post
+
+O blog de arte-final da escola usa a coleção `content/posts/` e é servido em `/blog/`. Para escolher uma pauta ou revisar um texto existente, consulte o [plano editorial com os artigos e exercícios](content/plano-editorial-arte-final.md). As fichas de serviços da landing ficam em `landing-page/content/posts/`.
 
 1. **Click on "New Post":**
 

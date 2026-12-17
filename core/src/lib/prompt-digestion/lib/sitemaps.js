@@ -1,6 +1,8 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { escapeMarkup, webUrl } = require("./markup");
+const { postImagePath } = require("../../post-image.cjs");
+const { getCategoryLinks } = require("../../category-groups.cjs");
 
 const namespace = 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"';
 const images = 'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"';
@@ -22,14 +24,16 @@ function urlEntry(loc, date, imageUrls = []) {
   const imageElements = [...new Set(imageUrls.filter(Boolean))].map(image =>
     `<image:image><image:loc>${escapeMarkup(image)}</image:loc></image:image>`
   );
-  return `<url><loc>${escapeMarkup(loc)}</loc><lastmod>${new Date(date).toISOString()}</lastmod>${imageElements.join("")}</url>`;
+  const lastmod = date ? `<lastmod>${new Date(date).toISOString()}</lastmod>` : "";
+  return `<url><loc>${escapeMarkup(loc)}</loc>${lastmod}${imageElements.join("")}</url>`;
 }
 
 function contentSitemap(items, base, stories) {
   const entries = items.map(item => {
     const slug = encodeURIComponent(item.slug);
     const relativeUrl = stories ? "amp/" + slug + ".stories.amp.html" : slug + "/";
-    const images = [item.featuredImage || item.frontmatter?.image, ...(item.innerImgs || [])]
+    const cover = postImagePath(item.featuredImage || item.frontmatter?.image);
+    const images = [cover, ...(item.innerImgs || [])]
       .filter(Boolean).map(image => webUrl(image, base + "brandimages/"));
     return urlEntry(webUrl(relativeUrl, base), item.date, images);
   });
@@ -42,9 +46,14 @@ function generatePostsSitemap(postsDatas, siteUrl, scope, directory) {
   fs.writeFileSync(path.join(directory, "stories-sitemap.xml"), contentSitemap(postsDatas, base, true));
 }
 
-function generatePagesSitemap(pagesDatas, siteUrl, scope, directory) {
+function generatePagesSitemap(pagesDatas, siteUrl, scope, directory, publicPosts = []) {
   const base = blogDirectory(siteUrl, scope);
-  fs.writeFileSync(path.join(directory, "page-sitemap.xml"), contentSitemap(pagesDatas, base, false));
+  const pages = new Map(pagesDatas.map(page => [page.slug, page]));
+  const archiveSlugs = getCategoryLinks(publicPosts).map(({ href }) => href);
+  for (const slug of ["trilha", "tutoriais", ...archiveSlugs]) {
+    if (!pages.has(slug)) pages.set(slug, { slug });
+  }
+  fs.writeFileSync(path.join(directory, "page-sitemap.xml"), contentSitemap([...pages.values()], base, false));
 }
 
 function generateIndexSitemap(directory, siteUrl, scope) {

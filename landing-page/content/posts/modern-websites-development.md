@@ -21,7 +21,7 @@ keywords:
   - fullstack
 featuredImage: /img/modern-web-dev.jpg
 public: true
-published: true
+published: false
 featured: true
 technologies:
   - Next.js

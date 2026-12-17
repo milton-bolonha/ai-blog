@@ -1,6 +1,6 @@
 import { useLanguage } from "@/contexts/LanguageContext";
-import Link from "next/link";
 import { trackEvent } from "@/lib/analytics";
+import { ACQUISITION_URL } from "@/lib/contacts";
 import MagneticButton from "@/components/ui/MagneticButton";
 import { TextMotion } from "@/components/ui/TextMotion";
 import { useEffect, useRef } from "react";
@@ -142,29 +142,27 @@ export const FeaturedProjects = ({ categories }: FeaturedProjectsProps) => {
         </div>
 
         <div className="text-center">
-          <MagneticButton>
-            <Link
-              href="/#contato"
-              onClick={() =>
-                trackEvent("click", "CTA", "Enroll - Projects Section")
-              }
-              className="inline-flex items-center gap-3 bg-[#09090b] text-white hover:bg-[#d4af37] hover:text-black font-bold py-4 px-10 rounded-full transition-all duration-300 uppercase tracking-wider text-xs shadow-lg"
+          <MagneticButton
+            href={ACQUISITION_URL}
+            onClick={() =>
+              trackEvent("click", "CTA", "Enroll - Projects Section")
+            }
+            className="inline-flex items-center gap-3 bg-[#09090b] text-white hover:bg-[#d4af37] hover:text-black font-bold py-4 px-10 rounded-full transition-all duration-300 uppercase tracking-wider text-xs shadow-lg"
+          >
+            Garantir Meu Exemplar
+            <svg
+              className="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
             >
-              Garantir Meu Exemplar
-              <svg
-                className="w-4 h-4"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M17 8l4 4m0 0l-4 4m4-4H3"
-                />
-              </svg>
-            </Link>
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M17 8l4 4m0 0l-4 4m4-4H3"
+              />
+            </svg>
           </MagneticButton>
         </div>
       </div>

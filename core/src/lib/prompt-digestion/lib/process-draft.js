@@ -1,5 +1,5 @@
 const fs = require("fs");
-const parseFrontmatter = require("../../../../../shared/parse-frontmatter.mjs").default;
+const parseFrontmatter = require("../../parse-frontmatter.mjs").default;
 const generatePostContent = require("./generate-content");
 const debugMe = require("../utils/debug-me");
 

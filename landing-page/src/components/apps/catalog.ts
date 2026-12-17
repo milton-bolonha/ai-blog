@@ -7,3 +7,11 @@ export const graphicApps = [
 ] as const;
 
 export type GraphicAppSlug = typeof graphicApps[number]['slug'];
+
+export const appIllustrations = {
+  op: { src: "/box-1.jpg", alt: "Prancha de ordem de produção para impressão" },
+  modelagem: { src: "/box-2.jpg", alt: "Prancha de modelagem da peça para impressão" },
+  imposicao: { src: "/box-3.jpg", alt: "Prancha de imposição com uma grade de peças na folha" },
+  preflight: { src: "/3d-mark-3.png", alt: "Página no monitor ao lado de amostras impressas" },
+  livro: { src: "/box-5.jpg", alt: "Livro encadernado na prancha de acabamentos gráficos" },
+} satisfies Record<GraphicAppSlug, { src: string; alt: string }>;

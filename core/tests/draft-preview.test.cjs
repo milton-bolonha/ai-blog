@@ -5,7 +5,7 @@ const path = require("node:path");
 const test = require("node:test");
 const { randomBytes } = require("node:crypto");
 const { createDraftPreview } = require("../src/lib/draft-preview.mjs");
-const parseFrontmatter = require("../../shared/parse-frontmatter.mjs").default;
+const parseFrontmatter = require("../src/lib/parse-frontmatter.mjs").default;
 
 const base = "http://127.0.0.1/blog/draft/";
 const password = randomBytes(32).toString("hex");

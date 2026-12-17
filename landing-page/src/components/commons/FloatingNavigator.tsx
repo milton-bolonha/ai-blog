@@ -141,6 +141,28 @@ export default function FloatingNavigator({
     return null;
   }
 
+  if (isMobile && mode === 'vertical') {
+    return (
+      <nav aria-label="Seções da página" className="border-t border-zinc-800 bg-zinc-950 px-5 py-8 text-white">
+        <p className="mb-3 font-semibold">Seções da página</p>
+        <ul className="grid grid-cols-2 gap-x-3 gap-y-1">
+          {config.items.map(item => {
+            const Icon = iconMap[item.icon] || FaHome;
+            return (
+              <li key={item.id}>
+                <a href={item.href} onClick={event => handleClick(event, item.id)}
+                  className="flex min-h-11 items-center gap-2 rounded px-1 text-sm text-zinc-200 hover:text-yellow-300 focus-visible:outline-2 focus-visible:outline-yellow-300">
+                  <Icon aria-hidden="true" className="shrink-0 text-yellow-300" />
+                  {item.label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    );
+  }
+
   // Mobile Horizontal Mode (Special UI)
   if (isMobile && mode === 'horizontal') {
     const currentItem = config.items.find(item => item.id === activeSection) || config.items[0];
@@ -214,7 +236,8 @@ export default function FloatingNavigator({
 
   return (
     <nav
-      className={`fixed ${containerClass} z-[200]`}
+      aria-label="Seções da página"
+      className={`fixed ${containerClass} z-[200] ${mode === 'vertical' ? 'max-[769px]:hidden' : ''}`}
     >
       <div
         className={`backdrop-blur-md rounded-full border border-white/5 shadow-md py-2 px-2 transition-all duration-300`}

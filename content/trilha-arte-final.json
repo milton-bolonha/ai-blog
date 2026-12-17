@@ -1,0 +1,261 @@
+{
+  "resources": {
+    "op": {
+      "title": "Preencher uma ordem de produção",
+      "href": "/apps/op/"
+    },
+    "modelagem": {
+      "title": "Conferir as medidas no app de Modelagem",
+      "href": "/apps/modelagem/"
+    },
+    "imposicao": {
+      "title": "Experimentar o app de Imposição",
+      "href": "/apps/imposicao/"
+    },
+    "livro": {
+      "title": "Calcular a lombada e as dimensões do livro",
+      "href": "/apps/livro/"
+    },
+    "preflight": {
+      "title": "Interpretar os exemplos de preflight demonstrativo",
+      "href": "/apps/preflight/"
+    },
+    "manual": {
+      "title": "Conhecer o livro de arte-final",
+      "href": "/#inicio"
+    },
+    "moldeCartao": {
+      "title": "Ver os kits com molde de cartão",
+      "href": "/#planos"
+    },
+    "moldesImposicao": {
+      "title": "Ver o Kit Premium com moldes de imposição",
+      "href": "/#planos"
+    }
+  },
+  "levels": [
+    {
+      "slug": "basico",
+      "title": "Básico",
+      "description": "Conheça os materiais, os processos e as medidas do primeiro pedido.",
+      "posts": [
+        {
+          "slug": "o-que-e-arte-final",
+          "resources": ["manual"],
+          "related": ["faq-enviar-arquivo-para-grafica", "o-que-e-um-pdf-para-impressao", "ordem-de-producao-grafica"]
+        },
+        {
+          "slug": "como-funcionam-offset-e-digital",
+          "resources": ["manual"],
+          "related": ["offset-ou-digital-tiragem", "dados-variaveis-conferir-lote", "ctp-chapas-e-revisao-na-offset"]
+        },
+        {
+          "slug": "o-que-e-rgb-e-cmyk",
+          "related": ["rgb-cmyk-perfil-de-saida", "cor-especial-ou-quadricromia", "preto-de-texto-e-preto-de-fundo"]
+        },
+        {
+          "slug": "papel-couche-offset-e-gramatura",
+          "tutorial": true,
+          "related": ["fibra-do-papel-na-encadernacao", "calcular-papel-tiragem-acerto-perdas", "calcular-lombada-de-livro"]
+        },
+        {
+          "slug": "vetor-e-pixel-na-impressao",
+          "tutorial": true,
+          "related": ["resolucao-efetiva-da-imagem", "reticula-ppi-dpi-lpi", "fontes-incorporadas-no-pdf"]
+        },
+        {
+          "slug": "o-que-e-um-pdf-para-impressao",
+          "related": ["pdf-x-para-impressao", "conferir-caixas-do-pdf", "preflight-pdf-antes-da-grafica"]
+        },
+        {
+          "slug": "formato-a4-e-fracao-f4",
+          "related": ["imposicao-quantas-pecas-cabem-na-folha", "calcular-papel-tiragem-acerto-perdas", "ordem-de-producao-grafica"]
+        },
+        {
+          "slug": "cores-frente-verso-4x0-4x1-4x4",
+          "resources": ["op"],
+          "related": ["cor-especial-ou-quadricromia", "preto-de-texto-e-preto-de-fundo", "ordem-de-producao-grafica"]
+        },
+        {
+          "slug": "sangria-corte-margem-de-seguranca",
+          "tutorial": true,
+          "resources": ["modelagem", "moldeCartao"],
+          "related": ["conferir-caixas-do-pdf", "medidas-da-capa-aberta-de-livro", "o-que-e-um-pdf-para-impressao"]
+        },
+        {
+          "slug": "acabamentos-corte-vinco-dobra-laminacao",
+          "related": ["faca-de-corte-e-vinco-embalagem", "folder-tres-dobras-ou-tres-paineis", "mascara-de-verniz-localizado"]
+        },
+        {
+          "slug": "paginas-ou-laminas-na-grafica",
+          "related": ["boneco-de-papel-ordem-das-paginas", "compensacao-de-creep-grampo-canoa", "calcular-lombada-de-livro"]
+        },
+        {
+          "slug": "folder-tres-dobras-ou-tres-paineis",
+          "related": ["boneco-de-papel-ordem-das-paginas", "acabamentos-corte-vinco-dobra-laminacao", "fibra-do-papel-na-encadernacao"]
+        },
+        {
+          "slug": "offset-ou-digital-tiragem",
+          "related": ["como-funcionam-offset-e-digital", "dados-variaveis-conferir-lote", "calcular-papel-tiragem-acerto-perdas"]
+        },
+        {
+          "slug": "o-que-e-rip-na-impressao",
+          "related": ["pdf-x-para-impressao", "reticula-ppi-dpi-lpi", "primeira-folha-offset-aprovacao"]
+        },
+        {
+          "slug": "prova-de-cor-ou-prova-de-conteudo",
+          "related": ["prova-em-video-para-aprovacao", "primeira-folha-offset-aprovacao", "rgb-cmyk-perfil-de-saida"]
+        },
+        {
+          "slug": "faq-enviar-arquivo-para-grafica",
+          "related": ["o-que-e-um-pdf-para-impressao", "sangria-corte-margem-de-seguranca", "o-que-e-arte-final"]
+        }
+      ]
+    },
+    {
+      "slug": "intermediario",
+      "title": "Intermediário",
+      "description": "Prepare o arquivo, planeje a produção e confira o resultado na bancada.",
+      "posts": [
+        {
+          "slug": "ordem-de-producao-grafica",
+          "tutorial": true,
+          "resources": ["op"],
+          "related": ["cores-frente-verso-4x0-4x1-4x4", "formato-a4-e-fracao-f4", "primeira-folha-offset-aprovacao"]
+        },
+        {
+          "slug": "resolucao-efetiva-da-imagem",
+          "tutorial": true,
+          "related": ["vetor-e-pixel-na-impressao", "reticula-ppi-dpi-lpi", "preflight-pdf-antes-da-grafica"]
+        },
+        {
+          "slug": "fontes-incorporadas-no-pdf",
+          "related": ["o-que-e-um-pdf-para-impressao", "preflight-pdf-antes-da-grafica", "pdf-x-para-impressao"]
+        },
+        {
+          "slug": "rgb-cmyk-perfil-de-saida",
+          "related": ["o-que-e-rgb-e-cmyk", "prova-de-cor-ou-prova-de-conteudo", "pdf-x-para-impressao"]
+        },
+        {
+          "slug": "preto-de-texto-e-preto-de-fundo",
+          "related": ["o-que-e-rgb-e-cmyk", "sobreimpressao-e-reserva", "ctp-chapas-e-revisao-na-offset"]
+        },
+        {
+          "slug": "cor-especial-ou-quadricromia",
+          "related": ["cores-frente-verso-4x0-4x1-4x4", "trapping-entre-duas-tintas", "ctp-chapas-e-revisao-na-offset"]
+        },
+        {
+          "slug": "pdf-x-para-impressao",
+          "related": ["o-que-e-um-pdf-para-impressao", "rgb-cmyk-perfil-de-saida", "fontes-incorporadas-no-pdf"]
+        },
+        {
+          "slug": "conferir-caixas-do-pdf",
+          "tutorial": true,
+          "resources": ["modelagem"],
+          "related": ["sangria-corte-margem-de-seguranca", "formato-a4-e-fracao-f4", "medidas-da-capa-aberta-de-livro"]
+        },
+        {
+          "slug": "preflight-pdf-antes-da-grafica",
+          "tutorial": true,
+          "resources": ["preflight"],
+          "related": ["pdf-x-para-impressao", "fontes-incorporadas-no-pdf", "resolucao-efetiva-da-imagem"]
+        },
+        {
+          "slug": "prova-em-video-para-aprovacao",
+          "tutorial": true,
+          "related": ["prova-de-cor-ou-prova-de-conteudo", "folder-tres-dobras-ou-tres-paineis", "faca-de-corte-e-vinco-embalagem"]
+        },
+        {
+          "slug": "boneco-de-papel-ordem-das-paginas",
+          "tutorial": true,
+          "related": ["paginas-ou-laminas-na-grafica", "compensacao-de-creep-grampo-canoa", "folder-tres-dobras-ou-tres-paineis"]
+        },
+        {
+          "slug": "fibra-do-papel-na-encadernacao",
+          "tutorial": true,
+          "related": ["papel-couche-offset-e-gramatura", "compensacao-de-creep-grampo-canoa", "capa-dura-virada-e-canaleta"]
+        },
+        {
+          "slug": "imposicao-quantas-pecas-cabem-na-folha",
+          "tutorial": true,
+          "resources": ["imposicao", "moldesImposicao"],
+          "related": ["formato-a4-e-fracao-f4", "boneco-de-papel-ordem-das-paginas", "sangria-corte-margem-de-seguranca"]
+        },
+        {
+          "slug": "calcular-papel-tiragem-acerto-perdas",
+          "tutorial": true,
+          "resources": ["imposicao"],
+          "related": ["formato-a4-e-fracao-f4", "offset-ou-digital-tiragem", "papel-couche-offset-e-gramatura"]
+        },
+        {
+          "slug": "calcular-lombada-de-livro",
+          "tutorial": true,
+          "resources": ["livro"],
+          "related": ["papel-couche-offset-e-gramatura", "paginas-ou-laminas-na-grafica", "capa-dura-virada-e-canaleta"]
+        },
+        {
+          "slug": "medidas-da-capa-aberta-de-livro",
+          "tutorial": true,
+          "resources": ["livro"],
+          "related": ["paginas-ou-laminas-na-grafica", "sangria-corte-margem-de-seguranca", "capa-dura-virada-e-canaleta"]
+        },
+        {
+          "slug": "primeira-folha-offset-aprovacao",
+          "tutorial": true,
+          "resources": ["op"],
+          "related": ["prova-de-cor-ou-prova-de-conteudo", "ordem-de-producao-grafica", "ctp-chapas-e-revisao-na-offset"]
+        }
+      ]
+    },
+    {
+      "slug": "avancado",
+      "title": "Avançado",
+      "description": "Investigue falhas de reprodução e resolva projetos de acabamento mais exigentes.",
+      "posts": [
+        {
+          "slug": "sobreimpressao-e-reserva",
+          "related": ["preto-de-texto-e-preto-de-fundo", "mascara-de-verniz-localizado", "cor-especial-ou-quadricromia"]
+        },
+        {
+          "slug": "trapping-entre-duas-tintas",
+          "related": ["cor-especial-ou-quadricromia", "primeira-folha-offset-aprovacao", "mascara-de-verniz-localizado"]
+        },
+        {
+          "slug": "reticula-ppi-dpi-lpi",
+          "related": ["resolucao-efetiva-da-imagem", "o-que-e-rip-na-impressao", "vetor-e-pixel-na-impressao"]
+        },
+        {
+          "slug": "ctp-chapas-e-revisao-na-offset",
+          "resources": ["manual"],
+          "related": ["como-funcionam-offset-e-digital", "preto-de-texto-e-preto-de-fundo", "primeira-folha-offset-aprovacao"]
+        },
+        {
+          "slug": "dados-variaveis-conferir-lote",
+          "tutorial": true,
+          "related": ["como-funcionam-offset-e-digital", "offset-ou-digital-tiragem", "ordem-de-producao-grafica"]
+        },
+        {
+          "slug": "compensacao-de-creep-grampo-canoa",
+          "tutorial": true,
+          "related": ["paginas-ou-laminas-na-grafica", "boneco-de-papel-ordem-das-paginas", "imposicao-quantas-pecas-cabem-na-folha"]
+        },
+        {
+          "slug": "capa-dura-virada-e-canaleta",
+          "tutorial": true,
+          "resources": ["manual"],
+          "related": ["calcular-lombada-de-livro", "medidas-da-capa-aberta-de-livro", "fibra-do-papel-na-encadernacao"]
+        },
+        {
+          "slug": "mascara-de-verniz-localizado",
+          "tutorial": true,
+          "related": ["sobreimpressao-e-reserva", "cor-especial-ou-quadricromia", "acabamentos-corte-vinco-dobra-laminacao"]
+        },
+        {
+          "slug": "faca-de-corte-e-vinco-embalagem",
+          "tutorial": true,
+          "related": ["acabamentos-corte-vinco-dobra-laminacao", "prova-em-video-para-aprovacao", "sangria-corte-margem-de-seguranca"]
+        }
+      ]
+    }
+  ]
+}

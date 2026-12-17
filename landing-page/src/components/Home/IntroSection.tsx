@@ -2,7 +2,7 @@ import React, { useRef, useEffect, useState } from "react";
 import Image from "next/image";
 import { OptimizedImage } from "@/components/commons/OptimizedImage";
 import MagneticButton from "@/components/ui/MagneticButton";
-import { WHATSAPP_URL } from "@/lib/contacts";
+import { ACQUISITION_URL } from "@/lib/contacts";
 import { motion, useMotionValue, useTransform, useSpring } from "framer-motion";
 
 const MARK_IMAGES = ["/3d-mark.png", "/3d-mark-2.png", "/3d-mark-3.png"];
@@ -241,8 +241,7 @@ export const IntroSection = ({
       <div className="absolute bottom-28 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-5">
         <div className="flex flex-col sm:flex-row gap-4 justify-center pointer-events-auto">
           <MagneticButton
-            href={WHATSAPP_URL}
-            target="_blank"
+            href={ACQUISITION_URL}
             className="group relative inline-flex items-center justify-center gap-2 bg-[#ffd400] text-black hover:bg-[#ffe566] font-bold py-3.5 px-7 rounded-full transition-all duration-300 shadow-lg hover:shadow-yellow-500/25 uppercase tracking-widest text-[11px]"
           >
             <span className="relative z-10">Peça Já o Seu!</span>
@@ -293,7 +292,7 @@ export const IntroSection = ({
 
       {/* Camada 3 (Frente): objetos laterais inteiros, sem recorte nas extremidades */}
       <motion.div
-        className="absolute left-0 bottom-0 z-20 h-[78vh] w-[55vw] max-w-105 pointer-events-none origin-left will-change-transform"
+        className="absolute left-0 bottom-0 z-20 h-[68vh] w-[50vw] md:h-[78vh] md:w-[55vw] max-w-105 pointer-events-none origin-left will-change-transform"
         style={{
           x: bgBXLeft,
           y: bgBY,
@@ -311,7 +310,7 @@ export const IntroSection = ({
         />
       </motion.div>
       <motion.div
-        className="absolute right-0 bottom-0 z-20 h-[78vh] w-[55vw] max-w-105 pointer-events-none origin-right will-change-transform"
+        className="absolute right-0 bottom-0 z-20 h-[68vh] w-[50vw] md:h-[78vh] md:w-[55vw] max-w-105 pointer-events-none origin-right will-change-transform"
         style={{
           x: bgBXRight,
           y: bgBY,

@@ -48,7 +48,7 @@ export const ImmersiveModal = () => {
                     >
                         <h2 className="text-sm font-bold text-white mb-2" style={{ fontFamily: '"Inter Variable", sans-serif' }}>Experiência Imersiva</h2>
                         <p className="text-white/60 mb-8 leading-relaxed text-sm">
-                            Este portfólio foi desenhado para ser explorado em tela cheia para melhor experiência imersiva.
+                            Abra a apresentação do livro em tela cheia para ver os exemplos de impressão em tamanho maior.
                         </p>
 
                         <div className="flex flex-row gap-4 justify-center">

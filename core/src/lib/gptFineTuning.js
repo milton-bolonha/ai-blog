@@ -2,7 +2,7 @@ const fs = require("fs");
 const FormData = require("form-data");
 const fetch = require("cross-fetch");
 const path = require("path");
-const parseFrontmatter = require("../../../shared/parse-frontmatter.mjs").default;
+const parseFrontmatter = require("./parse-frontmatter.mjs").default;
 const contentFolder = path.join(__dirname, "../../../content");
 
 require("dotenv").config({

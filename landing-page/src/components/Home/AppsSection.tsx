@@ -1,23 +1,61 @@
-import Link from 'next/link';
-import { graphicApps } from '@/components/apps/catalog';
+import Image from "next/image";
+import Link from "next/link";
+import { FiArrowRight, FiArrowUpRight, FiCheckSquare, FiGrid } from "react-icons/fi";
+import { appIllustrations, type GraphicAppSlug } from "@/components/apps/catalog";
+import { purchaseUrl } from "@/lib/contacts";
+import styles from "./AppsSection.module.css";
+
+const practiceApps = [
+  { slug: "op", title: "Ordem de produção", task: "Registre o papel, a tiragem e o acabamento de um pedido gráfico." },
+  { slug: "modelagem", title: "Modelagem do contêiner", task: "Defina o formato da peça e visualize o corte, a sangria e a margem de segurança." },
+  { slug: "livro", title: "Lombada de livro", task: "Calcule a lombada a partir do miolo e confira as dimensões da capa aberta." },
+] satisfies { slug: GraphicAppSlug; title: string; task: string }[];
+
+const kitMaterials = [
+  { title: "Imposição", detail: "Use os moldes de imposição do Kit Premium para distribuir as peças na folha.", Icon: FiGrid },
+  { title: "Preflight", detail: "Consulte os protocolos do Kit Premium ao conferir o arquivo para a gráfica.", Icon: FiCheckSquare },
+];
 
 export function AppsSection() {
   return (
-    <div className="w-full bg-[#09090b] px-6 py-20 text-white md:px-12">
-      <div className="mx-auto max-w-6xl">
-        <p className="mb-4 font-mono text-xs uppercase tracking-[0.25em] text-[#ffd400]">Ferramentas para a prática</p>
-        <h2 className="mb-5 text-3xl md:text-5xl">Apps de produção gráfica</h2>
-        <p className="mb-10 max-w-2xl text-zinc-400">Do formato da peça às medidas do livro. Abra a ferramenta que você precisa e experimente os protótipos.</p>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {graphicApps.map((app) => (
-            <Link key={app.slug} href={`/apps/${app.slug}/`} className="group rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6 transition-colors hover:border-[#ffd400] focus-visible:outline-2 focus-visible:outline-[#ffd400]">
-              <span className="font-mono text-xs text-[#ffd400]">{app.number}</span>
-              <h3 className="my-4 text-xl font-bold text-white">{app.name}</h3>
-              <p className="mb-6 text-sm leading-relaxed text-zinc-400">{app.description}</p>
-              <span className="text-sm font-semibold text-[#ffd400]">Abrir app <span aria-hidden>↗</span></span>
-            </Link>
-          ))}
+    <div className={styles.workshop}>
+      <div className={styles.inner}>
+        <div className={styles.intro}>
+          <h2>App&apos;s <em>Pedagógicos</em></h2>
+          <p>Pratique com um projeto seu. Abra uma das três ferramentas e experimente as decisões que levam uma peça do arquivo ao papel.</p>
         </div>
+        <ul className={styles.apps}>
+          {practiceApps.map(({ slug, title, task }) => (
+            <li key={slug}>
+              <Link className={styles.card} href={`/apps/${slug}/`}>
+                <div className={styles.photo}>
+                  <Image src={appIllustrations[slug].src} alt="" width={640} height={360}
+                    sizes="(max-width: 740px) 92vw, 360px" />
+                </div>
+                <div className={styles.copy}>
+                  <h3>{title}</h3>
+                  <p>{task}</p>
+                  <span className={styles.open}>Abrir app <FiArrowUpRight aria-hidden="true" /></span>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <h3 className={styles.materialsHeading}>Para praticar com o Kit Premium</h3>
+        <ul className={styles.materials}>
+          {kitMaterials.map(({ title, detail, Icon }) => (
+            <li key={title}>
+              <div className={styles.materialIcon}><Icon aria-hidden="true" /></div>
+              <div>
+                <h4>{title}</h4>
+                <p>{detail}</p>
+                <Link className={styles.buy} href={purchaseUrl("kit-premium")}>
+                  Comprar Kit Premium <FiArrowRight aria-hidden="true" />
+                </Link>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );

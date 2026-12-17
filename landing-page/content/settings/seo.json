@@ -1,8 +1,8 @@
 {
   "defaultAuthor": "Escola de Artes Gráficas e Design",
   "siteUrl": "https://escoladeartesgraficas.com.br",
-  "defaultImage": "/img/og-image.jpg",
-  "brandCardImage": "/img/brand-card.jpg",
+  "defaultImage": "/img/foto-perfil-png.png",
+  "brandCardImage": "/img/foto-perfil-png.png",
   "themeColor": "#0a0a0a",
   "twitterHandle": "@artesgraficas",
   "locale": "pt_BR",
@@ -11,7 +11,7 @@
   "organization": {
     "name": "Escola de Artes Gráficas e Design",
     "url": "https://escoladeartesgraficas.com.br",
-    "logo": "/logo.png"
+    "logo": "/logo-mobile.png"
   },
   "social": {
     "github": "",

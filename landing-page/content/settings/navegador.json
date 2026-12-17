@@ -4,8 +4,8 @@
   "items": [
     {
       "id": "intro",
-      "label": "Destaque",
-      "icon": "FaStar",
+      "label": "Início",
+      "icon": "FaHome",
       "href": "#intro"
     },
     {
@@ -27,6 +27,18 @@
       "href": "#panorama"
     },
     {
+      "id": "apps",
+      "label": "Apps Pedagógicos",
+      "icon": "FaLaptopCode",
+      "href": "#apps"
+    },
+    {
+      "id": "contato",
+      "label": "Aquisição & Contato",
+      "icon": "FaEnvelope",
+      "href": "#contato"
+    },
+    {
       "id": "o-que-faco",
       "label": "Instituto",
       "icon": "FaBuilding",
@@ -37,12 +49,6 @@
       "label": "Planos & Kits",
       "icon": "FaTags",
       "href": "#planos"
-    },
-    {
-      "id": "contato",
-      "label": "Aquisição & Contato",
-      "icon": "FaEnvelope",
-      "href": "#contato"
     }
   ],
   "style": {

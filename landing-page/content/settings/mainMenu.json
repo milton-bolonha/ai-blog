@@ -2,19 +2,23 @@
   "mainMenu": [
     {
       "label": "Início",
-      "href": "/"
+      "href": "/#intro"
     },
     {
-      "label": "Conteúdo Programático",
-      "href": "/#projetos"
+      "label": "Manual",
+      "href": "/#inicio"
     },
     {
-      "label": "Metodologia",
-      "href": "/#o-que-faco"
+      "label": "Depoimentos",
+      "href": "/#depoimentos"
     },
     {
-      "label": "Inscrição",
-      "href": "/#contato"
+      "label": "Apps Pedagógicos",
+      "href": "/#apps"
+    },
+    {
+      "label": "Preço",
+      "href": "/#planos"
     }
   ]
 }

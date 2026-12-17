@@ -2,16 +2,14 @@ import Link from "next/link";
 
 const RelatedPosts = ({ slug, image, category, title, categorySlug }) => (
   <div id={`item-2`} className={`post column-post`}>
-    <Link href={"/" + slug} className="media">
+    {image && <Link href={"/" + slug} className="media" aria-label={title}>
       <div
         className="media"
         style={{
-          backgroundImage: image?.includes("http")
-            ? `url(${image})`
-            : `url(/posts/${image})`,
+          backgroundImage: `url(${JSON.stringify(image)})`,
         }}
       ></div>
-    </Link>
+    </Link>}
     <div className="main-post-inner caption">
       <Link
         href={"/" + categorySlug}

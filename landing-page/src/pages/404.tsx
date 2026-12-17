@@ -30,7 +30,7 @@ const NotFound: NextPage = () => {
         </h2>
 
         <p className="text-base text-zinc-600 max-w-md mx-auto mb-10 leading-relaxed">
-          O conteúdo que você procura foi movido ou não existe mais. Navegue de volta ao início para conhecer nossas formações e cursos práticos.
+          O conteúdo que você procura foi movido ou não existe mais. Navegue de volta ao início para conhecer o manual de arte-final, os apps pedagógicos e os kits.
         </p>
 
         <Link

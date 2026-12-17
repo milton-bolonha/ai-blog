@@ -5,6 +5,7 @@
     "subtitle": "Escolha abaixo o formato ideal para dominar arte-final e produção gráfica.",
     "plans": [
       {
+        "slug": "kit-premium",
         "name": "Kit Premium",
         "tagline": "Tudo o que você precisa para ser um arte-finalista completo.",
         "priceLabel": "Completo",
@@ -13,23 +14,25 @@
           "Manual impresso (cópia física)",
           "Moldes digitais: cartão de visitas, flyer, imposições e muito mais",
           "Protocolos de produção em gráfica",
-          "App's pedagógico (Acesso On-line Grátis)"
+          "Acesso on-line gratuito aos apps pedagógicos"
         ],
         "ctaLabel": "R$159,90"
       },
       {
+        "slug": "kit-completo",
         "name": "Kit Completo",
         "tagline": "Conteúdo em mãos, com suporte aos apps.",
         "priceLabel": "Essencial",
         "highlight": false,
         "items": [
           "Manual impresso (cópia física)",
-          "App's pedagógico (Acesso On-line Grátis)",
+          "Acesso on-line gratuito aos apps pedagógicos",
           "Moldes digitais: Cartão de visitas e flyer."
         ],
         "ctaLabel": "R$129,90"
       },
       {
+        "slug": "empresarial",
         "name": "Empresarial",
         "tagline": "Consultoria customizada para equipes e gráficas.",
         "priceLabel": "Sob Consulta",
@@ -40,7 +43,7 @@
           "Kits completos para toda a equipe",
           "Consultoria em fluxo de produção",
           "Protocolos técnicos para sua gráfica",
-          "App's pedagógico (Acesso On-line Grátis)",
+          "Acesso on-line gratuito aos apps pedagógicos",
           "Certificado de conclusão"
         ],
         "ctaLabel": "Falar com Consultor"

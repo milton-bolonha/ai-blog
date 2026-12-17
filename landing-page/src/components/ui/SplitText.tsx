@@ -18,7 +18,7 @@ export const SplitText = ({
   const isInView = useInView(ref, { once: true, margin: "-100px" }); // Anima quando chega na seção
 
   // Allow only explicit line-break tokens; all other content remains plain text.
-  const textParts = text.split(/(<br\s*\/?>)/gi);
+  const textParts = text.split(/(<br\s*\/?>|\s+)/gi);
 
   const container = {
     hidden: { opacity: 0 },
@@ -56,15 +56,17 @@ export const SplitText = ({
           return <br key={`break-${partIndex}`} />;
         }
 
-        return part.split("").map((letter, letterIndex) => (
-          <motion.span
-            key={`${partIndex}-${letterIndex}`}
-            variants={child}
-            style={{ display: "inline-block" }}
-          >
-            {letter === " " ? "\u00A0" : letter}
-          </motion.span>
-        ));
+        if (!part.trim()) return part;
+
+        return (
+          <span key={partIndex} className="inline-block whitespace-nowrap">
+            {Array.from(part, (letter, letterIndex) => (
+              <motion.span key={letterIndex} variants={child} className="inline-block">
+                {letter}
+              </motion.span>
+            ))}
+          </span>
+        );
       })}
     </motion.span>
   );

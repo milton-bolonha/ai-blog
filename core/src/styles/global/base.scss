@@ -1,17 +1,16 @@
-// :root {
-//   /* Your default theme */
-//   --background: $primary__colorOne;
-//   --foreground: black;
-// }
-
-// [data-theme="dark"] {
-//   --background: white;
-//   --foreground: $primary__colorOne;
-// }
+:root {
+  --blog-ink: #{$primary__colorOne};
+  --blog-paper: #{$background_white};
+  --blog-yellow: #{$cta__color};
+  --blog-surface: #f4f4f5;
+  --blog-muted: #52525b;
+  --blog-line: #d4d4d8;
+  --blog-gold: #d4af37;
+}
 
 ::selection {
-  color: $primary__colorTwo;
-  background: $primary__colorOne;
+  color: var(--blog-ink);
+  background: var(--blog-yellow);
   text-shadow: none;
 }
 [data-theme="dark"] {
@@ -97,8 +96,8 @@ body {
   overflow-y: auto;
   position: relative;
   z-index: 1;
-  background-color: #f4ece4 !important;
-  color: #1d2d44 !important;
+  background-color: var(--blog-paper);
+  color: var(--blog-ink);
   font-family: 'Tenor Sans', sans-serif !important;
 
   cursor: default;
@@ -116,7 +115,7 @@ body {
   h4,
   h5 {
     font-family: 'Federo', serif !important;
-    color: #1d2d44 !important;
+    color: var(--blog-ink);
     font-weight: 400 !important;
     letter-spacing: normal;
   }
@@ -141,17 +140,7 @@ body {
   }
   p {
     font-family: 'Tenor Sans', sans-serif !important;
-    color: #3b5068 !important;
-  }
-  thead,
-  tbody {
-    padding: 16pt;
-  }
-  thead {
-    background-color: $grayscale_500__color;
-  }
-  tbody {
-    background-color: $grayscale_500__color;
+    color: inherit;
   }
 
   @media (max-width: 959px) {
@@ -160,11 +149,11 @@ body {
 }
 
 a {
-  color: #1d2d44;
+  color: var(--blog-ink);
   font-weight: 600;
   transition: color 0.3s ease;
   &:hover {
-    color: #D47E30;
+    text-underline-offset: .18em;
   }
 }
 
@@ -172,13 +161,13 @@ p {
   letter-spacing: normal;
   line-height: 1.8;
   font-family: 'Tenor Sans', sans-serif !important;
-  color: #3b5068 !important;
+  color: inherit;
 }
 
 blockquote {
-  color: #1d2d44;
-  border-left: 4px solid #D47E30;
-  background: #e6d8cc;
+  color: var(--blog-ink);
+  border-left: 4px solid var(--blog-yellow);
+  background: var(--blog-surface);
   padding: 1rem 1.5rem;
   border-radius: 0 1rem 1rem 0;
   font-style: italic;
@@ -188,29 +177,14 @@ blockquote {
 sup {
   font-weight: 300;
   vertical-align: super;
-  color: #D47E30;
+  color: var(--blog-muted);
   font-size: 12px;
   padding: 5px;
   a {
     font-weight: 300;
     vertical-align: super;
-    color: #D47E30;
+    color: inherit;
     font-size: 12px;
     padding: 5px;
-  }
-}
-
-// Override dark mode overrides so core always uses our warm bege identity
-[data-theme="dark"] {
-  body {
-    background-color: #f4ece4 !important;
-    color: #1d2d44 !important;
-
-    h1, h1 > a, h2, h2 > a, h3, h3 > a, h4, h4 > a, h5, h5 > a {
-      color: #1d2d44 !important;
-    }
-    p {
-      color: #3b5068 !important;
-    }
   }
 }

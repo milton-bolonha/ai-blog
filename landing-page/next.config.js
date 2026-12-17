@@ -1,7 +1,8 @@
+const { PHASE_DEVELOPMENT_SERVER } = require("next/constants");
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  output: "export",
   trailingSlash: true,
   images: {
     unoptimized: true,
@@ -22,4 +23,17 @@ const nextConfig = {
   },
 };
 
-module.exports = nextConfig;
+module.exports = phase => {
+  if (phase !== PHASE_DEVELOPMENT_SERVER) return { ...nextConfig, output: "export" };
+  return {
+    ...nextConfig,
+    async redirects() {
+      // Leave the landing origin when opening an editorial page in development.
+      return [{
+        source: "/blog/:path*",
+        destination: "http://localhost:3001/blog/:path*/",
+        permanent: false,
+      }];
+    },
+  };
+};

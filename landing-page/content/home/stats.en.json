@@ -1,27 +1,17 @@
 {
   "statsSection": {
-    "title": "Over 20 Years of Graphic Excellence",
-    "subtitle": "Market-proven education for designers, art finishers, and print shops",
+    "title": "About the publisher",
+    "subtitle": "Instituto Organizacionista creates technical material for graphic arts professionals.",
     "items": [
       {
-        "value": "+20",
-        "label": "Years Experience",
-        "sublabel": "Deep graphic arts roots"
+        "value": "I/O",
+        "label": "Publisher",
+        "info": "Instituto Organizacionista"
       },
       {
-        "value": "Zero",
-        "label": "Practical Curriculum",
-        "info": "6-month in-depth training"
-      },
-      {
-        "value": "+15k",
-        "label": "Students Trained",
-        "info": "Active across the graphic industry"
-      },
-      {
-        "value": "100%",
-        "label": "Industry Aligned",
-        "info": "Zero preflight errors and no rework"
+        "value": "CMYK",
+        "label": "Print production",
+        "info": "The manual covers digital and offset printing."
       }
     ]
   }

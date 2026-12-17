@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
 
+export const hasLocationPlaceholder = text => /{{(?:city|state)}}/.test(text);
+
 // Existing templates use their own city/state fallbacks while the lookup is pending.
 export default function useLocation(endpoint) {
   const [location, setLocation] = useState({ city: null, state: null });
 
   useEffect(() => {
+    if (!endpoint) return;
     const controller = new AbortController();
     async function load() {
       try {

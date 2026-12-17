@@ -16,7 +16,7 @@ keywords:
   - woocommerce
 featuredImage: /img/wordpress-dev.jpg
 public: true
-published: true
+published: false
 featured: false
 technologies:
   - PHP

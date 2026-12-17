@@ -2,367 +2,881 @@
 <rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
     <channel>
         <title>Escola de Artes Gráficas e Design Atom Feed</title>
-        <link>https://blog-instituto.netlify.app/blog/</link>
+        <link>https://escoladeartesgraficas.com.br/blog/</link>
         <description>Mais de 20 anos de experiência formando profissionais em Design Gráfico, Arte-Final, Pré-Impressão, Gráfica Digital e Offset.</description>
-        <lastBuildDate>Thu, 17 Dec 2026 10:41:16 GMT</lastBuildDate>
+        <lastBuildDate>Thu, 17 Dec 2026 19:33:58 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>Mais de 20 anos de experiência formando profissionais em Design Gráfico, Arte-Final, Pré-Impressão, Gráfica Digital e Offset. Feed</generator>
         <language>pt-br</language>
         <image>
             <title>Escola de Artes Gráficas e Design Atom Feed</title>
-            <url>https://blog-instituto.netlify.app/blog/logo.png</url>
-            <link>https://blog-instituto.netlify.app/blog/</link>
+            <url>https://escoladeartesgraficas.com.br/blog/brandimages/escola-marca.png</url>
+            <link>https://escoladeartesgraficas.com.br/blog/</link>
         </image>
         <copyright>© 2026 Escola de Artes Gráficas e Design. All Rights Reserved.</copyright>
-        <category>carreira</category>
-        <category>saas</category>
-        <category>tecnologia</category>
-        <category>networking</category>
-        <category>freelancing</category>
-        <atom:link href="https://blog-instituto.netlify.app/blog/rss-feed.xml" rel="self" type="application/rss+xml"/>
+        <category>fundamentos</category>
+        <category>imposicao</category>
+        <category>acabamento</category>
+        <category>producao-grafica</category>
+        <category>pre-impressao</category>
+        <atom:link href="https://escoladeartesgraficas.com.br/blog/rss-feed.xml" rel="self" type="application/rss+xml"/>
         <item>
-            <title><![CDATA[Desenvolva sua Carreira com Dicas Imperdíveis!]]></title>
-            <link>https://blog-instituto.netlify.app/blog/desenvolva-sua-carreira-com-dicas-imperdiveis</link>
-            <guid>https://blog-instituto.netlify.app/blog/desenvolva-sua-carreira-com-dicas-imperdiveis</guid>
-            <pubDate>Wed, 18 Feb 2026 14:09:12 GMT</pubDate>
-            <description><![CDATA[no description]]></description>
-            <content:encoded><![CDATA[<p>Inicie sua jornada rumo ao sucesso profissional com as nossas dicas exclusivas! Continue lendo e descubra como crescer na sua carreira com as orientações abaixo.</p>
-<h2>Descubra os Caminhos para uma Carreira de Sucesso</h2>
-<p>Buscar crescimento e evolução na carreira é o objetivo de muitos profissionais. Se você está iniciando ou já possui experiência, é sempre importante manter-se atualizando e buscando melhorar suas habilidades. Aqui estão algumas dicas que podem ajudar:</p>
+            <title><![CDATA[Corte, vinco, dobra e laminação em uma pasta impressa]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/acabamentos-corte-vinco-dobra-laminacao</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/acabamentos-corte-vinco-dobra-laminacao</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Abra uma pasta com bolso para reconhecer o corte, localizar o vinco e a dobra e descobrir como conferir se a capa recebeu laminação.]]></description>
+            <content:encoded><![CDATA[<p>Pegue uma pasta de apresentação com bolso. Aberta sobre a mesa, ela mostra onde termina o papel, onde a capa se articula e como a aba segura os documentos. Cada detalhe ajuda a entender o que pedir à gráfica quando você precisar produzir outra igual. Se você vai desenhar outra pasta com bolso, veja <a href="/blog/faca-de-corte-e-vinco-embalagem/">como indicar corte e vinco no desenho da faca</a>.</p>
+<h2>Siga a borda e abra a pasta</h2>
+<p>Passe o dedo pelo contorno, inclusive pela curva que deixa o documento à mostra. Essa borda resulta do <strong>corte</strong>, operação que separa o material e dá forma à peça.</p>
+<p>Agora procure a linha no meio da pasta. Se o cartão foi comprimido ali para guiar o movimento, essa marca é o <strong>vinco</strong>. Feche a capa sobre a contracapa. Você acabou de fazer a <strong>dobra</strong>. A gráfica pode entregar uma pasta já vincada e ainda aberta para que a equipe faça a dobra na montagem.</p>
+<h2>Examine o acabamento da capa</h2>
+<p>A <strong>laminação</strong> aplica uma película sobre a superfície impressa. Ela pode ser fosca ou brilhante. Incline a capa sob a luz e compare o reflexo com o da parte interna. O brilho também pode vir do papel ou de verniz. Para identificar o acabamento, compare a capa com uma amostra identificada ou confira a ficha de produção. <a href="https://graficaeskenazi.com.br/acabamento-grafico.php">Guia de acabamento da Gráfica Eskenazi</a></p>
+<h2>Faça um mapa da peça</h2>
+<p>Desenhe o contorno da pasta aberta, trace o vinco no centro e indique com uma seta o sentido da dobra. Se a ficha indicar laminação externa, marque a lápis a face que recebe a película. Entregue seu desenho a alguém e peça que aponte onde a pasta abre e onde entra o documento.</p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/box-5.jpg" length="0" type="image/jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Como fazer um boneco de papel para conferir a ordem das páginas]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/boneco-de-papel-ordem-das-paginas</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/boneco-de-papel-ordem-das-paginas</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Monte um livreto de oito páginas com duas folhas e descubra como identificar um verso invertido e entender os pares da imposição.]]></description>
+            <content:encoded><![CDATA[<p>Se o arquivo de impressão mostra a página 8 ao lado da 1, uma dobra pode explicar a aparente troca. Duas folhas de rascunho bastam para conferir como um livreto de oito páginas, grampeado na dobra e lido da esquerda para a direita, vai abrir nas mãos do leitor.</p>
+<h2>Numere com o livreto fechado</h2>
 <ol>
-<li><p><strong>Entenda seus objetivos:</strong> Estabeleça metas claras e específicas para o que deseja alcançar na sua carreira.</p></li>
-<li><p><strong>Qualificação constante:</strong> Nunca pare de aprender. Cursos, workshops e conferências são ótimas formas de expandir seu conhecimento.</p></li>
-<li><p><strong>Networking:</strong> Construa e mantenha uma rede de contatos profissionais. Ela pode ser crucial em momentos chave da sua carreira.</p></li>
-<li><p><strong>Flexibilidade e adaptação:</strong> Esteja aberto a mudanças e adaptações, especialmente em áreas como tecnologia onde tudo evolui rapidamente.</p></li>
-<li><p><strong>Equilíbrio entre vida pessoal e profissional:</strong> Para garantir um desenvolvimento saudável na carreira, é crucial manter um equilíbrio saudável entre trabalho e vida pessoal.</p></li>
+<li>Pegue duas folhas do mesmo tamanho. Dobre cada uma ao meio e encaixe uma dentro da outra, como um caderno. Deixe a dobra à esquerda.</li>
+<li>Comece na capa com o número 1. Folheie e numere <strong>todas as faces</strong> de 1 a 8 em ordem de leitura. Faça uma seta apontando para o topo em cada face.</li>
+<li>Tire a folha interna e abra as duas sobre a mesa. Mantenha as setas voltadas para cima ao examinar cada lado. Registre os pares da esquerda para a direita.</li>
 </ol>
-<h2>As Oportunidades para Freelancers Estão Crescendo!</h2>
-<p>O mercado de freelancers está mais aquecido do que nunca. Com o avanço das tecnologias de comunicação, trabalhar remotamente tornou-se uma opção viável e, muitas vezes, mais vantajosa financeiramente. Se você está considerando essa carreira, leve em conta os seguintes pontos:</p>
-<ul>
-<li><p><strong>Escolha um nicho:</strong> Especializar-se em uma área pode ser mais vantajoso do que ser generalista.</p></li>
-<li><p><strong>Portfólio impressionante:</strong> Garanta que seu portfólio mostre suas melhores habilidades e conquistas.</p></li>
-<li><p><strong>Comunicação eficaz:</strong> Como freelancer, a comunicação é uma das suas ferramentas mais valiosas. Seja claro e preciso com seus clientes.</p></li>
-</ul>
-<h2>Programadores Full Stack: Os Polivalentes do Mercado</h2>
-<p>Em um mundo onde a tecnologia avança a passos largos, programadores full stack são cada vez mais valorizados pelas suas habilidades distintas de lidar com front-end e back-end. Aqui estão algumas dicas para se destacar nessa área:</p>
-<ul>
-<li><p><strong>Atualização constante:</strong> Acompanhe as tendências e atualizações das linguagens de programação e frameworks.</p></li>
-<li><p><strong>Projetos pessoais:</strong> Desenvolver projetos pessoais pode demonstrar iniciativa e criatividade para potenciais empregadores.</p></li>
-<li><p><strong>Contribua com código aberto:</strong> Envolver-se com a comunidade ajuda a aumentar a visibilidade e aprimorar suas habilidades.</p></li>
-</ul>
-<p>A carreira em áreas tecnológicas pode ser desafiadora, mas com as orientações corretas, o sucesso fica muito mais próximo. Avance com confiança rumo a um futuro promissor na sua rotina profissional!</p>]]></content:encoded>
-            <author>contato@escoladeartesgraficas.com.br (Milton Bolonha)</author>
-            <enclosure url="https://res.cloudinary.com/dmrvxajho/image/upload/v1771423752/io-repo/ai/z9cnmu3iz2lyxfz1fvtq.png" length="0" type="image/png"/>
+<p>Na folha de fora, você encontra <strong>8 | 1</strong> em uma face e <strong>2 | 7</strong> na outra. Na folha interna, aparecem <strong>6 | 3</strong> e <strong>4 | 5</strong>. Dobre de novo e abra o livreto no centro. As páginas 4 e 5 se encontram ali. Se a página 3 estiver no centro, confira qual folha você encaixou por dentro.</p>
+<h2>Use as setas para testar a impressão frente e verso</h2>
+<p>Faça um PDF simples, com oito páginas individuais, cada uma com seu número e seta. No Acrobat, a opção de impressão <strong>Livreto</strong> organiza os pares para a dobra. Em uma impressora sem duplex automático, o programa permite imprimir frente e verso em etapas. Faça uma única prova para descobrir como realimentar a bandeja no seu equipamento. <a href="https://helpx.adobe.com/br/acrobat/desktop/print-documents/booklets-posters-banners/print-booklets.html">Impressão de livretos no Acrobat</a></p>
+<p>Folheie a prova em ordem. Se os números vierem na sequência correta, mas metade das setas apontar para baixo, concentre a revisão na virada da folha. Se as setas estiverem alinhadas e faltar o par central, confira as folhas escolhidas para a impressão e a ordem de encaixe.</p>
+<p>Antes de entregar o miolo, pergunte quem fará a imposição. Quando essa etapa fica com a gráfica, envie o PDF em páginas individuais na ordem de leitura solicitada. Guarde o boneco numerado como referência de montagem e use uma foto do centro aberto para comunicar uma dúvida específica.</p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/box-3.jpg" length="0" type="image/jpg"/>
         </item>
         <item>
-            <title><![CDATA[O Futuro do SaaS: Será que a Inteligência Artificial Está Eliminando o Modelo de Assinatura?]]></title>
-            <link>https://blog-instituto.netlify.app/blog/o-futuro-do-saas-sera-que-a-inteligencia-artificial-esta-eliminando-o-modelo-de-assinatura</link>
-            <guid>https://blog-instituto.netlify.app/blog/o-futuro-do-saas-sera-que-a-inteligencia-artificial-esta-eliminando-o-modelo-de-assinatura</guid>
-            <pubDate>Tue, 17 Feb 2026 18:55:56 GMT</pubDate>
-            <description><![CDATA[no description]]></description>
-            <content:encoded><![CDATA[<p>Nos últimos meses, desenvolvedores de software e grandes corporações que dependem do modelo de negócios SaaS têm assistido a uma queda preocupante em seus números. Estamos falando de empresas gigantes como Adobe, Salesforce e Shopify, que recentemente perderam cerca de 1 trilhão de dólares em valor de mercado. Mas por que isso está acontecendo? Continue lendo para descobrir.</p>
-<p><img src="https://res.cloudinary.com/dmrvxajho/image/upload/v1771354552/io-repo/ai/ulxnuwmiew7r9mypjzsa.png" alt="O Futuro do SaaS: Será que a Inteligência Artificial Está Eliminando o Modelo de Assinatura?" /></p>
-<h2>O Impacto da Inteligência Artificial no Modelo de Negócios SaaS</h2>
-<p>Depois que a OpenAI lançou o aplicativo Codeex para Mac OS, a Github o Copilot, o Cursor e muitas novas outros jeitos de fazer código, com isso a forma como pensamos sobre o trabalho de desenvolvimento começou a mudar drasticamente. </p>
-<p>Com mais de um milhão de downloads na primeira semana, o aplicativo da OpenAI oferece uma maneira simples de gerenciar fluxos de trabalho de agentes de IA. Essa inovação significa que seu chefe pode não precisar mais de você para programar um aplicativo; ele pode fazer isso sozinho e apenas pedir que você depure milhares de linhas de código geradas automaticamente.</p>
-<p><img src="https://res.cloudinary.com/dmrvxajho/image/upload/v1771354554/io-repo/ai/gq15qvhtvj5ybqnqf1yr.png" alt="O Futuro do SaaS: Será que a Inteligência Artificial Está Eliminando o Modelo de Assinatura?" /></p>
-<h2>O Poder do Modelo Codeex 5.3</h2>
-<p>O motor por trás do Codeex, o modelo 5.3, é imbatível em termos de avanços tecnológicos. Não só é 25% mais rápido que suas versões anteriores, mas agora integra habilidades que o permitem lidar com geração de imagens, escrita e pesquisa. Isso significa que ele pode assumir grande parte do trabalho que geralmente seria feito por uma equipe de desenvolvimento.</p>
-<h2>Concorrentes de Peso: Claude da Enthropic e Outras Inovações</h2>
-<p>A Enthropic, com seu modelo Claude, e a Alibaba, com o Coder Next, também estão fazendo avanços significativos. Esses modelos estão se expandindo em áreas como análise jurídica e modelagem financeira, tornando-se veículos potenciais para substituição de funções complexas que exigem capacidade de raciocínio elevado.</p>
-<p><img src="https://res.cloudinary.com/dmrvxajho/image/upload/v1771354555/io-repo/ai/rwaaf4r4hdmogbverk4z.png" alt="O Futuro do SaaS: Será que a Inteligência Artificial Está Eliminando o Modelo de Assinatura?" /></p>
-<h2>Modelos Abertos Desafiam o Status Quo</h2>
-<p>Os modelos de código aberto estão começando a nivelar o campo de jogo. Desde o lançamento do Miniax M2.5, empresas conseguem ter acesso a modelos de inteligência comparáveis aos melhores do mercado, mas a um custo muito menor. Isso elimina uma das vantagens convencionais do SaaS: o bloqueio do fornecedor.</p>
-<h2>A Batalha pelo Controle de Plataformas Autônomas de Orquestração de Código</h2>
-<p>A Microsoft e sua plataforma GitHub agent HQ estão liderando essa batalha. Originalmente uma plataforma apenas para hospedagem de código, agora se transformou em um centro de orquestração de agentes de IA que podem gerir desde gerenciamento de projetos até automação de DevOps^5^.</p>
-<h2>Conclusão: O Que Significa para Desenvolvedores?</h2>
-<p>Apesar das transformações drásticas no modelo de negócios SaaS, novas portas estão se abrindo para desenvolvedores que aprenderem a dominar essas ferramentas modernas. </p>
-<p>Plataformas como o Oz da Warp estão emergindo como soluções para agentes de codificação em nuvem, permitindo que inúmeros agentes trabalhem simultaneamente, abrindo novas possibilidades de automação. Explore estas tecnologias agora e prepare-se para o futuro do desenvolvimento de software.</p>]]></content:encoded>
-            <author>contato@escoladeartesgraficas.com.br (Milton Bolonha)</author>
-            <enclosure url="https://res.cloudinary.com/dmrvxajho/image/upload/v1771354551/io-repo/ai/fxaegi5r90fgje5myvgg.png" length="0" type="image/png"/>
+            <title><![CDATA[Como calcular a lombada de um livro a partir do miolo]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/calcular-lombada-de-livro</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/calcular-lombada-de-livro</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Compare o cálculo por página com a espessura por folha, refaça a conta de 300 páginas e confira a largura com a gráfica.]]></description>
+            <content:encoded><![CDATA[<p>Para estimar a lombada, descubra primeiro se o fornecedor informou a espessura <strong>por folha</strong> ou um fator <strong>por página</strong>. Um miolo de 300 páginas tem 150 folhas no livro acabado. Aplicar um fator por folha às 300 páginas dobra a estimativa e desloca as duas dobras da capa.</p>
+<h2>Duas contas para conferir a unidade</h2>
+<p>Imagine um papel cuja ficha técnica indique 100 micrômetros de espessura por folha. Isso equivale a 0,10 mm. Para um miolo de 300 páginas do mesmo material, a pilha teórica mede <strong>150 × 0,10 = 15 mm</strong>. Gramatura, expressa em g/m², informa a massa por área. Dois papéis de mesma gramatura podem formar pilhas de alturas diferentes.</p>
+<p>Já um fornecedor pode entregar um fator que incorpora a divisão por dois. Para seus livros de capa comum com miolo preto e branco, o KDP informa 0,0572 mm por página em papel branco e 0,0635 mm em creme. Com 300 páginas, os resultados são <strong>17,16 mm</strong> e <strong>19,05 mm</strong>. Esses números descrevem aquela combinação de papel e serviço. <a href="https://kdp.amazon.com/pt_BR/help/topic/G201857950">Especificações de lombada do KDP</a></p>
+<h2>O que muda quando entram oito páginas</h2>
+<p>Na calculadora da escola, selecione capa comum, miolo preto e branco, papel branco e 300 páginas. Clique em <strong>Calcular Medidas</strong> e leia a largura na linha <strong>Lombada (Spine)</strong>. Repetimos o cálculo alterando somente a paginação para 308. O app mostrou <strong>17,16 mm</strong> no primeiro cálculo e <strong>17,62 mm</strong> no segundo, com duas casas decimais. Para conferir à mão, multiplique as oito páginas extras por 0,0572 mm. Com a contracapa ancorada à esquerda, a dobra onde começa a frente se desloca cerca de 0,46 mm para a direita. <a href="/apps/livro/">Reproduzir o cálculo no app Livro</a></p>
+<h2>Quando fechar a arte da lombada</h2>
+<p>Feche o PDF do miolo, conte inclusive as páginas em branco e confirme papel, encadernação e largura final com a gráfica. Se o material é novo para a equipe, peça um boneco em branco no papel definitivo. Com a largura confirmada, coloque guias nas duas dobras e confira se título, nome e marca cabem dentro da área útil exigida. Um título comprido pode pedir uma versão abreviada ou uma lombada sem texto.</p>
+<p>Guarde a contagem de páginas junto com a versão do gabarito. Uma nova edição do miolo é o sinal para reabrir a conta antes de aprovar a capa. Com a lombada confirmada, use essa largura para posicionar as duas dobras no arquivo. <a href="/blog/medidas-da-capa-aberta-de-livro/">Como montar a capa aberta de um livro sem orelhas</a></p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/box-5.jpg" length="0" type="image/jpg"/>
         </item>
         <item>
-            <title><![CDATA[Descubra o Segredo das Carreiras de Sucesso em Tecnologia]]></title>
-            <link>https://blog-instituto.netlify.app/blog/descubra-o-segredo-das-carreiras-de-sucesso-em-tecnologia</link>
-            <guid>https://blog-instituto.netlify.app/blog/descubra-o-segredo-das-carreiras-de-sucesso-em-tecnologia</guid>
-            <pubDate>Tue, 17 Feb 2026 14:08:40 GMT</pubDate>
-            <description><![CDATA[no description]]></description>
-            <content:encoded><![CDATA[<p>Iniciar uma carreira de sucesso pode ser desafiador, mas é totalmente possível com as dicas certas. Continue lendo para descobrir como impulsionar sua jornada profissional! 🚀</p>
-<h2>Como iniciar uma carreira de sucesso na área de tecnologia com dicas práticas e objetivas</h2>
-<p>Tornar-se um profissional bem-sucedido na área de tecnologia não é um destino inatingível. Com um planejamento adequado e dedicação, você pode alcançar suas metas. Este artigo irá guiá-lo através das etapas essenciais e dicas valiosas para começar e avançar em sua carreira tecnológica.</p>
-<h3>Conheça os primeiros passos para iniciar na tecnologia</h3>
+            <title><![CDATA[Quanto papel comprar para uma tiragem com acerto e perdas?]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/calcular-papel-tiragem-acerto-perdas</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/calcular-papel-tiragem-acerto-perdas</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Parta da quantidade de peças boas, calcule as folhas de máquina e as folhas brutas e estime o peso do papel sem contar as perdas duas vezes.]]></description>
+            <content:encoded><![CDATA[<p>Se o cliente pediu 4.700 fichas, a conta do papel começa nas <strong>4.700 peças boas que precisam ser entregues</strong>. Calcule primeiro o consumo da tiragem. Some depois as folhas de acerto e converta o total para a unidade que o fornecedor vende. Fazer tudo em “folhas”, sem distinguir a folha bruta da que entra na máquina, pode quadruplicar uma compra.</p>
+<h2>Uma tiragem, três unidades de contagem</h2>
+<p>Suponha que a imposição já validada renda <strong>seis fichas por folha de máquina</strong>. Para este exercício, a produção estima <strong>2% de perda sobre as folhas da tiragem</strong> e pede <strong>18 folhas de máquina para acerto</strong>, separadas dessa perda. Cada folha bruta rende quatro folhas de máquina. Essas hipóteses pertencem ao pedido fictício; na produção, obtenha as suas com a gráfica.</p>
 <ol>
-<li><strong>Escolha sua especialização:</strong> A área de tecnologia é vastíssima. Explore setores como desenvolvimento de software, segurança cibernética, machine learning, entre outros.</li>
-<li><strong>Eduque-se continuamente:</strong> Este campo exige atualização constante. Considere cursos online, certificações e workshops para aprimorar habilidades relevantes.</li>
-<li><strong>Construa um portfólio:</strong> Exiba seus projetos e realizações. Um portfólio bem elaborado pode diferenciá-lo dentro do mercado de trabalho.</li>
+<li><strong>Peças boas → folhas boas.</strong> Divida 4.700 por 6. O resultado passa de 783, então são necessárias <strong>784 folhas boas</strong>. Elas renderiam 4.704 peças.</li>
+<li><strong>Folhas boas → folhas a rodar.</strong> Se a previsão é aproveitar 98% do que rodar, divida 784 por 0,98. São <strong>800 folhas</strong> para a tiragem. Multiplicar por 1,02 pode subestimar o consumo porque a porcentagem combinada incide sobre o total que entra.</li>
+<li><strong>Acerto → papel separado.</strong> Some 18 às 800. São <strong>818 folhas de máquina</strong>. Divida por quatro e arredonde para cima: <strong>205 folhas brutas</strong> fornecem 820 folhas de máquina. As duas restantes são efeito do arredondamento, não outro percentual de perda.</li>
 </ol>
-<h3>Dicas para se destacar como freelancer</h3>
-<p>O mercado de freelancers está repleto de oportunidades. Para se destacar:</p>
-<ul>
-<li><strong>Crie um perfil profissional:</strong> Utilize plataformas como LinkedIn e Upwork. Mantenha informações atualizadas e mostre testemunhos de clientes anteriores.</li>
-<li><strong>Gerencie bem o tempo:</strong> Freelancers de sucesso são organizados. Utilize ferramentas que ajudem a controlar prazos e administrar tarefas.</li>
-<li><strong>Esteja aberto a feedbacks:</strong> Aprender com críticas construtivas pode aprimorar suas habilidades e satisfazer melhor seus clientes.</li>
-</ul>
-<h3>Explore o mundo full stack</h3>
-<p>Ser um desenvolvedor full stack significa ter versatilidade:</p>
-<ul>
-<li><strong>Domine Front-end e Back-end:</strong> Saber construir um projeto completo do zero te torna um profissional muito valorizado.</li>
-<li><strong>Participe de comunidades:</strong> Engaje-se em fóruns e redes sociais para trocas de experiências e novas aprendizagens.</li>
-</ul>
-<h3>Mentoria pode ser um diferencial na sua carreira</h3>
-<ul>
-<li><strong>Procure mentores:</strong> Aprender com alguém mais experiente pode acelerar seu crescimento profissional.</li>
-<li><strong>Participe de grupos de mentoria:</strong> Compartilhar experiências com pares pode proporcionar insight valiosos.</li>
-</ul>
-<h2>Conclusão</h2>
-<p>Carreiras em tecnologia são promissoras e desafiadoras. O segredo está em se manter atualizado, ser adaptável e ter a mente aberta para aprender. Comece agora sua jornada com essas dicas e veja suas potencialidades desabrocharem.</p>]]></content:encoded>
-            <author>contato@escoladeartesgraficas.com.br (Milton Bolonha)</author>
-            <enclosure url="https://res.cloudinary.com/dmrvxajho/image/upload/v1771337319/io-repo/ai/mdxchlz5eoyyhjszswjq.png" length="0" type="image/png"/>
+<h2>Confira o peso antes de pedir a cotação</h2>
+<p>Para uma folha bruta de <strong>640 × 880 mm</strong> em papel de <strong>150 g/m²</strong>, a área é 0,64 × 0,88 = 0,5632 m². Cada folha tem massa teórica de 84,48 g. As 205 folhas correspondem a <strong>aproximadamente 17,32 kg de papel</strong>, sem embalagem. O peso ajuda a conferir a ordem de grandeza de uma proposta por quilo. Combine o múltiplo de venda com o fornecedor. <a href="https://www.iso.org/standard/77583.html">Norma de determinação da gramatura de papel e cartão</a></p>
+<p>Antes de liberar a compra, confirme em que etapa ocorre a perda. Se aparecem peças rejeitadas individualmente na dobra, represente essa perda em peças naquela etapa. Se a gráfica já incluiu o acerto na taxa global, somá-lo de novo infla o pedido. Se o rendimento por folha ainda estiver em aberto, comece pelo <a href="/blog/imposicao-quantas-pecas-cabem-na-folha/">cálculo de peças na folha</a>.</p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/box-3.jpg" length="0" type="image/jpg"/>
         </item>
         <item>
-            <title><![CDATA[Transição de Carreira no Mercado Tec: Guia Completo para Sucesso]]></title>
-            <link>https://blog-instituto.netlify.app/blog/transicao-de-carreira-no-mercado-tec-guia-completo-para-sucesso</link>
-            <guid>https://blog-instituto.netlify.app/blog/transicao-de-carreira-no-mercado-tec-guia-completo-para-sucesso</guid>
-            <pubDate>Tue, 17 Feb 2026 14:02:31 GMT</pubDate>
-            <description><![CDATA[no description]]></description>
-            <content:encoded><![CDATA[<h1>Transição de Carreira no Mercado Tec: Guia Completo para Sucesso</h1>
-<p><strong>Vamos falar com você!</strong> Vamos explorar um pouco mais sobre o mercado tec e a transição de carreira. Continue lendo e descubra como transformar sua trajetória profissional.</p>
-<p><img src="https://res.cloudinary.com/dmrvxajho/image/upload/v1771336950/io-repo/ai/hwrzpmqjwoirv33vb4w1.png" alt="Transição de Carreira no Mercado Tec: Guia Completo para Sucesso" /></p>
-<h2>Apoio ao Aluno</h2>
-<p>No pilar de bem-estar, recebemos alunos que passam por dificuldades emocionais, o que pode impactar o aprendizado. No pilar de carreira e mercado, auxiliamos com vagas, preparação para entrevistas, currículos, LinkedIn e transição de carreira. No pilar de parcerias, oferecemos experiências internacionais e benefícios aos alunos.</p>
-<h2>Transição de Carreira: Adaptação em Primeiro Lugar</h2>
-<p>A frase de Charles Darwin ressoa forte aqui: "Não é o mais forte que sobrevive, nem o mais inteligente, mas o que melhor se adapta às mudanças". A transição de carreira é sobre adaptação e mudança, compreensão de que o sucesso vem ao abraçar esses desafios.</p>
-<h2>Reflexões Importantes: Está Pensando em Mudar?</h2>
-<p>Antes de adentrar fundo, reflita: você já pensou em mudar ou está em transição de carreira? Pergunte-se o porquê desse pensamento, o que te motiva e onde deseja chegar. Listar seus motivos e ter clareza nas suas metas são passos iniciais essenciais para uma transição eficaz.</p>
-<h2>A Busca por Satisfação no Mercado Tec</h2>
-<p>Muitos mudam de carreira pela insatisfação na área atual, outros buscam novas chances, remuneração melhor, ou um novo tipo de desafio. A área de tecnologia é atraente e continuamente em crescimento, uma jornada que promete ser recompensadora.</p>
-<h2>Reinvenção e Adaptação: Desafios e Oportunidades</h2>
-<p>Reinventar-se é parte do processo. Transições proporcionam novos começos e, talvez, uma reconexão com valores e propósito pessoal. Além disso, o mercado está sempre mudando, impulsionado pela demanda tecnológica. Mude com ele.</p>
-<h2>Os Desafios Pessoais: Autoavaliação e Planejamento</h2>
-<p>Autoavaliação é critério essencial. Identifique suas habilidades, potencias e a necessidade de desenvolvimento. Planeje sua transição, do início ao fim, com metas realistas e alcançáveis, respeitando seus limites, tempo disponível e finanças.</p>
-<h2>Networking e Desenvolvimento: Fazendo Conexões</h2>
-<p>Participe de eventos e faça network. Conecte-se via LinkedIn e exposição digital. Interaja em workshops, meetups, e conheça o mundo do mercado tec direto de profissionais já estabelecidos.</p>
-<h2>Persistir é Preciso: Enfrente o Mercado Tec</h2>
-<p>Seja paciente e reconheça o valor das suas experiências passadas, aplicando-as de forma inovadora no presente. Mantenha a persistência e o estudo contínuo como aliadas nessa transição.</p>
-<h2>Finalizando: Seja Seu Próprio Motivo</h2>
-<p>Aceite os desafios, valorize aprendizados e motive-se constantemente. Contextualize sua história, aprenda com ela e construa uma narrativa única e em evolução no mundo do tec.</p>]]></content:encoded>
-            <author>contato@escoladeartesgraficas.com.br (Milton Bolonha)</author>
-            <enclosure url="https://res.cloudinary.com/dmrvxajho/image/upload/v1771336949/io-repo/ai/rcbrkpg2d0pibtyvyzem.png" length="0" type="image/png"/>
+            <title><![CDATA[Como montar o gabarito de uma capa dura com virada e canaletas]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/capa-dura-virada-e-canaleta</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/capa-dura-virada-e-canaleta</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Calcule a área do revestimento, marque a posição das placas e confira o título com uma tira de papel em tamanho real.]]></description>
+            <content:encoded><![CDATA[<p>Na capa dura revestida, uma parte da arte dá a volta na borda do papelão e fica colada pelo lado de dentro. Essa faixa é a <strong>virada</strong>. Já a <strong>canaleta</strong> fica junto à lombada e permite que a capa articule. Se o nome do autor cair numa dessas faixas, ele pode desaparecer por dentro ou deformar quando o livro abrir. Localize as duas áreas antes de centralizar o título.</p>
+<h2>Faça a conta a partir das placas</h2>
+<p>Imagine que a encadernadora enviou o gabarito de um caderno de receitas. Ele pede duas placas de <strong>162 × 218 mm</strong>, uma placa de lombada com <strong>19 mm de largura</strong>, duas canaletas de <strong>7 mm</strong> e viradas de <strong>16 mm</strong> nas quatro bordas. Neste pedido, a borda externa da virada já delimita o arquivo a entregar. Se o fornecedor indicar outra linha de corte ou pedir sangria além dessa borda, siga o desenho dele.</p>
+<ul>
+<li><strong>Largura do revestimento:</strong> 16 + 162 + 7 + 19 + 7 + 162 + 16 = <strong>389 mm</strong>.</li>
+<li><strong>Altura do revestimento:</strong> 16 + 218 + 16 = <strong>250 mm</strong>.</li>
+</ul>
+<p>Com a face impressa voltada para você e a contracapa à esquerda, adote a borda esquerda do revestimento como zero. A contracapa ocupa de 16 a 178 mm. A primeira canaleta vai até 185 mm. A lombada termina em 204 mm e a segunda canaleta, em 211 mm. A frente ocupa o trecho de 211 a 373 mm. O centro da frente fica em <strong>292 mm</strong>. É nesse painel que se centraliza o título da receita.</p>
+<h2>Sobreponha as guias à arte</h2>
+<p>Leve a cor de fundo até as bordas das viradas. Posicione o lettering da capa, o código de barras e o texto da lombada dentro das respectivas áreas seguras do gabarito. Num trabalho para o KDP, por exemplo, o modelo identifica a faixa de articulação e a zona segura da lombada. Use o modelo gerado para a edição que será impressa. <a href="https://kdp.amazon.com/pt_BR/help/topic/GDTKFJPNQCBTMRV6">Como o KDP identifica as partes da capa dura</a></p>
+<p>Imprima a 100% uma tira horizontal que atravesse título e lombada. Se precisar emendar folhas, confira com uma régua uma distância conhecida depois da emenda. Envolva as placas de teste mantendo as canaletas do gabarito. Abra a frente e leia o nome do autor. Se uma letra entrar na articulação, reposicione o texto no painel. Antes de enviar o PDF, confira novamente os 389 × 250 mm e verifique se as linhas usadas só para montar a prova ficaram fora da arte que vai imprimir.</p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/box-5.jpg" length="0" type="image/jpg"/>
         </item>
         <item>
-            <title><![CDATA[Transforme Seu Currículo e LinkedIn: Dicas Comprovadas para Vencer na Era da IA]]></title>
-            <link>https://blog-instituto.netlify.app/blog/transforme-seu-curriculo-e-linkedin-dicas-comprovadas-para-vencer-na-era-da-ia</link>
-            <guid>https://blog-instituto.netlify.app/blog/transforme-seu-curriculo-e-linkedin-dicas-comprovadas-para-vencer-na-era-da-ia</guid>
-            <pubDate>Tue, 17 Feb 2026 13:52:22 GMT</pubDate>
-            <description><![CDATA[no description]]></description>
-            <content:encoded><![CDATA[<p>Seu currículo e perfil no LinkedIn estão prontos para a era da Inteligência Artificial? Continue lendo para saber como ajustá-los e se destacar! </p>
-<p><img src="https://res.cloudinary.com/dmrvxajho/image/upload/v1771336342/io-repo/ai/j8so6mtyj1rvscpqfn8i.png" alt="Transforme Seu Currículo e LinkedIn: Dicas Comprovadas para Vencer na Era da IA" /></p>
-<h2>Como Estruturar um Currículo que Impressiona na Era Digital</h2>
-<p>Para criar um currículo que chame a atenção, siga estas dicas: </p>
-<h3>Inicie com Dados Pessoais Claros e Seguros</h3>
-<p>Seu nome completo deve ser a primeira coisa a aparecer, evitamos o uso de "curriculum vitae". Prossiga informando bairro e cidade para uma localização geral, garantindo privacidade. Um telefone profissional e um e-mail apropriado são cruciais. Não esqueça de incluir seu perfil do LinkedIn e, se trabalhar na área tech, seu GitHub.</p>
-<h3>Trace um Objetivo Profissional Direto e Focado</h3>
-<p>Um objetivo claro, com palavras-chave relevantes é fundamental. Exemplo: "Busco vaga de estágio em Engenharia de Software com foco em automação de processos e desenvolvimento de APIs."</p>
-<h3>Destaque Sua Formação Acadêmica e Certificações</h3>
-<p>Inclua o nome do curso, instituição, semestre atual e previsão de término. Certificações são importantes, especialmente se você tem poucas experiências profissionais.</p>
-<h3>Foque nas Experiências Profissionais Mais Importantes</h3>
-<p>Mesmo que suas experiências sejam limitadas, use verbos de ação e quantifique suas conquistas. Para quem não tem experiência formal, projetos acadêmicos, iniciativas de voluntariado e freelas podem ser relevantes, detalhando ferramentas e habilidades usadas.</p>
-<h3>Lista de Competências Bem Estabelecida</h3>
-<p>Não liste habilidades aleatoriamente. Dê contexto a cada uma, como: "Domínio de Google Analytics para monitoramento de estratégias de conteúdo." Isso ajudará a IA a entender melhor suas habilidades.</p>
-<h3>Informe seus Níveis de Proficiência em Idiomas</h3>
-<p>Honestidade é vital aqui. Se possuir, mencione certificações como A2, B1, TOEFL.</p>
-<h3>Mostre Envolvimento em Voluntariado</h3>
-<p>Voluntariado evidencia suas soft skills e envolvimento social. Conecte isso com habilidades como liderança e adaptabilidade.</p>
-<h2>Estratégias para um Perfil LinkedIn de Sucesso</h2>
-<h3>Criando um Perfil Atraente</h3>
-<p>Escolha uma foto profissional com fundo neutro. Títulos que incluam palavras-chave são essenciais. No resumo, seja claro sobre quem você é, suas conquistas e onde espera chegar. </p>
-<h3>Inclua Informações Relevantes</h3>
-<p>Seu histórico acadêmico e profissional precisa ter links para portfólios e projetos. Recomendações de colegas e professores são valiosas. Valide suas competências.</p>
-<h3>Faça Networking Consciente</h3>
-<p>Cresça sua rede com conexões significativas na sua área. Participe de grupos e comunidades interessadas nos mesmos temas que você, definindo a meta de 5 novas conexões por dia.</p>
-<h3>Aumente Sua Visibilidade e Engajamento</h3>
-<p>Comente, curta e compartilhe conteúdos pelo menos duas vezes por semana. Publique suas reflexões, conquistas e projetos. Tags e o modo criador do LinkedIn podem aumentar significativamente seu alcance.</p>
-<h2>Use Analytics e Mantenha-se Atualizado com as Tendências</h2>
-<p>Utilize o SSI (Social Selling Index) para monitorar seu desempenho e se esforce para desenvolver uma carreira interdisciplinar. Ferramentas como o Mapa de Carreiras ajudam a identificar tendências de palavras-chave no seu setor.</p>
-<h2>Revisar e Acompanhar: Um Checklist Essencial</h2>
-<p>Antes de enviar seu currículo, confira os dados, ajuste o objetivo e destaque itens relevantes. No LinkedIn, garanta que a foto e as informações estão atualizadas e esteja ativo nas comunidades.</p>
-<h3>Ferramentas Úteis e Links</h3>
-<ul>
-<li><strong>Snapper</strong>: Para foto de perfil no LinkedIn.</li>
-<li><strong>Google Trends</strong>: Para identificar tendências e palavras-chave.</li>
-<li><strong>GitHub</strong>: Para montar e compartilhar seu portfólio.</li>
-</ul>
-<p>Estas dicas são seu passaporte para transformar seu currículo e LinkedIn em poderosas ferramentas na era da inteligência artificial e garantir o sucesso na sua carreira.</p>]]></content:encoded>
-            <author>contato@escoladeartesgraficas.com.br (Milton Bolonha)</author>
-            <enclosure url="https://res.cloudinary.com/dmrvxajho/image/upload/v1771336342/io-repo/ai/j8so6mtyj1rvscpqfn8i.png" length="0" type="image/png"/>
+            <title><![CDATA[Qual é a diferença entre impressão offset e digital?]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/como-funcionam-offset-e-digital</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/como-funcionam-offset-e-digital</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Acompanhe um convite da arte até o papel e descubra por que imprimir nomes diferentes muda o que você precisa pedir à gráfica.]]></description>
+            <content:encoded><![CDATA[<p>O mesmo convite pode sair em offset ou em digital. A diferença começa dentro da máquina: na offset convencional, prepara-se uma chapa que vai repetir uma imagem. Na digital, o equipamento forma a imagem a partir dos dados de cada página. Tanto a offset quanto a digital podem começar com um PDF enviado pelo cliente. Para orçar os convites, veja <a href="/blog/offset-ou-digital-tiragem/">como comparar offset e digital pela tiragem</a>.</p>
+<h2>Como a tinta chega ao convite?</h2>
+<p>Na offset, a chapa recebe tinta nas áreas que correspondem ao desenho. Ela transfere essa tinta para uma superfície de borracha chamada <strong>blanqueta</strong>, que a transfere para o papel. Essa passagem intermediária dá nome ao processo. Numa impressão convencional em quatro cores, cada tinta tem sua própria chapa. <a href="https://www.heidelberg.com/global/media/global_media/investor_relations/news/2013_8/1307_heidelberg_listing_prospectus.pdf#page=118">Descrição do processo pela Heidelberg</a></p>
+<p>Na digital, a gráfica dispensa a gravação dessas chapas para o trabalho. Há máquinas que usam toner e outras que usam jato de tinta. Um detalhe importante para o convite é que o nome impresso pode mudar de uma cópia para a seguinte. A gráfica precisa receber as informações que irão variar e saber onde colocá-las. <a href="https://download.support.xerox.com/pub/docs/DC_8080/userdocs/any-os/en_GB/cx8080_UG_v1_EN.pdf#page=103">Como a Xerox descreve os dados variáveis na impressão digital</a></p>
+<h2>Faça o pedido de dois jeitos</h2>
+<p>Imagine cem convites para um sarau. No primeiro pedido, todos trazem a mesma ilustração e a mesma frase. Você pode apresentar a arte à gráfica e perguntar quais processos ela oferece naquele papel.</p>
+<p>No segundo, cada convite deve trazer o nome de uma pessoa. Circule no rascunho a área que vai mudar. Entregue a lista revisada e peça uma prova com dois nomes diferentes, um curto e outro comprido. A gráfica agora consegue propor a produção sabendo o que se repete e o que varia.</p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/3d-mark-2.png" length="0" type="image/png"/>
         </item>
         <item>
-            <title><![CDATA[Descubra o Futuro da Carreira Tech com Estas Dicas]]></title>
-            <link>https://blog-instituto.netlify.app/blog/descubra-o-futuro-da-carreira-tech-com-estas-dicas</link>
-            <guid>https://blog-instituto.netlify.app/blog/descubra-o-futuro-da-carreira-tech-com-estas-dicas</guid>
-            <pubDate>Tue, 17 Feb 2026 02:06:32 GMT</pubDate>
-            <description><![CDATA[no description]]></description>
-            <content:encoded><![CDATA[<p>Está preparado para transformar sua carreira na área de tecnologia? Continue lendo para explorar dicas valiosas que vão impulsionar sua jornada profissional e abrir novas portas.</p>
-<h2>Compreendendo as Oportunidades Emergentes na Tecnologia</h2>
-<p>A tecnologia não para de evoluir, e isso significa que as oportunidades de carreira também estão em constante transformação. Desde o desenvolvimento de inteligência artificial até o papel de um full stack developer, o mercado está repleto de possibilidades para quem busca se destacar.</p>
-<h3>1. Domine as Habilidades Certas para Impulsionar Sua Carreira</h3>
-<p>Ter as habilidades apropriadas é um fator decisivo para se destacar em qualquer campo. Em tecnologia, isso pode significar desde aprender novas linguagens de programação até compreender o funcionamento de redes neurais para inteligência artificial. </p>
-<ul>
-<li><strong>Aprenda novas linguagens</strong>: Linguagens como Python e JavaScript são fundamentais.</li>
-<li><strong>Entenda IA</strong>: Conceitos básicos podem fazer uma diferença significativa.</li>
-<li><strong>Adapte-se às tendências</strong>: Esteja sempre atento às novidades do mercado.</li>
-</ul>
-<h3>2. Vantagens de Ser um Freelancer na Área Tech</h3>
-<p>Ser freelancer na área de tecnologia traz uma série de vantagens que vão desde flexibilidade de horários até a possibilidade de trabalhar em projetos diversos ao redor do mundo. </p>
+            <title><![CDATA[Como medir e compensar o creep em um livreto com grampo-canoa]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/compensacao-de-creep-grampo-canoa</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/compensacao-de-creep-grampo-canoa</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Monte um boneco com o papel da tiragem, meça o avanço das folhas internas e teste na imposição a folga de um número de página depois do refile.]]></description>
+            <content:encoded><![CDATA[<p>Num livreto grampeado na dobra, a folha externa precisa contornar todas as outras. Ao fechar o conjunto, as folhas internas avançam na borda oposta à lombada. Esse deslocamento progressivo é o <strong>creep</strong>. A guilhotina refila o livreto fechado e retira mais papel das folhas que avançaram. Por isso um número de página bem posicionado no começo da revista pode ficar apertado no centro.</p>
+<h2>Meça a borda antes e depois do refile</h2>
+<p>Considere um programa de festival com <strong>48 páginas</strong>, incluindo a capa. Neste exercício cada folha dobrada ao meio dá quatro páginas, então o boneco leva doze folhas encaixadas. Use os papéis, a dobra e o grampeamento previstos na ordem de produção. Se a capa tiver outro papel, inclua uma folha dele na posição externa.</p>
 <ol>
-<li><strong>Flexibilidade de horário e localização</strong></li>
-<li><strong>Maior autonomia nos projetos</strong></li>
-<li><strong>Possibilidade de ganhar mais por projeto</strong></li>
+<li>Imprima marcas de teste à mesma distância da borda externa em todas as páginas. Identifique a folha de fora, uma intermediária e a central. Monte o boneco, feche-o e apoie-o sem empurrar as folhas para dentro.</li>
+<li>Antes do refile, meça o quanto a borda da folha central ultrapassa a externa. Confira perto da cabeça e do pé. Uma diferença grande entre as duas medições pede conferir a posição da dobra antes de atribuir tudo ao creep.</li>
+<li>Peça o refile de teste no formato combinado. Meça da borda já aparada até a marca em cada uma das três folhas. Suponha que o número ficou a <strong>7 mm</strong> da borda na folha externa e a <strong>5,5 mm</strong> na central. Há <strong>1,5 mm de diferença por aquela página</strong>. Essa medida dá ao operador uma meta para o próximo boneco.</li>
 </ol>
-<h3>3. O Papel do Mentoring na sua Jornada Profissional</h3>
-<p>Mentoria pode ser uma ferramenta poderosa para quem busca crescer profissionalmente. Buscar orientação pode acelerar seu aprendizado e ajudá-lo a evitar erros comuns na carreira. </p>
-<blockquote>
-  <p>“Mentoria é a arte de transferir sabedoria nas entrelinhas.”</p>
-</blockquote>
-<h3>4. Networking: Conecte-se e Cresça</h3>
-<p>Estabelecer uma rede de contatos é essencial para o sucesso de um profissional de tecnologia. As conexões certas podem levar a oportunidades únicas e ajudar a resolver problemas complexos por meio de colaborações criativas.</p>
-<h2>Conclusão: Esteja Pronto para o Futuro</h2>
-<p>Investir em conhecimento, adaptar-se às tendências e conectar-se com outras pessoas no campo são passos essenciais para uma carreira bem-sucedida em tecnologia. Não espere! Comece a transformação hoje.</p>]]></content:encoded>
-            <author>contato@escoladeartesgraficas.com.br (Milton Bolonha)</author>
-            <enclosure url="https://res.cloudinary.com/dmrvxajho/image/upload/v1770942371/io-repo/ai/exlnzi778pahg1fcwa4h.png" length="0" type="image/png"/>
+<h2>Aplique o ajuste uma única vez</h2>
+<p>Na imposição, confira qual folha fica fixa, se o campo recebe deslocamento por página ou pela dupla e qual sinal move as páginas para a lombada. No InDesign, por exemplo, o valor negativo mantém a folha externa fixa e desloca as internas em direção à dobra. A Adobe distribui o valor pela dupla de páginas. Copiar diretamente “1,5” de uma régua para esse campo pode produzir metade do movimento pretendido, além da possível diferença de unidade. <a href="https://helpx.adobe.com/pt/indesign/desktop/print/print-booklets/adjust-creep-settings-in-booklets.html">Como o InDesign distribui a compensação de creep</a></p>
+<p>Combine quem fará a compensação para evitar somar um ajuste no arquivo de origem a outro na imposição. Refaça o boneco e compare as mesmas três marcas. Abra também uma imagem que atravesse duas páginas e confira o encontro na dobra. Guarde a folha de medições com a versão aprovada. Se o papel ou a quantidade de folhas mudar, o próximo teste começa por outro boneco.</p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/box-3.jpg" length="0" type="image/jpg"/>
         </item>
         <item>
-            <title><![CDATA[Como Criar um Excelente Perfil Profissional Para Se Destacar Em Um Ambiente Competitivo]]></title>
-            <link>https://blog-instituto.netlify.app/blog/como-criar-um-excelente-perfil-profissional-para-se-destacar-em-um-ambiente-competitivo</link>
-            <guid>https://blog-instituto.netlify.app/blog/como-criar-um-excelente-perfil-profissional-para-se-destacar-em-um-ambiente-competitivo</guid>
-            <pubDate>Thu, 12 Feb 2026 21:30:23 GMT</pubDate>
-            <description><![CDATA[no description]]></description>
-            <content:encoded><![CDATA[<p>Criar um perfil profissional de destaque é essencial para conquistar o emprego dos seus sonhos. Explore as opções abaixo para descobrir os segredos de como construir um perfil profissional vencedor.</p>
-<h2>Entenda a Importância de um Perfil Profissional Cativante</h2>
-<p>Seu perfil profissional é mais do que um simples resumo das suas experiências. Ele é uma janela para sua personalidade, habilidades e o valor que você oferece a potenciais empregadores. Um perfil eficaz pode diferenciá-lo em um mercado de trabalho competitivo, destacando suas qualidades únicas e sua expertise. Comece agora a explorar exemplos impactantes e dicas que ajudarão você a se destacar.</p>
-<p><img src="https://res.cloudinary.com/dmrvxajho/image/upload/v1770942373/io-repo/ai/agyysg3zr7bxhyttbgfr.png" alt="Como Criar um Excelente Perfil Profissional" /></p>
-<h2>Crie um Resumo Envolvente para Destacar Seus Pontos Fortes</h2>
-<p>A seção de resumo do seu perfil é sua oportunidade de chamar atenção. Mostre quem você é e o que deseja alcançar. Utilize uma linguagem orientada à ação e mantenha clareza e objetividade. Um resumo bem elaborado pode aumentar sua visibilidade e despertar o interesse de recrutadores.</p>
-<p><img src="https://res.cloudinary.com/dmrvxajho/image/upload/v1770942371/io-repo/ai/exlnzi778pahg1fcwa4h.png" alt="Como Criar um Excelente Perfil Profissional" /></p>
-<h2>Destaque Habilidades e Experiências Relevantes</h2>
-<p>Listar habilidades e experiências não é apenas uma questão de quantidade, mas de qualidade e relevância. Personalize seu perfil de acordo com a vaga ou setor que você deseja alcançar. Destaque competências em alta demanda e experiências que demonstrem sua evolução e capacidade ao longo do tempo. Explore exemplos detalhados para inspirar a construção do seu perfil.</p>
-<h2>Utilize Elementos Visuais com Inteligência</h2>
-<p>Elementos visuais como fotos profissionais e infográficos objetivos podem fortalecer seu perfil. Esses recursos adicionam um toque humano e tornam seu perfil mais memorável. Analise exemplos de perfis bem-sucedidos que utilizam recursos visuais para informar e cativar.</p>
-<h2>Mantenha Seu Perfil Sempre Atualizado</h2>
-<p>Um perfil estático pode prejudicar suas oportunidades profissionais. Atualizações frequentes refletem crescimento pessoal e profissional contínuo. Isso mantém seu perfil atual e alinhado às suas conquistas e habilidades mais recentes. Continue explorando novas formas de revitalizar seu perfil com base nas tendências atuais.</p>
-<p><img src="https://res.cloudinary.com/dmrvxajho/image/upload/v1770942374/io-repo/ai/f40nkxofxapqdwflnz7z.png" alt="Como Criar um Excelente Perfil Profissional" /></p>
-<h2>Aproveite o Poder das Palavras-Chave para Ganhar Visibilidade</h2>
-<p>Utilizar as palavras-chave certas pode tornar seu perfil mais fácil de ser encontrado e aumentar sua visibilidade para potenciais empregadores. Pesquise e incorpore termos específicos do setor e verbos de ação no seu perfil. Explore estratégias de palavras-chave para criar um perfil de alto impacto.</p>
-<h2>Conclusão</h2>
-<p>Criar um perfil profissional excepcional exige tempo e dedicação, mas os resultados compensam. Continue explorando dicas e estratégias para aprimorar seu perfil. Com a abordagem certa, seu perfil não apenas representará suas habilidades atuais, mas também comunicará seu potencial para futuras oportunidades.</p>
-<h3>Citações</h3>
+            <title><![CDATA[O PDF parece maior que o pedido. Como conferir as caixas de página?]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/conferir-caixas-do-pdf</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/conferir-caixas-do-pdf</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Inspecione MediaBox, CropBox, TrimBox e BleedBox em um PDF com marcas. Descubra quando o arquivo está correto e quando é preciso reexportar.]]></description>
+            <content:encoded><![CDATA[<p>Você abriu o PDF de uma etiqueta encomendada em <strong>80 × 120 mm</strong>, mas o leitor mostra <strong>100 × 140 mm</strong>. Antes de reduzir a página, descubra qual retângulo está sendo medido. É possível que os 20 mm a mais acomodem marcas fora do corte e que a etiqueta já esteja no tamanho certo. Redimensioná-la agora também encolheria letras e logotipo.</p>
+<h2>Leia as caixas do arquivo recebido</h2>
+<p>No Acrobat Pro, abra <strong>Definir caixas de página</strong> e habilite a exibição de todas as caixas. Faça a inspeção em uma cópia e saia sem aplicar alterações. <strong>MediaBox</strong> é o limite externo da página PDF. <strong>CropBox</strong> define o recorte de exibição e impressão usual. <strong>TrimBox</strong> indica o formato acabado pretendido. <strong>BleedBox</strong> delimita a área de sangria. Os limites podem coincidir, e um PDF pode não trazer todas essas caixas definidas explicitamente. <a href="https://helpx.adobe.com/br/acrobat/desktop/edit-documents/organize-pages/crop-pages.html">Como visualizar as caixas de página no Acrobat</a></p>
+<p>Neste exemplo, a gráfica pediu sangria de <strong>2 mm por lado</strong>. Suponha que MediaBox e CropBox tenham 100 × 140 mm, TrimBox tenha 80 × 120 mm e BleedBox tenha 84 × 124 mm. Com as caixas centralizadas, há 2 mm entre o corte e a sangria em cada borda. O tamanho inicial de 100 × 140 mm faz sentido. Ainda falta olhar <strong>onde estão a arte e as marcas</strong>.</p>
+<h2>Faça três perguntas à página</h2>
 <ol>
-<li><a href="https://www.upwork.com/resources/upwork-profile-examples">Exemplos de Perfis no Upwork</a></li>
-</ol>]]></content:encoded>
-            <author>contato@escoladeartesgraficas.com.br (Milton Bolonha)</author>
-            <enclosure url="https://res.cloudinary.com/dmrvxajho/image/upload/v1770942369/io-repo/ai/mzzkule3kl10noagseou.png" length="0" type="image/png"/>
-        </item>
-        <item>
-            <title><![CDATA[6 Dicas Para Criar de Maneira Fácil um Portfólio Que Converte]]></title>
-            <link>https://blog-instituto.netlify.app/blog/6-dicas-para-criar-de-maneira-facil-um-portfolio-que-converte</link>
-            <guid>https://blog-instituto.netlify.app/blog/6-dicas-para-criar-de-maneira-facil-um-portfolio-que-converte</guid>
-            <pubDate>Thu, 12 Feb 2026 20:46:59 GMT</pubDate>
-            <description><![CDATA[no description]]></description>
-            <content:encoded><![CDATA[<p>Você está pronto para mostrar suas habilidades e impressionar clientes em potencial? Continue pesquisando para descobrir como criar um portfólio incrível! Explore as opções abaixo e eleve sua imagem profissional.</p>
-<p><img src="https://res.cloudinary.com/dmrvxajho/image/upload/v1770938524/io-repo/ai/xome6nwydsoyl7rjdwkm.png" alt="Crie um Portfólio da Maneira Fácil!" /></p>
-<h2>Por que Ter um Portfólio é Importante para Freelancers e Profissionais em Busca de Emprego</h2>
-<p>No mundo competitivo do freelancing e da busca por emprego, ter um portfólio não é apenas uma vantagem, é uma necessidade. Um portfólio bem organizado mostra seus trabalhos, habilidades e experiência, permitindo que potenciais clientes ou empregadores vejam o valor que você pode entregar. Ele funciona como um destaque profissional, demonstrando suas capacidades e sucessos anteriores de uma forma que apenas palavras não conseguem.</p>
-<h1><img src="https://res.cloudinary.com/dmrvxajho/image/upload/v1770938525/io-repo/ai/gisskyx266itebxitffc.png" alt="Crie um Portfólio da Maneira Fácil!" /></h1>
-<h2>Passos para Começar a Criar Seu Portfólio com Facilidade</h2>
-<p>Criar um portfólio pode parecer difícil, mas dividir o processo em etapas torna tudo muito mais simples:</p>
-<ol>
-<li><p><strong>Identifique Seus Melhores Trabalhos</strong>: Comece selecionando peças que representem melhor suas habilidades e conquistas. Inclua trabalhos dos quais você mais se orgulha e que receberam feedback positivo.</p></li>
-<li><p><strong>Defina o Formato</strong>: Decida se seu portfólio será digital ou físico. A maioria dos freelancers opta por portfólios digitais, pois são fáceis de compartilhar e têm menor custo.</p></li>
-<li><p><strong>Escolha uma Plataforma ou Ferramenta</strong>: Se optar pelo digital, selecione um site ou ferramenta alinhados aos seus objetivos. Opções populares incluem Behance, WordPress e Squarespace. Essas plataformas oferecem templates personalizáveis e são fáceis de usar, mesmo para quem não possui grande conhecimento técnico.</p></li>
-<li><p><strong>Organize Seu Conteúdo</strong>: O layout é crucial em um portfólio. Organize o conteúdo de forma lógica — por categoria, por tipo de projeto ou em ordem cronológica — para facilitar a navegação.</p></li>
-<li><p><strong>Inclua Descrições Detalhadas</strong>: Para cada trabalho, forneça contexto e detalhes. Explique seu papel, as habilidades utilizadas e o resultado ou impacto. Isso não apenas informa, mas também demonstra seu raciocínio e capacidade de contribuir de forma significativa.</p></li>
-<li><p><strong>Adicione Depoimentos ou Estudos de Caso</strong>: Sempre que possível, inclua depoimentos de clientes ou empregadores, ou utilize estudos de caso que detalhem sua participação nos projetos, os resultados obtidos e suas contribuições pessoais.</p></li>
+<li><strong>O corte está no lugar certo?</strong> Exiba a TrimBox e confira o tamanho e a posição sobre o desenho. Uma caixa de 80 × 120 mm deslocada pode atravessar o logotipo mesmo tendo a medida certa.</li>
+<li><strong>O fundo alcança a sangria?</strong> Amplie as quatro bordas entre TrimBox e BleedBox. Um retângulo azul que termina na linha de corte deixa a faixa sem tinta. Alterar o valor da BleedBox não prolonga a arte.</li>
+<li><strong>Todas as páginas concordam?</strong> Num arquivo frente e verso, repita a inspeção no verso. Confira também se as marcas, quando solicitadas, ficaram fora da peça.</li>
 </ol>
-<h1><img src="https://res.cloudinary.com/dmrvxajho/image/upload/v1770938526/io-repo/ai/iw8vtbc0ibwicxdsbagx.png" alt="Crie um Portfólio da Maneira Fácil!" /></h1>
-<h2>Erros a Evitar ao Criar Seu Portfólio</h2>
-<p>Embora criar um portfólio seja essencial, existem erros comuns que você deve evitar:</p>
-<ul>
-<li><strong>Excesso de Conteúdo</strong>: Evite incluir informações ou projetos demais, o que pode sobrecarregar quem está visualizando. Foque em qualidade, não em quantidade.</li>
-<li><strong>Negligenciar Atualizações</strong>: Um portfólio é um documento vivo. Atualizações regulares são necessárias para mantê-lo relevante e alinhado com suas habilidades e projetos atuais.</li>
-<li><strong>Visuais Inconsistentes</strong>: Mantenha um estilo e estética consistentes em todo o portfólio. Ele deve refletir sua identidade profissional e ser facilmente reconhecível.</li>
-<li><strong>Ignorar SEO</strong>: Se seu portfólio for digital, otimize-o para mecanismos de busca. Use palavras-chave nos títulos e descrições que clientes ou empregadores possam pesquisar.</li>
-</ul>
-<h2>Considerações Finais sobre a Criação de Portfólio</h2>
-<p>Seu portfólio é um reflexo da sua identidade profissional. Ao selecionar e apresentar seus trabalhos de forma estratégica, você pode causar uma impressão duradoura que atrai e convence. Comece hoje mesmo a criar ou aprimorar seu portfólio e transforme-o em uma ferramenta que impulsiona sua carreira ou jornada como freelancer.</p>
-<h2>Citações</h2>
-<ol>
-<li><a href="https://www.upwork.com/resources/how-to-create-portfolio">Upwork: Como Criar um Portfólio</a></li>
-</ol>]]></content:encoded>
-            <author>contato@escoladeartesgraficas.com.br (Milton Bolonha)</author>
-            <enclosure url="https://res.cloudinary.com/dmrvxajho/image/upload/v1770938526/io-repo/ai/iw8vtbc0ibwicxdsbagx.png" length="0" type="image/png"/>
+<p>Se a caixa está errada ou ausente e o fluxo da gráfica precisa dela, retorne ao documento que gerou o PDF. Refaça a exportação com as dimensões acordadas e repita a leitura nas duas faces. Se as caixas estão corretas e só o fundo está curto, corrija o fundo na origem. Na nota de revisão, registre <strong>página, caixa medida e defeito observado</strong>. Assim o próximo operador sabe por que pediu outro arquivo. <a href="/blog/sangria-corte-margem-de-seguranca/">Rever a diferença entre sangria, corte e margem de segurança</a></p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/box-2.jpg" length="0" type="image/jpg"/>
         </item>
         <item>
-            <title><![CDATA[Razões surpreendentes pelas quais os freelancers ganham mais dinheiro do que você imagina]]></title>
-            <link>https://blog-instituto.netlify.app/blog/razoes-surpreendentes-pelas-quais-os-freelancers-ganham-mais-dinheiro-do-que-voce-imagina</link>
-            <guid>https://blog-instituto.netlify.app/blog/razoes-surpreendentes-pelas-quais-os-freelancers-ganham-mais-dinheiro-do-que-voce-imagina</guid>
-            <pubDate>Thu, 12 Feb 2026 19:46:31 GMT</pubDate>
-            <description><![CDATA[no description]]></description>
-            <content:encoded><![CDATA[<p>Curioso para saber quanto os freelancers realmente ganham? Continue pesquisando abaixo para descobrir estatísticas e insights surpreendentes sobre os ganhos de freelancers. Explore as opções abaixo e descubra o potencial do trabalho freelance.</p>
-<p>Freelancers, também conhecidos como contratados independentes, têm a capacidade de definir suas próprias tarifas e escolher seus projetos, o que frequentemente resulta em um potencial de ganhos maior em comparação ao emprego tradicional. Com o crescimento da economia gig, mais pessoas estão explorando as oportunidades que o trabalho freelance oferece.</p>
-<p><img src="https://res.cloudinary.com/dmrvxajho/image/upload/v1770935714/io-repo/ai/opnma6hnbpmefaaoaudt.png" alt="Razões Surpreendentes Pelas Quais Freelancers Ganham Mais Dinheiro do Que Você Imagina" /></p>
-<h2>A Economia Gig: Um Vislumbre do Mundo do Trabalho Freelance</h2>
-<p>Nos últimos anos, a economia gig tem crescido rapidamente, impulsionada pela tecnologia e pelo desejo por modelos de trabalho mais flexíveis. Essa evolução forneceu aos freelancers plataformas para exibir suas habilidades globalmente em áreas como redação, design gráfico, programação e muito mais. Como resultado, freelancers têm maior controle sobre sua carga de trabalho, o que se traduz em oportunidades de ganhos personalizadas que se ajustam às suas necessidades pessoais e financeiras.</p>
-<p><img src="https://res.cloudinary.com/dmrvxajho/image/upload/v1770935715/io-repo/ai/fkm1vflpzviqxl9lhpmx.png" alt="Razões Surpreendentes Pelas Quais Freelancers Ganham Mais Dinheiro do Que Você Imagina" /></p>
-<h2>Como Freelancers Determinam Suas Tarifas e Maximizam Seus Ganhos</h2>
-<p>Freelancers frequentemente têm a liberdade de escolher quais projetos desejam assumir e quanto irão cobrar por seus serviços. Essa autonomia permite que eles pratiquem tarifas mais altas ao aprimorar ou ampliar seu conjunto de habilidades ao longo do tempo. Além da especialização, fatores como demanda do setor, complexidade do projeto e escopo do trabalho desempenham papéis significativos na definição da tarifa de um freelancer.</p>
-<h2>Comparando os Ganhos Médios de Freelancers em Diferentes Indústrias</h2>
-<p>Diferentes indústrias oferecem diferentes potenciais de ganhos para freelancers. Por exemplo, áreas técnicas como desenvolvimento de software ou análise de dados tendem a ter tarifas mais altas em comparação com áreas criativas. </p>
-<p>No entanto, freelancers bem-sucedidos em qualquer domínio podem alcançar ganhos significativos ao construir um portfólio sólido e manter bons relacionamentos com clientes.</p>
-<h2>Estratégias que Freelancers Usam para Aumentar Sua Renda</h2>
+            <title><![CDATA[Cor especial ou quadricromia? Como especificar um logotipo]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/cor-especial-ou-quadricromia</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/cor-especial-ou-quadricromia</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Planeje um logotipo em tinta especial ou em CMYK, confira o número de separações e identifique uma tinta duplicada antes do orçamento.]]></description>
+            <content:encoded><![CDATA[<p>Dois fornecedores vão orçar uma pasta com fotos e um logotipo laranja. Um considera a marca reproduzida com as mesmas quatro tintas das fotos. O outro prevê uma tinta laranja específica além de CMYK. Os dois podem ter recebido um PDF que parece igual na tela. Para comparar os orçamentos, diga se a marca pode ser aproximada em quadricromia ou se o trabalho exige a tinta especial acordada.</p>
+<p>Em offset, a quadricromia combina ciano, magenta, amarelo e preto. Uma tinta especial pode ter sua própria chapa. Na impressão digital, confirme se o equipamento dispõe da tinta solicitada ou se interpretará o nome da cor para fazer uma simulação. Essa diferença importa especialmente quando o pedido envolve um efeito, como tinta metálica. <a href="https://helpx.adobe.com/pt/indesign/desktop/print/ink-and-color-management/use-spot-colors-for-printing.html">Como as cores especiais são preparadas para impressão</a></p>
+<h2>Defina o que o cliente vai aprovar</h2>
+<p>Se a marca admite reprodução em CMYK, peça a referência aprovada para essa aplicação. Se pede tinta especial, identifique o nome da tinta, o suporte e a referência física de aprovação. Uma captura de tela enviada por mensagem ajuda a apontar qual área é laranja. Para avaliar o resultado da tinta no material, combine uma amostra pertinente com quem vai imprimir.</p>
+<p>No exemplo da pasta, a versão offset com fotos em CMYK e uma tinta laranja deve ter cinco separações de impressão na face que leva os dois elementos. Se o logotipo puder ser convertido para quadricromia, essa mesma face pode sair com quatro. O número muda porque o processo contratado mudou. Uma tonalidade mais clara da mesma tinta especial pode usar a mesma chapa.</p>
+<h2>Isole a tinta e procure objetos fora do lugar</h2>
 <ol>
-<li><strong>Diversificação</strong>: Freelancers frequentemente diversificam suas habilidades ou ofertas de serviços para atender a uma base maior de clientes. Por exemplo, um designer gráfico pode oferecer tanto serviços de design digital quanto de impressão.</li>
-<li><strong>Construção de Rede de Contatos</strong>: Estabelecer uma rede de clientes e contatos do setor pode levar a mais oportunidades de trabalho e indicações, aumentando o potencial de renda de um freelancer.</li>
-<li><strong>Aprendizado Contínuo</strong>: Ao se manterem atualizados com as últimas tendências e ferramentas em sua área, freelancers podem oferecer serviços de ponta que estão em alta demanda.</li>
-<li><strong>Precificação Estratégica</strong>: Muitos freelancers utilizam modelos estratégicos de precificação, como precificação baseada em valor, que cobra dos clientes com base no valor entregue, em vez de tarifas por hora.</li>
+<li>Abra as separações do PDF final. Mostre apenas a tinta laranja. Compare a forma que aparece com o desenho da marca.</li>
+<li>Desligue o laranja e ligue as quatro tintas de processo. Confira se existe uma segunda versão do logotipo escondida no meio das fotos ou um elemento que deveria estar na tinta de marca.</li>
+<li>Se a lista mostrar dois laranjas com nomes quase iguais, descubra em que páginas aparecem. O segundo pode ter vindo de um logotipo importado. Confirme com a gráfica se os dois realmente designam a mesma tinta antes de unificá-los. <a href="https://helpx.adobe.com/pt/indesign/desktop/print/ink-and-color-management/manage-inks-for-separation.html">Como o Gerenciador de tintas trata nomes duplicados</a></li>
 </ol>
-<h2>Ok, mas… Quanto ganham?</h2>
-<p>Existem muitos tipos diferentes de trabalho freelance. Em geral, quanto mais técnica é a profissão, mais os freelancers dessa área podem ganhar.</p>
-<p>As taxas médias por hora dos freelancers nas oportunidades mais populares estão listadas abaixo:</p>
+<p>Um pedido de cotação para o exemplo pode terminar assim: “Fotos em quadricromia na frente. Favor cotar a marca em duas alternativas, uma em CMYK e outra com a quinta tinta conforme a amostra física. Indicar como será aprovada cada versão”. A resposta dará ao cliente duas opções que ele consegue comparar.</p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/3d-mark-2.png" length="0" type="image/png"/>
+        </item>
+        <item>
+            <title><![CDATA[O que significam 4×0, 4×1 e 4×4 no orçamento da gráfica?]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/cores-frente-verso-4x0-4x1-4x4</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/cores-frente-verso-4x0-4x1-4x4</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Leia os códigos de frente e verso e confira se o verso de um postal vendido como 4×1 usa somente a tinta combinada.]]></description>
+            <content:encoded><![CDATA[<p>Um museu quer imprimir um postal com a fotografia de uma escultura na frente. O orçamento muda conforme a escolha para o verso: ele ficará livre para escrever à mão, levará uma legenda preta ou ganhará outra foto colorida? Em uma cotação convencional em CMYK, essas opções aparecem como <strong>4×0, 4×1 e 4×4</strong>. O primeiro número descreve a frente e o segundo descreve o verso.</p>
+<h2>Traduza o código antes de fechar o pedido</h2>
 <ul>
-<li><strong>Redatores (Writers).</strong> Em média, um redator freelancer cobra entre US$15 e US$40 por hora.</li>
-<li><strong>Editores (Editors).</strong> Em média, editores freelancers ganham entre US$15 e US$40 por hora.</li>
-<li><strong>Programadores (Programmers).</strong> Em várias linguagens de programação, o programador freelancer típico ganha entre US$21 e US$55 por hora.</li>
-<li><strong>Desenvolvedores de software (Software developers).</strong> Um desenvolvedor pode ganhar entre US$10 e US$100 por hora ou mais.</li>
-<li><strong>Desenvolvedores mobile (Mobile developers).</strong> Em média, desenvolvedores de aplicativos móveis ganham entre US$18 e US$39 por hora.</li>
-<li><strong>Desenvolvedores web (Web developers).</strong> Desenvolvedores web freelancers projetam e criam sites com taxas entre US$15 e US$50 por hora ou mais.</li>
-<li><strong>Designers gráficos (Graphic designers).</strong> Um designer visual ou gráfico freelancer cobra cerca de US$15 a US$35 por hora.</li>
-<li><strong>Transcritores (Transcribers).</strong> Profissionais de transcrição freelancers normalmente ganham entre US$12 e US$22 por hora.</li>
-<li><strong>Bookkeepers (Controles financeiros / Escrituradores contábeis).</strong> Um bookkeeper freelancer ganha entre US$11 e US$25 por hora em média.</li>
-<li><strong>Profissionais de marketing digital (Digital marketers).</strong> Freelancers de marketing digital ganham entre US$15 e US$45 por hora em média.</li>
-<li><strong>Fotógrafos (Photographers).</strong> Um fotógrafo freelancer normalmente tem uma taxa entre US$25 e US$45 por hora.</li>
-<li><strong>Gestores de CRM (CRM managers).</strong> Um gerente de relacionamento com clientes (CRM) ou de sucesso do cliente (CSM) tende a ganhar entre US$30 e US$60 por hora.</li>
-<li><strong>Analistas de dados (Data analysts).</strong> A remuneração de um analista de dados freelancer fica, em média, entre US$20 e US$50 por hora.</li>
-<li><strong>Gerentes de projetos (Project managers).</strong> Em média, gerentes de projetos freelancers ganham entre US$19 e US$45 por hora.</li>
-<li><strong>Gestores de mídias sociais (Social media managers).</strong> Freelancers de redes sociais normalmente ganham entre US$14 e US$35 por hora.</li>
-<li><strong>Gerentes de marketing (Marketing managers).</strong> Gerentes de marketing, em média, ganham entre US$24 e US$60 por hora.</li>
+<li><strong>4×0:</strong> a frente usa as quatro tintas de processo. O verso fica sem impressão. Num papel creme, o verso terá a cor do próprio papel.</li>
+<li><strong>4×1:</strong> a frente é colorida e o verso usa uma tinta. Muitos produtos de catálogo especificam preto (K) para esse lado. Se o pedido pede azul de marca no verso, confirme a tinta e o preço por escrito. O algarismo sozinho não identifica o azul.</li>
+<li><strong>4×4:</strong> há quadricromia nas duas faces. Isso permite imprimir a segunda foto colorida no verso. As áreas em branco do layout continuam sendo áreas sem tinta quando o arquivo assim as define.</li>
 </ul>
-<h2>Os Desafios que Podem Impactar os Ganhos de um Freelancer</h2>
-<p>Apesar do potencial de altos ganhos, o trabalho freelance traz seus próprios desafios. A renda pode ser inconsistente, dependendo da disponibilidade de projetos e clientes. </p>
-<p>Além disso, freelancers precisam gerenciar seus próprios impostos, seguros e benefícios, o que pode afetar a renda líquida total. É crucial que freelancers façam um planejamento financeiro para essas variações a fim de garantir estabilidade.</p>
-<h2>Conclusão: O Freelancing é o Caminho Certo para Você?</h2>
-<p>O freelancing não é para todos, mas oferece uma carreira viável para aqueles que desejam flexibilidade e controle sobre seus ganhos. Ao compreender o mercado e cultivar estrategicamente seu negócio, freelancers podem potencialmente obter rendas lucrativas. </p>
-<p>Seja você alguém considerando se tornar freelancer ou contratar um, entender a dinâmica dos ganhos no freelancing pode ajudar a tomar decisões mais informadas.</p>
-<p>Citações:</p>
+<p>A Gráfica Cores explicita em sua ficha que o verso do produto 4×1 deve usar apenas o canal K. Esse tipo de detalhe da proposta resolve o que a sigla deixa em aberto. <a href="https://instrucoes.graficacores.com.br/perguntas-frequentes/qual-e-a-diferenca-entre-4x0-4x1-e-4x4/">Convenção de frente e verso da Gráfica Cores</a></p>
+<h2>O verso parece cinza. Ele cabe no 4×1?</h2>
+<p>Imagine que o postal foi vendido com verso em preto. A legenda, feita com K a 70%, cabe nessa condição. Uma miniatura da escultura também parece cinza, mas pode ter sido exportada com informação nos quatro canais. Só olhar a página composta esconde essa diferença.</p>
+<p>Abra <strong>a página do verso</strong> na visualização de separações do PDF. Oculte K e mantenha os outros canais visíveis. Se a miniatura continuar aparecendo dentro da área da peça, localize o objeto, prepare uma versão que use somente K e exporte outra prova. Se a intenção for preservar as nuances em cores, leve essa decisão de volta ao orçamento. <a href="https://helpx.adobe.com/br/acrobat/using/previewing-output-acrobat-pro.html">Visualização de separações no Acrobat Pro</a></p>
+<p>Na ordem de produção, deixe a instrução legível para a próxima pessoa: “frente com fotografia em CMYK, verso com legenda e miniatura apenas em K”. Anexe a prova das duas faces na orientação de leitura. Quem recebe consegue conferir o PDF sem precisar decifrar a conversa que originou o pedido.</p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/3d-mark-2.png" length="0" type="image/png"/>
+        </item>
+        <item>
+            <title><![CDATA[Mudou a arte depois do CTP. Quais chapas offset precisam de revisão?]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/ctp-chapas-e-revisao-na-offset</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/ctp-chapas-e-revisao-na-offset</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Compare duas revisões de uma etiqueta em CMYK, identifique em quais separações a mudança aparece e registre o que a gráfica precisa validar antes de rodar.]]></description>
+            <content:encoded><![CDATA[<p>Uma data mudou de 14 para 17 depois da gravação das chapas. Antes de orçar o retrabalho, descubra em quais separações a mudança alterou a imagem. A resposta depende da composição da data, do fundo e da posição da peça na folha. Uma emenda de um caractere pode atingir mais de uma chapa.</p>
+<h2>O que já existe quando a gráfica diz que “gravou o CTP”?</h2>
+<p>No fluxo <em>computer-to-plate</em> (CTP), o equipamento grava na chapa a imagem que veio do processamento digital. Numa folha impressa em quatro cores de um só lado, cada uma das quatro tintas tem sua separação. Depois da gravação, substituir o PDF no computador atualiza o arquivo disponível para a produção. A chapa física continua com a imagem anterior. <a href="https://www.heidelberg.com/us/en/products/computer_to_plate_1/prepress_overview.jsp">Equipamentos CTP da Heidelberg</a> · <a href="https://helpx.adobe.com/br/indesign/desktop/print/color-output-and-separations/save-and-print-color-separations.html">Como o InDesign gera separações para impressão</a></p>
+<h2>Faça o teste com duas etiquetas</h2>
+<p>Na <strong>etiqueta A</strong>, a data é um texto composto apenas por preto K, em uma faixa de papel branco. Abra a revisão anterior e a nova com a visualização de separações. Isole C, M e Y, um canal por vez. Se a faixa e o restante da montagem permaneceram idênticos, as duas datas devem aparecer apenas ao comparar o K. Verifique também todas as repetições da etiqueta na folha.</p>
+<p>Na <strong>etiqueta B</strong>, os algarismos são vazados no fundo verde, composto por ciano e amarelo. Ao passar do 4 para o 7, muda o desenho do espaço que deixa o branco do papel à mostra. Isole o ciano e procure os algarismos. Faça o mesmo no amarelo. Nesse exemplo, as duas separações mudam mesmo que a data pareça inteiramente branca. <a href="https://helpx.adobe.com/pt/indesign/desktop/print/color-output-and-separations/preview-color-separations-and-ink-coverage.html">Como isolar cada tinta na visualização de separações</a></p>
+<h2>Entregue à produção uma comparação verificável</h2>
+<p>Informe número da OP, face da folha, revisões comparadas, objeto corrigido e separações em que você viu diferença. Uma anotação para B seria “frente, r02 para r03, data do evento, alteração visível em C e Y em todas as posições”. Anexe a prova da r03 aprovada.</p>
+<p>A pré-impressão da gráfica ainda precisa comparar as separações finais processadas, inclusive marcas, posição na folha e ajustes de saída. Ela também confere a identificação e a condição das chapas existentes. Se a montagem inteira tiver sido deslocada durante a revisão, até uma cor distante da data pode precisar de nova gravação. Cabe à gráfica liberar quais chapas podem seguir na máquina.</p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/box-4.jpg" length="0" type="image/jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Como conferir um lote de credenciais com dados variáveis]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/dados-variaveis-conferir-lote</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/dados-variaveis-conferir-lote</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Teste nomes longos, campos vazios e códigos duplicados antes da mesclagem. Depois confira a quantidade de credenciais no PDF.]]></description>
+            <content:encoded><![CDATA[<p>Uma credencial perfeita na primeira página só prova que aquele registro coube no modelo. Para aprovar o lote, confira três coisas separadamente: a lista de participantes autorizada, a capacidade do layout de acomodar os casos difíceis e a correspondência entre registros e peças geradas. A soma final pode estar certa mesmo quando um código saiu duas vezes e outro ficou faltando.</p>
+<h2>Force os casos difíceis em uma lista de ensaio</h2>
+<p>Imagine uma credencial com quatro campos: código, nome para impressão, instituição e categoria de acesso. Combine quais são obrigatórios. Neste exercício, instituição é opcional e os outros três são obrigatórios. Faça uma cópia de ensaio com textos inventados:</p>
+<ul>
+<li>No registro <code>T001</code>, use o nome curto “Lua” e deixe a instituição vazia. O espaço usado pela segunda linha ficou adequado? Apareceu um separador solto?</li>
+<li>No <code>T002</code>, use “Representante da Oficina de Encadernação Experimental” como nome de exibição. Leia a última palavra e veja se a segunda linha invade o código.</li>
+<li>No <code>T003</code>, preencha a instituição, mas deixe a categoria vazia. O leitor do evento perderia uma informação obrigatória. Separe o registro para correção.</li>
+<li>Duplique <code>T002</code> em uma nova linha. Ela deve aparecer na conferência de identificadores repetidos da lista. Uma inspeção visual do crachá isolado dificilmente detectaria essa duplicidade.</li>
+</ul>
+<h2>Resolva a origem do erro antes de mesclar tudo</h2>
+<p>Se o nome veio truncado da planilha, corrija a base. Se o nome está completo na base e estoura o quadro, ajuste o modelo. Peça aprovação antes de abreviar um nome ou alterar a categoria. Datas, códigos iniciados por zero e caracteres acentuados merecem uma leitura logo após a importação. Preserve o formato de texto da coluna de códigos quando os zeros fizerem parte do identificador.</p>
+<p>No InDesign, use a visualização da mesclagem para percorrer os registros de ensaio. Na criação do documento mesclado, habilite o relatório de texto excedente. Ele ajuda a localizar um campo longo que ficou escondido na saída. Um campo obrigatório vazio cabe perfeitamente em um quadro, por isso essa falha precisa ser detectada na base. <a href="https://helpx.adobe.com/pt/indesign/desktop/automation-and-scripting/merge-data/preview-records-in-the-target-document.html">Como visualizar registros</a> e <a href="https://helpx.adobe.com/br/indesign/desktop/automation-and-scripting/merge-data/merge-records.html">como gerar o relatório de texto excedente no InDesign</a>.</p>
+<h2>Feche a quantidade antes de montar a folha</h2>
+<p>Suponha que existam <strong>48 registros aprovados</strong>, cada um com código único e uma credencial de uma face. Gere primeiro uma saída com uma peça por página. Compare a lista de códigos dessa saída com a lista aprovada: cada código deve aparecer exatamente uma vez. Identifique a revisão do PDF e a revisão da base.</p>
+<p>Se a montagem final usar seis posições por folha, 48 peças únicas ocuparão <strong>oito folhas completas</strong>. Oito folhas com seis posições provam que há 48 lugares impressos. A conferência anterior dos códigos é que permite entregar as 48 credenciais certas. Se o pedido incluir reimpressões ou exemplares de reserva, discrimine esses extras para que possam ser contados à parte.</p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/box-1.jpg" length="0" type="image/jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Como conferir a faca de corte e vinco de uma embalagem]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/faca-de-corte-e-vinco-embalagem</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/faca-de-corte-e-vinco-embalagem</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Identifique painéis, cortes, vincos e área de cola no gabarito e monte uma amostra para aprovar a posição da arte na caixa fechada.]]></description>
+            <content:encoded><![CDATA[<p>Antes de colocar a arte numa caixa, peça o <strong>gabarito da faca aprovada</strong> com medidas, escala, sentido de montagem e revisão. O desenho planificado indica onde o cartão será cortado e onde ficará o sulco de dobra, chamado vinco. Dois cartuchos com a mesma frente podem usar travas, abas e larguras laterais diferentes. A arte precisa acompanhar a estrutura escolhida para aquele produto.</p>
+<h2>Leia o desenho como se a caixa já estivesse montada</h2>
+<p>Imagine um cartucho para um frasco. No gabarito aberto, escreva provisoriamente “frente” no painel que receberá a marca. Siga a lateral pelo próximo vinco, encontre o verso e procure a lingueta que fecha o corpo. Localize em seguida a tampa e o fundo. Uma aba pode desaparecer por completo quando a caixa fechar. Um número de lote impresso ali ficaria escondido para o leitor.</p>
+<p>Proteja a escala e a posição do desenho técnico em uma camada própria. Crie a arte nas camadas destinadas à impressão e respeite as reservas de cola indicadas para o material. Peça orientação também para a área do painel que receberá a lingueta. Tinta, laminação ou verniz nessa área podem interferir na união, conforme o processo escolhido. Para identificar as linhas, use a legenda do arquivo recebido. Um modelo de caixa da Packhelp, por exemplo, distingue contorno externo, vincos e camada de arte. <a href="https://cdn.editor-assets.packhelp.com/assets/25a3bbfa-5bdb-44bf-ba99-a452dc73a1d9/1432756-luxury-product-box-50-x-50-x-140-outside-inside-v-2-guideline.pdf#page=2">Gabarito comentado de caixa da Packhelp</a></p>
+<h2>O teste de montagem que a tela não faz</h2>
 <ol>
-<li><a href="https://www.upwork.com/resources/how-much-do-freelancers-make">Recursos da Upwork</a></li>
-</ol>]]></content:encoded>
-            <author>contato@escoladeartesgraficas.com.br (Milton Bolonha)</author>
-            <enclosure url="https://res.cloudinary.com/dmrvxajho/image/upload/v1770935714/io-repo/ai/opnma6hnbpmefaaoaudt.png" length="0" type="image/png"/>
+<li>Marque nas faces externas provisórias o nome do painel e uma seta apontando para o topo. Imprima a prova em escala real e confira com a régua uma dimensão conhecida antes de montar.</li>
+<li>Monte o boneco seguindo os cortes e vincos do gabarito. Feche a tampa e observe a caixa de frente, pelo verso e por cima. Confirme que as inscrições ficaram em pé e que as abas cobrem apenas as áreas previstas.</li>
+<li>Para aprovar estrutura e encaixe, peça uma amostra no cartão da produção e coloque dentro o produto real. Abra e feche a caixa. Observe se a trava alcança a fenda, se há pressão contra a tampa e se a emenda permanece fechada.</li>
+</ol>
+<p>Se houver interferência, marque-a na amostra e devolva o desenho à equipe estrutural para revisão. Mover um vinco no arquivo da arte pode esconder a colisão na tela enquanto a faca permanece igual. Na aprovação, associe o PDF final ao número da revisão da faca e à foto da amostra fechada. Isso permite rastrear exatamente qual versão a gráfica deve produzir.</p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/box-5.jpg" length="0" type="image/jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[FAQ do primeiro envio à gráfica: qual arquivo entregar e o que aprovar?]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/faq-enviar-arquivo-para-grafica</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/faq-enviar-arquivo-para-grafica</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Respostas para seis dúvidas do primeiro envio, do pedido de orçamento ao PDF aprovado. Inclui uma mensagem curta que você pode adaptar para a gráfica.]]></description>
+            <content:encoded><![CDATA[<p>Se é seu primeiro envio, comece com uma frase que a gráfica possa confirmar: “Preciso de 300 convites de 100 × 150 mm, frente e verso, para entregar no dia combinado”. Peça o gabarito e a especificação do arquivo antes de exportar. As perguntas abaixo resolvem as dúvidas que costumam aparecer entre a cotação e a autorização para imprimir.</p>
+<h2>Posso pedir orçamento antes de terminar a arte?</h2>
+<p>Sim. Informe quantidade, versões, tamanho fechado e aberto quando houver dobra, lados impressos, papel desejado e acabamento. Mostre um esboço se a peça tiver formato especial. Se ainda for escolher o papel, peça que cada opção seja identificada na proposta. Ao decidir, registre a opção na <a href="/blog/ordem-de-producao-grafica/">ordem de produção</a>.</p>
+<h2>Mando uma foto da tela, o PDF ou o arquivo aberto?</h2>
+<p>Para produção, entregue o formato que a gráfica pediu. Para um fluxo em PDF, uma foto da tela serve como referência visual. Se o fornecedor também vai editar a arte, combine a entrega do documento aberto e dos vínculos de que ele precisa. Guarde o original com texto editável para poder corrigir nomes depois.</p>
+<h2>Preciso colocar as peças lado a lado na folha?</h2>
+<p>Pergunte quem vai fazer a imposição. Se a gráfica pediu o convite individual, envie-o nessa apresentação, com o verso na ordem combinada. Repetir o convite em uma folha A4 por conta própria pode obrigar o operador a desmontar a montagem. Se ela enviar um gabarito de imposição, confirme versão e orientação antes de preencher.</p>
+<h2>As marcas de corte e a sangria são a mesma coisa?</h2>
+<p>A sangria é a continuação da arte além do corte. As marcas indicam a posição do refile. Marcar a opção de marcas de corte não estende a imagem de fundo. Use as medidas e marcas solicitadas e <a href="/blog/sangria-corte-margem-de-seguranca/">confira os três limites da peça</a>.</p>
+<h2>A aprovação no celular libera a cor do papel?</h2>
+<p>Use a revisão no celular para tarefas que consegue conferir ali, como grafia e conteúdo. Para tonalidade, textura ou acabamento decisivo, combine com a gráfica uma prova apropriada e registre o que ela representa. <a href="/blog/prova-de-cor-ou-prova-de-conteudo/">Escolha a prova de acordo com a decisão</a></p>
+<h2>O que escrevo junto com o arquivo final?</h2>
+<p>Uma mensagem possível é: “Segue <code>convite_r04.pdf</code>, duas páginas, frente e verso. O nome e a data desta revisão estão aprovados. Favor confirmar formato final, orientação do verso e recebimento da versão 04 antes de produzir as 300 unidades”. Se houver mudança, envie uma nova revisão e diga expressamente qual ela substitui. Assim todos conseguem apontar para o mesmo arquivo.</p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/bg-fundo-white.jpg" length="0" type="image/jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Como reconhecer o sentido da fibra antes de dobrar um livro]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/fibra-do-papel-na-encadernacao</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/fibra-do-papel-na-encadernacao</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Compare duas dobras na mesma folha, marque a direção da fibra e confira se o plano de corte deixa a lombada no sentido previsto.]]></description>
+            <content:encoded><![CDATA[<p>Para um miolo encadernado pela lateral, procure deixar a fibra do papel paralela à lombada, do pé à cabeça do livro. Na imposição, girar a página em 90° muda essa relação, mesmo que o formato acabado e o número de exemplares continuem iguais. A fabricante de papel Sappi recomenda verificar a direção da fibra na última dobra do caderno. <a href="https://cdn-s3.sappi.com/s3fs-public/sappietc/Sappi-Technical-Series-Folding-and-Scoring.pdf#page=9">Guia técnico da Sappi sobre dobra e vinco</a></p>
+<h2>Compare duas dobras na mesma folha</h2>
+<p>Separe duas amostras quadradas do mesmo papel. Antes de cortá-las, desenhe em ambas uma seta paralela à mesma borda da folha original. Essa referência permite devolver o resultado do teste ao plano de corte.</p>
+<ol>
+<li>Na amostra A, aproxime as bordas formando uma dobra <strong>paralela à seta</strong>. Na B, faça a dobra <strong>perpendicular à seta</strong>. Mantenha a mesma face do papel para fora.</li>
+<li>Compare a resistência ao dobrar e, depois de vincar as duas amostras com a mesma pressão, observe o aspecto do vinco. A dobra mais regular e fácil costuma ter sua linha paralela à fibra.</li>
+<li>Confira a direção sugerida pelo teste na etiqueta da resma ou na especificação do fornecedor. Em papel muito fino, a diferença pode ser discreta. Se os sinais forem ambíguos, peça a indicação da fábrica antes de liberar o corte.</li>
+</ol>
+<h2>Leve a indicação até o livro fechado</h2>
+<p>Imagine um livro de 140 × 210 mm com lombada de 210 mm. Desenhe uma página na folha bruta, marque no desenho a aresta que receberá a encadernação e prolongue a seta da fibra sobre ela. As duas marcas devem seguir paralelas. Agora gire apenas o desenho em 90°. O tamanho permanece o mesmo, mas a lombada cruza a seta. É essa segunda montagem que precisa ser discutida com o acabamento.</p>
+<p>O papel reage às mudanças de umidade de maneiras diferentes nos dois sentidos. Em brochuras de lombada colada, a montagem com fibra transversal pode contribuir para ondulações junto à área presa. Há outras causas possíveis, como condições de armazenamento e características do adesivo. <a href="https://cdn-s3.sappi.com/s3fs-public/sappietc/Sappi-Printer-Tech-Tips-Buckling-At-The-Spine.pdf">Nota técnica da Sappi sobre ondulação na lombada</a></p>
+<p>Ao aprovar a montagem, registre “fibra paralela à lombada de 210 mm” junto do desenho de corte. Uma indicação física desse tipo continua legível para a equipe mesmo se alguém girar a folha na tela.</p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/box-5.jpg" length="0" type="image/jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Um folder de três painéis tem quantas dobras?]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/folder-tres-dobras-ou-tres-paineis</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/folder-tres-dobras-ou-tres-paineis</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Compare sanfona e carteira, faça um boneco de seis faces e marque no gabarito a aba que entra e a mensagem que aparece primeiro.]]></description>
+            <content:encoded><![CDATA[<p>Um folder dividido em três painéis lado a lado pede <strong>duas dobras</strong>. A impressão frente e verso dá seis faces para distribuir o conteúdo. Ao pedir orçamento, descreva também a abertura. Duas dobras paralelas permitem tanto uma sanfona quanto uma carteira, e as duas peças revelam a mensagem em ordens diferentes.</p>
+<h2>O que o leitor deve ver na primeira abertura?</h2>
+<p>Imagine um mapa de uma feira com três setores. Na sanfona, uma dobra vai para a frente e a outra para trás, formando um Z. O visitante pode puxar uma ponta e abrir o mapa inteiro sobre a mesa. Vale testar se as legendas dos setores continuam reconhecíveis quando apenas dois painéis estão à vista.</p>
+<p>Agora imagine um convite com uma pergunta na capa, uma pista por dentro e a resposta na abertura completa. A dobra carteira, também chamada enrolada nesse formato, permite essa sequência. Uma aba entra e o último painel fecha sobre ela. A aba interna precisa da folga prevista no gabarito para fechar sem enrugar. O manual da Gráfica Guaramirim ilustra o painel compensado nas duas faces do arquivo. <a href="https://www.graficaguaramirim.com.br/wp-content/uploads/2019/12/site_manual-de-fechamento.pdf#page=12">Diagrama de compensação para folder</a></p>
+<h2>Um boneco para localizar a capa e a aba</h2>
+<ol>
+<li>Imprima o gabarito do formato e do acabamento contratados em tamanho real. Identifique o lado externo e dobre uma folha em branco na sequência indicada.</li>
+<li>Com a peça fechada e voltada para quem vai recebê-la, escreva “capa” e marque uma seta para o topo. Abra uma vez, escreva a primeira mensagem que deveria aparecer e repita na segunda abertura.</li>
+<li>Estenda a folha, vire de um lado para o outro e transfira essas posições para o arquivo. Na carteira, ao virar a folha pela lateral, a parte de trás da aba estreita muda de lado. Confirme onde caem as guias em cada face antes de alinhar o texto.</li>
+</ol>
+<p>Faça uma prova impressa do convite. Entregue a peça fechada a alguém e observe a primeira abertura. Se a pessoa já enxergar a resposta, troque o conteúdo de painel enquanto ainda é fácil editar. Para a ordem de produção, uma descrição como “folder com três painéis, duas dobras carteira, seis faces impressas; capa e aba identificadas no boneco” acompanha bem o gabarito aprovado. <a href="https://www.futuraim.com.br/produto/folder-2-dobras?id=29715">Orientação de montagem da FuturaIM para folders com duas dobras</a></p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/box-5.jpg" length="0" type="image/jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Fontes incorporadas no PDF: preciso converter o texto em curvas?]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/fontes-incorporadas-no-pdf</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/fontes-incorporadas-no-pdf</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Confira a lista de fontes do PDF, entenda o aviso de subconjunto incorporado e decida como agir antes de enviar um livro para a gráfica.]]></description>
+            <content:encoded><![CDATA[<p>Para enviar um livro à gráfica, normalmente você pode manter o miolo como texto e incorporar as fontes na exportação do PDF. Isso permite reproduzir as letras com os desenhos escolhidos. Verifique o PDF exportado antes de converter centenas de páginas em curvas: a fonte pode já estar incorporada, inclusive quando o programa menciona um “subconjunto”.</p>
+<h2>Onde vejo quais fontes foram usadas?</h2>
+<p>No Acrobat, abra as propriedades do documento e consulte a guia <strong>Fontes</strong>. Procure os estilos que constam no projeto, como regular, itálico e negrito, e leia a indicação de incorporação de cada um. Um nome de família conhecido na lista não basta para concluir que todos os estilos esperados foram usados. <a href="https://helpx.adobe.com/br/acrobat/desktop/create-documents/explore-advanced-conversion-settings/find-ps-fonts.html">Como localizar as fontes do PDF no Acrobat</a></p>
+<p>Suponha que o romance tenha corpo regular, trechos em itálico e números de página em outra família. Marque no arquivo uma página de cada tipo. Leia um desses trechos, confira o nome do estilo e compare a paginação com o original aprovado. Uma fonte substituída antes da exportação pode acabar incorporada com sucesso. O relatório de fontes, sozinho, não apontará essa troca editorial.</p>
+<h2>“Subconjunto incorporado” significa que alguma letra sumiu?</h2>
+<p>O subconjunto leva ao PDF os desenhos dos caracteres usados. Em um documento que contém só os algarismos de um calendário, por exemplo, o exportador pode incluir os glifos necessários sem levar o alfabeto inteiro. Essa indicação é compatível com a reprodução do conteúdo entregue. Se for preciso trocar um nome ou acrescentar um símbolo depois, corrija o original e exporte novamente. <a href="https://helpx.adobe.com/br/acrobat/desktop/create-documents/explore-advanced-conversion-settings/pdf-settings-overview.html">Como o PDF incorpora fontes e subconjuntos</a></p>
+<h2>E se um estilo aparece sem incorporação?</h2>
+<p>Descubra onde ele está aplicado e confirme que a versão correta está disponível no computador que fecha o arquivo. Revise as opções de exportação e a permissão de incorporação da fonte. Se houver restrição, procure uma licença adequada com o fornecedor ou aprove uma família substituta. Ao trocar a fonte, confira quebras de linha, notas e páginas onde uma linha a mais deslocaria uma ilustração.</p>
+<h2>Quando faz sentido criar contornos?</h2>
+<p>Um logotipo cujo desenho será manipulado como vetor é um caso típico. Guarde uma cópia editável e converta apenas o objeto necessário. O texto convertido passa a ser um conjunto de formas. Logo, uma revisão de grafia exige voltar à cópia editável. Para um livro, preservar o texto também permite ao leitor buscar uma palavra no PDF. <a href="https://helpx.adobe.com/pt/indesign/desktop/create-lines-and-shapes/combine-and-convert-paths/create-paths-from-text-outlines.html">O que muda ao criar contornos no InDesign</a></p>
+<p>Feche a revisão com dois registros: a versão do PDF conferida e uma página onde cada estilo importante aparece. Se a gráfica exigir uma variante específica, veja também <a href="/blog/pdf-x-para-impressao/">como conferir a entrega em PDF/X</a>.</p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/3d-mark-3.png" length="0" type="image/png"/>
+        </item>
+        <item>
+            <title><![CDATA[A4 e F4 têm o mesmo tamanho? Como ler o formato na ordem de produção]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/formato-a4-e-fracao-f4</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/formato-a4-e-fracao-f4</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Compare duas folhas brutas divididas em quatro e registre na OP as medidas da folha de máquina e do impresso acabado.]]></description>
+            <content:encoded><![CDATA[<p>Se a ordem pede um cartaz <strong>A4</strong> e o estoque separou papel <strong>F4</strong>, você ainda precisa de uma medida para conferir o pedido. A4 identifica um formato final de <strong>210 × 297 mm</strong>. No vocabulário de produção usado neste exercício, F4 designa uma fração de um quarto da folha bruta. O tamanho dessa fração depende da folha de partida e do plano de corte. <a href="https://www.iso.org/standard/36631.html">Formatos de papel da série A na ISO 216</a></p>
+<h2>Faça dois cortes no papel de rascunho</h2>
+<p>Desenhe um retângulo que represente uma folha bruta de <strong>640 × 880 mm</strong>. Divida a largura em duas partes iguais e o comprimento em duas. Cada um dos quatro retângulos passa a medir <strong>320 × 440 mm</strong>. Identifique um deles com a etiqueta “F4 de 640 × 880”.</p>
+<p>Agora repita com uma folha de <strong>720 × 1.000 mm</strong>. Na mesma divisão dois por dois, cada parte terá <strong>360 × 500 mm</strong>. Os dois lotes de papel podem receber a etiqueta “F4”. Se um deles substituir o outro no estoque, nem a bandeja da máquina nem a imposição devem ser ajustadas apenas pelo nome curto.</p>
+<p>Por fim, recorte um retângulo proporcional a <strong>210 × 297 mm</strong> e coloque-o sobre cada desenho. Esse retângulo representa o cartaz pronto. As sobras de papel ao redor mudam. Para saber quanto delas estará disponível para arte e marcas, faltam as restrições da máquina.</p>
+<h2>O que escrever na ficha</h2>
+<p>Registre em linhas separadas:</p>
+<ol>
+<li><strong>Formato acabado:</strong> cartaz A4, 210 × 297 mm, retrato.</li>
+<li><strong>Papel de origem e corte:</strong> folha bruta de 640 × 880 mm, corte em quatro de 320 × 440 mm.</li>
+<li><strong>Entrada na máquina:</strong> confirmar o lado de entrada e a área imprimível para o papel escolhido.</li>
+<li><strong>Arquivo:</strong> página com o formato acabado e a sangria pedida pelo fornecedor. A montagem em folha de máquina fica com o responsável pela imposição.</li>
+</ol>
+<p>O teste mais simples é entregar a ficha a duas pessoas: uma separa o papel; a outra abre o PDF e mede a página de corte. Cada uma deve encontrar sua medida sem adivinhar a que etapa o “formato” se refere. Com as dimensões confirmadas, passe ao <a href="/apps/imposicao/">exercício de aproveitamento no app de Imposição</a>.</p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/box-2.jpg" length="0" type="image/jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Imposição gráfica na prática com uma folha de 33 × 48 cm]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/imposicao-quantas-pecas-cabem-na-folha</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/imposicao-quantas-pecas-cabem-na-folha</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Descubra se cabem seis ou oito cartões na mesma folha considerando pinça, sangria e espaço entre cortes. Refaça a conta no simulador.]]></description>
+            <content:encoded><![CDATA[<p>Cabem oito cartões de 10 × 15 cm em uma folha de 33 × 48 cm no arranjo que vamos montar. Na outra orientação, cabem seis. A diferença aparece quando você reserva a faixa de pinça da máquina, acrescenta a sangria de cada peça e deixa o espaço combinado entre elas. Dividir a área total da folha pela área do cartão esconde esses limites.</p>
+<h2>Separe o espaço ocupado por peça</h2>
+<p>Para este exercício, use <strong>3 mm de sangria por lado</strong>, <strong>2 mm livres entre as sangrias</strong> e <strong>10 mm de pinça</strong> junto à borda de 330 mm. Vamos reservar apenas essas faixas. Dos 480 mm de comprimento, restam 470 mm utilizáveis. Cada cartão ocupa 106 × 156 mm com a sangria. O primeiro cartão cabe sozinho nesse retângulo. Cada cartão seguinte pede mais 2 mm de intervalo.</p>
+<h2>Faça duas tentativas</h2>
+<ol>
+<li><strong>Cartão em pé.</strong> Na largura, três cartões usam 3 × 106 + 2 × 2 = <strong>322 mm</strong>. Na altura, três linhas pediriam 3 × 156 + 2 × 2 = <strong>472 mm</strong>. Faltam 2 mm. Duas linhas cabem e a folha rende <strong>seis</strong> cartões.</li>
+<li><strong>Cartão girado.</strong> Na largura, duas peças usam 2 × 156 + 2 = <strong>314 mm</strong>. Na altura, quatro linhas usam 4 × 106 + 3 × 2 = <strong>430 mm</strong>. As duas colunas de quatro dão <strong>oito</strong> cartões.</li>
+</ol>
+<p>Abra o simulador, escolha bruto personalizado de <strong>33 × 48 cm</strong>, fração <strong>F1</strong> e final personalizado de <strong>10 × 15 cm</strong>. Nos ajustes técnicos, use as margens em milímetros descritas acima. O indicador “Peças na Fração F1” permite conferir a conta. A ferramenta compara as duas grades regulares com as peças na mesma orientação. <a href="/apps/imposicao/">Experimentar a imposição no simulador</a></p>
+<h2>Quando oito por folha vale para o orçamento</h2>
+<p>Para entregar 1.003 cartões, 125 folhas de oito renderiam 1.000. A primeira quantidade inteira suficiente é <strong>126 folhas</strong>, antes das perdas de acerto, impressão e corte. Se o cartão tiver frente e verso, cada folha continua rendendo oito cartões completos depois das duas faces impressas.</p>
+<p>Antes de comprar papel, confirme com a produção se a faixa realmente imprimível, as marcas de controle e a sequência de corte permitem aquela grade. Em uma peça dobrada, girar tudo também gira a dobra em relação à fibra. Se esse for o caso, <a href="/blog/fibra-do-papel-na-encadernacao/">confira o sentido de fibra do papel</a> antes de escolher a montagem.</p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/box-3.jpg" length="0" type="image/jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Como alinhar a máscara de verniz localizado à arte]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/mascara-de-verniz-localizado</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/mascara-de-verniz-localizado</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Prepare a máscara de um símbolo, confira os vazados e compare arte e acabamento no PDF antes de autorizar a impressão.]]></description>
+            <content:encoded><![CDATA[<p>A máscara de verniz localizado é o desenho das áreas que receberão o acabamento. Para fazer o brilho acompanhar um símbolo impresso, duplique o símbolo na posição original e preserve o tamanho e a origem da página. Um arquivo só com o símbolo, exportado com a página ajustada ao desenho, pode perder a referência que o alinha à impressão.</p>
+<h2>Escolha o que deve brilhar</h2>
+<p>Imagine a frente de uma pasta com um emblema em forma de anel e o nome da escola ao lado. O pedido prevê brilho <strong>só no anel</strong>, deixando o centro e as letras sem verniz. Faça uma cópia da arte final aprovada e retenha apenas a silhueta do anel. A máscara vista sozinha deve lembrar uma arruela. Um disco sólido mandaria aplicar verniz também no centro.</p>
+<p>Pergunte à gráfica como ela recebe essa informação. No fluxo documentado pela Printi, o cliente envia primeiro a página da máscara, com os objetos em preto K 100% e os outros três canais zerados. A segunda página traz a arte em cores. Já um gabarito específico de embalagem da Packhelp pede uma cópia com camada e cor especial próprias para o verniz. Identifique o fluxo do seu pedido antes de exportar. <a href="https://sua.printi.com.br/conhecimento-base/verniz-local">Instruções para verniz local da Printi</a> e <a href="https://cdn.editor-assets.packhelp.com/assets/25a3bbfa-5bdb-44bf-ba99-a452dc73a1d9/1432756-luxury-product-box-50-x-50-x-140-outside-inside-v-2-guideline.pdf#page=2">exemplo de especificação da Packhelp</a></p>
+<h2>Faça duas conferências no PDF de entrega</h2>
+<ol>
+<li><strong>Confira o conteúdo da máscara isolada.</strong> Amplie a borda interna do anel e procure letras, fundos ou pequenos objetos que tenham sobrado. Se o trabalho usar uma cor especial, isole a separação de verniz na prévia de saída para ver o que ela contém.</li>
+<li><strong>Confira a posição sobre a impressão.</strong> Em uma cópia de conferência, sobreponha a máscara à arte numa cor de contraste e com transparência. Alinhe as páginas pela mesma origem, em escala de 100%, e observe as bordas externa e interna. Se a borda direita coincidir e a esquerda escapar, confira a escala. Se as duas escaparem para o mesmo lado, confira a posição.</li>
+</ol>
+<p>Essa sobreposição colorida serve para inspeção. Na entrega, use os PDFs com as cores e a estrutura pedidas no orçamento. Se houver um filete muito fino acompanhando o anel, peça à produção a espessura mínima e a tolerância de registro para o papel e o acabamento escolhidos. A decisão pode ser engrossar o anel de verniz ou simplificar seu desenho antes da aprovação.</p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/box-5.jpg" length="0" type="image/jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Como montar a capa aberta de um livro sem orelhas]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/medidas-da-capa-aberta-de-livro</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/medidas-da-capa-aberta-de-livro</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Dimensione contracapa, lombada, frente e sangria em milímetros e posicione as guias num exemplo de brochura de 148 × 210 mm.]]></description>
+            <content:encoded><![CDATA[<p>Uma brochura sem orelhas reúne contracapa, lombada e frente numa faixa contínua. No livro de leitura ocidental, com a face externa voltada para você e o topo para cima, a contracapa fica à esquerda. Comece pelo formato fechado e pela lombada aprovada para aquele miolo.</p>
+<h2>Desenhe o corte antes de somar a sangria</h2>
+<p>Suponha um livro de <strong>148 × 210 mm</strong>, lombada de <strong>12 mm</strong> e uma gráfica que pediu <strong>3 mm de sangria externa</strong>. A largura de corte é 148 + 12 + 148 = <strong>308 mm</strong>. A altura de corte permanece <strong>210 mm</strong>. A sangria leva o arquivo completo a <strong>314 × 216 mm</strong>. Nas duas junções da lombada haverá dobra, por isso o desenho atravessa essas linhas sem duas novas faixas de sangria.</p>
+<p>Se o programa já acrescenta a sangria ao exportar, configure o documento com 308 × 210 mm e a sangria em campo próprio. Digitar 314 × 216 mm como formato de corte e ainda pedir sangria na exportação adiciona a margem duas vezes.</p>
+<h2>Onde colocar as duas guias da lombada</h2>
+<p>Com o zero da régua na borda <strong>de corte</strong> da contracapa, coloque a primeira guia em <strong>148 mm</strong> e a segunda em <strong>160 mm</strong>. A distância entre elas precisa medir 12 mm. Se você usa como origem a borda externa da sangria, essas mesmas guias ficam em <strong>151 e 163 mm</strong>. Anote a origem escolhida antes de passar as coordenadas para outra pessoa.</p>
+<p>Imprima uma faixa horizontal em tamanho real, retire a sangria dessa prova e dobre nas duas guias. Envolva um boneco da espessura combinada. A prova deve deixar o título centralizado na lombada e o texto de contracapa inteiramente no painel esquerdo. Uma imagem com mudança brusca de cor na dobra merece atenção especial.</p>
+<h2>O que pedir quando a encadernação muda</h2>
+<p>Orelhas acrescentam painéis e dobras. A capa dura revestida pede um desenho próprio para placas, articulações e viradas do revestimento. Ao mudar de construção, obtenha um gabarito específico da encadernadora. Para um livro que será produzido no KDP, o gerador solicita dados da edição e fornece o respectivo arquivo-guia. <a href="https://kdp.amazon.com/pt_BR/cover-calculator">Calculadora e modelos de capa do KDP</a></p>
+<p>Caso ainda falte a largura do centro, comece pelo <a href="/blog/calcular-lombada-de-livro/">cálculo da lombada a partir do miolo</a>. Sem essa medida, as duas faces podem estar corretas isoladamente e ainda assim fechar fora de posição.</p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/box-2.jpg" length="0" type="image/jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[O que faz um arte-finalista antes de enviar a peça à gráfica?]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/o-que-e-arte-final</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/o-que-e-arte-final</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Acompanhe um convite frente e verso do layout aprovado ao PDF de produção. Veja quem decide o conteúdo, quem fecha o arquivo e quem libera a impressão.]]></description>
+            <content:encoded><![CDATA[<p>A cliente aprovou um convite pelo celular. Ao receber o arquivo, a gráfica pergunta quanto ele mede fechado e como o verso deve ficar quando alguém virar o papel. A imagem aprovada pode estar perfeita e ainda deixar as duas perguntas em aberto. A arte-final começa justamente aí: transformar o desenho aprovado em um arquivo que outra pessoa consiga produzir e conferir.</p>
+<h2>Siga um convite da tela até a mesa</h2>
+<p>Imagine um convite de 100 × 150 mm, frente e verso, com uma foto até a borda. Escreva numa folha “topo da frente” e “topo do verso”, recorte no tamanho final e vire como o convidado faria. Se a data ficar de cabeça para baixo, você descobriu uma decisão de produção antes de gastar com a tiragem. Guarde esse boneco junto da especificação.</p>
+<p>No documento de trabalho, confira se a página mede 100 × 150 mm. Estenda a foto além do corte conforme a sangria pedida pela gráfica. Leia a data e o endereço no tamanho em que serão impressos. Ao exportar, reabra o PDF e confira as duas páginas na ordem combinada. Um print da tela ajuda a explicar a intenção ao fornecedor, mas o PDF contém as páginas que ele vai processar. <a href="/blog/sangria-corte-margem-de-seguranca/">Como distinguir corte, sangria e margem de segurança</a></p>
+<h2>O que vai na entrega?</h2>
+<ul>
+<li><strong>Para imprimir:</strong> o PDF identificado por peça e revisão, com a quantidade de páginas e as dimensões combinadas.</li>
+<li><strong>Para conferir:</strong> a referência de orientação, o acabamento pedido e o registro da aprovação daquela revisão.</li>
+<li><strong>Para editar depois:</strong> o documento de origem e os vínculos, quando fizerem parte da entrega acordada. No InDesign, o recurso de empacotamento ajuda a reunir esses elementos. <a href="https://helpx.adobe.com/br/indesign/desktop/print/preflight/package-files-for-output.html">Como empacotar um arquivo do InDesign</a></li>
+</ul>
+<h2>Quem aprova qual decisão?</h2>
+<p>O cliente confirma texto, data e nomes. O arte-finalista verifica se o arquivo representa o que foi aprovado. A gráfica confirma as condições que dependem do equipamento, do papel e do acabamento. Se o cliente mudar o endereço depois da aprovação, gere outra revisão e peça que aprove o endereço <strong>no PDF novo</strong>.</p>
+<p>Para praticar, pegue um convite seu e entregue a outra pessoa apenas a ficha e a prova. Ela consegue mostrar qual é o topo do verso e onde cai o corte? Esse é um bom primeiro exercício do percurso que liga ordem de produção, modelagem e fechamento. <a href="/#inicio">Conheça o manual Arte-Final para Designers</a></p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/box-1.jpg" length="0" type="image/jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[O que é RGB e o que é CMYK?]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/o-que-e-rgb-e-cmyk</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/o-que-e-rgb-e-cmyk</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Veja como uma tela produz o branco com luz e como o papel participa da cor impressa. Experimente comparar uma etiqueta na tela e na mão.]]></description>
+            <content:encoded><![CDATA[<p><strong>RGB descreve a cor em três canais de luz. CMYK descreve as quantidades de quatro tintas da impressão.</strong> Para perceber a diferença, abra uma página branca no celular e segure uma folha branca ao lado dela. O celular produz o branco emitindo luz. A folha aparece branca porque reflete a luz que recebe.</p>
+<h2>O que as letras representam?</h2>
+<p><strong>RGB</strong> vem de <em>red</em>, <em>green</em> e <em>blue</em>: vermelho, verde e azul. Uma tela combina essas três luzes em intensidades diferentes. Num arquivo RGB de 8 bits por canal, cada valor vai de 0 a 255. A combinação 255, 255, 255 representa o branco; 0, 0, 0 representa o preto. <a href="https://helpx.adobe.com/br/photoshop/desktop/adjust-color/choose-colors/color-modes-in-photoshop.html">Modos de cor explicados pela Adobe</a></p>
+<p><strong>CMYK</strong> descreve quatro tintas usadas na impressão em quadricromia: ciano, magenta, amarelo e preto. Nas áreas impressas, as tintas absorvem parte da luz que atinge o papel. Em papel branco, uma região sem nenhuma das quatro tintas deixa aparecer o próprio papel. Em papel creme, essa região aparecerá creme.</p>
+<h2>Experimente com uma etiqueta</h2>
+<p>Desenhe uma etiqueta com uma faixa colorida e uma estrela branca no centro. Imagine a produção em papel branco comum, usando apenas as quatro tintas. Pergunte: que tinta cria a estrela? O branco pode ser simplesmente a área em que a gráfica deixa o papel à mostra.</p>
+<p>Agora imagine o mesmo desenho em papel kraft. A estrela passa a ter a cor do kraft. Se você precisa de uma estrela realmente branca, pergunte à gráfica se o trabalho admite tinta branca ou se vale escolher outro papel. Antes de exportar a etiqueta, confirme também como o fornecedor prefere receber as cores do arquivo. <a href="/blog/rgb-cmyk-perfil-de-saida/">Como escolher o perfil de saída para a gráfica</a></p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/3d-mark-2.png" length="0" type="image/png"/>
+        </item>
+        <item>
+            <title><![CDATA[O que o RIP faz entre o PDF e a primeira folha impressa?]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/o-que-e-rip-na-impressao</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/o-que-e-rip-na-impressao</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Acompanhe um marcador frente e verso da fila à primeira cópia e descubra quando corrigir o PDF, a configuração do trabalho ou a orientação de impressão.]]></description>
+            <content:encoded><![CDATA[<p>Você enviou um PDF de duas páginas e a gráfica respondeu que ele “está no RIP”. O RIP, sigla de <em>Raster Image Processor</em>, interpreta os textos, vetores e imagens de cada página e calcula uma grade de pontos para o equipamento de saída. Um trabalho pode estar na fila, já ter sido processado ou até ter uma cópia impressa. Para saber o que falta aprovar, descubra em qual dessas etapas ele está.</p>
+<h2>Acompanhe um marcador de livros</h2>
+<p>Imagine um pedido de 400 marcadores de 50 × 180 mm. A frente traz um poema. No verso, há uma pequena ilustração com uma lua perto do topo. O cliente quer virar o marcador pela borda longa e continuar com a lua para cima. Esse detalhe dá à gráfica um teste melhor do que a instrução “imprimir em frente e verso”.</p>
+<ol>
+<li><strong>Na fila</strong>, localize o PDF pelo nome e pela revisão aprovada. Abra-o e confirme as duas faces. Confira na ficha do trabalho o papel, o tamanho final, a escala e a maneira de virar a peça.</li>
+<li><strong>Após o processamento</strong>, peça a visualização da folha processada, quando disponível. Localize o verso, veja a posição da lua e compare com a montagem prevista. É possível reter um trabalho processado e tirar uma única cópia de prova em controladores como o Fiery. <a href="https://help.fiery.com/cws/5.8/pt-br/GUID-CC99F3F5-C520-483C-B279-24A47F78391D.html">Ações de fila e impressão de prova documentadas pela Fiery</a></li>
+<li><strong>Na primeira cópia</strong>, identifique um par de frente e verso, simule o corte pelas marcas e vire o marcador pela borda longa. Meça os 50 × 180 mm e leia o verso na posição em que o leitor o segurará.</li>
+</ol>
+<h2>Em que etapa apareceu a diferença?</h2>
+<p>Se o PDF aberto já traz o último verso do poema cortado, devolva a indicação exata ao diagramador. Mudar a fila conservará o texto cortado no arquivo. Se o PDF está completo, mas a montagem processada mostra outra versão, confira o arquivo selecionado e mande processar a revisão correta.</p>
+<p>Se a frente e o verso estão completos e a lua fica de cabeça para baixo apenas ao virar a cópia, entregue a folha marcada ao operador. Peça que confira a relação entre a montagem do verso, a orientação do papel e a virada configurada. Depois da correção, repita o mesmo teste físico. Registre na ordem de produção a revisão e a amostra aprovadas antes de liberar os 400 marcadores. <a href="/blog/ordem-de-producao-grafica/">Como preencher a ordem de produção</a></p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/box-4.jpg" length="0" type="image/jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[O que é um PDF para impressão?]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/o-que-e-um-pdf-para-impressao</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/o-que-e-um-pdf-para-impressao</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Reconheça a diferença entre a foto da tela, o arquivo de criação e o PDF que descreve as páginas de um convite frente e verso.]]></description>
+            <content:encoded><![CDATA[<p>Há três arquivos na pasta de um convite: o projeto em que o designer trabalhou, uma foto tirada com o celular e um PDF. Se o convite tem frente e verso, abra o PDF e procure as duas páginas. Você consegue passar de uma para a outra, ler o endereço e conferir qual é a frente? Esse é o primeiro passo para identificar o arquivo que representa a peça. Se a gráfica pedir um PDF/X, veja <a href="/blog/pdf-x-para-impressao/">como escolher a versão de PDF/X para impressão</a>.</p>
+<h2>O que existe dentro de uma página?</h2>
+<p>PDF é a sigla de <em>Portable Document Format</em>, formato portátil de documento. Uma página pode reunir letras, linhas desenhadas e fotografias com suas posições definidas. Também pode conter só uma imagem, como acontece ao transformar uma foto em PDF. Nesse caso, as letras fotografadas continuam fazendo parte da imagem. Salvar com a extensão PDF, por si só, não recupera os detalhes do original. <a href="https://www.adobe.com/br/products/acrobat/adobepdf.html">O que é PDF, segundo a Adobe</a></p>
+<h2>Para que serve cada arquivo do convite?</h2>
+<ul>
+<li><strong>Projeto de criação:</strong> é onde o designer altera o endereço, move o mapa e prepara uma nova revisão. Guarde essa versão para futuras correções.</li>
+<li><strong>Foto da tela:</strong> permite apontar um detalhe numa conversa. Seu enquadramento pode deixar uma borda ou o verso de fora.</li>
+<li><strong>PDF para impressão:</strong> é o arquivo exportado para reproduzir as páginas de acordo com o pedido da gráfica. Abra a cópia que será enviada e confira a revisão.</li>
+</ul>
+<p>Faça um teste com a pasta do convite. Imagine que o número da rua mudou de 72 para 27. Corrija o projeto, exporte a nova revisão e abra o PDF recém-criado. Localize o 27, confira a segunda página e identifique qual arquivo corresponde à correção. Assim você distingue o documento atualizado de uma foto ou exportação antiga que ainda parece familiar.</p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/3d-mark-3.png" length="0" type="image/png"/>
+        </item>
+        <item>
+            <title><![CDATA[Impressão offset ou digital? Compare a tiragem e o número de versões]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/offset-ou-digital-tiragem</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/offset-ou-digital-tiragem</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Use dois orçamentos fictícios para calcular o custo por exemplar e descubra como personalização, acabamento e reposição mudam a escolha.]]></description>
+            <content:encoded><![CDATA[<p>Você precisa de 200 cardápios para sexta-feira. Daqui a um mês, metade dos preços vai mudar. Ao cotar offset e digital, comece pela quantidade de exemplares <strong>idênticos que serão usados antes da próxima revisão</strong>. Imprimir mais para baixar o valor unitário pode deixar uma caixa inteira de cardápios vencidos.</p>
+<p>A preparação da offset envolve chapas e acerto de máquina. A impressão digital recebe uma imagem digital e facilita alternar conteúdos entre exemplares. O papel disponível, a capacidade do equipamento e o acabamento pesam junto com a tiragem. Cada gráfica tem sua estrutura de custos. <a href="https://www.heidelberg.com/global/en/print_and_packaging/products/digital_printing/special_content/the_business_model_is_key.jsp">Como a Heidelberg avalia trabalhos para offset e digital</a></p>
+<h2>Coloque as duas propostas na mesma conta</h2>
+<p>Suponha duas cotações fictícias para o mesmo cardápio, mesmo papel, mesmo corte e uma única versão. A proposta A cobra R$ 180 de preparação e R$ 2,10 por exemplar. A proposta B cobra R$ 780 de preparação e R$ 0,90 por exemplar. Os valores servem apenas para o exercício.</p>
+<table>
+<caption>Custo total de uma versão do cardápio nas duas cotações fictícias</caption>
+<thead><tr><th>Exemplares</th><th>Proposta A</th><th>Proposta B</th></tr></thead>
+<tbody>
+<tr><th>200</th><td>R$ 600</td><td>R$ 960</td></tr>
+<tr><th>500</th><td>R$ 1.230</td><td>R$ 1.230</td></tr>
+<tr><th>800</th><td>R$ 1.860</td><td>R$ 1.500</td></tr>
+</tbody>
+</table>
+<p>Para 200 cardápios, divida cada total por 200. Uma peça sai por R$ 3,00 em A e R$ 4,80 em B. A partir de que quantidade o acerto mais caro se paga? Em B, a preparação custa R$ 600 a mais e cada exemplar custa R$ 1,20 a menos. <strong>R$ 600 ÷ R$ 1,20 = 500 exemplares</strong> para empatar. Esse ponto muda quando a gráfica troca o papel, o equipamento ou o número de acertos. <a href="/blog/como-funcionam-offset-e-digital/">Como funcionam a impressão offset e a digital</a></p>
+<h2>Agora divida os cardápios em quatro versões</h2>
+<p>Escreva “200 unidades, sendo 50 de cada um de quatro restaurantes”. Peça que o fornecedor discrimine a preparação das versões e informe se consegue agrupá-las. Se cada cardápio levar um código individual, inclua a conferência dos dados e a ordem de entrega no pedido. <a href="/blog/dados-variaveis-conferir-lote/">Como conferir um lote com dados variáveis</a></p>
+<p>Antes de fechar, peça a cada gráfica que confirme disponibilidade do mesmo papel, prova incluída, prazo do acabamento e custo de uma reposição de 50 peças. Se os cardápios restantes perderem a validade no mês seguinte, compare quanto custa ter <strong>200 peças úteis na sexta-feira</strong>. Essa é a quantidade que resolve o pedido.</p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/bg-fundo-white.jpg" length="0" type="image/jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Como preencher uma ordem de produção gráfica que outra pessoa consiga executar]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/ordem-de-producao-grafica</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/ordem-de-producao-grafica</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Preencha uma OP de 600 postais em três versões, separe quantidade final de folhas de máquina e registre o que muda quando chega uma nova revisão.]]></description>
+            <content:encoded><![CDATA[<p>“São 600 postais, pode rodar.” Uma pessoa entende 600 de cada ilustração. Outra divide as 600 unidades entre as três artes. A ordem de produção, ou OP, deve dar a mesma resposta para quem imprime, corta e embala. Comece escrevendo a distribuição da tiragem por versão.</p>
+<h2>Uma OP preenchida para três ilustrações</h2>
+<p>Imagine uma livraria que vai distribuir postais de três capas de livro. As embalagens precisam vir separadas. Uma ficha de exemplo poderia conter estes dados:</p>
+<ul>
+<li><strong>Produto e revisão:</strong> postal de lançamento, pedido 024, PDF revisão 03, aprovado pela responsável da livraria.</li>
+<li><strong>Quantidade acabada:</strong> 600 postais, sendo 200 da capa A, 200 da B e 200 da C. Escreva na embalagem o nome da capa e a quantidade.</li>
+<li><strong>Dimensões:</strong> 100 × 150 mm após o corte. Peça plana, sem dobra. Informe a unidade também no desenho.</li>
+<li><strong>Frente e verso:</strong> ilustração colorida na frente e texto em preto no verso. As páginas do PDF formam três pares na sequência A, B e C. Anexe a prova que identifica cada par.</li>
+<li><strong>Papel e acabamento:</strong> registre o papel e a gramatura aprovados na cotação, corte reto e as instruções de embalagem. Inclua o prazo combinado para as peças prontas.</li>
+<li><strong>Liberação:</strong> identifique quem conferiu o arquivo, quem aprovou o conteúdo e onde encontrar a revisão aprovada.</li>
+</ul>
+<p>Em “tiragem final”, coloque as 600 peças que o cliente precisa receber. A gráfica decide quantas folhas alimentar na máquina considerando a imposição e as perdas previstas. Se colocar o número de folhas no campo de unidades acabadas, a equipe de embalagem perde a sua referência. <a href="/blog/imposicao-quantas-pecas-cabem-na-folha/">Faça o exercício de aproveitamento da folha</a></p>
+<h2>A versão B mudou durante a aprovação</h2>
+<p>O preço do livro B entrou errado. Corrija o arquivo de origem, gere a revisão 04 e identifique os pares que precisam de nova conferência. Anote se a aprovação vale para o conjunto ou só para B. Retire a revisão 03 da pasta de liberação e guarde-a no histórico. Antes de imprimir, peça a alguém que localize a versão liberada sem depender da conversa no celular.</p>
+<p>No app pedagógico, preencha produto, quantidade e dimensões e percorra as etapas do fluxo. Depois entregue sua ficha a um colega e pergunte quantos pacotes ele prepararia, com qual arte e qual PDF. Se ele responder “três pacotes, 200 de cada”, a OP resolveu a primeira ambiguidade. <a href="/apps/op/">Praticar com a Ordem de Produção</a></p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/box-1.jpg" length="0" type="image/jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Quantas páginas tem uma lâmina dobrada?]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/paginas-ou-laminas-na-grafica</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/paginas-ou-laminas-na-grafica</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Conte páginas, folhas e capas de um livreto grampeado e aprenda a pedir um orçamento sem duplicar o miolo.]]></description>
+            <content:encoded><![CDATA[<p>Uma lâmina dobrada uma vez ao meio forma quatro páginas de livreto. Pegue uma folha, dobre e escreva 1 na frente. Abra e escreva 2 e 3 nas duas faces internas. Feche e escreva 4 atrás. O papel continua sendo uma única folha aberta quando você desfaz a dobra.</p>
+<p>Na gráfica, a palavra <em>lâmina</em> também aparece em pedidos de peças soltas, como calendários. Um cartão sem dobra tem apenas duas faces. Para obter propostas comparáveis, dê o formato fechado, descreva as dobras e informe a quantidade de páginas do produto que o leitor vai folhear.</p>
+<h2>O que significa “16 páginas mais capa”?</h2>
+<p>Imagine um programa de teatro grampeado, com 16 páginas de programação e uma capa em papel mais encorpado. Na montagem simples do exercício, cada folha de miolo dobrada oferece quatro páginas. Logo, o exemplar pede quatro folhas de miolo e uma de capa. O leitor encontra vinte faces ao todo.</p>
+<p>Se o pedido disser “16 páginas <strong>incluindo</strong> a capa”, as quatro faces da capa já entram nessa conta. Restam doze páginas de miolo, ou três folhas internas dobradas. A diferença de uma palavra muda o consumo de papel de cada exemplar. Na máquina, uma folha grande pode acomodar várias dessas lâminas.</p>
+<h2>Como registrar uma página em branco</h2>
+<p>O verso branco da capa ocupa uma face física. Se você reservar outro verso em branco para um capítulo começar à direita, mantenha essa página no PDF do miolo e confira sua posição. Um total de 14 páginas de miolo deixa duas faces disponíveis em quatro lâminas com uma dobra cada. Combine o destino dessas faces antes de fechar o arquivo. O InDesign pode completar a imposição com brancos conforme o tipo de livreto. <a href="https://helpx.adobe.com/br/indesign/desktop/print/print-booklets/booklet-types.html">Tipos de livreto e montagem no InDesign</a></p>
+<p>Um pedido pronto para conferência seria “Programa grampeado, 148 × 210 mm fechado, 16 páginas de miolo em cores, mais 4 de capa em outro papel. As duas faces internas da capa ficam em branco”. Quem receber o orçamento consegue distinguir extensão, material e áreas impressas. Para conferir onde cada página cairá depois da dobra, <a href="/blog/boneco-de-papel-ordem-das-paginas/">monte um boneco de oito páginas</a>.</p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/box-3.jpg" length="0" type="image/jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Papel couché, papel offset e gramatura: o que muda na mão?]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/papel-couche-offset-e-gramatura</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/papel-couche-offset-e-gramatura</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Use duas amostras para entender o que o revestimento muda, o que 120 g/m² significa e como escolher papel para um cartão que será preenchido à mão.]]></description>
+            <content:encoded><![CDATA[<p>Uma oficina vai entregar um cartão com a foto da atividade na frente e espaço para o participante escrever no verso. Ao pedir papel, você ouve “couché” e “offset”. Comece pedindo uma amostra de cada um. Olhe a foto, vire o cartão e experimente a caneta que será usada no evento. Se as folhas vão formar um livro, vale conferir também <a href="/blog/fibra-do-papel-na-encadernacao/">o sentido da fibra na encadernação</a>.</p>
+<h2>O que muda na superfície?</h2>
+<p>O couché recebe uma camada de revestimento na superfície. Há versões brilhantes e foscas. Já o papel vendido como offset costuma ser não revestido. O termo <em>offset</em> na ficha do papel identifica o material; o processo que a gráfica vai usar para imprimir é outra informação do pedido. <a href="https://www.suzano.com.br/produtos-e-marcas/papel/revestidos">Papéis couché da Suzano</a></p>
+<h2>O que significa 120 g/m²?</h2>
+<p>Gramatura é a massa de um metro quadrado de papel. Num papel de 120 g/m², uma folha de 10 × 20 cm tem área de 0,02 m² e massa teórica de 2,4 g. O número da etiqueta ajuda a estimar o peso do lote. A espessura é outra medida: indica a distância entre as duas faces da folha. Dois papéis de mesma gramatura podem ter espessuras diferentes.</p>
+<h2>Monte uma carteira de amostras</h2>
+<p>Recorte duas amostras do mesmo tamanho. Anote em cada uma o nome comercial, o acabamento e a gramatura informados pela gráfica. Escreva a mesma palavra em ambas. Aguarde o tempo disponível na oficina e passe o dedo sobre cada palavra para conferir se borra. Para avaliar a frente, peça uma impressão da mesma foto nos papéis candidatos. Grampeie as duas amostras pela ponta e marque a escolhida. Sua referência para a compra passa a ser aquela folha identificada e testada.</p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/bg-fundo-white.jpg" length="0" type="image/jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[PDF/X-1a ou PDF/X-4? Qual arquivo enviar para a gráfica]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/pdf-x-para-impressao</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/pdf-x-para-impressao</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Compare PDF/X-1a e PDF/X-4 em uma capa com foto e transparência. Veja o que conferir no arquivo depois de exportar.]]></description>
+            <content:encoded><![CDATA[<p>A escolha entre PDF/X-1a e PDF/X-4 depende de onde a cor será convertida, de como as transparências serão processadas e do arquivo que a gráfica aceita. Peça a especificação de fechamento para aquele trabalho. Se houver uma predefinição fornecida pela produção, confira para qual processo e papel ela foi preparada.</p>
+<p>Imagine uma capa com uma fotografia RGB identificada pelo seu perfil, uma sombra transparente e um título em letras finas. O arquivo de criação pode ser o mesmo para duas gráficas. Veja onde as decisões passam a ser diferentes.</p>
+<h2>Se o pedido especifica PDF/X-1a</h2>
+<p>Prepare as cores para a condição de impressão indicada. O PDF/X-1a admite CMYK, cinza e cores especiais, e a transparência precisa ser resolvida antes da entrega do PDF. Na capa do exemplo, a exportação terá de tratar tanto a foto RGB quanto a sombra. Inspecione o encontro da sombra com a foto e o contorno das letras. Volte ao original se o tratamento tiver alterado algo que deveria permanecer nítido. <a href="https://pdfa.org/technical-side-and-requirements-of-pdfx/">Requisitos técnicos de cada variante de PDF/X</a></p>
+<h2>Se o pedido aceita PDF/X-4</h2>
+<p>O PDF/X-4 permite preservar transparência e usar elementos com cor gerenciada, como a fotografia RGB com perfil. O documento identifica a condição de impressão pretendida. A gráfica ainda pode exigir fotos convertidas previamente. Por isso, anote separadamente a variante do PDF e a política de cor do trabalho. No exemplo, isso decide se a foto segue identificada em RGB ou já chega convertida. <a href="https://pdfa.org/resource/iso-15930-pdfx/">Família de normas ISO 15930 para PDF/X</a></p>
+<h2>Reabra o arquivo e faça duas conferências</h2>
+<p><strong>Conformidade do PDF.</strong> Rode a verificação da variante solicitada em uma ferramenta de produção. No Acrobat Pro, a Comprovação analisa o documento de acordo com o perfil de verificação escolhido. Comece pela análise e localize os objetos assinalados antes de aplicar qualquer correção. Esse perfil de verificação define testes. Já o perfil ICC de saída descreve uma condição de reprodução da cor. <a href="https://helpx.adobe.com/br/acrobat/using/analyzing-documents-preflight-tool-acrobat.html">Como analisar um PDF com a Comprovação</a></p>
+<p><strong>Conformidade com o pedido.</strong> Confira formato final, sangria contratada, número de páginas e tintas, além da leitura da foto, da sombra e do título. Uma capa com 210 mm de largura pode atender à variante PDF/X solicitada e continuar errada para um livro que terá 200 mm. A dimensão aprovada precisa vir da ficha desse livro.</p>
+<p>Para exercitar a leitura de avisos, experimente a <a href="/apps/preflight/">demonstração de preflight da escola</a>. Ela apresenta diagnósticos simulados. Na produção, associe o relatório obtido sobre o PDF real ao nome e à versão do arquivo enviado.</p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/box-4.jpg" length="0" type="image/jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Preflight de PDF antes da gráfica: o que fazer com cada aviso?]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/preflight-pdf-antes-da-grafica</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/preflight-pdf-antes-da-grafica</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Use três ocorrências de um folheto para decidir o que corrigir no original, o que perguntar à gráfica e quando gerar outro relatório do PDF.]]></description>
+            <content:encoded><![CDATA[<p>O relatório encontrou uma foto pequena, uma cor especial e uma fonte ausente. Qual erro impede a impressão? Responda olhando para a peça <strong>e para a especificação do pedido</strong>. Uma cor especial combinada faz parte do trabalho. A mesma separação em um folheto orçado apenas em CMYK exige investigação.</p>
+<h2>Comece pela saída que foi encomendada</h2>
+<p>Anote formato de corte, número de páginas, processo, cores contratadas e requisitos do PDF. No aplicativo de diagramação, use a verificação prévia para localizar problemas de origem. O InDesign pode apontar, por exemplo, vínculos alterados e texto que ultrapassa a caixa. No PDF exportado, use o perfil de verificação indicado pela gráfica e confira também a aparência das páginas. São dois momentos do trabalho em que você tem acesso a informações diferentes. <a href="https://helpx.adobe.com/pt/indesign/desktop/print/preflight/configure-and-use-the-preflight-panel.html">Painel de verificação prévia do InDesign</a> · <a href="https://helpx.adobe.com/br/acrobat/using/additional-checks-preflight-tool-acrobat.html">Verificações de produção no Acrobat Pro</a></p>
+<h2>Dê um destino a cada ocorrência</h2>
+<ol>
+<li><strong>“Vínculo modificado”, página 1.</strong> Localize a foto e compare-a com a aprovada. Se a foto foi corrigida, atualize o vínculo e confira o enquadramento. Se a alteração veio de outro trabalho, restaure a versão certa antes de exportar.</li>
+<li><strong>“Resolução abaixo do perfil”, página 2.</strong> O retrato ocupa meia página. Verifique os pixels disponíveis, a largura de uso e a exigência acordada. Troque o original ou reduza a imagem no layout se a resolução efetiva ficar abaixo do necessário. <a href="/blog/resolucao-efetiva-da-imagem/">Calcule a resolução da foto no tamanho de impressão</a></li>
+<li><strong>“Uma cor especial”, página 4.</strong> O orçamento prevê quatro cores. Descubra em qual objeto está essa quinta separação. Um logotipo pode precisar de uma versão de processo aprovada. Um verniz pode exigir uma separação própria. A escolha depende do pedido e muda o arquivo a entregar.</li>
+</ol>
+<h2>Como registrar a liberação</h2>
+<p>Monte uma nota de quatro campos: <strong>página, objeto, decisão, revisão</strong>. Por exemplo, “p. 2, retrato da autora, vínculo substituído e reenquadrado, r04”. Exporte a revisão 04 e rode a verificação novamente nesse PDF. Arquive o relatório junto dela. Um relatório da revisão 03 não comprova a correção da 04.</p>
+<p>Para aprender a interpretar as categorias, use a demonstração da escola. O app exibe resultados simulados. A análise de um arquivo destinado à máquina deve acontecer no software de produção com o perfil correto. <a href="/apps/preflight/">Explorar o preflight pedagógico</a></p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/box-4.jpg" length="0" type="image/jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Preto de texto e preto de fundo na impressão]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/preto-de-texto-e-preto-de-fundo</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/preto-de-texto-e-preto-de-fundo</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Confira se uma legenda preta sai em uma tinta e como avaliar o preto composto de uma capa usando as separações do PDF.]]></description>
+            <content:encoded><![CDATA[<p>Uma legenda preta de corpo pequeno sobre papel branco pode sair só na tinta preta, o K da quadricromia. Assim, a borda de cada letra depende de uma única impressão. Já uma capa com um grande campo escuro pode pedir um preto composto, em que outras tintas reforçam o fundo. Vale tratar a legenda e a capa como duas decisões distintas, mesmo quando ambas aparecem igualmente escuras no monitor.</p>
+<p>Imagine um cardápio com os preços em preto fino. Se os algarismos forem compostos por quatro tintas, um pequeno desencaixe entre elas pode desenhar uma borda colorida. Para a gráfica que pediu texto em preto puro, prepare os preços com C 0%, M 0%, Y 0% e K 100%. No InDesign, a amostra padrão de preto a 100% tem um comportamento próprio de sobreimpressão que merece conferência quando há cor por baixo. <a href="https://helpx.adobe.com/br/indesign/desktop/print/color-output-and-separations/change-the-black-overprint-setting.html">Comportamento do preto no InDesign</a></p>
+<h2>Faça o teste da legenda em duas passadas</h2>
+<ol>
+<li>No PDF de produção, abra a visualização das separações e encontre um preço sobre a área branca. Deixe visível apenas o canal K. O desenho inteiro dos algarismos deve continuar ali.</li>
+<li>Inverta o teste. Mostre ciano, magenta e amarelo e desligue K. Se ainda houver traços dos números, a composição do texto inclui outras tintas. Localize a amostra usada no original e confira também a conversão aplicada ao exportar.</li>
+</ol>
+<p>Essa leitura funciona bem sobre papel branco. Se o preço estiver sobre uma fotografia, o ciano da própria foto pode continuar ali mesmo com o texto todo em K. Nesse caso, use o inspetor de objetos para identificar a cor do texto e verifique o encontro dos dois elementos na simulação de sobreimpressão. <a href="https://helpx.adobe.com/pt/acrobat/using/previewing-output-acrobat-pro.html">Recursos de inspeção do Acrobat Pro</a></p>
+<h2>Some as tintas do fundo antes de aprovar a capa</h2>
+<p>Suponha que a gráfica tenha enviado duas alternativas de fundo para prova. Uma leva 100% de K e 40% de ciano, somando 140%. A outra acrescenta 25% de magenta e chega a 165%. A soma informa a cobertura nominal naquele ponto. Ela sozinha não diz qual amostra ficará mais neutra ou mais agradável no papel escolhido. Os percentuais deste exercício servem para comparar as alternativas. Peça a composição e o limite de cobertura próprios do trabalho. <a href="https://helpx.adobe.com/br/indesign/desktop/print/color-output-and-separations/about-overprinting.html">Orientação da Adobe para áreas de preto composto</a></p>
+<p>A amostra chamada <strong>Registro</strong> coloca marcas em todas as separações. Reserve-a às marcas de produção que a exijam. Para liberar o cardápio, anote as duas escolhas de forma que outra pessoa possa repeti-las: “preços em K único” e “fundo da capa conforme a amostra aprovada”. É possível conferir cada uma no arquivo entregue.</p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/3d-mark-2-d.png" length="0" type="image/png"/>
+        </item>
+        <item>
+            <title><![CDATA[Como aprovar a primeira folha offset e registrar um defeito]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/primeira-folha-offset-aprovacao</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/primeira-folha-offset-aprovacao</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Confira uma amostra da tiragem contra a OP e a prova aprovada. Um exemplo de mancha ajuda a decidir o que segregar, corrigir e conferir de novo.]]></description>
+            <content:encoded><![CDATA[<p>A gráfica colocou na mesa uma folha recém-impressa com quatro pastas iguais. Quem está aprovando olha a primeira pasta, confere a cor do logotipo e dá o trabalho por liberado. Se há um risco só na quarta posição, essa decisão deixa passar um defeito em uma peça de cada folha. Na aprovação, examine <strong>a folha inteira</strong> e identifique a versão que ela representa.</p>
+<h2>Percorra a folha na mesma ordem</h2>
+<ol>
+<li><strong>Identifique o pedido.</strong> Separe a OP, a prova aprovada e a folha de acerto que a equipe propõe como referência. Confira o código da peça, a revisão e o papel. Se o cliente aprovou o texto na revisão 05, uma folha da 04 continua sendo a versão errada mesmo que imprima bem.</li>
+<li><strong>Localize cada posição da montagem.</strong> Nomeie as quatro pastas A, B, C e D em uma anotação. Confira uma referência fácil de reconhecer em cada posição, como o telefone atualizado. Se o verso for impresso em outra passagem, registre que sua aprovação fica pendente até haver uma folha completa.</li>
+<li><strong>Compare os detalhes críticos.</strong> Observe o logotipo, o texto fino e as junções entre cores contra a referência acordada e nas condições de avaliação combinadas. Procure marcas, riscos e variações pelo conjunto. Para conferir a posição de uma dobra ou corte, use uma amostra no tamanho final. <a href="https://www.communications.pitt.edu/services/design/print-and-suppliers/producing-high-quality-printed-marketing-materials">Roteiro de conferência em máquina da Universidade de Pittsburgh</a></li>
+</ol>
+<h2>Uma mancha em D. Como descrever o problema?</h2>
+<p>Evite registrar apenas “mancha na arte”. Um apontamento útil seria: “OP 318, revisão 05, frente. Posição D, margem direita do logotipo. Mancha presente em duas amostras consecutivas. A, B e C sem o sinal nessas amostras”. Circule a área na cópia de controle e peça para a produção separar o material potencialmente atingido enquanto identifica a causa.</p>
+<p>Compare a mesma região no PDF aprovado, na saída processada e em outra folha. Se a marca integra o PDF, a correção volta à arte. Se o arquivo está limpo e a marca se repete na impressão, encaminhe as amostras ao responsável pela máquina. A recorrência é uma pista; a posição sozinha não determina a causa.</p>
+<p>Depois da correção, identifique uma <strong>nova</strong> folha e confira a posição D e as outras três. Anote revisão, lado, quem liberou e qual amostra física ficou guardada. Ela passa a servir de comparação durante a tiragem. Uma primeira folha boa documenta o início do trabalho; as conferências seguintes mostram se o resultado se manteve. <a href="/blog/ordem-de-producao-grafica/">Como registrar as decisões na OP</a></p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/3d-mark-2.png" length="0" type="image/png"/>
+        </item>
+        <item>
+            <title><![CDATA[Prova de cor ou prova de conteúdo? O que aprovar na gráfica]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/prova-de-cor-ou-prova-de-conteudo</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/prova-de-cor-ou-prova-de-conteudo</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Escolha a prova para revisar o texto, verificar a dobra ou aprovar a cor. Veja como registrar cada decisão com a versão certa do arquivo.]]></description>
+            <content:encoded><![CDATA[<p>Um catálogo de revestimentos tem três riscos diferentes: o código de um produto pode estar trocado, uma legenda pode cair sobre a dobra e duas amostras de bege podem parecer iguais na foto impressa. Cada risco pede uma prova diferente. Antes de responder “aprovado” à gráfica, escreva o que você conseguiu verificar e a qual versão do arquivo a resposta se refere.</p>
+<h2>Para revisar o conteúdo, confronte código, foto e legenda</h2>
+<p>Abra o PDF que saiu do fechamento e a lista de produtos aprovada. Leia primeiro os códigos, depois as legendas, apontando para a foto correspondente. Verifique a sequência das páginas, os algarismos que ficam no fim de linha e as unidades de medida. Uma revisão em tela pode resolver uma troca entre “BE-01” e “BE-10”. Marque a página e diga o que deve substituir o texto atual. Quando a alteração voltar, releia também a linha seguinte.</p>
+<h2>Para verificar a dobra, monte o formato final</h2>
+<p>Imprima uma cópia em tamanho real, sem ajuste automático à folha. Meça uma dimensão conhecida com régua antes de cortar. Monte a dobra e abra o catálogo como faria um comprador. No nosso exemplo, a pergunta é simples: dá para ler o código do revestimento sem forçar a abertura?</p>
+<p>Se a espessura do papel ou o tipo de encadernação alterar o resultado, peça um boneco com o material e o acabamento acordados. Uma folha de escritório dobrada ajuda a decidir a posição da legenda, mas tem pouco a dizer sobre a abertura de um catálogo espesso.</p>
+<h2>Para decidir entre os dois beges, combine uma referência de cor</h2>
+<p>Uma prova impressa pode ser uma simples cópia de conferência ou uma prova de contrato produzida para simular determinada condição de impressão. Pergunte qual condição foi simulada e como a gráfica verificou o resultado. A Fogra usa, na avaliação de provas de contrato segundo a ISO 12647-7, informações sobre a condição simulada e medições de uma faixa de controle. A presença da faixa por si só não informa se as medições ficaram dentro da tolerância. <a href="https://fogra.org/en/certification/prepress-technology/contract-proof-creation">Critérios da Fogra para provas de contrato</a></p>
+<p>Peça para incluir as duas fotos lado a lado na prova e identifique as peças pelas legendas. Veja se os tons permanecem distintos. Para decidir também se cada foto representa a amostra física do produto, leve os revestimentos identificados e combine a iluminação da comparação. A simulação em monitor também exige uma condição de saída definida e uma tela adequada. <a href="https://helpx.adobe.com/br/photoshop/using/proofing-colors.html">Como a Adobe descreve a prova de cor em monitor</a></p>
+<p>Um registro útil para essa entrega seria: “Catálogo v3, texto e códigos aprovados. Dobra da página 4 aprovada no boneco v3. Cor dos beges aguarda avaliação da prova identificada”. Quem recebe a mensagem sabe o que pode seguir e qual decisão ainda depende da gráfica e do cliente.</p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/3d-mark-3.png" length="0" type="image/png"/>
+        </item>
+        <item>
+            <title><![CDATA[Como filmar uma prova gráfica para aprovar a abertura de uma peça]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/prova-em-video-para-aprovacao</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/prova-em-video-para-aprovacao</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Filme a retirada de um cartão-presente de sua luva de papel, mostre quando cada informação aparece e registre a decisão do cliente.]]></description>
+            <content:encoded><![CDATA[<p>Uma loja encomendou um cartão-presente que desliza dentro de uma luva de papel. A dúvida da cliente é se a frase “puxe aqui” aparece com a peça fechada e se o saldo fica escondido até a retirada. Uma foto do conjunto aberto responderia apenas à metade da pergunta. Um vídeo curto pode mostrar, na ordem em que a pessoa vai descobrir cada informação, o que acontece com uma amostra específica.</p>
+<h2>Prepare a amostra e combine a pergunta</h2>
+<p>Monte uma unidade com a arte em revisão e identifique o papel usado. Se a luva for provisória, registre isso. Um papel mais fino pode alterar a resistência ao puxar o cartão. No exemplo, dá para avaliar a posição das frases. Para aprovar o esforço de abertura ou o toque do material, a cliente pode precisar manusear a amostra definitiva.</p>
+<p>Antes de gravar, coloque sobre a mesa uma ficha com o nome do produto, a revisão da arte e a pergunta a responder. Use um cartão fictício, sem código de resgate válido. Ajuste a iluminação para que o reflexo da luva deixe as letras visíveis. Apoie o celular e teste se a frase fica legível ao reproduzir o vídeo no tamanho em que a cliente vai recebê-lo.</p>
+<h2>Grave a abertura em uma tomada contínua</h2>
+<ol>
+<li>Comece com a ficha e a peça fechada no mesmo quadro. Aproxime o suficiente para que se leia a chamada na posição em que a pessoa receberá o presente.</li>
+<li>Mantenha uma ponta da luva à vista e puxe o cartão lentamente. Pare assim que o saldo começar a aparecer. A posição relativa das duas peças é a evidência que interessa.</li>
+<li>Retire o cartão por inteiro, mostre sua orientação e recoloque-o. Se a chamada sumir ao fechar, registre esse resultado. Para propor uma alteração, identifique a próxima gravação com outra revisão.</li>
+</ol>
+<h2>Peça uma resposta que possa ir para a OP</h2>
+<p>Envie o vídeo acompanhado de uma pergunta verificável: “Na amostra da revisão C, a chamada está visível com o cartão fechado e o saldo só aparece ao puxar. Podemos liberar a posição desses dois elementos?”. Guarde a resposta junto da <a href="/blog/ordem-de-producao-grafica/">ordem de produção</a> e anote qualquer condição pendente.</p>
+<p>Se a resposta for “a posição está boa, mas o verde parece azulado”, registre as decisões separadamente. A captura pelo celular e a tela de quem recebe não dão uma referência controlada da tinta. Antes da tiragem, combine com a cliente qual prova servirá para julgar aquele verde. <a href="/blog/prova-de-cor-ou-prova-de-conteudo/">Como escolher entre prova de cor e prova de conteúdo</a></p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/3d-mark-3.png" length="0" type="image/png"/>
+        </item>
+        <item>
+            <title><![CDATA[Como calcular a resolução efetiva de uma imagem para impressão]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/resolucao-efetiva-da-imagem</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/resolucao-efetiva-da-imagem</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Use a largura em pixels e o tamanho na página para calcular os ppi de uma foto e decidir se ela cabe na capa ou no miolo.]]></description>
+            <content:encoded><![CDATA[<p>Uma foto de 1.800 pixels de largura pode funcionar em uma coluna e perder definição quando ampliada para a capa. Para descobrir a resolução efetiva, divida a largura em pixels pela largura que a imagem ocupará na página, em polegadas. Se mediu em centímetros, divida primeiro os centímetros por 2,54.</p>
+<p>Suponha que uma editora tenha recebido a mesma foto para duas aplicações. No miolo, ela ocupa 15,24 cm de largura. Na capa, a ideia é usá-la com 30,48 cm. Mantendo o arquivo inteiro e ampliando proporcionalmente, a conta fica assim:</p>
+<ul>
+<li><strong>Miolo.</strong> 15,24 cm ÷ 2,54 = 6 polegadas. A foto entrega 1.800 ÷ 6 = <strong>300 ppi</strong>.</li>
+<li><strong>Capa.</strong> 30,48 cm ÷ 2,54 = 12 polegadas. A mesma foto entrega 1.800 ÷ 12 = <strong>150 ppi</strong>.</li>
+</ul>
+<p>Ppi é a quantidade de pixels da imagem por polegada impressa. Se a resolução pedida para a foto da capa for 300 ppi, a largura necessária para aquelas 12 polegadas será 12 × 300 = <strong>3.600 pixels</strong>. Essa meta pertence ao exemplo. Para um trabalho real, confirme o valor com a produção considerando o processo e a distância de observação. <a href="https://helpx.adobe.com/br/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/printed-image-resolution.html">Relação entre pixels, tamanho e resolução impressa</a></p>
+<h2>E se só parte da foto aparecer no quadro?</h2>
+<p>Recortar as bordas de uma foto sem alterar a escala mantém a densidade dos pixels visíveis. O erro é dividir os pixels da foto inteira pela largura de um quadro que mostra apenas um pedaço dela. Se o recorte selecionado contém 900 pixels e precisa ocupar 6 polegadas, ele entrega 150 ppi. Usar os 1.800 pixels do original nessa conta dobraria o resultado no papel.</p>
+<p>Quando a montagem estiver pronta, confira o vínculo na escala usada na página. Se a imagem foi esticada só na horizontal, faça também a conta pela altura: cada eixo terá uma resolução efetiva diferente. Reabra o PDF de produção e confira se a exportação reduziu a resolução da imagem além do combinado.</p>
+<h2>O que fazer quando faltam pixels</h2>
+<p>Primeiro, procure o original da câmera ou do fotógrafo. Se a única versão disponível tiver 1.800 pixels, experimente uma composição que use a foto menor, ou negocie outra imagem para a capa. Digitar “300” no campo de resolução, com a reamostragem desligada, só altera a relação entre pixels e tamanho físico. Com a reamostragem ligada, o programa calcula novos pixels. Isso por si só não recupera o detalhe que o arquivo recebido perdeu. <a href="https://helpx.adobe.com/br/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/image-size-resolution-and-resampling.html">Como funciona a reamostragem no Photoshop</a></p>
+<p>Se a imagem ainda estiver no limite, faça uma prova de um trecho no tamanho final. Escolha a área que motivou o uso da foto: olhos em um retrato, costuras em uma peça de roupa ou letras no rótulo de um produto. É ali que fica claro se o leitor conseguirá enxergar o que importa.</p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/3d-mark-3.png" length="0" type="image/png"/>
+        </item>
+        <item>
+            <title><![CDATA[PPI, DPI e LPI: como ler as três medidas de uma retícula]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/reticula-ppi-dpi-lpi</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/reticula-ppi-dpi-lpi</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Distinga os pixels da foto, os pontos do dispositivo e as linhas da retícula. Calcule o espaçamento de uma trama AM e confira uma amostra com lupa.]]></description>
+            <content:encoded><![CDATA[<p>A foto indica 300 ppi no layout, a gráfica especificou uma retícula de 150 lpi e a ficha da gravadora de chapas informa 2.400 dpi. Os três números podem descrever corretamente a mesma página. Antes de redimensionar a imagem, identifique o que cada medida está contando em uma polegada.</p>
+<ul>
+<li><strong>PPI, pixels por polegada</strong>, relaciona as amostras da imagem digital com o tamanho que ela ocupa no impresso. Mudar a escala da foto no layout altera esse valor efetivo. <a href="/blog/resolucao-efetiva-da-imagem/">Como conferir a resolução da imagem no tamanho final</a></li>
+<li><strong>DPI, pontos por polegada</strong>, descreve a resolução do dispositivo de saída. No exemplo da gravadora, indica a densidade das posições que o equipamento pode endereçar ao formar a imagem.</li>
+<li><strong>LPI, linhas por polegada</strong>, descreve a frequência da trama de meio-tom. Na retícula periódica de uma separação, conta-se quantas linhas de células se repetem por polegada, na direção perpendicular a elas. <a href="https://helpx.adobe.com/br/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/printer-resolution.html">Resolução de saída e frequência de retícula na documentação da Adobe</a></li>
+</ul>
+<h2>O que muda entre um cinza claro e outro mais escuro?</h2>
+<p>Na retícula convencional de amplitude modulada, conhecida como <strong>AM</strong>, os centros dos pontos seguem uma grade regular. Para representar mais tinta, a área coberta em cada célula aumenta. Pegue duas áreas de uma mesma tinta, uma a 20% e outra a 50%, impressas com a mesma trama AM. Com uma lupa, procure a repetição. A distância entre os centros deve ser semelhante nas duas áreas, embora o ponto seja maior na segunda. Retículas estocásticas organizam os pontos de outra maneira. Confirme o tipo de trama antes de aplicar esse teste. <a href="https://www.heidelberg.com/global/media/en/global_media/products___prinect/products___prinect_topics/pdf_1/color_quality.pdf#page=13">Guia da Heidelberg sobre valor tonal e reticulagem, p. 13</a></p>
+<h2>Quanto espaço ocupa uma repetição?</h2>
+<p>Em <strong>150 lpi</strong>, divida 25,4 mm por 150. O resultado é cerca de <strong>0,169 mm</strong> entre linhas da trama. Vinte intervalos ocupam aproximadamente <strong>3,39 mm</strong>. Para conferir com uma lupa graduada, escolha uma área de uma só tinta e meça do centro da primeira linha ao centro da vigésima primeira, acompanhando a direção perpendicular às linhas. Medir vários intervalos ajuda a enxergar a diferença que passaria despercebida em um só.</p>
+<p>Se pedirem uma “imagem a 150” para esse trabalho, pergunte se a instrução trata dos pixels efetivos da foto ou da lineatura de saída. A resposta orienta quem precisa agir. O designer pode trocar ou reenquadrar a foto. Para mudar a trama gravada, a gráfica precisa rever a configuração de produção e sua adequação ao papel.</p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/3d-mark-2.png" length="0" type="image/png"/>
+        </item>
+        <item>
+            <title><![CDATA[RGB ou CMYK? Como escolher o perfil de saída para a gráfica]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/rgb-cmyk-perfil-de-saida</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/rgb-cmyk-perfil-de-saida</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Decida quem converte a cor, preserve o original da foto e confira o perfil do PDF antes de liberar uma peça para impressão.]]></description>
+            <content:encoded><![CDATA[<p>A foto da campanha vai para um catálogo em papel e para o site. Guarde o original RGB com o perfil incorporado. Para a versão impressa, pergunte à gráfica quem fará a conversão e qual condição de impressão deve orientar o PDF. A indicação “impressão em quatro cores” informa quais tintas entram no trabalho. Ainda falta saber para qual papel e processo os valores serão preparados.</p>
+<p>Pense em uma foto de dois tecidos verdes. Se a conversão aproximar demais os dois tons, a página perde uma informação de venda: qual tecido é qual? Essa é uma área concreta para marcar na prova. Já uma pequena mudança no verde desfocado do jardim ao fundo pode ter pouca importância para a peça.</p>
+<h2>Atribuir e converter resolvem problemas diferentes</h2>
+<p>Um perfil ICC informa como interpretar os números de cor. Ao <strong>atribuir</strong> outro perfil a uma foto, o aplicativo mantém os valores dos pixels e muda a interpretação. Ao <strong>converter</strong>, calcula valores para o destino tentando preservar a aparência dentro das cores que ele reproduz. Se a foto chegou sem perfil, procure a origem do arquivo antes de atribuir um por tentativa. <a href="https://helpx.adobe.com/br/photoshop/desktop/adjust-color/color-profiles/change-color-profile-for-documents.html">Como o Photoshop atribui e converte perfis</a></p>
+<h2>Combine em que ponto a foto será convertida</h2>
+<ul>
+<li><strong>A gráfica aceita a foto em RGB com o perfil incorporado e faz a conversão.</strong> Mantenha a origem reconhecível e exporte o PDF conforme as instruções dela. Verifique se a exportação preservou o perfil da foto.</li>
+<li><strong>A gráfica pede a conversão antes do envio.</strong> Obtenha o perfil ou a predefinição indicada para aquele serviço. Faça a conversão em uma cópia ou durante a exportação, conforme combinado. Registre a condição de saída junto ao nome da versão.</li>
+<li><strong>O pedido só diz “enviar em CMYK”.</strong> Informe o papel previsto e peça o nome do perfil e a especificação de PDF. Uma segunda edição em outro papel é motivo para reconfirmar a escolha. <a href="https://helpx.adobe.com/br/photoshop/desktop/print/color-profiles-for-print-output.html">Como a condição de impressão orienta a escolha do perfil</a></li>
+</ul>
+<h2>Confira o PDF que a gráfica vai receber</h2>
+<p>Abra o PDF exportado em um visualizador com recursos de produção. Inspecione a foto para conferir o espaço de cor e verifique a condição de saída declarada no documento. São duas leituras diferentes: um PDF pode declarar um destino CMYK e conter uma foto RGB identificada para conversão posterior. Compare o resultado com o acordo feito para aquele trabalho. <a href="https://helpx.adobe.com/pt/acrobat/using/previewing-output-acrobat-pro.html">O que a visualização de saída permite inspecionar</a></p>
+<p>Volte aos dois tecidos da foto. Peça uma prova que permita decidir se a diferença entre eles permanece legível no processo contratado. Anote o nome do arquivo aprovado e guarde o original RGB para as próximas aplicações. Se o fornecedor também especificou uma variante de PDF/X, confira <a href="/blog/pdf-x-para-impressao/">o que muda entre PDF/X-1a e PDF/X-4</a>.</p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/3d-mark-2.png" length="0" type="image/png"/>
+        </item>
+        <item>
+            <title><![CDATA[Sangria, corte e margem de segurança em um cartão de visita]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/sangria-corte-margem-de-seguranca</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/sangria-corte-margem-de-seguranca</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Modele um cartão de 90 × 50 mm, calcule a área externa com sangria e a área reservada ao texto e confira o PDF no tamanho de corte.]]></description>
+            <content:encoded><![CDATA[<p>Num cartão com fundo azul até a borda, o azul precisa passar da linha de corte e o telefone precisa ficar para dentro dela. São duas folgas com funções diferentes. A primeira evita um filete branco se o corte variar. A segunda protege o que precisa continuar legível depois do refile.</p>
+<h2>Desenhe três retângulos</h2>
+<p>Use como exercício um cartão de <strong>90 × 50 mm</strong>. Suponha que a gráfica pediu 3 mm de sangria em todos os lados e 4 mm de margem interna para o texto. As duas medidas são premissas do exercício. Quem produz a peça deve confirmar os valores do trabalho.</p>
+<ol>
+<li><strong>Corte:</strong> desenhe uma página com 90 mm de largura e 50 mm de altura. Essa é a medida do cartão pronto.</li>
+<li><strong>Sangria:</strong> some 3 mm a cada borda. O fundo precisa cobrir <strong>96 × 56 mm</strong>. Estenda a foto ou o azul até o limite externo. Aumentar só a caixa do documento deixa o mesmo filete branco.</li>
+<li><strong>Área segura:</strong> desconte 4 mm de cada borda do cartão já cortado. Sobram <strong>82 × 42 mm</strong> para nome, telefone e outros elementos que não podem ser atingidos pela lâmina.</li>
+</ol>
+<figure>
+<img src="/blog/posts/cartao-sangria-modelagem.png" width="653" height="440" alt="Três retângulos concêntricos no cartão. A sangria mede 96 × 56 mm, o corte mede 90 × 50 mm e a área segura mede 82 × 42 mm." />
+<figcaption>Captura do app de Modelagem da escola. A linha azul contínua marca o corte. O fundo alcança o tracejado vermelho externo e o texto fica dentro do tracejado azul interno.</figcaption>
+</figure>
+<p>Experimente esses valores no app e observe o que muda ao aumentar apenas a margem interna. As dimensões do impresso pronto devem continuar iguais. O JSON exportado guarda as especificações do exercício. <a href="/apps/modelagem/">Abrir o app de Modelagem</a></p>
+<h2>Confira o arquivo que vai sair da sua máquina</h2>
+<p>Exporte o PDF incluindo a sangria do documento. Se a gráfica pediu marcas de corte, confirme também a distância das marcas à peça. A área total do PDF pode crescer ao incluir marcas. Consulte o formato de <strong>corte</strong> e a área de <strong>sangria</strong> separadamente antes de concluir que o tamanho ficou errado. <a href="https://helpx.adobe.com/br/indesign/desktop/print/page-set-up-and-printer-marks/set-printer-marks.html">Marcas e sangria no InDesign</a></p>
+<p>Faça uma prova a 100% em papel maior, risque o contorno de 90 × 50 mm e examine os quatro lados. O azul deve atravessar cada risco. Se o telefone entra na faixa de 4 mm, mova o bloco de texto. Se faltar azul só em um lado, corrija apenas aquela borda da foto. Assim você preserva o tamanho final e resolve o defeito na origem.</p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/box-2.jpg" length="0" type="image/jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Por que o texto branco some? Como conferir sobreimpressão e reserva]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/sobreimpressao-e-reserva</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/sobreimpressao-e-reserva</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Entenda o que acontece com as tintas sob uma letra branca e use as separações do PDF para identificar e corrigir o problema.]]></description>
+            <content:encoded><![CDATA[<p>Se o texto branco da contracapa desaparece quando você ativa a simulação de sobreimpressão, examine o fundo. Em uma impressão CMYK sobre papel branco, quem dá cor às letras brancas costuma ser o próprio papel. Para a palavra aparecer, é preciso abrir na tinta do fundo um espaço com a forma das letras. Essa abertura é a <strong>reserva</strong>, também chamada de vazado.</p>
+<p>Na <strong>sobreimpressão</strong>, tintas de objetos sobrepostos podem permanecer juntas na mesma região. Isso tem uso intencional em textos pretos sobre fundos coloridos. Já um objeto branco de processo, com 0% de C, M, Y e K, pode desaparecer quando configurado para sobreimprimir: ele não acrescenta tinta e o fundo pode continuar inteiro sob as letras. <a href="https://helpx.adobe.com/content/dam/help/en/indesign/pdf/CS6_PrintGuide.pdf#page=108">Exemplo de branco em sobreimpressão no guia de impressão da Adobe, p. 108</a></p>
+<h2>Encontre o vazado na separação do fundo</h2>
+<p>Imagine um postal cujo verso tem uma faixa 100% magenta e a palavra “ENTRADA” em branco. Nesse exemplo, basta uma chapa para fazer o diagnóstico.</p>
+<ol>
+<li>Abra o PDF exportado em um visualizador de produção e ative a simulação de sobreimpressão. No Acrobat Pro, esse controle fica na Visualização da saída. <a href="https://helpx.adobe.com/br/acrobat/desktop/print-documents/color-print-quality/preview-overprint.html">Como ativar a simulação no Acrobat</a></li>
+<li>Mostre só o magenta. A faixa deve conter sete letras vazadas. Se você enxergar um retângulo contínuo, a chapa magenta ocupará também o espaço esperado para a palavra.</li>
+<li>No arquivo original, selecione o objeto das letras. Confira a amostra aplicada e os atributos de sobreimpressão do preenchimento e do traço. Se a palavra faz parte de um logotipo importado, talvez seja preciso corrigir o arquivo vinculado. <a href="https://helpx.adobe.com/br/indesign/desktop/print/color-output-and-separations/about-overprinting.html">Controles de preenchimento e traço no InDesign</a></li>
+<li>Exporte de novo e repita a leitura da chapa. Se o fundo real for composto de várias tintas, examine cada separação que cobre aquela área. O contorno branco precisa se abrir em todas elas.</li>
+</ol>
+<h2>E quando o serviço pede tinta branca?</h2>
+<p>Uma palavra branca em adesivo transparente pode exigir uma tinta branca opaca. Nessa situação, a simples reserva deixaria o material transparente à vista. Pergunte ao fornecedor o nome da separação, a ordem de impressão e os atributos exigidos para a camada de branco. Só então confira se a palavra aparece na chapa correspondente.</p>
+<p>O critério de aprovação cabe numa frase na ordem de produção: “branco do papel por reserva” ou “branco impresso conforme separação especificada”. A frase indica ao próximo revisor exatamente o que procurar.</p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/box-4.jpg" length="0" type="image/jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Trapping entre duas tintas: como investigar um filete branco na impressão]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/trapping-entre-duas-tintas</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/trapping-entre-duas-tintas</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Use duas formas vizinhas e um ensaio em papel para distinguir falha de registro, espaço desenhado e sobreposição excessiva antes de alterar a arte.]]></description>
+            <content:encoded><![CDATA[<p>Um rótulo tem uma faixa laranja encostada em um fundo azul. Na amostra impressa apareceu um fio branco entre elas. Antes de mandar o designer engrossar a faixa, descubra se o branco já está no desenho ou se surgiu porque as duas tintas chegaram ao papel em posições ligeiramente diferentes. Cada hipótese leva a uma correção diferente.</p>
+<h2>Reproduza a diferença com duas transparências</h2>
+<p>Desenhe um retângulo laranja numa folha transparente e um azul em outra. Sobre uma folha branca, alinhe as bordas dos retângulos até parecerem uma única superfície. Deslize uma das folhas só o bastante para abrir uma fresta. Agora, antes de repetir o movimento, avance um retângulo um pouco sobre o outro. A pequena invasão mantém o papel coberto mesmo com algum deslocamento.</p>
+<p>Essa faixa estreita de sobreposição intencional é o princípio do <strong>trapping</strong>. Na gráfica, a direção e a largura da compensação dependem das tintas, do desenho e das condições de registro. A transparência de bancada serve para entender a geometria. A aparência real da borda precisa ser avaliada com as tintas e o processo do trabalho. <a href="https://helpx.adobe.com/br/indesign/desktop/print/color-output-and-separations/about-ink-trapping.html">Como a Adobe descreve o trapping entre tintas</a></p>
+<h2>Procure a causa antes de modificar a borda</h2>
+<ul>
+<li><strong>Há um intervalo no arquivo de origem.</strong> Examine as formas e seus contornos na junção. Se elas já terminam separadas, corrija a geometria e gere um novo PDF.</li>
+<li><strong>As formas encostam, mas a fresta muda de posição entre as folhas.</strong> Marque as amostras e peça à produção que confira o registro. Um ajuste da máquina pode ser necessário. Aumentar indefinidamente o trapping também pode criar uma borda escura perceptível.</li>
+<li><strong>A faixa só aparece depois do processamento.</strong> Pergunte se a compensação é aplicada no documento ou no RIP. Solicite ao operador uma amostra da saída processada. Aplicar compensação manual sem saber o que o RIP fará pode duplicar o efeito. <a href="https://helpx.adobe.com/br/indesign/desktop/print/color-output-and-separations/trap-a-document-or-a-book.html">Onde aplicar as predefinições de trapping</a></li>
+</ul>
+<p>Guarde duas amostras identificadas, com a junção marcada fora da área impressa. Na folha aprovada, examine tanto o limite da faixa quanto as letras finas próximas: uma compensação tolerável no fundo pode fechar um detalhe pequeno. Se <strong>uma letra branca inteira desaparecer</strong>, investigue também a configuração de <a href="/blog/sobreimpressao-e-reserva/">sobreimpressão e reserva</a>. Esse sintoma aponta para outra decisão no arquivo.</p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/box-4.jpg" length="0" type="image/jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Vetor e pixel: por que o logo perde nitidez quando aumenta?]]></title>
+            <link>https://escoladeartesgraficas.com.br/blog/vetor-e-pixel-na-impressao</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/vetor-e-pixel-na-impressao</guid>
+            <pubDate>Thu, 17 Dec 2026 03:00:00 GMT</pubDate>
+            <description><![CDATA[Diferencie uma fotografia de um desenho vetorial e faça um teste com duas versões de um símbolo antes de pedir o arquivo do logotipo.]]></description>
+            <content:encoded><![CDATA[<p>A padaria tem uma marca bem pequena no ícone do celular e quer imprimi-la grande em uma caixa. Se o único arquivo disponível é a captura daquele ícone, a curva do pão pode ficar serrilhada. A pergunta a fazer ao designer é simples: você ainda tem a versão vetorial da marca? Se você só tiver a marca em pixels, veja <a href="/blog/resolucao-efetiva-da-imagem/">como conferir a resolução no tamanho de impressão</a>.</p>
+<h2>Uma foto é feita de amostras. Um contorno pode ser desenhado por curvas</h2>
+<p>Uma imagem de <strong>pixels</strong> guarda uma grade de amostras de cor. Isso funciona muito bem para a fotografia de um pão, com sombras, crosta e farinha. Ao ampliar demais uma foto pequena, as mesmas amostras precisam ocupar uma área maior.</p>
+<p>Num desenho <strong>vetorial</strong>, a forma pode ser descrita por pontos, segmentos e curvas. Ao aumentar uma curva, o programa recalcula seu contorno no novo tamanho. Isso torna o vetor útil para logos, ícones e desenhos de linhas simples. Um mesmo PDF pode trazer a foto em pixels e a marca em vetor na mesma página. <a href="https://www.adobe.com/br/creativecloud/file-types/image/comparison/raster-vs-vector.html">Como a Adobe diferencia gráficos rasterizados e vetoriais</a></p>
+<h2>Compare duas versões de um círculo</h2>
+<ol>
+<li>Em um editor de desenho vetorial, crie um círculo pequeno e guarde o original.</li>
+<li>Exporte uma cópia em PNG com apenas 24 pixels de largura. Insira essa cópia ao lado do círculo original.</li>
+<li>Amplie os dois até o tamanho de uma moeda grande. Observe a borda curva de cada um. No PNG ela pode ficar em degraus ou suavemente borrada, conforme o programa.</li>
+</ol>
+<p>O zoom ajuda a enxergar a diferença. Para escolher o material da caixa, peça o logo original e uma foto adequada ao tamanho de uso. Salvar a captura de tela dentro de um PDF mantém os pixels da captura.</p>]]></content:encoded>
+            <author>contato@escoladeartesgraficas.com.br (Redação Arte-Final)</author>
+            <enclosure url="https://escoladeartesgraficas.com.br/3d-mark-2-d.png" length="0" type="image/png"/>
         </item>
         <item>
             <title><![CDATA[Sobre a Escola]]></title>
-            <link>https://blog-instituto.netlify.app/blog/about-us</link>
-            <guid>https://blog-instituto.netlify.app/blog/about-us</guid>
+            <link>https://escoladeartesgraficas.com.br/blog/about-us</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/about-us</guid>
             <pubDate>Tue, 01 Sep 2026 12:00:00 GMT</pubDate>
             <description><![CDATA[Escola de Artes Gráficas e Design — Mais de duas décadas de experiência e excelência formando profissionais de arte-final, pré-impressão e produção gráfica.]]></description>
             <content:encoded><![CDATA[<h2>Sobre a Escola de Artes Gráficas e Design</h2>
@@ -374,24 +888,24 @@ E-mail: <a href="mailto:contato@escoladeartesgraficas.com.br">contato@escoladear
 WhatsApp: +55 (16) 99999-9999<br />
 Brasil</p>]]></content:encoded>
             <author>contato@escoladeartesgraficas.com.br (Escola de Artes Gráficas e Design)</author>
-            <enclosure url="https://blog-instituto.netlify.app/blog/logo.png" length="0" type="image/png"/>
+            <enclosure url="https://escoladeartesgraficas.com.br/blog/brandimages/escola-marca.png" length="0" type="image/png"/>
         </item>
         <item>
             <title><![CDATA[Advertising Disclosure]]></title>
-            <link>https://blog-instituto.netlify.app/blog/advertising-disclosure</link>
-            <guid>https://blog-instituto.netlify.app/blog/advertising-disclosure</guid>
+            <link>https://escoladeartesgraficas.com.br/blog/advertising-disclosure</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/advertising-disclosure</guid>
             <pubDate>Tue, 16 Jul 2024 00:52:51 GMT</pubDate>
             <description><![CDATA[I/O Blog.com has a financial relationship with some of the companies mentioned throughout the site and this site may be compensated through the credit card issuer or advertiser’s partner programs.]]></description>
             <content:encoded><![CDATA[<p>moderntips.com has a financial relationship with some of the companies mentioned throughout the site and this site may be compensated through the credit card issuer or advertiser’s partner programs. We do not make recommendations based on these relationships alone. Compensation may impact which companies we review and write about and how and where products appear on this site (including, for example, the order in which they appear).</p>
 <h2>Disclaimer:</h2>
 <p>We try to keep information accurate and up to date, however we cannot make warranties regarding the accuracy of our information. Opinions expressed here are author’s alone, not those of the financial institution, lender, credit card issuer, advertiser, business, service provider, etc. and have not been reviewed, approved, or otherwise endorsed by the respective company. Please verify FDIC Insurance / NCUA Insurance status, credit card information, and interest rates during the application process. We strongly suggest you read the terms of use and privacy policies of advertised companies as they may be substantially different than I/O Blog policies.</p>]]></content:encoded>
             <author>contato@escoladeartesgraficas.com.br (Escola de Artes Gráficas e Design)</author>
-            <enclosure url="https://blog-instituto.netlify.app/blog/logo.png" length="0" type="image/png"/>
+            <enclosure url="https://escoladeartesgraficas.com.br/blog/brandimages/escola-marca.png" length="0" type="image/png"/>
         </item>
         <item>
             <title><![CDATA[Terms and Conditions]]></title>
-            <link>https://blog-instituto.netlify.app/blog/terms-and-conditions</link>
-            <guid>https://blog-instituto.netlify.app/blog/terms-and-conditions</guid>
+            <link>https://escoladeartesgraficas.com.br/blog/terms-and-conditions</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/terms-and-conditions</guid>
             <pubDate>Tue, 16 Jul 2024 00:48:30 GMT</pubDate>
             <description><![CDATA[Please read these Terms of Use (“Terms”, “Terms of Use”) carefully before using the https://blog-instituto.netlify.app/blog website (the “Service”) operated by I/O Blog (“us”, “we”, or “our”).]]></description>
             <content:encoded><![CDATA[<p>Last updated: December 31, 2019</p>
@@ -427,12 +941,12 @@ Brasil</p>]]></content:encoded>
 <p><em>PO Box 515381</em></p>
 <p><em>Los Angeles, CA 90051</em></p>]]></content:encoded>
             <author>contato@escoladeartesgraficas.com.br (Escola de Artes Gráficas e Design)</author>
-            <enclosure url="https://blog-instituto.netlify.app/blog/logo.png" length="0" type="image/png"/>
+            <enclosure url="https://escoladeartesgraficas.com.br/blog/brandimages/escola-marca.png" length="0" type="image/png"/>
         </item>
         <item>
             <title><![CDATA[Privacy Policy]]></title>
-            <link>https://blog-instituto.netlify.app/blog/privacy-policy</link>
-            <guid>https://blog-instituto.netlify.app/blog/privacy-policy</guid>
+            <link>https://escoladeartesgraficas.com.br/blog/privacy-policy</link>
+            <guid>https://escoladeartesgraficas.com.br/blog/privacy-policy</guid>
             <pubDate>Tue, 16 Jul 2024 00:42:33 GMT</pubDate>
             <description><![CDATA[Privacy police for I/O Blog blog.]]></description>
             <content:encoded><![CDATA[<p>Effective date: December 31, 2019</p>
@@ -575,7 +1089,7 @@ Brasil</p>]]></content:encoded>
 <li>By mail: PO Box 515381, Los Angeles, CA 90051-6681</li>
 </ul>]]></content:encoded>
             <author>contato@escoladeartesgraficas.com.br (Escola de Artes Gráficas e Design)</author>
-            <enclosure url="https://blog-instituto.netlify.app/blog/logo.png" length="0" type="image/png"/>
+            <enclosure url="https://escoladeartesgraficas.com.br/blog/brandimages/escola-marca.png" length="0" type="image/png"/>
         </item>
     </channel>
 </rss>

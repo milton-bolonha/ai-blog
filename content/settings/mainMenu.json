@@ -1,19 +1,19 @@
 {
   "mainMenu": [
     {
-      "label": "About Us",
+      "label": "Sobre a escola",
       "href": "about-us"
     },
     {
-      "label": "Advertising Disclosure",
+      "label": "Publicidade",
       "href": "advertising-disclosure"
     },
     {
-      "label": "Terms and Conditions",
+      "label": "Termos e condições",
       "href": "terms-and-conditions"
     },
     {
-      "label": "Privacy Policy",
+      "label": "Política de privacidade",
       "href": "privacy-policy"
     }
   ]

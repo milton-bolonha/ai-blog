@@ -46,7 +46,7 @@
     "workflows": "npm run workflows -w core",
     "analyze": "npx cross-env ANALYZE=true npm run build",
     "lint": "eslint --config eslint.config.mjs core/src core/sync.js landing-page/src",
-    "test:repo": "node --test tests/*.test.cjs core/tests/*.test.cjs landing-page/tests/*.test.mjs"
+    "test:repo": "node --test core/tests/*.test.cjs landing-page/tests/*.test.cjs landing-page/tests/*.test.mjs"
   },
   "repository": {
     "type": "git",

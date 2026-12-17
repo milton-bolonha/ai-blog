@@ -1,6 +1,7 @@
-import serializeJsonLd from '../../../../shared/serialize-json-ld.cjs';
+import serializeJsonLd from "../../../../core/src/lib/serialize-json-ld.cjs";
 import React from "react";
 import Head from "next/head";
+import settings from "../../../content/settings/seo.json";
 
 export interface SeoData {
   title: string;
@@ -11,8 +12,10 @@ export interface SeoData {
   slug: string;
   articleUrl?: string;
   featuredImage?: string;
+  imageAlt?: string;
   brandCardImage?: string;
   topology?: "post" | "page";
+  bookTitle?: string;
   datePublished?: string;
   dateModified?: string;
   themeColor?: string;
@@ -27,309 +30,90 @@ interface SeoProps {
   data?: SeoData | null;
 }
 
-const Seo: React.FC<SeoProps> = ({ children, data = null }) => {
-  if (!data) {
-    return (
-      <Head>
-        <title>NO SEO DATA</title>
-      </Head>
-    );
-  }
+export default function Seo({ children, data }: SeoProps) {
+  if (!data) return <Head><title>NO SEO DATA</title></Head>;
 
-  const {
-    title,
-    description,
-    keywords,
-    author,
-    siteUrl,
-    slug,
-    articleUrl,
-    featuredImage,
-    brandCardImage,
-    topology = "page",
-    datePublished,
-    dateModified,
-    themeColor = "#FF0081",
-    fbAppID,
-    adsAccount,
-    twitterHandle = "@",
-    locale = "pt_BR",
-  } = data;
-
-  const canonicalUrl = `${siteUrl}${slug}`;
-  const ogImage =
-    featuredImage || brandCardImage || `${siteUrl}/img/og-image.jpg`;
-
-  // Person Schema (for developer portfolio)
-  const personSchema = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: author,
-    url: siteUrl,
-    image: `${siteUrl}/img/perfil.jpg`,
-    jobTitle: "Desenvolvedor Full Stack",
-    description: description,
-    sameAs: [
-      "https://github.com/milton-bolonha",
-      "https://www.linkedin.com/in/milton-bolonha",
-      "https://www.upwork.com/freelancers/~01234567890abcdef", // Update with real URL
-    ],
-    knowsAbout: [
-      "Next.js",
-      "React",
-      "Node.js",
-      "TypeScript",
-      "JavaScript",
-      "Full Stack Development",
-      "Web Development",
-    ],
-    alumniOf: {
-      "@type": "Organization",
-      name: "Your University", // Update with real data
+  const { title, description, author, keywords, siteUrl, slug, topology, datePublished,
+    dateModified, bookTitle, fbAppID, adsAccount, twitterHandle, locale = "pt_BR" } = data;
+  const canonical = new URL(slug, siteUrl).href;
+  const home = new URL("/", siteUrl).href;
+  const isSchool = home === new URL("/", settings.organization.url).href;
+  const siteName = isSchool ? settings.organization.name : author;
+  const publisher = { "@id": home + "#publisher" };
+  const website = { "@id": home + "#website" };
+  const page = { "@id": canonical + "#webpage" };
+  const book = { "@id": home + "#manual" };
+  const image = new URL(data.featuredImage || data.brandCardImage || settings.defaultImage, siteUrl).href;
+  const imageAlt = data.imageAlt || (data.featuredImage || data.brandCardImage ? title : "Capa do manual Arte-Final para Designers");
+  const language = locale.replace("_", "-");
+  const nodes = [
+    {
+      ...publisher,
+      "@type": isSchool ? "Organization" : "Person",
+      name: siteName, url: home,
+      ...(isSchool && { logo: new URL(settings.organization.logo, home).href }),
     },
-    worksFor: {
-      "@type": "Organization",
-      name: "21 Miles",
-      url: "https://21miles.com", // Update with real URL
+    { ...website, "@type": "WebSite", name: siteName, url: home, inLanguage: language, publisher },
+    {
+      ...page, "@type": "WebPage", url: canonical, name: title, description,
+      isPartOf: website, inLanguage: language,
+      ...(bookTitle && { mainEntity: book }),
     },
-  };
-
-  // Article Schema (for blog posts)
-  const articleSchema =
-    topology === "post"
-      ? {
-          "@context": "https://schema.org",
-          "@type": "BlogPosting",
-          headline: title,
-          description: description,
-          image: ogImage,
-          datePublished: datePublished,
-          dateModified: dateModified || datePublished,
-          author: {
-            "@type": "Person",
-            name: author,
-            url: siteUrl,
-          },
-          publisher: {
-            "@type": "Organization",
-            name: author,
-            logo: {
-              "@type": "ImageObject",
-              url: `${siteUrl}/logo.png`,
-            },
-          },
-          mainEntityOfPage: {
-            "@type": "WebPage",
-            "@id": canonicalUrl,
-          },
-          keywords: keywords?.join(", "),
-        }
-      : null;
-
-  // WebSite Schema
-  const webSiteSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: `${author} - Portfolio`,
-    url: siteUrl,
-    description: description,
-    inLanguage: locale.replace("_", "-"),
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${siteUrl}/search?q={search_term_string}`,
-      },
-      "query-input": "required name=search_term_string",
-    },
-  };
-
-  // Organization Schema
-  const orgSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "21 Miles",
-    url: siteUrl,
-    logo: `${siteUrl}/logo.png`,
-    founder: {
-      "@type": "Person",
-      name: author,
-    },
-    sameAs: [
-      "https://github.com/milton-bolonha",
-      "https://www.linkedin.com/in/milton-bolonha",
-    ],
-  };
-
-  // ProfilePage Schema (for about/profile pages)
-  const profilePageSchema =
-    topology === "page" && slug.includes("sobre")
-      ? {
-          "@context": "https://schema.org",
-          "@type": "ProfilePage",
-          mainEntity: personSchema,
-          dateCreated: datePublished,
-          dateModified: dateModified || datePublished,
-          description: description,
-        }
-      : null;
-
-  // Breadcrumb Schema
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: siteUrl,
-      },
-      ...(topology === "post"
-        ? [
-            {
-              "@type": "ListItem",
-              position: 2,
-              name: "Blog",
-              item: `${siteUrl}/blog`,
-            },
-            {
-              "@type": "ListItem",
-              position: 3,
-              name: title,
-              item: canonicalUrl,
-            },
-          ]
-        : [
-            {
-              "@type": "ListItem",
-              position: 2,
-              name: title,
-              item: canonicalUrl,
-            },
-          ]),
-    ],
-  };
+    ...(bookTitle ? [{
+      ...book, "@type": "Book", name: bookTitle, image, url: home + "#inicio",
+      inLanguage: language, mainEntityOfPage: page,
+    }] : []),
+    ...(topology === "post" ? [{
+      "@type": "BlogPosting", "@id": canonical + "#article",
+      headline: title, description, image, datePublished, dateModified: dateModified || datePublished,
+      author: author === siteName ? publisher : { "@type": "Person", name: author },
+      publisher, mainEntityOfPage: page, keywords: keywords?.join(", "),
+    }] : []),
+    ...(canonical !== home ? [{
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Início", item: home },
+        ...(topology === "post" ? [{ "@type": "ListItem", position: 2, name: "Blog", item: home + "blog/" }] : []),
+        { "@type": "ListItem", position: topology === "post" ? 3 : 2, name: title, item: canonical },
+      ],
+    }] : []),
+  ];
 
   return (
     <Head>
       <title>{title}</title>
       <meta name="robots" content="index, follow" />
       <meta name="description" content={description} />
-      <meta name="image" content={ogImage} />
-
-      {keywords && keywords.length > 0 && (
-        <meta name="keywords" content={keywords.join(", ")} />
-      )}
-
       <meta name="author" content={author} />
-      <meta property="article:author" content={author} />
-      <meta property="article:publisher" content={siteUrl} />
-
-      {datePublished && (
-        <>
-          <meta
-            name="publish_date"
-            property="og:publish_date"
-            content={datePublished}
-          />
-          <meta property="article:published_time" content={datePublished} />
-        </>
-      )}
-
-      {dateModified && (
-        <meta property="article:modified_time" content={dateModified} />
-      )}
-
-      {/* OpenGraph tags */}
-      <meta
-        property="og:type"
-        content={topology === "post" ? "article" : "website"}
-      />
-      <meta property="og:url" content={canonicalUrl} />
-      <meta property="og:site_name" content={`${author} - Portfolio`} />
+      <meta name="image" content={image} />
+      {!!keywords?.length && <meta name="keywords" content={keywords.join(", ")} />}
+      <link rel="canonical" href={canonical} />
+      <meta name="theme-color" content={data.themeColor || settings.themeColor} />
+      <meta key="og:type" property="og:type" content={topology === "post" ? "article" : "website"} />
+      <meta key="og:locale" property="og:locale" content={locale} />
+      <meta key="og:site_name" property="og:site_name" content={siteName} />
+      <meta property="og:url" content={canonical} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
-      <meta property="og:image" content={ogImage} />
-      <meta property="og:image:alt" content={title} />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
-      <meta property="og:locale" content={locale} />
-
-      <meta name="theme-color" content={themeColor} />
-      <link rel="canonical" href={canonicalUrl} />
-
+      <meta property="og:image" content={image} />
+      <meta property="og:image:alt" content={imageAlt} />
+      {topology === "post" && <meta property="article:author" content={author} />}
+      {topology === "post" && <meta property="article:publisher" content={home} />}
+      {datePublished && <meta property="article:published_time" content={datePublished} />}
+      {dateModified && <meta property="article:modified_time" content={dateModified} />}
       {fbAppID && <meta property="fb:app_id" content={fbAppID} />}
-
-      {/* Twitter Card tags */}
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:creator" content={twitterHandle} />
-      <meta name="twitter:site" content={twitterHandle} />
+      <meta key="twitter:card" name="twitter:card" content="summary_large_image" />
+      {twitterHandle && <meta name="twitter:site" content={twitterHandle} />}
+      {twitterHandle && <meta name="twitter:creator" content={twitterHandle} />}
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={ogImage} />
-      <meta name="twitter:image:alt" content={title} />
-
-      {/* Schema.org JSON-LD tags */}
-      <script
-        type="application/ld+json"
-        data-schema="Person"
-        dangerouslySetInnerHTML={{
-          __html: serializeJsonLd(personSchema),
-        }}
-      />
-
-      {articleSchema && (
-        <script
-          type="application/ld+json"
-          data-schema="Article"
-          dangerouslySetInnerHTML={{
-            __html: serializeJsonLd(articleSchema),
-          }}
-        />
-      )}
-
-      <script
-        type="application/ld+json"
-        data-schema="WebSite"
-        dangerouslySetInnerHTML={{
-          __html: serializeJsonLd(webSiteSchema),
-        }}
-      />
-
-      <script
-        type="application/ld+json"
-        data-schema="Organization"
-        dangerouslySetInnerHTML={{
-          __html: serializeJsonLd(orgSchema),
-        }}
-      />
-
-      {profilePageSchema && (
-        <script
-          type="application/ld+json"
-          data-schema="ProfilePage"
-          dangerouslySetInnerHTML={{
-            __html: serializeJsonLd(profilePageSchema),
-          }}
-        />
-      )}
-
-      <script
-        type="application/ld+json"
-        data-schema="BreadcrumbList"
-        dangerouslySetInnerHTML={{
-          __html: serializeJsonLd(breadcrumbSchema),
-        }}
-      />
-
-      {adsAccount && adsAccount !== "" && (
-        <meta name="google-adsense-account" content={adsAccount} />
-      )}
-
+      <meta name="twitter:image" content={image} />
+      <meta name="twitter:image:alt" content={imageAlt} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{
+        __html: serializeJsonLd({ "@context": "https://schema.org", "@graph": nodes }),
+      }} />
+      {adsAccount && <meta name="google-adsense-account" content={adsAccount} />}
       {children}
     </Head>
   );
-};
-
-export default Seo;
+}

@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const matter = require('gray-matter');
-const parseFrontmatter = require('../../shared/parse-frontmatter.mjs').default;
+const parseFrontmatter = require('../../core/src/lib/parse-frontmatter.mjs').default;
 
 const postsDirectory = path.join(__dirname, '../content/posts');
 const filesToProcess = [

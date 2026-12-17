@@ -8,20 +8,6 @@ const sass = (
   pageBottomPadding,
   pageMaxW
 ) => {
-  function postColumns() {
-    const noCompColumns =
-      theme?.postsSettings?.leftColumn === false &&
-      theme?.postsSettings?.rightColumn === false;
-    if (noCompColumns) return `1fr`;
-    const onlyRight =
-      theme?.postsSettings?.leftColumn === false &&
-      theme?.postsSettings?.rightColumn === true;
-    if (onlyRight) return `1fr 0.2fr`;
-    const onlyLeft =
-      theme?.postsSettings?.leftColumn && !theme?.postsSettings?.rightColumn;
-    if (onlyLeft) return `0.18fr 1fr`;
-    return "0.18fr 1fr 0.2fr";
-  }
   return `
 // VARS
 // Colors
@@ -56,14 +42,6 @@ body header .main-header{
       logoAlign === "center" ? "1fr" : "0.2fr 1fr 0.2fr !important"
     } !important;
 }
-
-// POSTS
-body .single-post .main-post {
-  grid-template-columns: ${postColumns()} !important;
-}
-
-
-
 `;
 };
 

@@ -2,45 +2,27 @@
   "categories": [
     {
       "id": "PRE_IMPRESSAO",
-      "label": "Pré-Impressão",
+      "label": "Prepress",
       "icon": "FaPrint",
-      "description": "Sangria, marcas de corte/registro, separação de cores CMYK, PDF/X e preflight profissional."
+      "description": "Bleed, printer’s marks, PDF/X and preflight."
     },
     {
-      "id": "TRATAMENTO_IMAGEM",
-      "label": "Tratamento de Imagens",
+      "id": "COR",
+      "label": "Colour and images",
       "icon": "FaPalette",
-      "description": "Resolução, conversão de perfis ICC, controle de ganho de ponto e calibração de cor."
+      "description": "Resolution, colour conversion, proofs and output profiles."
     },
     {
-      "id": "DIAGRAMACAO",
-      "label": "Diagramação Editorial",
-      "icon": "FaBookOpen",
-      "description": "Grids, tipografia técnica, alinhamentos, paginação e arquivos multipágina prontos para máquina."
-    },
-    {
-      "id": "DIGITAL_OFFSET",
-      "label": "Digital & Offset",
+      "id": "PRODUCAO",
+      "label": "Printing and finishing",
       "icon": "FaLayerGroup",
-      "description": "Diferenças de processos, papéis, acabamentos nobres, vernizes, facas especiais e imposição."
+      "description": "Digital and offset production, paper, trimming, scoring and folding."
     },
     {
-      "id": "AUTOMACAO_FLUXO",
-      "label": "Fluxos & Automação",
-      "icon": "FaCogs",
-      "description": "PitStop Pro, Enfocus Switch, padronização, conferência automática e produtividade."
-    },
-    {
-      "id": "EMBALAGENS",
-      "label": "Embalagens & Mockups",
-      "icon": "FaBoxOpen",
-      "description": "Design de embalagens, desenvolvimento de facas de corte e vincos, e simulações 3D."
-    },
-    {
-      "id": "CERTIFICACAO",
-      "label": "Certificação Profissional",
-      "icon": "FaAward",
-      "description": "Comprovação de capacitação técnica reconhecida para gráficas, agências e estúdios."
+      "id": "EDITORIAL",
+      "label": "Book production",
+      "icon": "FaBookOpen",
+      "description": "Pagination, imposition, cover layout, spine width and binding."
     }
   ]
 }

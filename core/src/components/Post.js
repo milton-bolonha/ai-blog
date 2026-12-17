@@ -1,54 +1,20 @@
-import React from "react";
 import Link from "next/link";
-import slugify from "slugify";
+import Image from "next/image";
+import { categorySlug } from "../lib/category-groups.cjs";
+import styles from "../styles/BlogHome.module.scss";
 
-const Post = ({
-  slug,
-  date,
-  title,
-  alt,
-  description,
-  image,
-  number,
-  category,
-}) => {
+export default function Post({ slug, title, image, category }) {
   return (
-    <div id={`item-${number}`} className={`post highlight-0${number}`}>
-      <Link href={slug} passHref className="media" alt={alt} aria-label={alt}>
-        <div
-          className="media colorME"
-          style={{
-            backgroundImage: image.includes("http")
-              ? `url(${image})`
-              : `url(/posts/${image})`,
-          }}
-        ></div>
-      </Link>
-      <div className="main-post-inner caption">
-        <Link
-          href={slugify(category).toLowerCase()}
-          alt={category}
-          passHref
-          className="post-category author"
-        >
-          {category}
+    <article className={styles.brief}>
+      {image && (
+        <Link className={styles.briefImage} href={slug} aria-label={title} tabIndex={-1}>
+          <Image src={image} alt="" width={300} height={220} />
         </Link>
-
-        <Link href={slug} passHref className="post-link" alt={title}>
-          {title.length >= 120 && (number === 4 || number === 5) ? (
-            <>
-              <h2 className="title title-desktop-only">{title}</h2>
-              <h2 className="title title-mobile-only">
-                {title.length >= 90 ? title.slice(0, 90) : title}...
-              </h2>
-            </>
-          ) : (
-            <h2 className="title">{title}</h2>
-          )}
-        </Link>
+      )}
+      <div>
+        <Link className={styles.category} href={`/${categorySlug(category)}/`}>{category}</Link>
+        <h3><Link className={styles.headline} href={slug}>{title}</Link></h3>
       </div>
-    </div>
+    </article>
   );
-};
-
-export default Post;
+}

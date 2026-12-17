@@ -9,7 +9,7 @@ const { createJsonAllMDFiles } = require("../src/lib/sync-lib");
 const { syncPublicFiles } = require("../src/lib/prompt-digestion/lib/syncPublic");
 const executeStep = require("../src/lib/prompt-digestion/utils/execute-step");
 const cron = require("../src/lib/prompt-digestion/lib/cron");
-const serializeJsonLd = require("../../shared/serialize-json-ld.cjs");
+const serializeJsonLd = require("../src/lib/serialize-json-ld.cjs");
 
 const root = path.resolve(__dirname, "../..");
 function fixture(t) {
@@ -109,6 +109,19 @@ test("JSON-LD preserves editorial text inside the script element", () => {
   assert.deepEqual(JSON.parse(serializeJsonLd(schema)), schema);
 });
 
+test("article markup preserves the captions and headers that identify teaching materials", async () => {
+  const { default: markdownToHtml } = await import("../src/lib/markdownToHtml.mjs");
+  const { parse } = require("node-html-parser");
+  const article = parse(await markdownToHtml([
+    '<figure><img src="/blog/posts/cartao.png" alt="Contorno do cartão"><figcaption>Medidas em mm</figcaption></figure>',
+    '<table><caption>Custo por tiragem</caption><thead><tr><th scope="col">Peças</th></tr></thead><tbody><tr><th scope="row">200</th></tr></tbody></table>',
+  ].join("\n\n")));
+  assert.equal(article.querySelector("figure figcaption").text, "Medidas em mm");
+  assert.equal(article.querySelector("figure img").getAttribute("alt"), "Contorno do cartão");
+  assert.equal(article.querySelector("table caption").text, "Custo por tiragem");
+  assert.deepEqual(article.querySelectorAll("table th").map(th => th.getAttribute("scope")), ["col", "row"]);
+});
+
 test("checked-in and generated editorial workflows scope credentials to individual steps", () => {
   const workflows = path.join(root, ".github/workflows");
   const sources = fs.readdirSync(workflows).filter(n => n.startsWith("watch-")).map(n =>
@@ -190,9 +203,12 @@ test("blog sitemap and robots references remain under the configured path", asyn
   const maps = require("../src/lib/prompt-digestion/lib/sitemaps");
   const robots = require("../src/lib/prompt-digestion/bin/robots");
   const site = "https://example.invalid/blog";
-  const posts = [{ slug: "papel", date: "2020-01-01", innerImgs: ["papel?x=a&y=b"] }];
+  const posts = [{ slug: "papel", date: "2020-01-01", frontmatter: { categories: ["Imposição"] }, innerImgs: ["papel?x=a&y=b"] }];
   maps.generateIndexSitemap(dir, site, "");
   maps.generatePostsSitemap(posts, site, "", dir);
+  maps.generatePagesSitemap([{ slug: "contato", date: "2020-01-01" }], site, "", dir, posts);
+  const pages = fs.readFileSync(path.join(dir, "page-sitemap.xml"), "utf8");
+  for (const slug of ["contato", "trilha", "tutoriais", "fundamentos", "imposicao"]) assert.ok(pages.includes(site + "/" + slug + "/</loc>"));
   const index = fs.readFileSync(path.join(dir, "sitemaps.xml"), "utf8");
   const post = fs.readFileSync(path.join(dir, "post-sitemap.xml"), "utf8");
   assert.ok(index.includes('href="' + site + '/template.xsl"'));

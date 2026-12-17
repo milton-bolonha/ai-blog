@@ -1,7 +1,7 @@
-import React, { useState } from "react";
+import React from "react";
 
 import general from "@/content/settings/general.json";
-import googleIntegration from "@/src/lib/public-google-settings";
+import { trackBlogClick } from "@/src/lib/public-google-settings";
 import business from "@/content/settings/business.json";
 
 import SeoContainer from "@/containers/SeoContainer";
@@ -9,19 +9,6 @@ import HeaderContainer from "@/containers/HeaderContainer";
 import FooterContainer from "@/containers/FooterContainer";
 
 const BlogPost = ({ page }) => {
-  const [btnGClick, setBtnGClick] = useState(null);
-  const adClient =
-    googleIntegration?.adsClientID === "" ||
-    googleIntegration?.adsClientID === "ca-pub-"
-      ? false
-      : true;
-
-  const gtagCounter = (id) => {
-    if (btnGClick === null && typeof window !== "undefined" && adClient) {
-      window?.gtag("event", id);
-      setBtnGClick(null);
-    }
-  };
   const { title } = page.frontmatter;
   const infos = {
     slug: "/" + page?.slug,
@@ -45,7 +32,7 @@ const BlogPost = ({ page }) => {
             pageHasMenu: false,
           }}
           hasMenu={false}
-          gtagCounter={gtagCounter}
+          gtagCounter={trackBlogClick}
           gtag={"gtag"}
         />
         <main className="inner-page main-container-wrapper">

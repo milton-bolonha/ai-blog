@@ -27,6 +27,7 @@ export const SectionWrapper = ({
 
 
   const sectionClasses = `
+    home-section
     relative
     w-full
     ${vPadding}

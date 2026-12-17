@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import parseFrontmatter from "../../../shared/parse-frontmatter.mjs";
+import parseFrontmatter from "../../../core/src/lib/parse-frontmatter.mjs";
 
 export interface PostSummary {
   slug: string;

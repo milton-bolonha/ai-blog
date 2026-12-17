@@ -1,5 +1,4 @@
 import { MenuCloseIcon } from "@/components/icons/MenuCloseIcon";
-import { ThemeToggle } from "@/components/commons/ThemeToggle";
 import { useLanguage } from "@/contexts/LanguageContext";
 import Image from "next/image";
 import Link from "next/link";
@@ -7,7 +6,8 @@ import dynamic from "next/dynamic";
 import { CustomSignInButton } from "@/components/commons/clerk/SignInButton";
 import { CustomSignOutButton } from "@/components/commons/clerk/SignOutButton";
 import { UserButton } from "@clerk/nextjs";
-import { WHATSAPP_URL } from "@/lib/contacts";
+import { ACQUISITION_URL } from "@/lib/contacts";
+import menuSettings from "../../../../content/settings/mainMenu.json";
 
 // Importar SignedIn e SignedOut dinamicamente
 const SignedIn = dynamic(
@@ -24,18 +24,34 @@ interface MenuProps {
   onClose: () => void;
 }
 
+export function MainMenuLinks({ onClose }: { onClose?: () => void }) {
+  const className = onClose
+    ? "w-full text-center py-3 rounded-full text-zinc-200 hover:bg-zinc-800 hover:text-[#ffd400] transition-colors"
+    : "px-3.5 py-2 rounded-full text-zinc-300 hover:bg-zinc-800/70 hover:text-white transition-colors";
+  return <>
+    {menuSettings.mainMenu.map(({ href, label }) => (
+      <Link key={href} href={href} className={className} onClick={onClose}>{label}</Link>
+    ))}
+    <Link href={ACQUISITION_URL} onClick={onClose} className={onClose
+      ? "w-full text-center mt-2 py-3.5 rounded-full bg-[#ffd400] text-black hover:bg-[#ffe566] font-bold uppercase tracking-wider text-xs shadow-md"
+      : "ml-2 px-5 py-2.5 rounded-full bg-[#ffd400] text-black hover:bg-[#ffe566] font-bold transition-all shadow-md hover:shadow-yellow-500/20"}>
+      Garantir Meu Exemplar
+    </Link>
+  </>;
+}
+
 export const Menu = ({ isVisible, onClose }: MenuProps) => {
   const { t } = useLanguage();
 
   return (
     <div
       className={`${isVisible ? "flex" : "hidden"}
-      fixed inset-0 w-full h-full bg-black bg-opacity-40 backdrop-blur-sm md:hidden
+      fixed inset-0 w-full h-dvh bg-black bg-opacity-40 backdrop-blur-sm lg:hidden
     `}
       onClick={onClose}
     >
       <div
-        className="w-full bg-[#09090b] text-white h-auto shadow-2xl py-6 px-6 border-b border-zinc-800"
+        className="w-full bg-[#09090b] text-white h-fit max-h-dvh overflow-y-auto shadow-2xl py-6 px-6 border-b border-zinc-800"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex justify-between items-center mb-6">
@@ -57,45 +73,8 @@ export const Menu = ({ isVisible, onClose }: MenuProps) => {
             </button>
           </div>
         </div>
-        <nav className="flex flex-col gap-1 text-sm p-1 font-semibold uppercase tracking-wider">
-          <Link href="/#apps" onClick={onClose} className="w-full text-center py-3 rounded-full text-zinc-200 hover:bg-zinc-800 hover:text-[#ffd400] transition-colors">Apps</Link>
-          <Link
-            href="/"
-            onClick={onClose}
-            className="w-full text-center py-3 rounded-full text-zinc-200 hover:bg-zinc-800 hover:text-[#ffd400] transition-colors"
-          >
-            Início
-          </Link>
-          <Link
-            href="/#panorama"
-            onClick={onClose}
-            className="w-full text-center py-3 rounded-full text-zinc-200 hover:bg-zinc-800 hover:text-[#ffd400] transition-colors"
-          >
-            Conteúdo do Livro
-          </Link>
-          <Link
-            href="/#o-que-faco"
-            onClick={onClose}
-            className="w-full text-center py-3 rounded-full text-zinc-200 hover:bg-zinc-800 hover:text-[#ffd400] transition-colors"
-          >
-            Material Complementar
-          </Link>
-          <Link
-            href="/#depoimentos"
-            onClick={onClose}
-            className="w-full text-center py-3 rounded-full text-zinc-200 hover:bg-zinc-800 hover:text-[#ffd400] transition-colors"
-          >
-            Depoimentos
-          </Link>
-          <Link
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={onClose}
-            className="w-full text-center mt-2 py-3.5 rounded-full bg-[#ffd400] text-black hover:bg-[#ffe566] font-bold uppercase tracking-wider text-xs shadow-md"
-          >
-            Garantir Meu Exemplar
-          </Link>
+        <nav id="menu-principal-mobile" aria-label="Menu principal" className="flex flex-col gap-1 text-sm p-1 font-semibold uppercase tracking-wider">
+          <MainMenuLinks onClose={onClose} />
 
           {/* Botões de Login */}
           {process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY && (

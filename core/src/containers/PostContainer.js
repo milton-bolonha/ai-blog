@@ -1,12 +1,8 @@
-import React, { useEffect, useState, useRef } from "react";
-import { Adsense } from "@ctrl/react-adsense";
-import googleIntegration from "@/src/lib/public-google-settings";
+import { getArticleParts } from "../lib/inline-ad-parts.cjs";
+import { adUnitSettings } from "../lib/public-google-settings";
 import theme from "@/content/settings/theme.json";
-import { renderToString } from "react-dom/server";
 
 import SinglePostWrapper from "@/components/SinglePostWrapper";
-import allPostsData from "@/content/cache/allPostsData.json";
-import custom from "@/content/settings/custom.json";
 
 const PostContainer = ({
   highlightImage,
@@ -27,106 +23,24 @@ const PostContainer = ({
   state,
   siteKeywords,
   tag,
+  readingPath,
+  relatedPosts = [],
 }) => {
-  const [toggle, setToggle] = useState(false);
-  const lastRampRequest = useRef(null);
   const doc = parseContent;
   const postHeadings =
     doc?.querySelectorAll("h2").length > 0
       ? doc?.querySelectorAll("h2")
       : doc?.querySelectorAll("h3");
 
-  function handleToggle() {
-    return setToggle(!toggle);
-  }
   const timeToRead = (text) => {
     const words = text.split(" ");
     const minutes = Math.floor(words.length / 200) + 1;
     return minutes;
   };
 
-  const headingAds = renderToString(
-    <div className={`ads-inner-post`}>
-      {googleIntegration?.adsClientID &&
-      googleIntegration?.adsSlot ? (
-        <Adsense
-          slot={googleIntegration?.adsSlot}
-          client={googleIntegration?.adsClientID}
-          style={{ display: "block", width: "300px", height: "300px" }}
-          format="auto"
-          layout="responsive"
-        />
-      ) : null}
-    </div>
-  );
-  const relatedPosts = allPostsData.allPosts
-    .filter((post) => post?.frontmatter?.categories[0] === category)
-    .slice(0, 10);
-  if (theme.postsSettings.adsInsidePost) {
-    const h2Count = doc?.querySelectorAll("h2").length;
-    const h3Count = doc?.querySelectorAll("h3").length;
-    doc?.querySelectorAll("h2").forEach((heading, index) => {
-      if (h2Count <= 13) return null;
-
-      if (index === 8) {
-        heading.insertAdjacentHTML("beforebegin", headingAds);
-      }
-    });
-    doc?.querySelectorAll("h3").forEach((heading, index) => {
-      if (h3Count <= 12) return null;
-
-      if (index === 8) {
-        heading.insertAdjacentHTML("beforebegin", headingAds);
-        // console.log("h3Count <= 17::::");
-        // console.log(h3Count <= 17);
-      }
-    });
-  }
-
-  const content = doc;
-  // console.log("content");
-  // console.log(content.toString());
-
-  // const content = useRemarkSync(doc || "", {
-  //   rehypeReactOptions: {
-  //     passNode: {
-  //       h2: (props) => {
-  //         return console.log(props.node);
-  //       },
-  //     },
-  //   },
-  // });
-  // console.log(content);
-  // const searchReplace =
-  //   reduce && postHeadings[reduce]?.id
-  //     ? `<h2 id="${postHeadings[reduce]?.id}`
-  //     : null;
-  // const replacedHtml = `${ReactDOMServer.renderToString(<div id='rampjs_slot1'></div>)}${html}`;
   const promoNOread = promoVisitState === true && readMore === false;
-  const promoNEVERread = promoVisitState === true && readMore !== null;
-  const noPromoNEVERread = promoVisitState === false && readMore === null;
-
-  const headings = (postHeadings || []).map(heading => heading.innerText).filter(heading => heading.includes(" "));
-  const terms = tag.concat(tag.length <= 5 ? headings : siteKeywords).slice(0, 5).join(",");
-  useEffect(() => {
-    const request = JSON.stringify([slug, terms]);
-    if (lastRampRequest.current === request) return;
-    lastRampRequest.current = request;
-    if (!window._rampJs) {
-      function queueRequest() {
-        queueRequest.q.push(arguments);
-      }
-      queueRequest.q = [];
-      queueRequest.t = Date.now();
-      window._rampJs = queueRequest;
-    }
-    window._rampJs({
-      testMode: custom.rampTestMode,
-      targetDivs: ["rampjs_slot1", "rampjs_slot5"],
-      terms,
-      init: { segment: custom.rampSegment },
-    });
-  }, [slug, terms]);
+  const includeAds = Boolean(adUnitSettings) && !killSEO && !promoNOread && theme.postsSettings.adsInsidePost;
+  const articleParts = getArticleParts(doc, includeAds);
 
   return (
     <SinglePostWrapper
@@ -143,14 +57,11 @@ const PostContainer = ({
       topic={tag[0] || "General"}
       excerpt={excerpt}
       promoNOread={promoNOread}
-      promoNEVERread={promoNEVERread}
-      noPromoNEVERread={noPromoNEVERread}
       postHeadings={postHeadings}
-      handleToggle={handleToggle}
       timeToRead={timeToRead(doc.text)}
-      toggle={toggle}
-      replacedHtml={content}
+      articleParts={articleParts}
       relatedPosts={relatedPosts}
+      readingPath={readingPath}
       city={city}
       state={state}
       killSEO={killSEO}

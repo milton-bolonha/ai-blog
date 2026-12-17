@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 
-import logos from "@/content/settings/logos.json";
+import { markLogo } from "../lib/blog-brand";
 import mainMenu from "@/content/settings/mainMenu.json";
 import general from "@/content/settings/general.json";
 import business from "@/content/settings/business.json";
@@ -15,8 +15,8 @@ const Footer = ({ topCategories }) => {
         <div className="left footer-bottom">
           <Link href="/">
             <Image
-              src={logos.markLogo || "/blog/mark.png"}
-              alt={"logo mark"}
+              src={markLogo}
+              alt={business.brandName}
               width={52}
               height={52}
               style={{ objectFit: 'contain' }}
@@ -25,27 +25,26 @@ const Footer = ({ topCategories }) => {
         </div>
         {theme?.header?.bottomMainMenu ? (
           <div className="right footer-bottom">
-            <ul style={{ flexBasis: "50%", marginBottom: "auto" }}>
-              <h4>Meet Us</h4>
-              {mainMenu?.mainMenu?.map((item, itemIndx) => (
-                <li key={itemIndx}>
-                  <Link href={"/" + item.href}>{item.label}</Link>
-                </li>
-              ))}
-            </ul>
-            <ul
-              className="top-five"
-              style={{ flexBasis: "50%", marginBottom: "auto" }}
-            >
-              <h4>Top Five Categories</h4>
-              {topCategories?.map((cat, catIndx) => (
-                <li key={catIndx}>
-                  <Link href={"/" + cat.href}>
-                    {cat.label} <span>({cat.count})</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <nav className="footer-links" aria-labelledby="footer-school">
+              <h2 id="footer-school" className="footer-heading">Institucional</h2>
+              <ul>
+                {mainMenu.mainMenu.map(item => (
+                  <li key={item.href}><Link href={"/" + item.href}>{item.label}</Link></li>
+                ))}
+              </ul>
+            </nav>
+            <nav className="footer-links" aria-labelledby="footer-categories">
+              <h2 id="footer-categories" className="footer-heading">Categorias do blog</h2>
+              <ul>
+                {topCategories.map(cat => (
+                  <li key={cat.href}>
+                    <Link href={"/" + cat.href}>
+                      {cat.label} <span>({cat.count})</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
         ) : null}
       </div>
@@ -56,8 +55,7 @@ const Footer = ({ topCategories }) => {
         </p>
         <br />
         <p>
-          © {new Date().getFullYear()} {business.brandName}. All Rights
-          Reserved.
+          © {new Date().getFullYear()} {business.brandName}. Todos os direitos reservados.
         </p>
       </div>
     </footer>

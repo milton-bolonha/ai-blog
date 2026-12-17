@@ -1,200 +1,122 @@
-import { CatalogImage } from "@/components/catalog/CatalogImage";
-import { useRouter } from "next/router";
-import { GetStaticProps } from "next";
-import Head from "next/head";
+import type { CSSProperties } from "react";
+import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/router";
+import { FiArrowRight, FiArrowUpRight, FiBookOpen, FiGrid, FiLayers, FiMonitor, FiPackage } from "react-icons/fi";
+import { GraphicCatalogLayout } from "@/components/catalog/GraphicCatalogLayout";
+import { ACQUISITION_URL, purchaseUrl } from "@/lib/contacts";
+import { catalogCategories, graphicCatalog, type CatalogCategory, type GraphicCatalogItem } from "@/lib/graphic-catalog";
+import styles from "@/components/catalog/GraphicCatalog.module.css";
 
-import { useLanguage } from "@/contexts/LanguageContext";
-import { getBusinessSettings, getGeneralSettings } from "@/lib/settings";
-import { getSortedPostsData, PostSummary } from "@/lib/posts";
-import { ClientOnly } from "@/components/commons/ClientOnly";
-import { FaRobot, FaGlobe, FaBook, FaGamepad, FaChalkboardTeacher, FaRocket, FaHome, FaFilter } from "react-icons/fa";
-import { GridBackground } from "@/components/commons/GridBackground";
-import ContactSection from "@/components/Home/ContactSection";
-import { getCategoryGradient, getCategoryColor } from "@/lib/colors";
-import { CatalogFilterSidebar } from "@/components/catalog/CatalogFilterSidebar";
-import { Footer } from "@/components/commons/Footer";
+const groupStyles = {
+  livro: { ink: "#a27d00", paper: "#ffe98a", Icon: FiBookOpen },
+  apps: { ink: "#16829a", paper: "#d7f2f1", Icon: FiMonitor },
+  kits: { ink: "#af4769", paper: "#fbe4eb", Icon: FiPackage },
+  materiais: { ink: "#646990", paper: "#e7e6f6", Icon: FiLayers },
+} satisfies Record<CatalogCategory, { ink: string; paper: string; Icon: typeof FiGrid }>;
 
-interface CatalogoProps {
-    businessSettings: any;
-    generalSettings: any;
-    allPosts: PostSummary[];
+const groups = catalogCategories.map(category => ({
+  ...category, ...groupStyles[category.id], items: graphicCatalog.filter(item => item.category === category.id),
+}));
+const filters = [
+  { id: undefined, label: "Todos", Icon: FiGrid, paper: "#ffd400", items: graphicCatalog },
+  ...groups,
+];
+const manual = graphicCatalog.find(item => item.category === "livro")!;
+
+function CatalogCard({ item }: { item: GraphicCatalogItem }) {
+  const isBook = item.category === "livro";
+  const isPlan = item.category === "kits";
+  const isEnterprise = item.slug === "empresarial";
+  const cover = item.image?.src === manual.image?.src;
+  return (
+    <li className={styles.card} data-feature={isBook}>
+      {item.image && (
+        <div className={styles.thumbnail} data-cover={cover}>
+          <Image src={item.image.src} alt="" fill sizes={isBook ? "(max-width: 600px) 105px, 250px" : "(max-width: 600px) 92vw, 380px"} />
+        </div>
+      )}
+      <div className={styles.cardBody}>
+        <h3 className={styles.itemTitle}>
+          <Link href={`/catalogo/${item.slug}/`} className={styles.detailLink}
+            aria-label={isPlan ? `Ver detalhes de ${item.title}` : undefined}>
+            {item.title}
+            <FiArrowUpRight aria-hidden="true" />
+          </Link>
+        </h3>
+        <p>{item.description}</p>
+        {isPlan && (
+          <div className={styles.kitActions}>
+            <strong>{item.price}</strong>
+            <Link href={purchaseUrl(item.slug)} className={styles.order}
+              aria-label={isEnterprise ? "Consultar plano Empresarial" : undefined}>
+              {isEnterprise ? "Consultar plano" : item.title} <FiArrowRight aria-hidden="true" />
+            </Link>
+          </div>
+        )}
+      </div>
+    </li>
+  );
 }
 
-// Links to categories
-const CATEGORIES = [
-    { id: "Todos", label: "Todos", icon: FaFilter },
-    { id: "AI", label: "AI Solutions", icon: FaRobot },
-    { id: "WEB", label: "Web Services", icon: FaGlobe },
-    { id: "GAME DEV", label: "Game Dev", icon: FaGamepad },
-    { id: "BOOK", label: "Books", icon: FaBook },
-    { id: "MENTORIA", label: "Mentoria", icon: FaChalkboardTeacher },
-    { id: "ENTREPRENEUR", label: "Entrepreneur", icon: FaRocket },
-];
+export default function Catalogo() {
+  const router = useRouter();
+  const selected = groups.find(group => group.id === router.query.category);
 
-const CatalogoContent = ({
-    businessSettings,
-    allPosts,
-}: CatalogoProps) => {
-    const { t } = useLanguage();
-    const router = useRouter();
-    const queryCategory = typeof router.query.category === "string" ? router.query.category.toUpperCase() : "";
-    const selectedCategory = CATEGORIES.find(category => category.id.toUpperCase() === queryCategory)?.id || "Todos";
-    const filteredPosts = selectedCategory === "Todos" ? allPosts : allPosts.filter(post => post.category === selectedCategory);
-    const updateCategory = (category: string) => {
-        const query = { ...router.query };
-        if (category === "Todos") delete query.category;
-        else query.category = category;
-        void router.replace({ pathname: router.pathname, query }, undefined, { shallow: true, scroll: false });
-    };
+  function selectCategory(category?: CatalogCategory) {
+    const query = { ...router.query };
+    if (category) query.category = category;
+    else delete query.category;
+    void router.replace({ pathname: router.pathname, query }, undefined, { shallow: true, scroll: false });
+  }
 
-    return (
-        <>
-            <Head>
-                <title>
-                    Catálogo | {businessSettings.brandName}
-                </title>
-                <meta
-                    name="description"
-                    content={`Catálogo completo de soluções, mentorias e produtos de ${businessSettings.brandName}.`}
-                />
-            </Head>
-
-            <div className="min-h-screen bg-white text-zinc-900 relative catalog-page font-sans">
-                {/* Content Wrapper */}
-                <div className="relative z-10 flex flex-col min-h-screen">
-
-                    {/* Header */}
-                    <div className="pt-16 pb-16 px-6 bg-[#09090b] text-white border-b border-zinc-800">
-                        <div className="max-w-7xl mx-auto flex flex-col gap-6">
-
-                            <div className="flex flex-col items-center text-center">
-                                <Link href="/" className="mb-6 group flex items-center justify-center gap-2 px-5 py-2 rounded-full bg-zinc-900 border border-zinc-700 hover:border-[#d4af37] text-zinc-300 hover:text-[#d4af37] transition-all duration-300 shadow-sm">
-                                    <FaHome className="text-sm" />
-                                    <span className="font-semibold text-xs tracking-widest uppercase">Voltar ao Início</span>
-                                </Link>
-
-                                <div className="inline-block px-4 py-1 bg-zinc-900 rounded-full border border-zinc-800 mb-3">
-                                    <span className="text-[11px] font-mono font-bold text-[#d4af37] uppercase tracking-widest">
-                                        Escola de Artes Gráficas e Design
-                                    </span>
-                                </div>
-
-                                <h1 className="text-4xl md:text-6xl font-bold text-white mb-3" style={{ fontFamily: 'Federo, serif' }}>
-                                    Catálogo de <span className="text-[#d4af37]">Formações</span>
-                                </h1>
-                                <p className="text-base text-zinc-400 max-w-2xl font-sans leading-relaxed">
-                                    Explore nossos cursos práticos, especializações de pré-impressão e fechamento de arquivos para gráficas digitais e offset.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Main Layout Grid */}
-                    <div className="max-w-7xl mx-auto px-6 py-14 w-full">
-                        <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-10">
-
-                            {/* Main Grid Content (Left) */}
-                            <div className="order-2 lg:order-1">
-                                {filteredPosts.length > 0 ? (
-                                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                                        {filteredPosts.map((post) => (
-                                            <Link
-                                                key={post.slug}
-                                                href={`/catalogo/${post.slug}`}
-                                                className="group flex flex-col bg-white rounded-2xl overflow-hidden border border-zinc-200 hover:border-[#d4af37] hover:shadow-xl transition-all duration-300 h-full cursor-pointer relative shadow-sm"
-                                            >
-                                                {/* Image Placeholder */}
-                                                <div className="aspect-video relative overflow-hidden bg-zinc-900">
-                                                    <CatalogImage
-                                                        sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
-                                                        source={post.featuredImage}
-                                                        title={post.title}
-                                                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90"
-                                                    />
-
-                                                    {/* Colored Badge */}
-                                                    <div className="absolute top-4 right-4 z-20 bg-[#09090b] text-[#d4af37] border border-zinc-700 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest shadow-md">
-                                                        {post.category || 'Curso'}
-                                                    </div>
-                                                </div>
-
-                                                <div className="p-6 flex-1 flex flex-col">
-                                                    <h3 className="text-xl font-bold text-zinc-950 mb-2 group-hover:text-[#d4af37] transition-colors leading-tight" style={{ fontFamily: 'Federo, serif' }}>
-                                                        {post.title}
-                                                    </h3>
-
-                                                    <div className="text-zinc-600 text-sm mb-4 line-clamp-3 leading-relaxed font-sans">
-                                                        {post.description || "Formação profissional disponível. Clique para ver detalhes e ementa."}
-                                                    </div>
-
-                                                    <div className="mt-auto pt-4 border-t border-zinc-100 flex items-center justify-between">
-                                                        <span className="text-xs text-[#09090b] group-hover:text-[#d4af37] font-bold uppercase tracking-wider flex items-center gap-1 transition-colors">
-                                                            Conhecer Curso &rarr;
-                                                        </span>
-                                                    </div>
-                                                </div>
-                                            </Link>
-                                        ))}
-                                    </div>
-                                ) : (
-                                    <div className="text-center py-24 border border-dashed border-zinc-300 rounded-3xl bg-zinc-50">
-                                        <h3 className="text-2xl font-bold text-zinc-950 mb-2" style={{ fontFamily: 'Federo, serif' }}>Nenhum item encontrado</h3>
-                                        <p className="text-zinc-500">
-                                            Não encontramos itens nesta categoria no momento.
-                                        </p>
-                                        <button
-                                            onClick={() => updateCategory("Todos")}
-                                            className="mt-6 text-[#d4af37] hover:underline font-bold uppercase tracking-wider text-xs"
-                                        >
-                                            Limpar filtros
-                                        </button>
-                                    </div>
-                                )}
-                            </div>
-
-                            {/* Sidebar Filters (Right) */}
-                            <div className="order-1 lg:order-2">
-                                <CatalogFilterSidebar
-                                    categories={CATEGORIES.filter(cat =>
-                                        cat.id === "Todos" || allPosts.some(post => post.category === cat.id)
-                                    )}
-                                    selectedCategory={selectedCategory}
-                                    onSelectCategory={updateCategory}
-                                />
-                            </div>
-
-                        </div>
-                    </div>
-
-                    {/* Footer at the bottom */}
-                    <Footer />
-                </div>
+  return (
+    <GraphicCatalogLayout title="Catálogo de arte-final" path="/catalogo/" image={manual.image}
+      description="Conheça o manual impresso de arte-final, experimente os apps pedagógicos e compare os moldes e protocolos incluídos em cada kit.">
+      <div className={`${styles.shell} ${styles.directory}`}>
+        <div className={styles.directoryHeader}>
+          <h1 className={styles.title}>Catálogo de <span className={styles.term}>arte-final</span></h1>
+          <p>Explore o manual impresso, os apps da escola e os materiais de cada kit para praticar arte-final.</p>
+        </div>
+        <div className={styles.filters} role="group" aria-label="Filtrar catálogo por categoria">
+          {filters.map(({ id, label, Icon, paper, items }) => (
+            <button key={id ?? "todos"} type="button" className={styles.filter} aria-pressed={selected?.id === id}
+              aria-controls="catalogo-resultados" onClick={() => selectCategory(id)} style={{ "--paper": paper } as CSSProperties}>
+              <Icon aria-hidden="true" />
+              <span>{label}</span>
+              <small aria-label={`${items.length} ${items.length === 1 ? "item" : "itens"}`}>{items.length}</small>
+            </button>
+          ))}
+        </div>
+        <span role="status" className="sr-only">
+          {selected ? `Exibindo ${selected.items.length} em ${selected.label}.` : `Exibindo todos os ${graphicCatalog.length} itens.`}
+        </span>
+        <div id="catalogo-resultados">
+          {(selected ? [selected] : groups).map(({ id, label, Icon, ink, paper, items }) => (
+            <section key={id} className={styles.group} aria-labelledby={`grupo-${id}`}
+              style={{ "--ink": ink, "--paper": paper } as CSSProperties}>
+              <h2 id={`grupo-${id}`} className={styles.groupTitle}><Icon aria-hidden="true" />{label}</h2>
+              <ul className={styles.items}>{items.map(item => <CatalogCard key={item.slug} item={item} />)}</ul>
+            </section>
+          ))}
+        </div>
+      </div>
+      <section className={styles.bookOffer} aria-labelledby="pedido-do-manual">
+        <div className={`${styles.shell} ${styles.offerInner}`}>
+          <div>
+            <h2 id="pedido-do-manual" className={styles.title}>Leve o manual para <em>a sua bancada.</em></h2>
+            <p className={styles.lead}>Tenha o Arte-Final para Designers à mão para conferir o arquivo, fechar o PDF e acompanhar a impressão. Peça sua cópia física à escola.</p>
+            <div className={styles.actions}>
+              <Link href={ACQUISITION_URL} className={styles.button}>Garantir meu exemplar <FiArrowRight aria-hidden="true" /></Link>
             </div>
-        </>
-    );
-};
-
-const Catalogo = (props: CatalogoProps) => {
-    return (
-        <ClientOnly>
-            <CatalogoContent {...props} />
-        </ClientOnly>
-    );
-};
-
-export const getStaticProps: GetStaticProps<CatalogoProps> = async () => {
-    const businessSettings = getBusinessSettings();
-    const generalSettings = getGeneralSettings();
-    const allPosts = getSortedPostsData();
-
-    return {
-        props: {
-            businessSettings,
-            generalSettings,
-            allPosts,
-        },
-    };
-};
-
-export default Catalogo;
+          </div>
+          {manual.image && (
+            <div className={styles.offerArt}>
+              <Image src={manual.image.src} alt={manual.image.alt} width={220} height={330} sizes="(max-width: 720px) 120px, 190px" />
+            </div>
+          )}
+        </div>
+      </section>
+    </GraphicCatalogLayout>
+  );
+}

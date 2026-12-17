@@ -1,6 +1,6 @@
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
-import rehypeSanitize from "rehype-sanitize";
+import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
 import rehypeRaw from "rehype-raw";
 import { unified } from "unified";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
@@ -10,6 +10,11 @@ import reWriteCloudinary from "./reWriteCloudinary.mjs";
 import headings from "remark-autolink-headings";
 import rehypeStringify from "rehype-stringify";
 import supersub from "remark-supersub";
+
+const articleSchema = {
+  ...defaultSchema,
+  tagNames: [...defaultSchema.tagNames, "caption", "figure", "figcaption"],
+};
 
 export default async function markdownToHtml(markdown, embedPlugin) {
   const processor = unified()
@@ -21,7 +26,7 @@ export default async function markdownToHtml(markdown, embedPlugin) {
     .use(rehypeAutolinkHeadings)
     .use(rehypeRaw)
     .use(reWriteCloudinary)
-    .use(rehypeSanitize)
+    .use(rehypeSanitize, articleSchema)
     .use(rehypeStringify)
     .use(rehypeSlug)
     .use(rehypeExternalLinks, {

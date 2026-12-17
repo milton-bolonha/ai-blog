@@ -151,17 +151,17 @@ collections:
           - label: "Ads Client ID"
             name: adsClientID
             widget: string
-            hint: "ca-pub-"
+            hint: "Copie o data-ad-client do código da unidade (ca-pub- seguido de 16 dígitos)."
             required: false
           - label: "AdSense Slot"
             name: adsSlot
             widget: string
-            hint: "xxxxxxxxxx"
+            hint: "Copie os 10 dígitos de data-ad-slot do código da unidade."
             required: false
           - label: "AdSense Account"
             name: adsAccount
             widget: string
-            hint: "sites-xxxxxxxxxx"
+            hint: "Identificador da conta na metatag do AdSense (ca-pub- seguido de 16 dígitos)."
             required: false
           - label: "Google Analytics ID"
             name: gaID

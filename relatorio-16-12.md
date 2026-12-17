@@ -2,6 +2,132 @@
 
 **16 de dezembro de 2026** · Branch `cmyk` · Revisão `61d1b7f` e árvore de trabalho local
 
+## 17 de dezembro de 2026 — home, navegação e tabelas do blog
+
+O erro de leitura de `PostRightColumn.js` informado durante o desenvolvimento já não estava presente ao iniciar a verificação. O componente existe no caminho importado e o artigo de lombada abriu tanto por acesso direto quanto na aba que estava aberta. A causa do erro original não pôde ser reproduzida.
+
+Na home, as categorias ganharam espaço até o título da matéria. Os destaques usam texto claro sobre a capa escurecida e uma etiqueta amarela. As listas abaixo usam tipografia, espaçamento e um filete para distinguir seções. O painel de navegação móvel passou a usar grafite opaco, links claros e ações com área de toque de pelo menos 44 px. O botão da trilha tem preenchimento amarelo e Tutoriais usa contorno. Os dois tratamentos também aparecem nas páginas de categoria e na navegação ao final do artigo.
+
+Fundamentos reúne seus 14 artigos e os seis de Acabamento e três de Imposição, totalizando **23 leituras únicas**. Os dois temas têm links próprios dentro de Fundamentos e no rodapé. O cabeçalho exibe três categorias. Os caminhos dos arquivos temáticos, os artigos e a ordem das 42 leituras foram preservados. As contagens e os dados estruturados acompanham o agrupamento.
+
+A tabela de tiragens herdava um fundo quase preto no corpo com texto escuro. A regra global foi removida. A tabela usa cabeçalho grafite com texto branco, corpo com texto grafite e fundos alternadamente branco e cinza-claro. Em 320, 390 e 1440 px, os valores ficaram dentro da largura disponível. O sumário da postagem também ganhou um indicador de expansão mais espaçoso no celular.
+
+O menu foi testado em 320, 390, 959, 960 e 1440 px, incluindo navegação por teclado, fechamento com Escape, toque fora do painel e mudança entre celular e desktop. Em 500 × 240 px o painel permitiu rolar até os atalhos. A aba de lombada, a tabela de orçamentos e a home foram conferidas no navegador.
+
+Na home, os 14 títulos apareceram inteiros e sem repetição nas quatro larguras verificadas. A seção social aponta para o perfil da escola. Os 47 testes automatizados passaram e o lint terminou sem avisos. O build integrado passou em cópia isolada, com 465 arquivos de texto verificados no export combinado e avisos de descontinuação do Sass. O bundle de referência foi preservado.
+
+## 17 de dezembro de 2026 — publicidade e qualidade editorial do blog
+
+### O que mudou para quem lê
+
+Na configuração de exemplo, a página inicial tentava buscar o script de anúncios e mostrava áreas de 105 e 300 px. Em um artigo, a coluna vazia ocupava 650 px no celular. O script também recebia o identificador de Analytics no parâmetro destinado ao editor do AdSense.
+
+Home, categoria e artigo agora usam o mesmo componente de publicidade. Um identificador de editor e um identificador de bloco válidos habilitam a tentativa de carregamento. Campos ausentes ou de exemplo dispensam a requisição. Com configuração válida, os blocos da página compartilham uma requisição do script. Cada bloco só exibe a peça e o rótulo “Publicidade” depois que o provedor confirma o preenchimento. Bloqueio, erro ou falta de confirmação em dez segundos encerram a tentativa. A integração de Analytics usa sua própria configuração. [Estados de preenchimento do AdSense](https://support.google.com/adsense/answer/10762946)
+
+O CMS passou a indicar de onde copiar o identificador do editor e os dez dígitos do bloco. A configuração atual contém valores de exemplo e deixa a publicidade desligada. O acervo também contém um arquivo `ads.txt` com um identificador anterior. A titularidade desse cadastro e a aprovação do domínio precisam ser conferidas na conta da escola caso ela decida ativar anúncios reais. [Como encontrar o ID de editor](https://support.google.com/adsense/answer/105516)
+
+No celular, a opção “Compartilhar artigo” envia o título e a URL canônica ao menu de compartilhamento do aparelho. Cancelar encerra a ação. Se o navegador recusar o compartilhamento, o botão tenta copiar a URL e, se necessário, oferece o endereço para seleção manual. No desktop, os cinco destinos da barra lateral usam a postagem aberta. O Pinterest recebe também a imagem correspondente.
+
+### O que os três guias acrescentaram aos 42 posts
+
+O blog já tinha cinco categorias, três níveis de leitura, 20 tutoriais e navegação entre os artigos. Na contagem inicial, 38 posts citavam uma fonte externa e 23 apontavam para outro artigo no corpo. As nove imagens de capa atendiam às chamadas do blog. Faltavam imagens explicativas e tabelas dentro das postagens. A revisão concentrou-se em quatro leituras onde o formato muda o que a pessoa consegue entender ou fazer.
+
+| Leitura | Alteração | O que o leitor pode verificar |
+| --- | --- | --- |
+| [RGB e CMYK](content/posts/o-que-e-rgb-e-cmyk.md) | A primeira frase responde à pergunta do título. O perfil de saída aparece quando o texto chega à exportação. | Comparar o branco da tela com o branco do papel e prever o que acontece à etiqueta em papel kraft. |
+| [Offset ou digital por tiragem](content/posts/offset-ou-digital-tiragem.md) | Tabela acessível com dois orçamentos fictícios e três quantidades. | A proposta de menor custo muda entre 200 e 800 peças. Com 500, ambas somam R$ 1.230 nas condições do exercício. |
+| [Sangria e área segura](content/posts/sangria-corte-margem-de-seguranca.md) | Captura original do app de Modelagem, com legenda e descrição dos três contornos. | Com corte de 90 × 50 mm, sangria de 3 mm e recuo interno de 4 mm, os limites externo e interno medem 96 × 56 e 82 × 42 mm. |
+| [Lombada de livro](content/posts/calcular-lombada-de-livro.md) | Exercício reproduzido no app Livro e ligado ao tutorial de capa aberta. | Na simulação com o fator de papel branco indicado para esse serviço, passar de 300 a 308 páginas mudou a estimativa de 17,16 para 17,62 mm. [Especificação do KDP](https://kdp.amazon.com/pt_BR/help/topic/G201857950) |
+
+O terceiro guia orientou a escolha da ação ao final de cada leitura. Em fundamentos, o texto responde e encaminha para o conceito seguinte. Em tutoriais, encaminha para a reprodução do exercício. A indicação de kit cabe onde o leitor já está escolhendo material de estudo. A equipe tem agora critérios para registrar dúvidas do atendimento, aproveitar um exercício em aula e comparar consultas de busca, contatos por produto e pedidos confirmados. O efeito sobre tráfego ou vendas depende de dados do site publicado. [Plano editorial e critérios de acompanhamento](content/plano-editorial-arte-final.md)
+
+### Verificação no navegador
+
+- **Publicidade em 390 e 1440 px.** Na home, categoria e artigo, a ausência de configuração e os valores de exemplo produziram zero requisições do script de anúncios. Com identificadores sintéticos, foram simulados bloqueio, HTTP 503, script sem a API esperada, exceção ao pedir o bloco, dois estados sem preenchimento e expiração da espera pelo script ou pela peça. Também passaram a confirmação de uma peça válida, sua retirada posterior e a reutilização de um único script ao navegar. Um artigo longo de teste exercitou o bloco entre seções. Os pedidos ao provedor foram interceptados localmente.
+- **Espaço durante a espera.** Um iframe simulado de 70 px já estava presente antes de o provedor comunicar o resultado. O bloco continuou com altura zero. A coluna móvel e o rodapé também mediram zero após a falha. No desktop, a coluna publicitária vazia passou de 146,66 para 0 px de largura.
+- **Compartilhamento.** Em 390 × 844, foram exercitados compartilhamento nativo simulado, cancelamento, cópia, recusa de permissões e seleção manual. Em 1440 × 960, os cinco destinos receberam a URL canônica, inclusive quando a página aberta tinha parâmetros de campanha. Os destinos externos foram interceptados antes do envio.
+- **Conteúdo em 320, 390 e 1440 px.** Os quatro artigos abriram no Edge. A tabela preservou título, cabeçalhos e valores. A imagem carregou com descrição alternativa e legenda, coube nas três larguras e apareceu também no sitemap de imagens. A leitura de lombada encaminhou para a capa aberta. As duas calculadoras foram exercitadas no site local.
+
+**Resultado técnico.** Os 46 testes automatizados do repositório passaram, incluindo nove de publicidade e um que verifica legendas e cabeçalhos no HTML publicado. O ESLint passou com zero avisos. O build integrado em cópia isolada gerou 56 páginas estáticas no core e 84 na landing. O verificador do export combinado examinou 466 arquivos de texto. A conferência individual dos 42 HTMLs de artigos encontrou os endereços canônicos esperados e a publicidade inativa para a configuração de exemplo. O compilador ainda avisa sobre sintaxe legada do Sass. O bundle de referência foi preservado.
+
+## 17 de dezembro de 2026 — páginas de categoria do blog
+
+A seleção anterior exibia apenas os artigos marcados como destaque e os repetia na lista da categoria. Quatro categorias tinham um único destaque e Imposição não tinha nenhum. A lateral “Stay Connected” apontava para perfis de outra marca e reservava 300 px de altura para um anúncio sem configuração.
+
+Cada categoria agora prioriza os destaques escolhidos pela edição e completa até três chamadas seguindo a ordem da trilha. A chamada principal apresenta capa e resumo. As complementares informam título, nível e assunto. Quando os destaques compartilham a mesma capa, apenas a primeira ocorrência exibe a imagem. Os textos restantes aparecem em cartões, com nível de leitura e link para a postagem.
+
+| Categoria | Em destaque | Outros artigos |
+| --- | ---: | ---: |
+| Fundamentos | 3 | 11 |
+| Pré-impressão | 3 | 9 |
+| Produção gráfica | 3 | 4 |
+| Acabamento | 3 | 3 |
+| Imposição | 3 | 0 |
+
+Os atalhos editoriais levam à trilha e aos tutoriais. A categoria só reserva espaço para publicidade quando há configuração. O rodapé compartilhado do blog passou a identificar em português seus links institucionais e as categorias. Cabeçalho e rodapé usam a mesma contagem de artigos para montar o menu.
+
+No Edge, as cinco categorias passaram em 390 e 1440 px. Cada um dos 42 artigos da coleção atual apareceu uma vez na respectiva categoria. Foram conferidos títulos, imagens, destinos, canônicos e a ordem da lista estruturada para buscadores. Dois novos testes cobrem o preenchimento dos destaques, a prioridade editorial e categorias com poucos artigos. A suíte passou nos 36 testes e o ESLint passou sem avisos.
+
+## 17 de dezembro de 2026 — leitura e navegação da landing
+
+A sequência agora passa diretamente de “O Que Você Vai Dominar” para “App's Pedagógicos” e depois para “Garanta Seu Exemplar”. O atalho dos apps fica entre Depoimentos e Preço no menu principal. No rodapé, a navegação reúne Início, Manual, Depoimentos, Apps Pedagógicos, Preço, Catálogo, Blog e Serviços. A consulta de envio por cidade está em Atendimento e Aquisição.
+
+Os botões dos dois kits na home e no catálogo exibem somente o nome do produto. O preço continua disponível no cartão e o clique conserva a escolha no formulário. A borda superior do título dos apps foi retirada.
+
+No celular, as imagens laterais do início ficaram mais baixas e um pouco menores. O título animado preserva cada palavra ao mudar de linha. Os indicadores I/O, +7 e +10 exibem a descrição centralizada sob o respectivo valor.
+
+Uma regra global de espaçamento somava 96 px entre blocos vizinhos no celular. No desktop, a altura mínima também criava espaço externo nos blocos mais curtos. A correção permite que as seções da home se encontrem, preservando o espaço que cada componente reserva para o próprio conteúdo. A medição em 390 e 1440 px confirmou a continuidade até o rodapé. A leitura do título e o comportamento das imagens também foram verificados em 320 px.
+
+## 17 de dezembro de 2026 — compra do manual e dos kits
+
+Os botões de aquisição abrem `/contato/?produto=…`. O formulário prepara uma mensagem para o livro, o Kit Completo, o Kit Premium ou uma proposta empresarial. O comprador pode editar o texto antes de continuar no WhatsApp da escola, **+55 (12) 98106-2959**. A página geral de contato continua aceitando perguntas sem um produto selecionado.
+
+No catálogo, o primeiro conteúdo é o diretório com filtros por categoria, imagens e acesso às fichas. Os kits têm botões de compra próprios. A chamada de compra do livro e a capa fecham a página, antes do rodapé.
+
+O menu principal da landing tem Início, Manual, Depoimentos, Preço e o botão do exemplar. O rodapé reúne os atalhos do catálogo, blog, trilha e tutoriais. Na home, a seção App's Pedagógicos abre Ordem de Produção, Modelagem do Contêiner e Lombada de Livro. Os itens Imposição e Preflight levam ao Kit Premium, que inclui os respectivos moldes e protocolos. A seção de aquisição vem logo depois.
+
+**Verificação.** Os 34 testes automatizados passaram. No Edge, conferi os quatro produtos em 390 e 1440 px, da seleção até o endereço do WhatsApp. O teste editou o texto e verificou o número e a mensagem que o navegador levaria à conversa. A requisição externa foi interceptada antes da entrega. O catálogo também passou em 320 px, com filtros, imagens e seleção por endereço. No modo vertical do celular, os atalhos de seção ficam antes do rodapé para deixar os cartões livres para leitura e toque.
+
+O ESLint passou com zero avisos. O build da landing compilou em uma cópia temporária e o verificador do export integrado aprovou 466 arquivos de texto. No navegador, a página estática de contato também recuperou o produto ao abrir diretamente seu endereço.
+
+## 17 de dezembro de 2026 — páginas comerciais, blog e identidade visual
+
+### Onde acessar
+
+| Conteúdo | Desenvolvimento | Endereço no site publicado |
+| --- | --- | --- |
+| Landing, catálogo, apps e atendimento | [Landing](http://localhost:3000/) | `/`, `/catalogo/`, `/apps/…`, `/servicos/` e `/cities/` |
+| Blog, postagens e categorias | [Blog](http://localhost:3001/blog/) | `/blog/` |
+| Sequência completa e guias práticos | [Trilha](http://localhost:3001/blog/trilha/) e [Tutoriais](http://localhost:3001/blog/tutoriais/) | `/blog/trilha/` e `/blog/tutoriais/` |
+
+A landing usava um proxy em desenvolvimento. O navegador continuava na porta 3000 ao exibir uma página gerada pelo core. Os atalhos editoriais agora abrem a porta 3001 diretamente. Quem digita `/blog/` na porta 3000 também chega ao core por redirecionamento. Em produção os dois projetos compõem um site estático no mesmo domínio. Os endereços dos 42 posts foram preservados.
+
+### O que mudou
+
+- **Landing e atendimento.** A home, o rodapé, a página Sobre e os metadados apresentam o manual de arte-final, os apps e os kits. Serviços orienta as equipes que procuram formação e consultoria. Cidades permite informar o município e consultar envio ou atendimento. A escola confirma disponibilidade e valores. Naquela rodada, o formulário atendia as compras enquanto o telefone aguardava cadastro. [Serviços](http://localhost:3000/servicos/) · [Cidades](http://localhost:3000/cities/)
+- **Endereços antigos.** Os 28 endereços municipais e as 28 páginas locais de arte-final levam à consulta com a cidade preenchida. A antiga página do serviço de arte-final leva a Serviços. Cinco ofertas antigas de software, IA e jogos foram retiradas da publicação junto com suas 140 combinações de cidade. O sitemap lista as páginas de destino. Os originais das ofertas continuam disponíveis para consulta nas fontes.
+- **Navegação editorial.** A listagem “Todos os artigos” repetia na home do blog o conteúdo disponível na trilha. A home conserva seus destaques. A trilha concentra os 42 textos em ordem, e os tutoriais têm um atalho próprio. Os cinco artigos que usavam a categoria Livros agora aparecem em Fundamentos, Pré-impressão ou Acabamento, conforme o assunto. A categoria Livros saiu da navegação e do export.
+- **Leitura e marca.** Cabeçalho, rodapé e favicon do core usam a marca da escola. O sumário da postagem tem espaço acima do título, fundo claro e links com foco visível. No celular o leitor pode recolhê-lo. Os links para seções preservam a sequência de tutorial. A autoria, a data e o tempo de leitura aparecem em português em ambos os tamanhos de tela. A data respeita o dia registrado no artigo em qualquer fuso.
+- **Imagens.** Reutilizei a capa do livro e imagens gráficas do próprio site. As 33 postagens que ainda precisavam de capa passaram a usar imagens de acordo com o tema. Os 42 artigos agora têm imagem no texto e nos metadados de compartilhamento. As 11 fichas do catálogo têm ilustração e texto alternativo. A página Sobre usa a capa real do manual. [Catálogo](http://localhost:3000/catalogo/)
+
+### Verificação
+
+Os 33 testes do repositório passaram. O ESLint terminou com zero erros e zero avisos. As verificações no navegador usaram larguras de 390 e 1440 px. Cobriram a passagem da landing aos tutoriais, o uso do sumário, a volta ao app, ao livro e aos kits, as consultas por cidade e as capas dos artigos. As ilustrações das 11 fichas carregaram por inteiro, dentro dos cartões. O formulário de contato recebeu uma resposta simulada no teste.
+
+O build de produção foi executado em cópia temporária. O verificador de publicação aprovou os 187 arquivos de texto do blog preparado e os 465 do export integrado. A conferência do HTML gerado verificou os canônicos, capas e sitemap dos 42 artigos, as 11 fichas do catálogo e os destinos comerciais. Os avisos de depreciação do Sass no core permanecem registrados. O bundle de referência foi preservado.
+
+## Atualização de 17 de dezembro de 2026 — trilha do blog
+
+O menu principal do blog e o da landing dão acesso a `/blog/trilha/` e `/blog/tutoriais/`. A coleção reúne os 36 textos anteriores e seis fundamentos de impressão, cor, papel, imagem, PDF e acabamento. O [roteiro editorial](content/trilha-arte-final.json) define as 16 leituras básicas, 17 intermediárias e 9 avançadas. Vinte artigos têm um procedimento que pode ser seguido na área de tutoriais.
+
+Cada postagem indica seu nível, posição e os títulos da leitura anterior e da seguinte. A leitura iniciada pelos tutoriais mantém essa sequência. Cada artigo tem três relações temáticas escolhidas pela redação. Ele exibe uma delas por visita e guarda a última escolha no navegador para alternar ao retornar. A primeira recomendação já está presente no HTML estático.
+
+Os exercícios levam aos cinco apps conforme a tarefa. Na leitura sobre sangria, o leitor pode praticar em Modelagem e depois conferir os kits com o molde de cartão. Em imposição, pode testar a distribuição na folha e conhecer os moldes do Kit Premium. Os links levam à composição dos kits na página de venda. O efeito sobre as vendas depende de medição após a publicação.
+
+O export identifica o blog em português do Brasil. Cada post tem URL canônica, metadados de compartilhamento e dados estruturados de artigo e caminho de navegação. Os índices têm listas ordenadas no HTML, dados estruturados de coleção e entradas no sitemap. A home comercial identifica a escola e o livro pelo título e pela capa exibidos na landing. O blog só consulta geolocalização quando um título usa cidade ou estado como variável.
+
+O build integrado foi executado em diretório temporário. A verificação do export público aprovou 755 arquivos de texto. A suíte do repositório passou em 33 testes. O teste de interface conferiu menu, filtros, leitura anterior e seguinte, limites de nível, modo tutorial, rotação e destinos dos recursos em desktop de 1440 × 1000 e celular emulado de 390 × 844.
+
 ## Atualização de 17 de dezembro — prévia editorial, dependências e lint
 
 ### Sumário

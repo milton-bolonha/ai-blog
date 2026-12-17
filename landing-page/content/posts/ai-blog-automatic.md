@@ -17,7 +17,7 @@ featuredImage: "/img/thumb-blog-b.jpg"
 category: "AI"
 public: true
 featured: true
-published: true
+published: false
 technologies:
   - Next.js 16
   - OpenAI GPT-4

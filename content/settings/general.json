@@ -1,15 +1,15 @@
 {
   "successMessage": "Thank you for your message. We will reach you soon.",
   "feedbackSubject": "Message Request",
-  "siteUrl": "https://blog-instituto.netlify.app/blog",
-  "footerText": "Disclaimer: The content provided on this site is intended for general information purposes only and should not be considered a replacement for professional financial and/or medical advice. All materials, including text, graphics, images, and information, are subject to change without prior notice. The information, materials, terms, conditions, and descriptions presented on these pages are subject to change without prior notice.",
+  "siteUrl": "https://escoladeartesgraficas.com.br/blog",
+  "footerText": "Blog da Escola de Artes Gráficas e Design sobre arte-final, pré-impressão e produção gráfica.",
   "postsToShow": 9,
   "scope": "",
   "cookieConsent": false,
   "feedbackEmail": "general@moderntips.com",
   "darkModeSwitcher": false,
   "publishedDate": "2024-01-01 23:44:00",
-  "homeCategory": "Carreira",
+  "homeCategory": "Produção gráfica",
   "i18n": "pt-br",
   "errorMessage": "Hmm... something is wrong, try again later or e-mail us: general@moderntips.com"
 }

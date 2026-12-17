@@ -10,6 +10,8 @@ import {
   getThemeSettings,
 } from "@/lib/settings";
 import Seo from "@/components/commons/Seo";
+import heroPT from "../../content/home/hero.json";
+import seoSettings from "../../content/settings/seo.json";
 import FloatingNavigator from "@/components/commons/FloatingNavigator";
 import {
   ScrollContainer,
@@ -23,7 +25,7 @@ import { FloatingObjects } from "@/components/Home/FloatingObjects";
 import { AppsSection } from "@/components/Home/AppsSection";
 
 const sectionFallback = () => (
-  <div className="min-h-[50vh] w-full" aria-hidden />
+  <div className="min-h-[50vh] w-full bg-[#09090b]" aria-hidden />
 );
 
 const HorizontalPanoramaSection = dynamic(
@@ -73,7 +75,7 @@ const Footer = dynamic(
   { loading: () => null },
 );
 
-const sections = ["intro", "header", "inicio", "depoimentos", "panorama", "o-que-faco", "planos", "contato", "apps", "cta"];
+const sections = ["intro", "header", "inicio", "depoimentos", "panorama", "apps", "contato", "o-que-faco", "planos", "cta"];
 
 interface HomeProps {
   siteUrl: string;
@@ -134,14 +136,14 @@ export default function Home({ siteUrl, navigatorSettings, layoutMode }: HomePro
     void router.push("#" + destination, undefined, { shallow: true, scroll: false });
   }
 
+  const bookTitle = heroPT.hero.title.replace(/<br\s*\/?\s*>/gi, " ");
   const seoData = {
-    title:
-      "Arte-Final para Designers: Manual da Impressão Digital e Offset | Escola de Artes Gráficas e Design",
+    title: `${bookTitle} | ${seoSettings.organization.name}`,
     description:
-      "Formação profissional em Arte-Final, Pré-Impressão, Fechamento de Arquivos, Impressão Digital e Offset com mais de 20 anos de experiência de mercado.",
+      "Conheça o manual de arte-final para designers, os apps pedagógicos e os materiais para praticar pré-impressão, gerenciamento de cor e fechamento de arquivos.",
     siteUrl: siteUrl,
     slug: "/",
-    author: "Escola de Artes Gráficas e Design",
+    author: seoSettings.organization.name,
     keywords: [
       "arte-final",
       "design gráfico",
@@ -153,7 +155,9 @@ export default function Home({ siteUrl, navigatorSettings, layoutMode }: HomePro
       "cmyk",
       "escola de artes graficas",
     ],
-    featuredImage: `${siteUrl}/img/og-image.jpg`,
+    featuredImage: heroPT.hero.photo.url,
+    imageAlt: "Capa do manual Arte-Final para Designers",
+    bookTitle,
     topology: "page" as const,
   };
 
@@ -162,16 +166,6 @@ export default function Home({ siteUrl, navigatorSettings, layoutMode }: HomePro
       <Seo data={seoData} />
       <ImmersiveModal />
       <ScrollContainer>
-
-        {/* Floating Navigator */}
-        <FloatingNavigator
-          config={navigatorSettings}
-          mode={layoutMode}
-          currentSlide={currentSlide}
-          onNavigate={(index) => navigateTo(sections[index])}
-          sections={sections}
-          isMobile={isMobile}
-        />
 
         <div>
           <div ref={sectionContent} className="relative">
@@ -182,29 +176,32 @@ export default function Home({ siteUrl, navigatorSettings, layoutMode }: HomePro
               onSlideChange={(index) => navigateTo(sections[index])}
               sections={sections}
             >
-            {/* Slide 0: Selo 3D Circular Centralizado */}
             <SectionWrapper id="intro" vPadding="py-0" fullHeight>
               <IntroSection onNavigate={navigateTo} />
             </SectionWrapper>
 
             <Header />
 
-            {/* Slide 1: Hero 3D Perspective */}
             <SectionWrapper id="inicio" vPadding="py-0" fullHeight>
               <Inicio onNavigate={navigateTo} />
             </SectionWrapper>
 
-            {/* Slide 2: Depoimentos de alunos e profissionais */}
             <SectionWrapper id="depoimentos" vPadding="py-0" fullHeight>
               <TestimonialsSection />
             </SectionWrapper>
 
-            {/* Slide 3: Panorama Scroll Horizontal (+20 Anos de História) */}
             <SectionWrapper vPadding="py-0">
               <HorizontalPanoramaSection />
             </SectionWrapper>
 
-            {/* Slide 4: Resultados e métricas */}
+            <SectionWrapper id="apps" vPadding="py-0">
+              <AppsSection />
+            </SectionWrapper>
+
+            <SectionWrapper vPadding="pt-0 pb-0">
+              <ContactSection />
+            </SectionWrapper>
+
             <SectionWrapper
               id="o-que-faco"
               vPadding="py-0"
@@ -213,37 +210,11 @@ export default function Home({ siteUrl, navigatorSettings, layoutMode }: HomePro
               <NewStatsSection />
             </SectionWrapper>
 
-            {/* Slide 5: Planos & Kits (Tabela de Preços) */}
             <SectionWrapper
               vPadding="py-0"
               className="relative flex flex-col w-full bg-[#09090b]"
             >
               <PricingSection />
-            </SectionWrapper>
-
-            {/* Slide 8: Contact Section */}
-            <SectionWrapper vPadding="pt-0 pb-0">
-              <ContactSection
-                contacts={[
-                  {
-                    name: "WhatsApp Pedagógico: (16) 99999-9999",
-                    link: "https://wa.me/5516999999999",
-                    isWhatsapp: true,
-                  },
-                  {
-                    name: "E-mail: arte@instituto.app",
-                    link: "arte@instituto.app",
-                    isMail: true,
-                  },
-                ]}
-                title="Garanta Seu Exemplar"
-                formTitle="Fale com a Equipe"
-              />
-            </SectionWrapper>
-
-            {/* Slide 9: CTA Final */}
-            <SectionWrapper id="apps" vPadding="py-0">
-              <AppsSection />
             </SectionWrapper>
 
             <SectionWrapper id="cta" vPadding="pt-0 pb-0">
@@ -252,7 +223,14 @@ export default function Home({ siteUrl, navigatorSettings, layoutMode }: HomePro
           </SlideshowLayout>
           </div>
 
-          {/* Footer as the absolute last element */}
+          <FloatingNavigator
+            config={navigatorSettings}
+            mode={layoutMode}
+            currentSlide={currentSlide}
+            onNavigate={(index) => navigateTo(sections[index])}
+            sections={sections}
+            isMobile={isMobile}
+          />
           <Footer />
         </div>
       </ScrollContainer>

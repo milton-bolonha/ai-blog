@@ -1,332 +1,93 @@
-import React, { useState } from "react";
-import useLocation from "../services/use-location";
 import { usePathname } from "next/navigation";
-import Head from "next/head";
-import dynamic from "next/dynamic";
 import Image from "next/image";
+import Link from "next/link";
+import { categorySlug, getArchiveLabels } from "../lib/category-groups.cjs";
 import { mostPopularCategory } from "../lib/getCategory";
-import postsDataJSON from "@/content/cache/postsDatas.json";
+import postsData from "@/content/cache/postsDatas.json";
 import general from "@/content/settings/general.json";
-import googleIntegration from "@/src/lib/public-google-settings";
-import { Adsense } from "@ctrl/react-adsense";
-// import theme from "@/content/settings/theme.json";
 import business from "@/content/settings/business.json";
 import logos from "@/content/settings/logos.json";
 import linkTree from "@/content/settings/linkTree.json";
-// import Link from "next/link";
-
+import useLocation, { hasLocationPlaceholder } from "../services/use-location";
+import { trackBlogClick } from "../lib/public-google-settings";
+import AdUnit from "../components/AdUnit";
 import ScrollTop from "@/components/ScrollTop";
 import SeoContainer from "@/containers/SeoContainer";
-const BlogList = dynamic(() => import("../containers/BlogListContainer"));
-
 import HeaderContainer from "@/containers/HeaderContainer";
 import FooterContainer from "@/containers/FooterContainer";
-import SearchInputContainer from "@/containers/SearchInputContainer";
-import slugify from "../lib/prompt-digestion/utils/slugify";
+import BlogList from "@/containers/BlogListContainer";
+import styles from "../styles/BlogHome.module.scss";
 
-const brandCardImage = logos.cardLogo?.includes("http")
-  ? logos.cardLogo
-  : general?.scope + "/" + logos.cardLogo;
-
+const title = "Blog de arte-final e impressão";
 const infos = {
   slug: "",
-  title: `${"Home"} - ${business?.brandName}`,
-  description: business?.brandDescription,
-  author: business?.brandName,
-  brandPerson: business?.brandName,
-  featuredImage: brandCardImage,
+  title: `${title} | ${business.brandName}`,
+  description: "Aprenda a preparar arquivos para impressão offset e digital. Explore a trilha de arte-final, tutoriais de pré-impressão e exercícios sobre papel, cor e acabamento.",
+  author: business.brandName,
+  brandPerson: business.brandName,
+  featuredImage: new URL(logos.cardLogo, general.siteUrl + "/").href,
   questions: [],
   topology: "page",
-  articleUrl: general?.siteUrl,
+  articleUrl: general.siteUrl,
 };
 
-const Home = () => {
-  const [btnGClick, handleBtnGClick] = useState(null);
+function SectionHeading({ category }) {
+  return <h2 className={styles.sectionHeading}><Link href={`/${categorySlug(category)}/`}>{category}</Link></h2>;
+}
+
+export default function Home() {
   const route = usePathname() || "/";
   const pathname = route === "/" ? "home" : route.replace(/^\/|\/$/g, "");
-  const adsSlot = googleIntegration?.adsSlot;
-  const adsClientID = googleIntegration?.adsClientID;
-
-  const noAdsConfig = !adsSlot || !adsClientID || adsClientID === "ca-pub-";
-  // Função para remover posts já usados
-  const removeUsedPosts = (usedPosts, posts) => {
-    return posts.filter((post) => !usedPosts.includes(post.slug));
-  };
-
-  // Filtra apenas os posts válidos (não futuros) e organizados pela data
-  const posts = postsDataJSON.filter((fps) => new Date(fps.date) <= new Date());
-
-  // Lista de slugs de posts já usados
-  let usedPosts = [];
-
-  // Limpeza de posts (remover posts destacados)
-  const cleanedPosts = posts.filter(
-    (e) => e.frontmatter?.featuredPost === false
+  const posts = postsData.filter(post =>
+    new Date(post.date) <= new Date() && post.frontmatter.categories?.[0] !== "Hide"
   );
-  const featuredPosts = posts
-    .filter((e) => e.frontmatter?.featuredPost === true)
-    .slice(0, 4);
-  usedPosts = [...usedPosts, ...featuredPosts.map((post) => post.slug)];
-
-  // Posts da categoria mais popular
-  let popularCategoryPosts = posts.filter((post) =>
-    post.frontmatter.categories.includes(mostPopularCategory)
-  );
-  popularCategoryPosts = removeUsedPosts(usedPosts, popularCategoryPosts).slice(
-    0,
-    4
-  );
-  usedPosts = [...usedPosts, ...popularCategoryPosts.map((post) => post.slug)];
-
-  // Posts de uma categoria específica escolhida manualmente (Health)
-  const manualCategory = general?.homeCategory;
-
-  // Primeiro grupo de posts "Health"
-  let manualCategoryPosts1 = posts.filter((post) =>
-    post.frontmatter.categories.includes(manualCategory)
-  );
-  manualCategoryPosts1 = removeUsedPosts(usedPosts, manualCategoryPosts1).slice(
-    0,
-    3
-  );
-  usedPosts = [...usedPosts, ...manualCategoryPosts1.map((post) => post.slug)];
-
-  // Segundo grupo de posts "Health"
-  let manualCategoryPosts2 = posts.filter((post) =>
-    post.frontmatter.categories.includes(manualCategory)
-  );
-  manualCategoryPosts2 = removeUsedPosts(usedPosts, manualCategoryPosts2).slice(
-    0,
-    3
-  );
-  usedPosts = [...usedPosts, ...manualCategoryPosts2.map((post) => post.slug)];
-
-  const { city, state } = useLocation(`${general?.scope}/geolocation`);
-
-  const adClient =
-    googleIntegration?.adsClientID === "" ||
-    googleIntegration?.adsClientID === "ca-pub-"
-      ? false
-      : true;
-
-  const gtagCounter = (id) => {
-    if (btnGClick === null && typeof window !== "undefined" && adClient) {
-      window.gtag?.("event", id);
-      handleBtnGClick(null);
-    }
-  };
+  const featured = posts.filter(post => post.frontmatter.featuredPost).slice(0, 4);
+  const featuredSlugs = new Set(featured.map(post => post.slug));
+  const other = posts.filter(post => !featuredSlugs.has(post.slug));
+  const popular = other.filter(post => getArchiveLabels(post.frontmatter.categories).includes(mostPopularCategory)).slice(0, 4);
+  const popularSlugs = new Set(popular.map(post => post.slug));
+  const selected = other.filter(post =>
+    !popularSlugs.has(post.slug) && getArchiveLabels(post.frontmatter.categories).includes(general.homeCategory)
+  ).slice(0, 6);
+  const needsLocation = posts.some(post => hasLocationPlaceholder(post.frontmatter.title));
+  const { city, state } = useLocation(needsLocation && `${general.scope}/geolocation`);
+  const location = { city: city || "Los Angeles", state: state || "CA" };
 
   return (
-    <div className="index-page">
-      <Head>
-        {featuredPosts.map((fif) => (
-          <link
-            key={fif.slug}
-            rel="preload"
-            href={fif.featuredImage}
-            as="image"
-          />
-        ))}
-      </Head>
+    <>
       <SeoContainer killSeo={false} data={infos} />
-      <div className="page-wrapper">
-        <HeaderContainer
-          opt={{
-            bgOne: "transparent",
-            bgTwo: "transparent",
-            classes: "header-block",
-            pageHasMenu: true,
-          }}
-          hasMenu={false}
-          gtag={"gtag"}
-          gtagCounter={gtagCounter}
-          pathname={pathname}
-        />
-
-        {/* <div className="hero-wrapper">
-          <div className="hero search-hero">
-            <Image
-              src={`brandimages/hero-img.jpg`}
-              alt={"Hero image"}
-              width={1024}
-              height={650}
-              className="hero-img"
-            />
-            <div className="row-config inner-hero">
-              <h1>Search {business?.brandName}</h1>
-              <SearchInputContainer />
-            </div>
-          </div>
-        </div> */}
-
-        <main className="main-container-wrapper">
-          <div className="main-container">
-            {/* BlogList para o layout de grid (últimos posts destacados) */}
-            <BlogList
-              posts={featuredPosts}
-              postsToShow={4}
-              city={city || "Los Angeles"}
-              state={state || "CA"}
-              designType={1}
-              gap={5}
-            />
-
-            <div className={`ads-row ${noAdsConfig ? "none" : ""} `}>
-              <span
-                style={{
-                  color: "gray",
-                  fontSize: "10px",
-                  textAlign: "center",
-                  width: "100%",
-                  display: "block",
-                }}
-              >
-                - Advertisement -
-              </span>
-
-              <div className={`ads`}>
-                <Adsense
-                  slot={googleIntegration?.adsSlot}
-                  client={googleIntegration?.adsClientID}
-                  style={{
-                    display: "block",
-                    width: "720px",
-                    height: "90px",
-                    margin: "0 auto",
-                  }}
-                  format="auto"
-                  layout="responsive"
-                />
-              </div>
-            </div>
-
-            <div className="row main-index-grid">
-              <div className="first-row">
-                {popularCategoryPosts?.length > 0 && (
-                  <>
-                    <div className="tag-news-wrapper">
-                      <h4 className="tag-news primary">
-                        Popular in {mostPopularCategory}
-                      </h4>
-                      <hr className="blue" />
-                    </div>
-                    {/* BlogList para o layout de "Popular Category" */}
-                    <BlogList
-                      posts={popularCategoryPosts}
-                      postsToShow={4}
-                      city={city || "Los Angeles"}
-                      state={state || "CA"}
-                      designType={2}
-                      gap={10}
-                    />
-                  </>
-                )}
-
-                {manualCategoryPosts1?.length > 0 && (
-                  <>
-                    <div className="tag-news-wrapper">
-                      <h4 className="tag-news primary">{general?.homeCategory}</h4>
-                      <hr className="blue" />
-                    </div>
-                    <div className="news-column">
-                      {/* BlogList para o primeiro bloco */}
-                      <BlogList
-                        posts={manualCategoryPosts1}
-                        postsToShow={3}
-                        city={city || "Los Angeles"}
-                        state={state || "CA"}
-                        designType={3}
-                        gap={10}
-                      />
-
-                      {/* BlogList para o segundo bloco */}
-                      {manualCategoryPosts2?.length > 0 && (
-                        <BlogList
-                          posts={manualCategoryPosts2}
-                          postsToShow={3}
-                          city={city || "Los Angeles"}
-                          state={state || "CA"}
-                          designType={3}
-                          gap={10}
-                        />
-                      )}
-                    </div>
-                  </>
-                )}
-              </div>
-
-              <div className="home-sidebar">
-                <div className="tag-news-wrapper">
-                  <h4 className="tag-news">Stay Connected</h4>
-                  <hr />
-                </div>
-                {linkTree.linkTree.map((lt, il) => (
-                  <a
-                    key={il}
-                    href={lt.href}
-                    className="social-icon"
-                    target="_blank"
-                    rel="nofollow noreferrer"
-                  >
-                    <Image
-                      src={`/blog/brandimages/${slugify(lt.label).toLowerCase()}.svg`}
-                      alt={lt.label}
-                      width={30}
-                      height={30}
-                      style={{ objectFit: "cover", float: "left" }}
-                    />
-                    <p>
-                      <span>{lt.label}</span>
-                    </p>
-                  </a>
-                ))}
-                <br />
-                <div
-                  className={`ads-row styckyadshome ${
-                    noAdsConfig ? "none" : ""
-                  } `}
-                  style={{
-                    display: "block",
-                    width: "300px",
-                    height: "300px",
-                    margin: "0 auto",
-                  }}
-                >
-                  <span
-                    style={{
-                      color: "gray",
-                      fontSize: "10px",
-                      textAlign: "center",
-                      width: "100%",
-                      display: "block",
-                    }}
-                  >
-                    - Advertisement -
-                  </span>
-                  <Adsense
-                    slot={googleIntegration?.adsSlot}
-                    client={googleIntegration?.adsClientID}
-                    style={{
-                      display: "block",
-                      width: "300px",
-                      height: "300px",
-                      margin: "0 auto",
-                    }}
-                    format="auto"
-                    layout="responsive"
-                  />
-                </div>
-                <br />
-              </div>
-            </div>
-          </div>
-        </main>
-      </div>
-      <div className="wrapper-box"></div>
+      <HeaderContainer pathname={pathname} opt={{ pageHasMenu: true }} gtagCounter={trackBlogClick} />
+      <main className={styles.page}>
+        <h1>{title}</h1>
+        {featured.length > 0 && <BlogList posts={featured} variant="features" {...location} />}
+        <AdUnit />
+        {popular.length > 0 && (
+          <section>
+            <SectionHeading category={mostPopularCategory} />
+            <BlogList posts={popular} variant="popular" {...location} />
+          </section>
+        )}
+        {selected.length > 0 && (
+          <section>
+            <SectionHeading category={general.homeCategory} />
+            <BlogList posts={selected} variant="selected" {...location} />
+          </section>
+        )}
+        <AdUnit />
+        {linkTree.linkTree.length > 0 && (
+          <nav aria-label="Redes sociais da escola" className={styles.social}>
+            <h2>Acompanhe a escola</h2>
+            {linkTree.linkTree.map(({ label, href }) => (
+              <a key={href} href={href} target="_blank" rel="noreferrer">
+                <Image src={`/blog/brandimages/${categorySlug(label)}.svg`} alt="" width={22} height={22} />
+                {label} <span aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </nav>
+        )}
+      </main>
       <FooterContainer />
-      <ScrollTop right={20} bottom={20} />
-    </div>
+      <ScrollTop />
+    </>
   );
-};
-
-export default Home;
+}

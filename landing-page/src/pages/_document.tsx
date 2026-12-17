@@ -14,13 +14,6 @@ export default function Document() {
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Federo&family=Tenor+Sans&display=swap" rel="stylesheet" />
 
-        {/* Metatags Open Graph padrão */}
-        <meta property="og:locale" content="pt_BR" />
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="Escola de Artes Gráficas e Design" />
-
-        {/* Metatags Twitter padrão */}
-        <meta name="twitter:card" content="summary_large_image" />
       </Head>
       <body className="bg-white text-zinc-900 selection:bg-[#d4af37] selection:text-black">
         <Main />

@@ -2,7 +2,7 @@ import React from "react";
 import { FaCheck, FaBuilding, FaCrown, FaBook } from "react-icons/fa";
 import MagneticButton from "@/components/ui/MagneticButton";
 import { TextMotion } from "@/components/ui/TextMotion";
-import { WHATSAPP_URL } from "@/lib/contacts";
+import { purchaseUrl } from "@/lib/contacts";
 
 import pricingData from "../../../content/home/pricing.json";
 
@@ -90,6 +90,9 @@ export const PricingSection = (_props: PricingSectionProps) => {
                   <p className="text-sm text-zinc-400 leading-relaxed font-sans">
                     {plan.tagline}
                   </p>
+                  {!plan.business && (
+                    <p className="mt-3 text-xl font-semibold text-zinc-100">{plan.ctaLabel}</p>
+                  )}
                 </div>
 
                 <div
@@ -132,8 +135,7 @@ export const PricingSection = (_props: PricingSectionProps) => {
 
                   <div className="pt-2">
                     <MagneticButton
-                      href={WHATSAPP_URL}
-                      target="_blank"
+                      href={purchaseUrl(plan.slug)}
                       className={`w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full font-bold uppercase tracking-widest text-[14px] transition-all duration-300 ${
                         plan.highlight
                           ? "bg-[#00ff15] text-black hover:bg-[#73ff66] shadow-lg hover:shadow-green-500/25"
@@ -142,7 +144,7 @@ export const PricingSection = (_props: PricingSectionProps) => {
                             : "bg-transparent text-white border border-zinc-700 hover:border-zinc-500 hover:bg-zinc-800/50"
                       }`}
                     >
-                      <span>{plan.ctaLabel}</span>
+                      <span>{plan.business ? plan.ctaLabel : plan.name}</span>
                       <svg
                         className="w-4 h-4"
                         fill="none"

@@ -1,6 +1,5 @@
 import React from "react";
-import { FaQuoteLeft, FaStar, FaCheckCircle } from "react-icons/fa";
-import { OptimizedImage } from "@/components/commons/OptimizedImage";
+import { FaQuoteLeft, FaStar } from "react-icons/fa";
 
 interface Testimonial {
   id: string;
@@ -8,7 +7,6 @@ interface Testimonial {
   author: {
     name: string;
     handle?: string;
-    avatar: string;
     role?: string;
   };
   content: string;
@@ -26,7 +24,6 @@ const testimonials: Testimonial[] = [
     author: {
       name: "Camila Guimarães",
       role: "Designer editorial no início da carreira",
-      avatar: "https://randomuser.me/api/portraits/women/45.jpg",
     },
     content:
       "Saí da faculdade sabendo criar, sem rumo. Entender o que acontece dentro de uma gráfica me tirou o medo. Hoje eu trabalho na área e se faço tudo com confiança, devo muito a esse kit.",
@@ -38,7 +35,6 @@ const testimonials: Testimonial[] = [
     author: {
       name: "Rodrigo Mendes",
       role: "Arte-finalista em transição • Offset",
-      avatar: "https://randomuser.me/api/portraits/men/32.jpg",
     },
     content:
       "Eu já tinha anos de designer, mas nunca tinha trabalhado em uma gráfica. Então fiquei desempregado. O método me deu tudo o que eu precisava e a segurança que faltavam para eu tentar esse mercado. Tentei e deu certo! Consegui um novo emprego e estou feliz.",
@@ -50,7 +46,6 @@ const testimonials: Testimonial[] = [
     author: {
       name: "Lucas Ferreira",
       role: "Diretor de produção • Agência",
-      avatar: "https://randomuser.me/api/portraits/men/22.jpg",
     },
     content:
       "Na agência em que trabalho, perdíamos tempo com retrabalho, e processos sem controle algum. Organizei o fluxo da equipe com o que aprendi com ese material.",
@@ -62,7 +57,6 @@ const testimonials: Testimonial[] = [
     author: {
       name: "Tatiana Silveira",
       role: "Designer de embalagens",
-      avatar: "https://randomuser.me/api/portraits/women/44.jpg",
     },
     content:
       "Como designer, eu amava o que criava e chorava quando ia para a gráfica. A arte final para a gráfica é muito diferente do jeito que eu imaginava. Hoje não passo mais raiva, aprendi os detalhes que me faltavam com o kit.",
@@ -74,7 +68,6 @@ const testimonials: Testimonial[] = [
     author: {
       name: "Nathan Prado",
       role: "Dono de gráfica rápida",
-      avatar: "https://randomuser.me/api/portraits/men/67.jpg",
     },
     content:
       "O Protocolo de Produção é incrível. Ele me ajudou a organizar a produção da minha gráfica, e a treinar a equipe. Hoje entregamos mais rápido, com menos erros e com isso temos mais lucro.",
@@ -86,7 +79,6 @@ const testimonials: Testimonial[] = [
     author: {
       name: "Gustavo Pinheiro",
       role: "Freelancer & brand designer",
-      avatar: "https://randomuser.me/api/portraits/men/11.jpg",
     },
     content:
       "Eu tinha medo de errar na gráfica. Quando passei a entregar arquivo redondo, passei a me ver com outros olhos, eu tinha me tornado parceiro valioso para os meus clientes. Isso mudou minha renda e a vida da minha família.",
@@ -100,14 +92,9 @@ const TestimonialCard = ({ item }: { item: Testimonial }) => {
       <div className="relative overflow-hidden rounded-2xl border border-zinc-700/80 bg-zinc-900/80 p-7 text-white shadow-[0_18px_50px_rgba(0,0,0,0.24)]">
         {/* Header */}
         <div className="flex items-center gap-3 mb-4">
-          <div className="relative w-11 h-11 rounded-full overflow-hidden border border-zinc-300">
-            <OptimizedImage
-              src={item.author.avatar}
-              alt={item.author.name}
-              fill
-              className="object-cover"
-            />
-          </div>
+          <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-zinc-600 bg-zinc-800 font-semibold text-[#ffd400]">
+            {item.author.name.split(" ").map((part) => part[0]).join("")}
+          </span>
           <div className="flex-1 min-w-0">
             <h4 className="font-bold text-white text-sm truncate">
               {item.author.name}
@@ -133,9 +120,6 @@ const TestimonialCard = ({ item }: { item: Testimonial }) => {
               <FaStar key={i} className="text-xs" />
             ))}
           </div>
-          <span className="flex items-center gap-1 text-[11px] font-mono text-zinc-400">
-            <FaCheckCircle className="text-[#00a8c6]" /> Testemunho Real{" "}
-          </span>
         </div>
       </div>
     </div>

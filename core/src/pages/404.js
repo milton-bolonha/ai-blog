@@ -11,6 +11,7 @@ import FooterContainer from "@/containers/FooterContainer";
 import SearchInputContainer from "@/containers/SearchInputContainer";
 
 const infos = {
+  noindex: true,
   slug: "/404",
   title: `Error Page - ${business?.brandName}`,
   description: "This is a 404 error page.",

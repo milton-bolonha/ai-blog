@@ -17,7 +17,7 @@ keywords:
 featuredImage: /img/game-ondemand.jpg
 public: true
 featured: true
-published: true
+published: false
 technologies:
   - Three.js
   - React Three Fiber

@@ -1,232 +1,78 @@
-import { GetStaticProps } from "next";
-import Head from "next/head";
+import Image from "next/image";
 import Link from "next/link";
-import { getBusinessSettings, getGeneralSettings } from "@/lib/settings";
+import { FaArrowRight, FaBookOpen, FaCogs, FaLayerGroup, FaPalette, FaPrint, FaRulerCombined } from "react-icons/fa";
 import { Header } from "@/components/commons/Header";
 import { Footer } from "@/components/commons/Footer";
+import Seo from "@/components/commons/Seo";
 import { ProductionCTASection } from "@/components/Home/ProductionCTASection";
-import {
-  FaCheckCircle,
-  FaPrint,
-  FaPalette,
-  FaLayerGroup,
-  FaCogs,
-  FaAward,
-  FaArrowRight,
-  FaUsers,
-} from "react-icons/fa";
+import bookContent from "../../content/home/hero.json";
+import seo from "../../content/settings/seo.json";
 
-interface SobreProps {
-  businessSettings: any;
-  generalSettings: any;
-}
+const cover = bookContent.hero.photo;
 
-const pilares = [
-  {
-    icon: FaPrint,
-    title: "Pré-Impressão Profissional",
-    desc: "Fechamento de arquivos, sangrias, trapping, geração PDF/X-4 e preflight automatizado.",
-  },
-  {
-    icon: FaPalette,
-    title: "Gerenciamento de Cores",
-    desc: "RGB, CMYK, Pantone, perfis ICC, prova de cor e calibração de monitores.",
-  },
-  {
-    icon: FaLayerGroup,
-    title: "Impressão Offset e Digital",
-    desc: "Processos de impressão, retícula, ganho de ponto, verniz e acabamentos especiais.",
-  },
-  {
-    icon: FaCogs,
-    title: "Automação Gráfica",
-    desc: "Fluxos de trabalho com Enfocus PitStop Pro e Switch para produção escalável.",
-  },
-  {
-    icon: FaAward,
-    title: "Certificação Profissional",
-    desc: "Certificado de conclusão com reconhecimento no mercado de artes gráficas.",
-  },
-  {
-    icon: FaUsers,
-    title: "+15 Mil Alunos Formados",
-    desc: "Comunidade ativa de designers, arte-finalistas e profissionais gráficos.",
-  },
+const topics = [
+  { icon: FaPrint, title: "Pré-impressão", description: "Confira sangria, fontes incorporadas e caixas de página antes de fechar o PDF para a gráfica." },
+  { icon: FaPalette, title: "Gerenciamento de cor", description: "Entenda quando trabalhar em RGB ou CMYK e como combinar o perfil de saída com a gráfica." },
+  { icon: FaLayerGroup, title: "Impressão offset e digital", description: "Compare a preparação, a tiragem e o papel para escolher um processo de impressão." },
+  { icon: FaBookOpen, title: "Produção editorial", description: "Relacione a paginação do miolo com a encadernação e as medidas da capa aberta." },
+  { icon: FaRulerCombined, title: "Imposição e acabamento", description: "Experimente a distribuição das peças na folha e reserve espaço para cortes, dobras e vincos." },
+  { icon: FaCogs, title: "Ordem de produção", description: "Registre formatos, quantidades, cores e acabamentos para que quem imprime receba as especificações do trabalho." },
 ];
 
-const Sobre = ({ businessSettings }: SobreProps) => {
+export default function Sobre() {
   return (
     <>
-      <Head>
-        <title>O Livro | Escola de Artes Gráficas e Design</title>
-        <meta
-          name="description"
-          content="Conheça Arte-Final para Designers: Manual da Impressão Digital e Offset, da Escola de Artes Gráficas e Design."
-        />
-        <meta
-          property="og:title"
-          content="O Livro | Escola de Artes Gráficas e Design"
-        />
-      </Head>
-
-      <div className="min-h-screen bg-white text-zinc-900 font-sans">
+      <Seo data={{
+        title: "O livro Arte-Final para Designers | Escola de Artes Gráficas e Design",
+        description: "Conheça o manual de impressão digital e offset, os temas de pré-impressão e os apps para praticar com um projeto gráfico.",
+        siteUrl: seo.siteUrl,
+        author: seo.defaultAuthor,
+        slug: "/sobre/",
+        featuredImage: cover.url,
+        imageAlt: cover.alt,
+      }} />
+      <div className="min-h-screen bg-white font-sans text-zinc-900">
         <Header />
-
-        {/* Hero institucional */}
-        <section className="bg-[#09090b] text-white pt-24 pb-20 px-6">
-          <div className="max-w-5xl mx-auto text-center">
-            <div className="inline-block px-4 py-1 bg-zinc-900 rounded-full border border-zinc-800 mb-6">
-              <span className="text-[11px] font-mono font-bold text-[#d4af37] uppercase tracking-widest">
-                Desde 1998 — Mais de duas décadas de expertise
-              </span>
-            </div>
-            <h1
-              className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight"
-              style={{ fontFamily: "Federo, serif" }}
-            >
-              Arte-Final para Designers:
-              <br />
-              <span className="text-[#d4af37]">
-                O Manual de Impressão Digital e Offset
-              </span>
-            </h1>
-            <p className="text-lg text-zinc-400 max-w-3xl mx-auto leading-relaxed mb-10">
-              Produzido pela Escola de Artes Gráficas e Design a partir de mais
-              de{" "}
-              <strong className="text-white">
-                20 anos de experiência prática
-              </strong>{" "}
-              em gráficas digitais e offset, este manual reúne o que designers e
-              arte-finalistas precisam para preparar arquivos com segurança.
-            </p>
-            <Link
-              href="/catalogo"
-              className="inline-flex items-center gap-3 bg-[#d4af37] text-black font-bold py-4 px-8 rounded-full text-sm uppercase tracking-wider hover:bg-white transition-all duration-300 shadow-lg"
-            >
-              Conhecer o Livro <FaArrowRight />
-            </Link>
-          </div>
-        </section>
-
-        {/* Missão */}
-        <section className="py-20 px-6 bg-zinc-50 border-y border-zinc-100">
-          <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+        <section className="bg-[#09090b] px-6 py-16 text-white md:py-24">
+          <div className="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-[1.5fr_1fr]">
             <div>
-              <div className="inline-block px-3 py-1 bg-zinc-900 rounded-full border border-zinc-800 mb-5">
-                <span className="text-[11px] font-mono font-bold text-[#d4af37] uppercase tracking-widest">
-                  Nossa Missão
-                </span>
-              </div>
-              <h2
-                className="text-3xl md:text-4xl font-bold text-zinc-950 mb-6"
-                style={{ fontFamily: "Federo, serif" }}
-              >
-                Conheça o manual
-              </h2>
-              <p className="text-zinc-600 leading-relaxed mb-6">
-                Muitos designers sabem criar. Poucos sabem fechar. A Escola de
-                Artes Gráficas e Design ensina o que as faculdades raramente
-                ensinam: como um arquivo sai do computador e chega perfeito na
-                folha — sem custos extras, sem reimpressão, sem surpresas.
+              <h1 className="mb-6 text-4xl font-bold leading-tight md:text-6xl" style={{ fontFamily: "Federo, serif" }}>
+                Arte-Final para Designers <span className="block text-[#d4af37]">Manual de Impressão Digital e Offset</span>
+              </h1>
+              <p className="mb-8 max-w-2xl text-lg leading-relaxed text-zinc-300">
+                Como saber se o arquivo que você fechou vai sair como o cliente aprovou? O manual acompanha o trabalho da tela à gráfica, da escolha do papel à conferência da prova.
               </p>
-              <ul className="space-y-3">
-                {[
-                  "100% prático, baseado em projetos reais de gráficas",
-                  "Instrutores com décadas de produção gráfica aplicada",
-                  "Material complementar pronto para uso imediato",
-                  "Consulta permanente, sem prazo de acesso",
-                ].map((item, i) => (
-                  <li key={i} className="flex items-start gap-3">
-                    <FaCheckCircle className="text-[#d4af37] mt-1 shrink-0" />
-                    <span className="text-zinc-700">{item}</span>
-                  </li>
-                ))}
-              </ul>
+              <Link href="/catalogo/arte-final-para-designers/" className="inline-flex items-center gap-3 rounded-full bg-[#ffd400] px-7 py-4 font-bold text-black hover:bg-white">
+                Ver o livro no catálogo <FaArrowRight aria-hidden />
+              </Link>
             </div>
-            <div className="grid grid-cols-2 gap-4">
-              {[
-                { num: "+20", label: "Anos de Experiência" },
-                { num: "+4", label: "Rotas Práticas" },
-                { num: "CMYK", label: "Gestão de Cores" },
-                { num: "100%", label: "Foco no Mercado" },
-              ].map((stat) => (
-                <div
-                  key={stat.label}
-                  className="bg-[#09090b] text-white rounded-2xl p-6 text-center border border-zinc-800"
-                >
-                  <div
-                    className="text-3xl font-bold text-[#d4af37] mb-1"
-                    style={{ fontFamily: "Federo, serif" }}
-                  >
-                    {stat.num}
-                  </div>
-                  <div className="text-xs text-zinc-400 uppercase tracking-wider font-semibold">
-                    {stat.label}
-                  </div>
-                </div>
-              ))}
-            </div>
+            <Image src={cover.url} alt={cover.alt} width={cover.width} height={cover.height}
+              sizes="(min-width: 768px) 320px, 65vw" className="mx-auto h-auto w-2/3 max-w-80 md:w-full" />
           </div>
         </section>
-
-        {/* Pilares de formação */}
-        <section className="py-20 px-6">
-          <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-14">
-              <div className="inline-block px-3 py-1 bg-zinc-900 rounded-full border border-zinc-800 mb-4">
-                <span className="text-[11px] font-mono font-bold text-[#d4af37] uppercase tracking-widest">
-                  Conteúdo do Livro
-                </span>
-              </div>
-              <h2
-                className="text-3xl md:text-4xl font-bold text-zinc-950"
-                style={{ fontFamily: "Federo, serif" }}
-              >
-                O Que Você Vai Dominar
-              </h2>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {pilares.map(({ icon: Icon, title, desc }) => (
-                <div
-                  key={title}
-                  className="bg-white border border-zinc-200 hover:border-[#d4af37] rounded-2xl p-7 transition-all duration-300 hover:shadow-lg group"
-                >
-                  <div className="w-12 h-12 rounded-xl bg-[#09090b] flex items-center justify-center mb-5 group-hover:bg-[#d4af37] transition-colors duration-300">
-                    <Icon className="text-[#d4af37] group-hover:text-black text-xl transition-colors duration-300" />
-                  </div>
-                  <h3
-                    className="text-lg font-bold text-zinc-950 mb-2"
-                    style={{ fontFamily: "Federo, serif" }}
-                  >
-                    {title}
-                  </h3>
-                  <p className="text-zinc-600 text-sm leading-relaxed">
-                    {desc}
-                  </p>
-                </div>
-              ))}
-            </div>
+        <section className="mx-auto max-w-6xl px-6 py-16">
+          <h2 className="mb-8 text-3xl font-bold text-zinc-950 md:text-4xl" style={{ fontFamily: "Federo, serif" }}>O que você encontra no manual</h2>
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {topics.map(({ icon: Icon, title, description }) => (
+              <article key={title} className="rounded-2xl border border-zinc-200 p-6">
+                <Icon aria-hidden className="mb-4 text-2xl text-zinc-700" />
+                <h3 className="mb-2 text-xl font-bold">{title}</h3>
+                <p className="leading-relaxed text-zinc-600">{description}</p>
+              </article>
+            ))}
+          </div>
+          <h2 className="mb-3 mt-12 text-3xl font-bold" style={{ fontFamily: "Federo, serif" }}>Do livro para a bancada</h2>
+          <p className="mb-4 max-w-3xl leading-relaxed text-zinc-600">
+            Use as medidas de um trabalho seu para calcular o aproveitamento da folha, planejar a lombada ou preencher uma ordem de produção.
+          </p>
+          <div className="flex flex-wrap gap-x-6 gap-y-3 font-semibold">
+            <Link href="/#apps" className="underline underline-offset-4">Explorar os apps pedagógicos</Link>
+            <Link href="/catalogo/" className="underline underline-offset-4">Consultar os kits</Link>
           </div>
         </section>
-
         <ProductionCTASection />
-
         <Footer />
       </div>
     </>
   );
-};
-
-export const getStaticProps: GetStaticProps<SobreProps> = async () => {
-  const businessSettings = getBusinessSettings();
-  const generalSettings = getGeneralSettings();
-
-  return {
-    props: {
-      businessSettings,
-      generalSettings,
-    },
-  };
-};
-
-export default Sobre;
+}

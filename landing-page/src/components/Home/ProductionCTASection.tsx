@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { FaArrowRight } from "react-icons/fa";
-import { WHATSAPP_URL } from "@/lib/contacts";
+import { ACQUISITION_URL } from "@/lib/contacts";
 
 export const ProductionCTASection = () => {
   return (
@@ -15,33 +16,24 @@ export const ProductionCTASection = () => {
           className="text-3xl md:text-4xl font-bold mb-5"
           style={{ fontFamily: "Federo, serif" }}
         >
-          Pronto para parar de aprender arte-final no erro?
+          Qual material serve para o seu projeto?
         </h2>
         <p className="text-zinc-400 mb-10 text-lg leading-relaxed">
-          Garanta seu exemplar de{" "}
-          <strong className="text-white">
-            Arte-Final para Designers: Manual da Impressão Digital e Offset
-          </strong>{" "}
-          com material complementar completo para te lapidar como um
-          profissional de alto nível.
+          Consulte os formatos do manual e os materiais de cada kit ou fale com a escola sobre o que você precisa praticar.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={ACQUISITION_URL}
             className="inline-flex items-center gap-3 bg-[#ffd400] text-black font-bold py-4 px-8 rounded-full text-sm uppercase tracking-wider hover:bg-[#ffe566] transition-all duration-300"
           >
             Quero Meu Exemplar <FaArrowRight />
           </a>
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/contato/"
             className="inline-flex items-center gap-3 border border-zinc-700 text-zinc-300 hover:border-[#00a8c6] hover:text-[#00a8c6] font-bold py-4 px-8 rounded-full text-sm uppercase tracking-wider transition-all duration-300"
           >
             Falar com a Equipe
-          </a>
+          </Link>
         </div>
       </div>
     </section>

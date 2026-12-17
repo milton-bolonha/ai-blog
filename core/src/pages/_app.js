@@ -1,11 +1,13 @@
 import React from "react";
+import Head from "next/head";
 import Script from "next/script";
-import serializeJsonLd from "../../../shared/serialize-json-ld.cjs";
+import serializeJsonLd from "../lib/serialize-json-ld.cjs";
 import "@fontsource-variable/inter";
 import { usePathname } from "next/navigation";
 import { ThemeProvider } from "next-themes";
 
 import "../styles/styles.scss";
+import { favicon } from "../lib/blog-brand";
 // import postsData from "@/content/cache/allPostsData.json";
 import general from "@/content/settings/general.json";
 import googleIntegration from "@/src/lib/public-google-settings";
@@ -15,19 +17,10 @@ function App({ Component, pageProps }) {
   const location = usePathname();
   return (
     <ThemeProvider forcedTheme={general.darkModeSwitcher === false ? "light" : undefined} enableColorScheme={false}>
-      {googleIntegration?.gaID &&
-      googleIntegration?.gaID !== "" ? (
-        <>
-          <Script
-            strategy="afterInteractive"
-            async
-            crossOrigin="anonymous"
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${googleIntegration?.gaID}`}
-          />
-        </>
-      ) : null}
-      {googleIntegration?.gaID &&
-      googleIntegration?.gaID !== "" ? (
+      <Head>
+        <link rel="icon" href={favicon} sizes="any" />
+      </Head>
+      {googleIntegration.gaID ? (
         <>
           <Script
             id="googletagmanager"

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { trackEvent } from "@/lib/analytics";
 import MagneticButton from "@/components/ui/MagneticButton";
-import { WHATSAPP_URL } from "@/lib/contacts";
+import { ACQUISITION_URL } from "@/lib/contacts";
 import { SplitText } from "@/components/ui/SplitText";
 import { FaInfoCircle } from "react-icons/fa";
 import { motion, useMotionValue, useTransform, useSpring } from "framer-motion";
@@ -110,8 +110,7 @@ export const Inicio = ({
             {/* CTAs */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-2">
               <MagneticButton
-                href={WHATSAPP_URL}
-                target="_blank"
+                href={ACQUISITION_URL}
                 onClick={() => trackEvent("click", "CTA", "Enroll - Hero")}
                 className="group relative inline-flex items-center justify-center gap-3 bg-[#ffd400] text-black hover:bg-[#ffe566] font-bold py-4 px-8 rounded-full transition-all duration-300 shadow-lg hover:shadow-yellow-500/25 uppercase tracking-wider text-xs"
               >
@@ -160,11 +159,11 @@ export const Inicio = ({
             </div>
 
             {/* Stats */}
-            <div className="flex flex-wrap gap-8 justify-center lg:justify-start pt-6">
+            <div className="flex flex-col items-center gap-6 pt-6 text-center sm:flex-row sm:flex-wrap sm:items-start sm:justify-center sm:gap-8 lg:justify-start lg:text-left">
               {content.stats &&
-                content.stats.map((stat: any, index: number) => (
+                content.stats.map((stat, index) => (
                   <div key={index} className="relative group/stat">
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center justify-center gap-2 lg:justify-start">
                       <div
                         className="text-3xl md:text-4xl font-bold text-[#ffd400]"
                         style={{ fontFamily: "Federo, serif" }}
@@ -174,7 +173,7 @@ export const Inicio = ({
 
                       {stat.info && (
                         <button
-                          className="text-zinc-500 hover:text-zinc-300 transition-colors focus:outline-none"
+                          className="hidden text-zinc-500 hover:text-zinc-300 transition-colors sm:inline-flex"
                           onMouseEnter={() => setActiveTooltip(index)}
                           onMouseLeave={() => setActiveTooltip(null)}
                           onClick={() =>
@@ -182,7 +181,7 @@ export const Inicio = ({
                               activeTooltip === index ? null : index,
                             )
                           }
-                          aria-label={`Info about ${stat.label}`}
+                          aria-label={language === "pt" ? `Sobre ${stat.label}` : `About ${stat.label}`}
                         >
                           <FaInfoCircle size={13} />
                         </button>
@@ -194,10 +193,10 @@ export const Inicio = ({
 
                     {stat.info && (
                       <div
-                        className={`absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-max max-w-60 px-3.5 py-2.5 bg-zinc-900 text-zinc-100 border border-zinc-700 rounded-lg text-xs transform transition-all duration-200 pointer-events-none z-20 shadow-2xl ${activeTooltip === index ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"}`}
+                        className={`mx-auto mt-1 max-w-64 text-sm leading-relaxed text-zinc-400 sm:absolute sm:bottom-full sm:left-1/2 sm:z-20 sm:mb-3 sm:w-max sm:max-w-60 sm:-translate-x-1/2 sm:rounded-lg sm:border sm:border-zinc-700 sm:bg-zinc-900 sm:px-3.5 sm:py-2.5 sm:text-xs sm:text-zinc-100 sm:shadow-2xl ${activeTooltip !== index ? "sm:hidden" : ""}`}
                       >
                         <span>{stat.info}</span>
-                        <div className="absolute top-full left-1/2 -translate-x-1/2 border-[6px] border-transparent border-t-zinc-900" />
+                        <div className="absolute top-full left-1/2 hidden -translate-x-1/2 border-[6px] border-transparent border-t-zinc-900 sm:block" />
                       </div>
                     )}
                   </div>

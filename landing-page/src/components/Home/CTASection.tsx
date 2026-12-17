@@ -3,8 +3,8 @@ import { trackEvent } from "@/lib/analytics";
 import MagneticButton from "@/components/ui/MagneticButton";
 import { TextMotion } from "@/components/ui/TextMotion";
 import ctaData from "../../../content/home/cta.json";
-import { FaWhatsapp, FaEnvelope } from "react-icons/fa";
-import { WHATSAPP_URL } from "@/lib/contacts";
+import { FaEnvelope } from "react-icons/fa";
+import { ACQUISITION_URL } from "@/lib/contacts";
 
 export const CTASection = () => {
   const { t } = useLanguage();
@@ -47,8 +47,7 @@ export const CTASection = () => {
 
           <div className="pt-4">
             <MagneticButton
-              href={WHATSAPP_URL}
-              target="_blank"
+              href={ACQUISITION_URL}
               onClick={() => trackEvent("click", "CTA", "Final CTA - Home")}
               className="inline-flex items-center gap-3 bg-[#09090b] text-[#ffd400] hover:bg-[#ffd400] hover:text-black font-bold py-4 px-12 rounded-full transition-all duration-300 shadow-xl uppercase tracking-wider text-xs"
             >
@@ -76,15 +75,6 @@ export const CTASection = () => {
             >
               <FaEnvelope className="text-[#ffd400]" />
               <span>arte@instituto.app</span>
-            </a>
-            <a
-              href="https://wa.me/5516999999999"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 hover:text-[#d4af37] transition-colors font-medium"
-            >
-              <FaWhatsapp className="text-green-600" />
-              <span>WhatsApp: (16) 99999-9999</span>
             </a>
           </div>
         </div>

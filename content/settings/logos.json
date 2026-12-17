@@ -1,8 +1,8 @@
 {
-  "faviconLogo": "/blog/brandimages/favicon.ico",
-  "mainLogo": "/blog/logo.png",
-  "markLogo": "/blog/mark.png",
-  "cardLogo": "/blog/logo.png",
-  "postAuthorLogo": "/blog/mark.png",
-  "mainLogoWH": "180x60"
+  "faviconLogo": "/blog/brandimages/escola-favicon.svg",
+  "mainLogo": "/blog/brandimages/escola-marca.png",
+  "markLogo": "/blog/brandimages/escola-marca.png",
+  "cardLogo": "/blog/brandimages/escola-marca.png",
+  "postAuthorLogo": "/blog/brandimages/escola-marca.png",
+  "mainLogoWH": "200x195"
 }

@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import parseFrontmatter from "../../../shared/parse-frontmatter.mjs";
+import parseFrontmatter from "./parse-frontmatter.mjs";
 
 export const collectionNames = { post: "posts", page: "pages", author: "ai_authors", prompt: "ai_drafts" };
 

@@ -161,6 +161,7 @@ async function staticPostFilesGenerate(
         siteUrl,
         scope,
         publicSourceFolder,
+        postsDatas,
       ])
     : null;
   // Feeds Sitemap

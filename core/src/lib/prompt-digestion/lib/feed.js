@@ -1,5 +1,5 @@
 const { Feed } = require("feed");
-const path = require("node:path");
+const { postImagePath } = require("../../post-image.cjs");
 const showdown = require("showdown");
 const sanitizeHtml = require("sanitize-html");
 const { webUrl } = require("./markup");
@@ -80,9 +80,7 @@ function createEditorialFeed(params) {
   const converter = new showdown.Converter();
 
   postsDatas.concat(pagesDatas).forEach((item, index) => {
-    let image = item.frontmatter.image || logos.cardLogo;
-    const imageExt = path.extname(image);
-    if (imageExt === "") image += ".jpg";
+    const image = postImagePath(item.frontmatter.image) || logos.cardLogo;
     const content = sanitizeHtml(converter.makeHtml(item.content), {
       allowedTags: [...sanitizeHtml.defaults.allowedTags, "img"],
     });
@@ -91,7 +89,7 @@ function createEditorialFeed(params) {
       title: item.frontmatter.title,
       id: `${siteUrl}/${item.slug}`,
       link: `${siteUrl}/${item.slug}`,
-      description: item.frontmatter.pageDescription || "no description",
+      description: item.frontmatter.description || item.frontmatter.pageDescription,
       content,
       author: [
         {

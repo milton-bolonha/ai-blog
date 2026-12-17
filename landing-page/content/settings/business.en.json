@@ -1,7 +1,13 @@
 {
-  "brandName": "Milton Bolonha",
-  "brandDescription": "Web developer passionate about delivering efficient and practical solutions.",
-  "brandEmail": "miltonbolonha@gmail.com",
-  "brandKeywords": ["Web Developer", "Portfolio", "JavaScript", "Next.js", "React", "Node.js"],
-  "brandPhone": "+55 (12) 98106-2959"
+  "brandName": "Escola de Artes Gráficas e Design",
+  "brandDescription": "The school publishes a digital and offset printing manual, educational apps and print production kits.",
+  "brandEmail": "arte@instituto.app",
+  "brandKeywords": [
+    "print production",
+    "prepress",
+    "digital printing",
+    "offset printing",
+    "graphic design"
+  ],
+  "brandPhone": "+5512981062959"
 }

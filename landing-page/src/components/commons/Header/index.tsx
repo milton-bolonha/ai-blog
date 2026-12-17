@@ -1,18 +1,13 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { Menu } from "./Menu";
+import { MainMenuLinks, Menu } from "./Menu";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { MenuIcon } from "@/components/icons/MenuIcon";
 import { UserButton } from "@clerk/nextjs";
 import dynamic from "next/dynamic";
 import { CustomSignInButton } from "@/components/commons/clerk/SignInButton";
 import { CustomSignOutButton } from "@/components/commons/clerk/SignOutButton";
-import { useRouter } from "next/router";
-import { ThemeToggle } from "@/components/commons/ThemeToggle";
-import { useLanguage } from "@/contexts/LanguageContext";
-import { getMainMenu, getLogos } from "@/lib/settings";
-import { WHATSAPP_URL } from "@/lib/contacts";
 
 // Importar SignedIn e SignedOut dinamicamente para garantir que sejam renderizados apenas no cliente
 const SignedIn = dynamic(
@@ -29,10 +24,6 @@ export const Header = () => {
   const [scrollProgress, setScrollProgress] = useState(0);
   const headerRef = useRef<HTMLElement>(null);
   const headerStartRef = useRef<number | null>(null);
-  const router = useRouter();
-  const { t } = useLanguage();
-  const mainMenu = getMainMenu();
-  const logos = getLogos();
 
   const openMenu = useCallback(() => {
     setIsMenuOpen(true);
@@ -110,57 +101,22 @@ export const Header = () => {
 
       {/* Mobile menu button */}
       <button
-        className="p-1 md:hidden"
+        className="p-1 lg:hidden"
         onClick={openMenu}
         aria-label="Abrir Menu"
+        aria-controls="menu-principal-mobile"
+        aria-expanded={isMenuOpen}
       >
         <MenuIcon className="fill-zinc-200 w-7 h-7" />
       </button>
 
       {/* Desktop navigation */}
-      <nav className="hidden md:flex items-center gap-1 lg:gap-2 ml-auto text-xs font-semibold uppercase tracking-wider">
-        <Link href="/#apps" className="px-3.5 py-2 rounded-full text-zinc-300 hover:bg-zinc-800/70 hover:text-white transition-colors">Apps</Link>
-        <Link
-          href="/"
-          className={`px-3.5 py-2 rounded-full transition-colors duration-200 ${
-            router.pathname === "/"
-              ? "bg-zinc-800 text-[#d4af37]"
-              : "text-zinc-300 hover:bg-zinc-800/70 hover:text-white"
-          }`}
-        >
-          {t("navigation.home")}
-        </Link>
-        <Link
-          href="/#panorama"
-          className="px-3.5 py-2 rounded-full text-zinc-300 hover:bg-zinc-800/70 hover:text-white transition-colors"
-        >
-          Conteúdo do Livro
-        </Link>
-      
-        <Link
-          href="/#depoimentos"
-          className="px-3.5 py-2 rounded-full text-zinc-300 hover:bg-zinc-800/70 hover:text-white transition-colors"
-        >
-          Depoimentos
-        </Link>
-        <Link
-          href="/#planos"
-          className="px-3.5 py-2 rounded-full text-zinc-300 hover:bg-zinc-800/70 hover:text-white transition-colors"
-        >
-          Preço
-        </Link>
-        <Link
-          href={WHATSAPP_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="ml-2 px-5 py-2.5 rounded-full bg-[#ffd400] text-black hover:bg-[#ffe566] font-bold transition-all shadow-md hover:shadow-yellow-500/20"
-        >
-          Garantir Meu Exemplar
-        </Link>
+      <nav aria-label="Menu principal" className="hidden lg:flex items-center gap-1 ml-auto text-xs font-semibold uppercase tracking-wider">
+        <MainMenuLinks />
       </nav>
 
       {/* Right side actions */}
-      <div className="hidden md:flex items-center gap-3">
+      <div className="hidden lg:flex items-center gap-3">
         {process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY && (
           <>
             <SignedIn>
