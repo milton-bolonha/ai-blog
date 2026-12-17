@@ -2,6 +2,7 @@
 // Skeleton (Esqueleto), Loot (Recompensa) e Projectile (Projétil)
 
 import * as THREE from "three";
+import RAPIER from "@dimforge/rapier3d-compat";
 
 // --- Loot (Recompensa ao matar inimigos) ---
 export class Loot {
@@ -70,38 +71,6 @@ export class Loot {
 
 // --- Projectile (Projétil do Skeleton) ---
 export class Projectile {
-  constructor(x, y, z, vx, vy, vz, scene, physicsWorld) {
-    // Visual: Esfera amarela pequena
-    const geo = new THREE.SphereGeometry(0.2, 8, 8);
-    const mat = new THREE.MeshBasicMaterial({
-      color: 0xffff00,
-      emissive: 0xffff00,
-      emissiveIntensity: 0.5,
-    });
-    this.mesh = new THREE.Mesh(geo, mat);
-    this.mesh.position.set(x, y, z);
-    scene.add(this.mesh);
-
-    this.scene = scene;
-    this.physicsWorld = physicsWorld;
-
-    // Física
-    // Import Rapier instance from physics world specifically if needed, but it seems we have it passed or it's global? 
-    // Wait, physicsWorld is an instance. We need RAPIER class/module to access RigidBodyDesc.
-    // In strict module environment, we need to import RAPIER.
-    // The original code accessed RAPIER from physicsWorld.constructor if passed? No, line 89: const RAPIER = physicsWorld.constructor;
-    // RAPIER.World.constructor is likely checking the class. This is a bit risky.
-    // I will import RAPIER at the top to be safe.
-  }
-  
-  // NOTE: I am patching the constructor to use imported RAPIER instead of accessing constructor from instance
-  // But wait, I need RAPIER import.
-}
-
-// Re-implementing Projectile with imported RAPIER
-import RAPIER from '@dimforge/rapier3d-compat';
-
-export class Projectile_Fixed {
   constructor(x, y, z, vx, vy, vz, scene, physicsWorld) {
     const geo = new THREE.SphereGeometry(0.2, 8, 8);
     const mat = new THREE.MeshBasicMaterial({
@@ -320,5 +289,4 @@ export class Skeleton {
   }
 }
 
-// Export cleaned up Projectile class
-export { Projectile_Fixed as Projectile };
+export { Projectile as Projectile_Fixed };

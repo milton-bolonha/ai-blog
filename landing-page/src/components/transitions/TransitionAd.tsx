@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useEffectEvent, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import gsap from 'gsap';
@@ -85,6 +85,7 @@ const TransitionAd: React.FC<TransitionAdProps> = ({ onComplete, direction = 'le
     return () => clearInterval(timer);
   }, [isLoaded]);
 
+  const allowParallax = useEffectEvent(() => !isExiting);
   // Three.js SCENE
   useEffect(() => {
     if (!containerRef.current || !canvasRef.current) return;
@@ -107,8 +108,6 @@ const TransitionAd: React.FC<TransitionAdProps> = ({ onComplete, direction = 'le
     renderer.outputColorSpace = THREE.SRGBColorSpace;
 
     canvasRef.current.innerHTML = ''; // Clear existing
-    canvasRef.current.appendChild(renderer.domElement);
-
     canvasRef.current.appendChild(renderer.domElement);
 
     // --- SHARED STATE FOR ANIMATION LOOP ---
@@ -263,7 +262,7 @@ const TransitionAd: React.FC<TransitionAdProps> = ({ onComplete, direction = 'le
       frameId = requestAnimationFrame(animate);
 
       // Interactive Idle (Parallax)
-      if (isIdleRef.current && !isExiting && transitionParams.initialized) {
+      if (isIdleRef.current && allowParallax() && transitionParams.initialized) {
         const { entryX, camHeight, lookTarget } = transitionParams;
 
         // Ultra-Reduced Parallax

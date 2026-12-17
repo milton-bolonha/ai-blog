@@ -32,6 +32,9 @@ landing-page/.next
 # production
 /build
 
+# Obsolete generated copy of private editorial bodies
+/content/cache/allPostsDraftMode.json
+
 # misc
 .DS_Store
 *.pem

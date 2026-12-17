@@ -1,111 +1,53 @@
-import React from "react";
-import { PRESET_BRUTOS, PREDEFINED_PRODUCTS, F_SERIES, getFGrid, calculateNesting } from "./shared";
+import React from 'react';
+import { PRESET_BRUTOS, PREDEFINED_PRODUCTS, F_SERIES } from './shared';
+import ImpositionPreview from './ImpositionPreview';
+import {
+    getFGrid, calculateNesting, validDimension, MIN_DIMENSION_CM, MAX_DIMENSION_CM,
+} from './imposition-geometry.mjs';
 
-const ImposicaoView = ({ fValue, setFValue, margins, setMargins, selectedBruto, setSelectedBruto, selectedFinal, setSelectedFinal, customBruto, setCustomBruto, customFinal, setCustomFinal, activeBruto, activeFinal, fGrid, nestingResult, showSettings, setShowSettings, activeMenu, setActiveMenu }) => {
-    
-    const [orderingMode, setOrderingMode] = React.useState('crescent');
-    const [orderMap, setOrderMap] = React.useState({});
+function DimensionFields({ label, size, onChange }) {
+    return (
+        <fieldset className="space-y-3 bg-slate-50 p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <legend className="op-label text-slate-600">{label} (cm)</legend>
+            <div className="flex gap-3">
+                {Object.entries({ w: 'Largura', h: 'Altura' }).map(([axis, name]) => (
+                    <input key={axis} type="number" min={MIN_DIMENSION_CM} max={MAX_DIMENSION_CM} step="any"
+                        aria-label={name + ' — ' + label} placeholder={name} className="op-input !py-2.5 !px-3"
+                        value={size[axis]} onChange={event => onChange({ ...size, [axis]: event.target.value })} />
+                ))}
+            </div>
+        </fieldset>
+    );
+}
 
-    // Gera o mapa de numeração das peças
-    React.useEffect(() => {
-        if (orderingMode === 'custom') return;
-        const newMap = {};
-        const cols = nestingResult.cols;
-        const rows = nestingResult.rows;
-        const total = cols * rows;
-        for (let r = 0; r < rows; r++) {
-            for (let c = 0; c < cols; c++) {
-                if (orderingMode === 'crescent') {
-                    newMap[`${r}-${c}`] = (r * cols) + c + 1;
-                } else if (orderingMode === 'decrescent') {
-                    newMap[`${r}-${c}`] = total - ((r * cols) + c);
-                }
-            }
-        }
-        setOrderMap(newMap);
-    }, [nestingResult.rows, nestingResult.cols, orderingMode]);
+export default function Imposicao() {
+    const [selectedBruto, setSelectedBruto] = React.useState(PRESET_BRUTOS[0].id);
+    const [customBruto, setCustomBruto] = React.useState({ w: 96, h: 66 });
+    const [fValue, setFValue] = React.useState(4);
+    const [selectedFinal, setSelectedFinal] = React.useState(PREDEFINED_PRODUCTS[1].id);
+    const [customFinal, setCustomFinal] = React.useState({ w: 15.2, h: 21.4 });
+    const [margins, setMargins] = React.useState({ bleed: 3, spacing: 2, gripper: 10 });
+    const [showSettings, setShowSettings] = React.useState(false);
+    const [activeMenu, setActiveMenu] = React.useState(null);
 
-    // Lógica de Ordem Manual (Input direto nos bloquinhos)
-    const handleOrderChange = (nr, nc, newValue) => {
-        const val = newValue === '' ? '' : parseInt(newValue, 10);
-        const newMap = {...orderMap};
-        
-        if (val !== '') {
-            // Prevenir duplicatas fazendo swap
-            const existingKey = Object.keys(newMap).find(k => newMap[k] === val);
-            if (existingKey && existingKey !== `${nr}-${nc}`) {
-                newMap[existingKey] = newMap[`${nr}-${nc}`] || '';
-            }
-        }
-        newMap[`${nr}-${nc}`] = val;
-        setOrderMap(newMap);
-    };
+    const [orderingMode, setMode] = React.useState('crescent');
+    const [descending, setDescending] = React.useState(false);
 
-    const renderSVG = () => {
-        const totalW = activeBruto.w;
-        const totalH = activeBruto.h;
-        const cellW = fGrid.cellW;
-        const cellH = fGrid.cellH;
-        
-        return (
-            <svg viewBox={`0 0 ${totalW} ${totalH}`} className="max-w-full max-h-full drop-shadow-2xl transition-all duration-300">
-                <rect x="0" y="0" width={totalW} height={totalH} fill="#f8fafc" stroke="#cbd5e1" strokeWidth="0.5" />
-                
-                {Array.from({ length: fGrid.rows }).map((_, r) => 
-                    Array.from({ length: fGrid.cols }).map((_, c) => (
-                        <g key={`${r}-${c}`} transform={`translate(${c * cellW}, ${r * cellH})`}>
-                            <rect x="0" y="0" width={cellW} height={cellH} fill="none" stroke="#94a3b8" strokeWidth="0.5" strokeDasharray="2,2" />
-                            
-                            {r === 0 && c === 0 && (
-                                <g transform={`translate(${margins.gripper/10}, 0)`}>
-                                    {Array.from({ length: nestingResult.rows }).map((_, nr) => 
-                                        Array.from({ length: nestingResult.cols }).map((_, nc) => {
-                                            const itemW = nestingResult.itemW;
-                                            const itemH = nestingResult.itemH;
-                                            const x = nc * (itemW + nestingResult.spacing);
-                                            const y = nr * (itemH + nestingResult.spacing);
-                                            
-                                            const originalW = nestingResult.orientation === 'normal' ? (activeFinal.wFinal/10 || activeFinal.w || 0) : (activeFinal.hFinal/10 || activeFinal.h || 0);
-                                            const originalH = nestingResult.orientation === 'normal' ? (activeFinal.hFinal/10 || activeFinal.h || 0) : (activeFinal.wFinal/10 || activeFinal.w || 0);
-                                            
-                                            const num = orderMap[`${nr}-${nc}`] || '';
-                                            const r = Math.min(originalW, originalH) * 0.2;
+    function setOrderingMode(mode) {
+        if (mode !== 'custom') setDescending(mode === 'decrescent');
+        setMode(mode);
+    }
 
-                                            return (
-                                                <g key={`item-${nr}-${nc}`} transform={`translate(${x}, ${y})`} className="transition-opacity">
-                                                    <rect x="0" y="0" width={itemW} height={itemH} fill="#fca5a5" fillOpacity="0.3" stroke="#ef4444" strokeWidth="0.2" strokeDasharray="1,1" />
-                                                    <rect x={nestingResult.bleed} y={nestingResult.bleed} width={originalW} height={originalH} fill="#bae6fd" stroke={orderingMode === 'custom' ? "#f59e0b" : "#0ea5e9"} strokeWidth={orderingMode === 'custom' ? 1 : 0.5} />
-                                                    
-                                                    {r > 0 && (
-                                                        <g>
-                                                            <circle cx={nestingResult.bleed + originalW / 2} cy={nestingResult.bleed + originalH / 2} r={r} fill={orderingMode === 'custom' ? "#fef3c7" : "#e0f2fe"} stroke={orderingMode === 'custom' ? "#b45309" : "#0ea5e9"} strokeWidth="0.5" />
-                                                            
-                                                            {orderingMode === 'custom' ? (
-                                                                <foreignObject x={nestingResult.bleed + originalW / 2 - r} y={nestingResult.bleed + originalH / 2 - r*0.6} width={r*2} height={r*1.2}>
-                                                                    <input type="number" value={num} className="no-spinners"
-                                                                        onChange={(e) => handleOrderChange(nr, nc, e.target.value)}
-                                                                        onFocus={(e) => e.target.select()}
-                                                                        style={{ width: '100%', height: '100%', background: 'transparent', border: 'none', textAlign: 'center', fontSize: `${r*0.6}px`, fontWeight: 'bold', color: '#b45309', outline: 'none', padding: 0, margin: 0 }} />
-                                                                </foreignObject>
-                                                            ) : (
-                                                                <text x={nestingResult.bleed + originalW / 2} y={nestingResult.bleed + originalH / 2 + (r*0.1)} fill="#0369a1" fontSize={r} textAnchor="middle" dominantBaseline="middle" fontWeight="bold" style={{pointerEvents: 'none'}}>
-                                                                    {num}
-                                                                </text>
-                                                            )}
-                                                        </g>
-                                                    )}
-                                                </g>
-                                            );
-                                        })
-                                    )}
-                                </g>
-                            )}
-                        </g>
-                    ))
-                )}
-            </svg>
-        );
-    };
+    const sheet = selectedBruto === 'custom'
+        ? { w: Number(customBruto.w), h: Number(customBruto.h) }
+        : PRESET_BRUTOS.find(sheet => sheet.id === selectedBruto);
+    const preset = PREDEFINED_PRODUCTS.find(product => product.id === selectedFinal);
+    const piece = selectedFinal === 'custom'
+        ? { w: Number(customFinal.w), h: Number(customFinal.h) }
+        : { w: preset.wFinal / 10, h: preset.hFinal / 10 };
+    const valid = [sheet.w, sheet.h, piece.w, piece.h].every(validDimension);
+    const grid = valid ? getFGrid(sheet.w, sheet.h, fValue) : null;
+    const layout = valid ? calculateNesting(grid, piece, margins) : null;
 
     return (
         <div className="w-full h-full overflow-hidden bg-[#f8fafc] pattern-dots flex flex-col relative" onClick={() => setActiveMenu(null)}>
@@ -116,7 +58,12 @@ const ImposicaoView = ({ fValue, setFValue, margins, setMargins, selectedBruto, 
             </button>
 
             <div className="flex-1 w-full h-full p-4 pt-8 pb-44 flex items-center justify-center relative z-10">
-                {renderSVG()}
+                {layout ? (
+                    <ImpositionPreview sheet={sheet} grid={grid} layout={layout}
+                        manual={orderingMode === 'custom'} descending={descending} />
+                ) : (
+                    <p role="alert">Informe dimensões de {MIN_DIMENSION_CM.toLocaleString('pt-BR')} a {MAX_DIMENSION_CM} cm.</p>
+                )}
             </div>
 
             {/* Drop-ups Menus Centrais */}
@@ -172,26 +119,8 @@ const ImposicaoView = ({ fValue, setFValue, margins, setMargins, selectedBruto, 
                 <div className="p-8 pt-24 space-y-8">
                     <h3 className="text-xl font-black text-slate-800 flex items-center gap-3 mb-6 pb-4 border-b border-slate-200"><i className="ph-fill ph-faders text-sky-500"></i> Ajustes Técnicos</h3>
 
-                    {selectedBruto === 'custom' && (
-                        <div className="space-y-3 bg-slate-50 p-5 rounded-2xl border border-slate-200 shadow-sm">
-                            <label className="op-label text-slate-600">Bruto Personalizado (cm)</label>
-                            <div className="flex gap-3">
-                                <input type="number" placeholder="Larg" className="op-input !py-2.5 !px-3" value={customBruto.w} onChange={e=>setCustomBruto({...customBruto, w: Number(e.target.value)})} />
-                                <input type="number" placeholder="Alt" className="op-input !py-2.5 !px-3" value={customBruto.h} onChange={e=>setCustomBruto({...customBruto, h: Number(e.target.value)})} />
-                            </div>
-                        </div>
-                    )}
-
-                    {selectedFinal === 'custom' && (
-                        <div className="space-y-3 bg-slate-50 p-5 rounded-2xl border border-slate-200 shadow-sm">
-                            <label className="op-label text-slate-600">Final Personalizado (cm)</label>
-                            <div className="flex gap-3">
-                                <input type="number" placeholder="Larg" className="op-input !py-2.5 !px-3" value={customFinal.w} onChange={e=>setCustomFinal({...customFinal, w: Number(e.target.value)})} />
-                                <input type="number" placeholder="Alt" className="op-input !py-2.5 !px-3" value={customFinal.h} onChange={e=>setCustomFinal({...customFinal, h: Number(e.target.value)})} />
-                            </div>
-                        </div>
-                    )}
-
+                    {selectedBruto === 'custom' && <DimensionFields label="Bruto personalizado" size={customBruto} onChange={setCustomBruto} />}
+                    {selectedFinal === 'custom' && <DimensionFields label="Final personalizado" size={customFinal} onChange={setCustomFinal} />}
                     <div className="space-y-8 pt-4">
                         <div className="space-y-3">
                             <div className="flex justify-between items-center"><label className="op-label !mb-0 text-slate-600">Sangria Comum (Bleed)</label><span className="text-xs font-mono font-bold bg-sky-100 text-sky-700 px-2 py-1 rounded-md">{margins.bleed} mm</span></div>
@@ -213,37 +142,20 @@ const ImposicaoView = ({ fValue, setFValue, margins, setMargins, selectedBruto, 
             <div className="app-metrics absolute bottom-0 left-0 w-full bg-white border-t border-slate-200 p-4 z-50 flex justify-between items-center px-10 shadow-soft">
                 <div className="flex items-center gap-10">
                     <div className="flex items-baseline gap-3">
-                        <span className="font-black text-sky-500 text-4xl">{Math.round(nestingResult.efficiency)}%</span>
+                        <span className="font-black text-sky-500 text-4xl">{layout ? Math.round(layout.efficiency) + '%' : '—'}</span>
                         <span className="text-[11px] text-slate-400 font-bold tracking-widest uppercase">Aproveitamento</span>
                     </div>
                     <div className="h-10 w-px bg-slate-200"></div>
                     <div className="flex items-baseline gap-3">
-                        <span className="text-4xl font-black text-slate-800">{nestingResult.total}</span>
+                        <span className="text-4xl font-black text-slate-800">{layout?.total ?? '—'}</span>
                         <span className="text-[11px] text-slate-400 font-bold uppercase tracking-widest">Peças na Fração F{fValue}</span>
                     </div>
                 </div>
                 <div className="text-right flex flex-col justify-center">
                     <span className="text-[10px] font-bold tracking-widest text-slate-400 uppercase mb-1">Corte Faca c/ Sangria (mm)</span>
-                    <span className="font-mono text-xl font-bold text-slate-700">{(nestingResult.itemW * 10).toFixed(1)} × {(nestingResult.itemH * 10).toFixed(1)}</span>
+                    <span className="font-mono text-xl font-bold text-slate-700">{layout ? (layout.itemW * 10).toFixed(1) + ' × ' + (layout.itemH * 10).toFixed(1) : '—'}</span>
                 </div>
             </div>
         </div>
     );
-};
-
-export default function Imposicao() {
-const [selectedBruto, setSelectedBruto] = React.useState(PRESET_BRUTOS[0].id);
-    const [customBruto, setCustomBruto] = React.useState({ w: 0, h: 0 });
-    const [fValue, setFValue] = React.useState(4);
-    const [selectedFinal, setSelectedFinal] = React.useState(PREDEFINED_PRODUCTS[1].id);
-    const [customFinal, setCustomFinal] = React.useState({ w: 0, h: 0 });
-    const [margins, setMargins] = React.useState({ bleed: 3, spacing: 2, gripper: 10 });
-    const [showSettings, setShowSettings] = React.useState(false);
-    const [activeMenu, setActiveMenu] = React.useState(null); 
-
-    const activeBruto = selectedBruto === 'custom' ? { ...customBruto, id: 'custom', name: 'Personalizado' } : PRESET_BRUTOS.find(b => b.id === selectedBruto);
-    const activeFinal = selectedFinal === 'custom' ? { ...customFinal, id: 'custom', name: 'Personalizado' } : PREDEFINED_PRODUCTS.find(f => f.id === selectedFinal);
-    const fGrid = getFGrid(activeBruto.w, activeBruto.h, fValue);
-    const nestingResult = calculateNesting(fGrid.cellW, fGrid.cellH, activeFinal ? (activeFinal.wFinal/10 || activeFinal.w || 0) : 0, activeFinal ? (activeFinal.hFinal/10 || activeFinal.h || 0) : 0, margins);
-return <ImposicaoView {...{ fValue, setFValue, margins, setMargins, selectedBruto, setSelectedBruto, selectedFinal, setSelectedFinal, customBruto, setCustomBruto, customFinal, setCustomFinal, activeBruto, activeFinal, fGrid, nestingResult, showSettings, setShowSettings, activeMenu, setActiveMenu }} />;
 }

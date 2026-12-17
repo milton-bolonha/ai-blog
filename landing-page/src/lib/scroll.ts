@@ -1,62 +1,24 @@
-import { useEffect, useRef, useState } from "react";
-
-// Dynamic import para evitar problemas de SSR
-let Lenis: any = null;
+import { useEffect, useState } from "react";
+import type Lenis from "lenis";
 
 export const useLenis = () => {
-  const lenisRef = useRef<any>(null);
-
+  const [lenis, setLenis] = useState<Lenis | null>(null);
   useEffect(() => {
-    const initLenis = async () => {
-      if (typeof window === "undefined") return;
-
-      // Import dinâmico
-      const { default: LenisLib } = await import("lenis");
-      Lenis = LenisLib;
-
-      // Inicializar Lenis
-      lenisRef.current = new Lenis({
-        duration: 1.2,
-        easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        direction: "vertical",
-        gestureDirection: "vertical",
-        smooth: true,
-        smoothTouch: false,
-        touchMultiplier: 2,
-        infinite: false,
-      });
-
-      // Função de animação
-      const raf = (time: number) => {
-        lenisRef.current?.raf(time);
-        requestAnimationFrame(raf);
-      };
-
-      requestAnimationFrame(raf);
-
-      // Cleanup
-      return () => {
-        lenisRef.current?.destroy();
-      };
-    };
-
-    initLenis();
-  }, []);
-
-  const scrollToSection = (
-    target: string | HTMLElement,
-    offset: number = 0
-  ) => {
-    if (!lenisRef.current) return;
-
-    lenisRef.current.scrollTo(target, {
-      offset,
-      duration: 1.5,
-      easing: (t: number) => 1 - Math.pow(1 - t, 3), // ease-out cubic
+    let disposed = false;
+    let instance: Lenis | undefined;
+    void import("lenis").then(({ default: LenisController }) => {
+      if (disposed) return;
+      instance = new LenisController({ autoRaf: true, duration: 1.2, touchMultiplier: 2 });
+      setLenis(instance);
     });
-  };
-
-  return { lenis: lenisRef.current, scrollToSection };
+    return () => {
+      disposed = true;
+      instance?.destroy();
+    };
+  }, []);
+  const scrollToSection = (target: string | HTMLElement, offset = 0) =>
+    lenis?.scrollTo(target, { offset, duration: 1.5, easing: t => 1 - Math.pow(2, -10 * t) });
+  return { lenis, scrollToSection };
 };
 
 // Hook para detectar seção ativa durante scroll

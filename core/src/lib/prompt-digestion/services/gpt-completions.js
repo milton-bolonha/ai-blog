@@ -4,7 +4,7 @@ const debugMe = require("../utils/debug-me");
 
 // // Função para enviar os prompts para o ChatGPT
 async function chatGPT(gptModel = "gpt-4o", prompts, apiKey, debug) {
-  debugMe(debug, "ChatGPT", { gptModel, prompts, apiKey, debug });
+  debugMe(debug, "ChatGPT");
   // Configuração do cliente OpenAI
   const openai = new OpenAI({
     apiKey: apiKey, // Sua chave da API
@@ -22,7 +22,7 @@ async function chatGPT(gptModel = "gpt-4o", prompts, apiKey, debug) {
     // Leave only services in services
     const content = chatCompletion?.choices[0]?.message?.content;
 
-    debugMe(debug, "ChatGPT Response", content);
+    debugMe(debug, "ChatGPT Response");
 
     try {
       // Parseando o conteúdo JSON
@@ -50,16 +50,13 @@ async function chatGPT(gptModel = "gpt-4o", prompts, apiKey, debug) {
         tags: sanitizedTags,
         body: bodyContent, // Não modificar o corpo
       };
-      debugMe(debug, "Function Return", res);
+      debugMe(debug, "Function Return");
       return res;
     } catch (parseError) {
-      console.error("Erro ao fazer parse do JSON:", parseError);
-      console.error("Conteúdo retornado:", content);
-      throw parseError;
+      throw new Error("A resposta editorial não contém JSON válido.");
     }
   } catch (error) {
-    console.error("Erro ao se comunicar com o ChatGPT:", error);
-    throw error;
+    throw new Error("Falha ao obter uma resposta editorial válida.");
   }
 }
 

@@ -2,7 +2,7 @@ const fs = require("fs");
 const FormData = require("form-data");
 const fetch = require("cross-fetch");
 const path = require("path");
-const matter = require("gray-matter"); // Importando 'matter'
+const parseFrontmatter = require("../../../shared/parse-frontmatter.mjs").default;
 const contentFolder = path.join(__dirname, "../../../content");
 
 require("dotenv").config({
@@ -197,7 +197,7 @@ async function readFileAndExtractFrontmatter(filePath) {
   try {
     const fileContent = fs.readFileSync(filePath, "utf8");
 
-    const matterContent = matter(fileContent);
+    const matterContent = parseFrontmatter(fileContent);
     const { data, content } = matterContent;
 
     return { frontmatter: data, content };

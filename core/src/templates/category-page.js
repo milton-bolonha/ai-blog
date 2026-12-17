@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
+import useLocation from "../services/use-location";
 import slugify from "slugify";
 import { usePathname } from "next/navigation";
 import { Adsense } from "@ctrl/react-adsense";
@@ -10,7 +11,7 @@ import FooterContainer from "@/containers/FooterContainer";
 import linkTree from "@/content/settings/linkTree.json";
 // import hackPostsData from "@/content/cache/allPostsData.json";
 import postsData from "@/content/cache/postsDatas.json";
-import integrations from "@/content/settings/integrations.json";
+import googleIntegration from "@/src/lib/public-google-settings";
 import business from "@/content/settings/business.json";
 import general from "@/content/settings/general.json";
 import theme from "@/content/settings/theme.json";
@@ -20,13 +21,9 @@ import SeoContainer from "@/containers/SeoContainer";
 
 const CategoryPage = () => {
   const [btnGClick, handleBtnGClick] = useState(null);
-  const [city, setCity] = useState(null);
-  const [state, setState] = useState(null);
-  const [userInfos, setUserInfos] = useState(null);
 
-  const locationURL = usePathname().slice(1, -1);
-  const pathnameVAR = usePathname();
-  const pathname = pathnameVAR === "/" ? "home" : pathnameVAR.slice(1, -1);
+  const route = usePathname() || "/";
+  const pathname = route === "/" ? "home" : route.replace(/^\/|\/$/g, "");
 
   // Variável para armazenar os slugs dos posts já exibidos
   let usedPosts = [];
@@ -37,7 +34,7 @@ const CategoryPage = () => {
   postsData.forEach((facp) =>
     facp.frontmatter.categories.forEach((catt) => {
       if (
-        slugify(catt).toLowerCase() === locationURL &&
+        slugify(catt).toLowerCase() === pathname &&
         new Date(facp.frontmatter.date) < new Date()
       ) {
         category = catt || "Uncategorized";
@@ -67,47 +64,23 @@ const CategoryPage = () => {
     .slice(0, theme?.postsSettings?.postsToShow || 10);
 
   const adClient =
-    integrations?.googleIntegration?.adsClientID === "" ||
-    integrations?.googleIntegration?.adsClientID === "ca-pub-"
+    googleIntegration?.adsClientID === "" ||
+    googleIntegration?.adsClientID === "ca-pub-"
       ? false
       : true;
 
   const gtagCounter = (id) => {
     if (btnGClick === null && typeof window !== "undefined" && adClient) {
-      window?.gtag("event", id);
+      window.gtag?.("event", id);
       handleBtnGClick(null);
     }
   };
 
-  const fetchApiData = async () => {
-    const res = await fetch(`${general?.siteUrl}/geolocation`);
-    const data = await res.json();
-    setUserInfos(data);
-    setState(data?.geo?.subdivision?.name || "California");
-    return setCity(data?.geo?.city || "Los Angeles");
-  };
+  const { city, state } = useLocation(`${general?.siteUrl}/geolocation`);
 
-  const adsSlot = integrations?.googleIntegration?.adsSlot;
-  const adsClientID = integrations?.googleIntegration?.adsClientID;
-  const noAdsConfig = (adsSlot,
-  adsClientID === "" && typeof adsSlot,
-  adsClientID !== "string")
-    ? false
-    : true;
-
-  useEffect(() => {
-    if (!city || !state) {
-      fetchApiData()
-        .then(function (response) {
-          if (!response.ok) {
-            return null;
-          }
-        })
-        .catch(function () {
-          return null;
-        });
-    }
-  }, [city, state]);
+  const adsSlot = googleIntegration?.adsSlot;
+  const adsClientID = googleIntegration?.adsClientID;
+  const noAdsConfig = !adsSlot || !adsClientID || adsClientID === "ca-pub-";
 
   const infos = {
     slug: "/" + pathname,
@@ -180,8 +153,8 @@ const CategoryPage = () => {
 
               <div className={`ads`}>
                 <Adsense
-                  slot={integrations?.googleIntegration?.adsSlot}
-                  client={integrations?.googleIntegration?.adsClientID}
+                  slot={googleIntegration?.adsSlot}
+                  client={googleIntegration?.adsClientID}
                   style={{
                     display: "block",
                     width: "720px",
@@ -299,8 +272,8 @@ const CategoryPage = () => {
                     - Advertisement -
                   </span>
                   <Adsense
-                    slot={integrations?.googleIntegration?.adsSlot}
-                    client={integrations?.googleIntegration?.adsClientID}
+                    slot={googleIntegration?.adsSlot}
+                    client={googleIntegration?.adsClientID}
                     style={{
                       display: "block",
                       width: "300px",

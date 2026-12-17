@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useEffectEvent, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -59,50 +59,6 @@ const TransitionAdError: React.FC<TransitionAdErrorProps> = ({ onComplete, direc
     const mouseRef = useRef({ x: 0, y: 0 });
     const isIdleRef = useRef(false);
 
-    // Update Refs when State Changes
-    useEffect(() => {
-        if (cameraRef.current) {
-            cameraRef.current.fov = cameraParams.fov;
-            cameraRef.current.updateProjectionMatrix();
-        }
-        if (controlsRef.current) {
-            controlsRef.current.enabled = cameraParams.isFree;
-        }
-
-        // Update Lights
-        if (lightsRef.current.ambient) lightsRef.current.ambient.intensity = lightParams.ambientIntensity;
-        if (lightsRef.current.dir) lightsRef.current.dir.intensity = lightParams.dirIntensity;
-        if (lightsRef.current.point) lightsRef.current.point.intensity = lightParams.pointIntensity;
-        if (lightsRef.current.warm) lightsRef.current.warm.intensity = lightParams.warmIntensity;
-
-        // Update Material
-        if (materialRef.current) {
-            materialRef.current.metalness = materialParams.metalness;
-            materialRef.current.roughness = materialParams.roughness;
-            materialRef.current.transparent = true;
-            materialRef.current.opacity = materialParams.opacity;
-            materialRef.current.emissiveIntensity = materialParams.emissiveIntensity;
-            materialRef.current.wireframe = materialParams.wireframe;
-            materialRef.current.needsUpdate = true;
-        }
-
-        // Update Mesh
-        if (modelRef.current) {
-            modelRef.current.rotation.y = meshParams.rotationY;
-            // Apply RELATIVE changes if we want, but for now absolute is fine OR we need to remember the center.
-            // The loading logic sets initial position. Let's assume these assume 0 offsets from that calculated center? 
-            // Or better, we apply these AS offsets or absolute values. 
-            // Given the complexity of "centering", let's apply these as modifiers to the base position IF we stored it.
-            // Simplified: Just applying them directly might jump the model. 
-            // A safer bet is adding a "DebugGroup" wrapper or just modifying the Group's position.
-            // Let's modify the group position relative to 0 since we centered it inside the Group.
-            // Actually, the previous logic: "model.position.x = -center.x". So the MODEL is centered at 0,0,0 relative to its parent.
-            // So modifying `modelGroup.position` is the way to go.
-            // Wait, `modelGroup` is created in useEffect locally. We need a ref to it.
-        }
-
-    }, [cameraParams, lightParams, materialParams, meshParams]);
-
     // Mouse Move Handler
     useEffect(() => {
         const onMouseMove = (e: MouseEvent) => {
@@ -157,6 +113,7 @@ const TransitionAdError: React.FC<TransitionAdErrorProps> = ({ onComplete, direc
         return () => clearInterval(timer);
     }, [isLoaded]);
 
+    const allowParallax = useEffectEvent(() => !isExiting);
     // Three.js SCENE
     useEffect(() => {
         if (!containerRef.current || !canvasRef.current) return;
@@ -169,6 +126,7 @@ const TransitionAdError: React.FC<TransitionAdErrorProps> = ({ onComplete, direc
         sceneRef.current = scene;
 
         const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 2000);
+        cameraRef.current = camera;
         const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
         renderer.setSize(width, height);
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -193,14 +151,14 @@ const TransitionAdError: React.FC<TransitionAdErrorProps> = ({ onComplete, direc
         };
 
         // --- LIGHTS ---
-        const dirLight = new THREE.DirectionalLight(0xffffff, lightParams.dirIntensity);
+        const dirLight = new THREE.DirectionalLight(0xffffff, 1);
         dirLight.position.set(0, 20, 50); // Moved light higher and further back (behind camera)
         dirLight.castShadow = true;
         dirLight.shadow.bias = -0.0001;
         scene.add(dirLight);
         lightsRef.current.dir = dirLight;
 
-        const ambientLight = new THREE.AmbientLight(0xffffff, lightParams.ambientIntensity);
+        const ambientLight = new THREE.AmbientLight(0xffffff, 1);
         scene.add(ambientLight);
         lightsRef.current.ambient = ambientLight;
 
@@ -208,12 +166,12 @@ const TransitionAdError: React.FC<TransitionAdErrorProps> = ({ onComplete, direc
         hemiLight.position.set(0, 20, 0);
         scene.add(hemiLight);
 
-        const pointLight = new THREE.PointLight(0xffffff, lightParams.pointIntensity);
+        const pointLight = new THREE.PointLight(0xffffff, 1);
         pointLight.position.set(0, 5, 10); // Moved point light slightly further back too
         scene.add(pointLight);
         lightsRef.current.point = pointLight;
 
-        const warmLight = new THREE.PointLight(0xffaa00, lightParams.warmIntensity, 50);
+        const warmLight = new THREE.PointLight(0xffaa00, 1, 50);
         warmLight.position.set(0, 10, 10); // Adjust warm light position
         scene.add(warmLight);
         lightsRef.current.warm = warmLight;
@@ -269,9 +227,6 @@ const TransitionAdError: React.FC<TransitionAdErrorProps> = ({ onComplete, direc
                 model.position.z = -center.z;
                 model.position.y = -box.min.y;
 
-                // INITIAL ROTATION from State
-                modelGroup.rotation.y = meshParams.rotationY;
-
                 modelGroup.add(model);
                 setIsLoaded(true);
 
@@ -294,7 +249,6 @@ const TransitionAdError: React.FC<TransitionAdErrorProps> = ({ onComplete, direc
                 transitionParams.initialized = true;
 
                 camera.position.set(0, 0, 0);
-                cameraRef.current = camera;
 
                 if (direction === 'left') {
                     camera.position.set(startX, camHeight, startZ);
@@ -305,7 +259,7 @@ const TransitionAdError: React.FC<TransitionAdErrorProps> = ({ onComplete, direc
                         duration: 5,
                         ease: "power2.out",
                         onUpdate: () => {
-                            if (!cameraParams.isFree) camera.lookAt(lookTarget)
+                            if (!controls.enabled) camera.lookAt(lookTarget);
                         },
                         onComplete: () => { isIdleRef.current = true; }
                     });
@@ -319,7 +273,7 @@ const TransitionAdError: React.FC<TransitionAdErrorProps> = ({ onComplete, direc
                         duration: 5,
                         ease: "power2.out",
                         onUpdate: () => {
-                            if (!cameraParams.isFree) camera.lookAt(lookTarget)
+                            if (!controls.enabled) camera.lookAt(lookTarget);
                         },
                         onComplete: () => { isIdleRef.current = true; }
                     });
@@ -335,7 +289,7 @@ const TransitionAdError: React.FC<TransitionAdErrorProps> = ({ onComplete, direc
 
             if (controlsRef.current && controlsRef.current.enabled) {
                 controlsRef.current.update();
-            } else if (isIdleRef.current && !isExiting && transitionParams.initialized) {
+            } else if (isIdleRef.current && allowParallax() && transitionParams.initialized) {
                 const { entryX, camHeight, lookTarget } = transitionParams;
                 // Reduce influence if free cam was used? No, simplistic check.
                 const influenceX = mouseRef.current.x * 0.2;
@@ -366,6 +320,39 @@ const TransitionAdError: React.FC<TransitionAdErrorProps> = ({ onComplete, direc
             controls.dispose();
         };
     }, [direction]); // Note: This resets debugger state on re-mount if dependencies change too often
+
+    // Update Refs when State Changes
+    useEffect(() => {
+        if (cameraRef.current) {
+            cameraRef.current.fov = cameraParams.fov;
+            cameraRef.current.updateProjectionMatrix();
+        }
+        if (controlsRef.current) {
+            controlsRef.current.enabled = cameraParams.isFree;
+        }
+
+        // Update Lights
+        if (lightsRef.current.ambient) lightsRef.current.ambient.intensity = lightParams.ambientIntensity;
+        if (lightsRef.current.dir) lightsRef.current.dir.intensity = lightParams.dirIntensity;
+        if (lightsRef.current.point) lightsRef.current.point.intensity = lightParams.pointIntensity;
+        if (lightsRef.current.warm) lightsRef.current.warm.intensity = lightParams.warmIntensity;
+
+        // Update Material
+        if (materialRef.current) {
+            materialRef.current.metalness = materialParams.metalness;
+            materialRef.current.roughness = materialParams.roughness;
+            materialRef.current.transparent = true;
+            materialRef.current.opacity = materialParams.opacity;
+            materialRef.current.emissiveIntensity = materialParams.emissiveIntensity;
+            materialRef.current.wireframe = materialParams.wireframe;
+            materialRef.current.needsUpdate = true;
+        }
+
+        // Update Mesh
+        if (modelRef.current) {
+            modelRef.current.rotation.y = meshParams.rotationY;
+        }
+    }, [direction, cameraParams, lightParams, materialParams, meshParams]);
 
     const slideInClass = direction === 'left' ? 'animate-in slide-in-from-right' : 'animate-in slide-in-from-left';
     const slideOutClass = direction === 'left' ? 'animate-out slide-out-to-left' : 'animate-out slide-out-to-right';

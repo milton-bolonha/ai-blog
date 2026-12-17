@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useEffectEvent, useRef, useState } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { SimpleNoise } from "../lib/SimpleNoise";
@@ -76,6 +76,8 @@ const NeonFlightGame = ({ onExit, autoLaunch = true }: NeonFlightGameProps) => {
     thankYouScreen: null,
     menuBtn: null,
   });
+
+  const exitGame = useEffectEvent(onExit);
 
   useEffect(() => {
     if (!isLaunched) return;
@@ -585,7 +587,7 @@ const NeonFlightGame = ({ onExit, autoLaunch = true }: NeonFlightGameProps) => {
     const quitGame = () => {
         document.exitPointerLock();
         setCursor(containerRef, "default");
-        onExit(); 
+        exitGame();
     };
 
     const resetToMenu = () => {
@@ -905,12 +907,7 @@ const NeonFlightGame = ({ onExit, autoLaunch = true }: NeonFlightGameProps) => {
       (window as any).resumeGame = undefined;
       (window as any).quitGame = undefined;
 
-      if (
-        canvasRef.current &&
-        renderer.domElement.parentNode === canvasRef.current
-      ) {
-        canvasRef.current.removeChild(renderer.domElement);
-      }
+      renderer.domElement.remove();
       scene.traverse((o) => {
         if ((o as THREE.Mesh).geometry) (o as THREE.Mesh).geometry.dispose();
         if ((o as THREE.Mesh).material) ((o as THREE.Mesh).material as any).dispose();

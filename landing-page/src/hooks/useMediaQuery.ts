@@ -1,23 +1,10 @@
-import { useState, useEffect } from 'react';
+import { useCallback, useSyncExternalStore } from 'react';
 
 export function useMediaQuery(query: string): boolean {
-  const [matches, setMatches] = useState(false);
-
-  useEffect(() => {
+  const subscribe = useCallback((notify: () => void) => {
     const media = window.matchMedia(query);
-    if (media.matches !== matches) {
-      setMatches(media.matches);
-    }
-    
-    const listener = () => setMatches(media.matches);
-    window.addEventListener('resize', listener);
-    media.addEventListener('change', listener);
-    
-    return () => {
-      window.removeEventListener('resize', listener);
-      media.removeEventListener('change', listener);
-    };
-  }, [query, matches]);
-
-  return matches;
+    media.addEventListener('change', notify);
+    return () => media.removeEventListener('change', notify);
+  }, [query]);
+  return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => false);
 }

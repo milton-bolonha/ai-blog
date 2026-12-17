@@ -10,19 +10,9 @@ const { userVarSass, userSass } = require("../bin/sass");
 async function writeStylesScss(theme, stylesFolder) {
   if (!stylesFolder) return null;
   const fileVarsScssPath = `${stylesFolder}/user-vars.scss`;
-  try {
-    fs.writeFileSync(fileVarsScssPath, userVarSass(theme));
-  } catch (error) {
-    console.log(error);
-    console.log(`❌ [user-vars.SCSS]: ERROR.`);
-  }
+  fs.writeFileSync(fileVarsScssPath, userVarSass(theme));
   const fileScssPath = `${stylesFolder}/user-helpers.scss`;
 
-  try {
-    return fs.writeFileSync(fileScssPath, userSass(theme));
-  } catch (error) {
-    console.log(error);
-    return console.log(`❌ [user-helpers.SCSS]: ERROR.`);
-  }
+  return fs.writeFileSync(fileScssPath, userSass(theme));
 }
 module.exports = writeStylesScss;

@@ -1,20 +1,20 @@
 const fs = require("fs-extra");
-var appRoot = require("app-root-path");
+const path = require("node:path");
 
-const publicSourceFolder = `${appRoot}/content/public`;
-const destinationSourceFolder = `${appRoot}/core/public`;
+const root = path.resolve(__dirname, "../../../../..");
 
-async function syncPublicFiles() {
-  try {
-    return fs.copySync(publicSourceFolder, destinationSourceFolder, {
-      recursive: true,
-    });
-  } catch (error) {
-    console.log("❌ [copySync Public files]: copy ERROR.");
-    return console.log(error);
+async function syncPublicFiles(source = path.join(root, "content/public"), destination = path.join(root, "core/public")) {
+  await fs.copy(source, destination);
+  // AMP stories are regenerated from the public catalogue. A merge copy alone
+  // preserves exports for items that have since been removed or made private.
+  const amp = path.join(destination, "amp");
+  if (!await fs.pathExists(amp)) return;
+  for (const entry of await fs.readdir(amp, { withFileTypes: true })) {
+    if (!entry.isFile() || !entry.name.endsWith(".stories.amp.html")) continue;
+    if (!await fs.pathExists(path.join(source, "amp", entry.name))) {
+      await fs.unlink(path.join(amp, entry.name));
+    }
   }
 }
 
-module.exports = {
-  syncPublicFiles,
-};
+module.exports = { syncPublicFiles };

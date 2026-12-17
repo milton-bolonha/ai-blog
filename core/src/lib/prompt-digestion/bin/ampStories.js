@@ -1,11 +1,13 @@
+const { escapeMarkup, webUrl } = require("../lib/markup");
+
 const ampStorieHTML = (title, canonical, ampStorieSlides) => {
   return `<!DOCTYPE html>
   <html amp lang="en-US">
     <head>
       <meta charset="utf-8" />
-      <title>${title}</title>
-      <link rel="canonical" type="text/html" href="${canonical}" />
-      <link rel="icon" type="image/x-icon" href="/brandImages/favicon.png">
+      <title>${escapeMarkup(title)}</title>
+      <link rel="canonical" type="text/html" href="${escapeMarkup(canonical)}" />
+      <link rel="icon" type="image/x-icon" href="/blog/brandimages/favicon.ico">
       <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
       <style amp-boilerplate>
         body {
@@ -256,35 +258,35 @@ const ampStorieHTML = (title, canonical, ampStorieSlides) => {
 };
 
 const lastStory = (index, srcImg, title, canonical, brandName, siteUrl) => {
-  const image = srcImg.includes("http") ? srcImg : siteUrl + "/posts/" + srcImg;
+  const image = webUrl(srcImg, siteUrl + "/posts/");
 
   return `<amp-story-page id="page-${index}">
           <amp-story-grid-layer template="fill">
-            <amp-img height="1024" src="${image}" alt="${title}" width="1024" class="image-fit-cover" style="color: #FFFFFF;opacity: 1;object-fit: cover;" layout="responsive">
+            <amp-img height="1024" src="${escapeMarkup(image)}" alt="${escapeMarkup(title)}" width="1024" class="image-fit-cover" style="color: #FFFFFF;opacity: 1;object-fit: cover;" layout="responsive">
             </amp-img>
           </amp-story-grid-layer>
           <amp-story-grid-layer class="center" template="vertical">
             <div>
               <h1 style="color: #ffffff;font-family: Calistoga;font-size: 1.75em;text-align: center;font-weight:900;text-shadow: 1px 1px 2px black;">
-              ${brandName}
+              ${escapeMarkup(brandName)}
               </h1>
             </div>
           </amp-story-grid-layer>
-          <amp-story-cta-layer><a href="${canonical}">Visit ${brandName}</a></amp-story-cta-layer>
+          <amp-story-cta-layer><a href="${escapeMarkup(canonical)}">Visit ${escapeMarkup(brandName)}</a></amp-story-cta-layer>
         </amp-story-page>`;
 };
-const ampStoryPage = (srcImg, title, siteUrl, index, canonical, brandName) => {
-  const image = srcImg.includes("http") ? srcImg : siteUrl + "/posts/" + srcImg;
+const ampStoryPage = (srcImg, title, index, canonical, brandName, siteUrl) => {
+  const image = webUrl(srcImg, siteUrl + "/posts/");
   if (index === 1)
     return `<amp-story-page id="nun-page-${index}" auto-advance-after="7s">
           <amp-story-grid-layer template="fill">
-            <amp-img src="${image}" alt="${title}" width="900" class="image-fit-cover" style="color: #FFFFFF;opacity: 1;object-fit: cover;" layout="responsive" height="675">
+            <amp-img src="${escapeMarkup(image)}" alt="${escapeMarkup(title)}" width="900" class="image-fit-cover" style="color: #FFFFFF;opacity: 1;object-fit: cover;" layout="responsive" height="675">
             </amp-img>
           </amp-story-grid-layer>
           <amp-story-grid-layer class="center" template="vertical">
             <div style="position:relative;z-index:5;">
               <h1 style="color: #ffffff;font-family: Calistoga;font-size: 1.75em;text-align: center;font-weight:900;padding-top:60%;text-shadow: 2px 2px 4px rgba(0,0,0,0.7);relative;z-index:5;">
-              ${title}
+              ${escapeMarkup(title)}
               </h1>
             </div>
             <div style="position:relative;z-index:5;">
@@ -293,35 +295,35 @@ const ampStoryPage = (srcImg, title, siteUrl, index, canonical, brandName) => {
               </p>
             </div>
           </amp-story-grid-layer>
-          <amp-story-cta-layer><a href="${canonical}">Visit ${brandName}</a></amp-story-cta-layer>
+          <amp-story-cta-layer><a href="${escapeMarkup(canonical)}">Visit ${escapeMarkup(brandName)}</a></amp-story-cta-layer>
         </amp-story-page>`;
 
   if (index === 2)
     return `<amp-story-page id="page-${index}" auto-advance-after="7s">
           <amp-story-grid-layer template="fill">
-            <amp-img height="675" src="${image}" alt="${title}" width="900" class="image-fit-cover" style="color: #FFFFFF;opacity: 0.5;object-fit: cover;" layout="responsive">
+            <amp-img height="675" src="${escapeMarkup(image)}" alt="${escapeMarkup(title)}" width="900" class="image-fit-cover" style="color: #FFFFFF;opacity: 0.5;object-fit: cover;" layout="responsive">
             </amp-img>
           </amp-story-grid-layer>
           <amp-story-grid-layer class="center" template="vertical">
             <div style="">
               <p style="color: #ffffff;font-family: Oswald;font-size: 1.5625em;text-align: left;">
-              ${title}
+              ${escapeMarkup(title)}
               </p>
             </div>
           </amp-story-grid-layer>
-          <amp-story-cta-layer><a href="${canonical}">Visit ${brandName}</a></amp-story-cta-layer>
+          <amp-story-cta-layer><a href="${escapeMarkup(canonical)}">Visit ${escapeMarkup(brandName)}</a></amp-story-cta-layer>
         </amp-story-page>`;
 
   if (index >= 3)
     return `<amp-story-page id="nun-page-${index}" auto-advance-after="7s">
               <amp-story-grid-layer template="fill">
-                <amp-img src="${image}" alt="${title}" width="900" class="image-fit-cover" style="color: #FFFFFF;opacity: 1;object-fit: cover;" layout="responsive" height="675">
+                <amp-img src="${escapeMarkup(image)}" alt="${escapeMarkup(title)}" width="900" class="image-fit-cover" style="color: #FFFFFF;opacity: 1;object-fit: cover;" layout="responsive" height="675">
                 </amp-img>
               </amp-story-grid-layer>
               <amp-story-grid-layer class="center" template="vertical">
                 <div style="position:relative;z-index:5;">
                   <h1 style="color: #ffffff;font-family: Calistoga;font-size: 1.75em;text-align: center;font-weight:900;padding-top:60%;text-shadow: 2px 2px 4px rgba(0,0,0,0.7);relative;z-index:5;">
-                  ${title}
+                  ${escapeMarkup(title)}
                   </h1>
                 </div>
                 <div style="position:relative;z-index:5;">
@@ -330,7 +332,7 @@ const ampStoryPage = (srcImg, title, siteUrl, index, canonical, brandName) => {
                   </p>
                 </div>
               </amp-story-grid-layer>
-              <amp-story-cta-layer><a href="${canonical}">Visit ${brandName}</a></amp-story-cta-layer>
+              <amp-story-cta-layer><a href="${escapeMarkup(canonical)}">Visit ${escapeMarkup(brandName)}</a></amp-story-cta-layer>
             </amp-story-page>`;
 
   // if (index >= 3)

@@ -874,12 +874,10 @@ This documentation provides guidance for users and editors on how to use the pos
    - **Featured Image:**
 
      - Upload an image to be used as the post's featured image.
-     - Access your post at 'https://domain/draft/post-slug'.
 
    - **Featured Post:**
 
      - Check this option if you want the post to be highlighted on the homepage or in specific sections of the site.
-     - Access your post at 'https://domain/draft/post-slug'.
 
    - **Draft Mode:**
 
@@ -887,6 +885,22 @@ This documentation provides guidance for users and editors on how to use the pos
 
    - **Body:**
      - Write the content of your post using markdown.
+
+### Prévia editorial no site
+
+No projeto integrado da Netlify (build na raiz, publicação de `landing-page/out`), defina `DRAFT_PREVIEW_PASSWORD` no ambiente de execução das Functions. Use uma senha exclusiva de pelo menos 16 caracteres e compartilhe-a com os revisores por um canal privado. A alteração passa a valer no próximo deploy daquele contexto. [Variáveis de ambiente de Functions](https://docs.netlify.com/build/functions/environment-variables/)
+
+No domínio HTTPS do site, abra `/blog/draft/` em uma janela privativa e entre com o usuário `editor` e a senha da equipe. O índice lista os posts em revisão e os agendados presentes na revisão do Git usada naquele deploy. O link de cada artigo pode ser compartilhado com outro revisor autenticado. Para testar uma alteração antes do deploy, use a prévia local abaixo. Feche as janelas privativas da sessão ao terminar.
+
+### Prévia editorial local
+
+1. Defina `DRAFT_PREVIEW_PASSWORD` em `core/.env` (ignorado pelo Git) ou no ambiente do terminal. Use uma senha exclusiva de pelo menos 16 caracteres.
+2. Na raiz, com as dependências instaladas, execute `node scripts/preview-drafts.cjs` (também disponível como `npm run preview:drafts`). Abra `http://127.0.0.1:3002/blog/draft/` em uma janela privativa. Entre com o usuário `editor` e a senha configurada. A variável `PORT` permite escolher outra porta local.
+3. Escolha o título no índice para abrir `/blog/draft/<slug>/`. A página mostra o texto formatado, o autor, a data, as categorias e a capa em Cloudinary, quando disponível. Rascunhos, agendados e itens restritos recebem indicações distintas.
+4. Edite o Markdown em `content/posts` ou use a coleção **Posts** no Decap. Quando editar no CMS remoto, atualize a cópia local antes de recarregar a prévia. O servidor relê o arquivo a cada solicitação e o build público continua aplicando as regras de data e visibilidade.
+5. Feche a janela privativa para descartar as credenciais HTTP do navegador. Para encerrar o servidor, pressione `Ctrl+C` no terminal.
+
+O preview público continua disponível pelo comando `npm run preview`. O comando `preview:drafts` abre uma porta local dedicada e lê o conteúdo editorial em memória.
 
 ### Editing an Existing Post
 

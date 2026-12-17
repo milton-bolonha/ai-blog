@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import React, { useRef } from "react";
 import { motion, useMotionValue, useMotionTemplate } from "framer-motion";
 import { FaSearchPlus, FaCrosshairs } from "react-icons/fa";
@@ -65,7 +66,9 @@ export const LensRevealSection: React.FC<LensRevealSectionProps> = ({
         >
           {/* Camada Base (Monocromática / Prova de Máquina) */}
           <div className="absolute inset-0">
-            <img
+            <Image
+              fill
+              sizes="(min-width: 1152px) 1152px, 100vw"
               src={imageSrc}
               alt={imageAlt}
               className="w-full h-full object-cover filter grayscale contrast-125 opacity-30 blur-[1px]"
@@ -81,7 +84,9 @@ export const LensRevealSection: React.FC<LensRevealSectionProps> = ({
               WebkitMaskImage: maskImage,
             }}
           >
-            <img
+            <Image
+              fill
+              sizes="(min-width: 1152px) 1152px, 100vw"
               src={imageSrc}
               alt={imageAlt}
               className="w-full h-full object-cover filter saturate-150 contrast-125 scale-105 transition-transform duration-200"

@@ -1,16 +1,16 @@
+import { CatalogImage } from "@/components/catalog/CatalogImage";
 import { useRouter } from "next/router";
 import { GetStaticProps } from "next";
 import Head from "next/head";
 import Link from "next/link";
-import { useState, useEffect } from "react";
+
 import { useLanguage } from "@/contexts/LanguageContext";
 import { getBusinessSettings, getGeneralSettings } from "@/lib/settings";
-import { getSortedPostsData, PostData } from "@/lib/posts";
+import { getSortedPostsData, PostSummary } from "@/lib/posts";
 import { ClientOnly } from "@/components/commons/ClientOnly";
 import { FaRobot, FaGlobe, FaBook, FaGamepad, FaChalkboardTeacher, FaRocket, FaHome, FaFilter } from "react-icons/fa";
 import { GridBackground } from "@/components/commons/GridBackground";
 import ContactSection from "@/components/Home/ContactSection";
-import { normalizeImage } from "@/lib/media";
 import { getCategoryGradient, getCategoryColor } from "@/lib/colors";
 import { CatalogFilterSidebar } from "@/components/catalog/CatalogFilterSidebar";
 import { Footer } from "@/components/commons/Footer";
@@ -18,7 +18,7 @@ import { Footer } from "@/components/commons/Footer";
 interface CatalogoProps {
     businessSettings: any;
     generalSettings: any;
-    allPosts: PostData[];
+    allPosts: PostSummary[];
 }
 
 // Links to categories
@@ -38,31 +38,14 @@ const CatalogoContent = ({
 }: CatalogoProps) => {
     const { t } = useLanguage();
     const router = useRouter();
-    const [selectedCategory, setSelectedCategory] = useState("Todos");
-    const [filteredPosts, setFilteredPosts] = useState<PostData[]>(allPosts);
-
-    // Filter posts when category changes
-    useEffect(() => {
-        if (selectedCategory === "Todos") {
-            setFilteredPosts(allPosts);
-        } else {
-            setFilteredPosts(allPosts.filter((post) => post.category === selectedCategory));
-        }
-    }, [selectedCategory, allPosts]);
-
-    // Sync with URL query param
-    useEffect(() => {
-        if (router.query.category && typeof router.query.category === 'string') {
-            const cat = router.query.category.toUpperCase();
-            // Verify if it's a valid category or mapped one
-            if (CATEGORIES.some(c => c.id === cat)) {
-                setSelectedCategory(cat);
-            }
-        }
-    }, [router.query]);
-
+    const queryCategory = typeof router.query.category === "string" ? router.query.category.toUpperCase() : "";
+    const selectedCategory = CATEGORIES.find(category => category.id.toUpperCase() === queryCategory)?.id || "Todos";
+    const filteredPosts = selectedCategory === "Todos" ? allPosts : allPosts.filter(post => post.category === selectedCategory);
     const updateCategory = (category: string) => {
-        setSelectedCategory(category);
+        const query = { ...router.query };
+        if (category === "Todos") delete query.category;
+        else query.category = category;
+        void router.replace({ pathname: router.pathname, query }, undefined, { shallow: true, scroll: false });
     };
 
     return (
@@ -123,14 +106,11 @@ const CatalogoContent = ({
                                             >
                                                 {/* Image Placeholder */}
                                                 <div className="aspect-video relative overflow-hidden bg-zinc-900">
-                                                    <img
-                                                        src={normalizeImage((post as any).featuredImage, post.title)}
-                                                        alt={post.title}
+                                                    <CatalogImage
+                                                        sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
+                                                        source={post.featuredImage}
+                                                        title={post.title}
                                                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90"
-                                                        onError={(e) => {
-                                                             const target = e.target as HTMLImageElement;
-                                                            target.src = normalizeImage(null, post.title);
-                                                        }}
                                                     />
 
                                                     {/* Colored Badge */}
@@ -145,7 +125,7 @@ const CatalogoContent = ({
                                                     </h3>
 
                                                     <div className="text-zinc-600 text-sm mb-4 line-clamp-3 leading-relaxed font-sans">
-                                                        {(post as any).description || "Formação profissional disponível. Clique para ver detalhes e ementa."}
+                                                        {post.description || "Formação profissional disponível. Clique para ver detalhes e ementa."}
                                                     </div>
 
                                                     <div className="mt-auto pt-4 border-t border-zinc-100 flex items-center justify-between">

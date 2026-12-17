@@ -4,7 +4,7 @@ const debugMe = require("../utils/debug-me");
 // TODO: Translate and jsDocs
 // TODO: Remove hack
 async function dallE(prompt, apiKey, debug) {
-  debugMe(debug, "DALL-E Prompt", { prompt, apiKey });
+  debugMe(debug, "DALL-E Prompt");
   // Configuração do cliente OpenAI
   // const apiKey = process.env.CHATGPT_API_KEY; // Coloque sua chave da API aqui
   const url = "https://api.openai.com/v1/images/generations"; // URL da API do DALL·E
@@ -34,10 +34,9 @@ async function dallE(prompt, apiKey, debug) {
     }
 
     const data = await response.json();
-    console.log("Imagem gerada com sucesso:", data);
     return data.data[0].url; // Retorna o URL da imagem gerada
   } catch (error) {
-    console.error("Erro ao gerar a imagem:", error);
+    console.error("Falha ao gerar imagem.");
   }
 }
 

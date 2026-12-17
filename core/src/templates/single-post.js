@@ -1,11 +1,11 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
+import useLocation from "../services/use-location";
 import { usePathname, useSearchParams } from "next/navigation";
 import { parse } from "node-html-parser";
-import { useCampaignContext } from "../services/context";
 
 import business from "@/content/settings/business.json";
 import general from "@/content/settings/general.json";
-import integrations from "@/content/settings/integrations.json";
+import googleIntegration from "@/src/lib/public-google-settings";
 
 import SeoContainer from "@/containers/SeoContainer";
 import PostContainer from "@/containers/PostContainer";
@@ -14,29 +14,20 @@ import FooterContainer from "@/containers/FooterContainer";
 import DraftMode from "@/components/DraftMode";
 
 const SinglePost = ({ post, killSEO = false, draftMode = false }) => {
-  const [promoVisitState, setPromoVisitState] = useState(null);
   const [btnGClick, setBtnGClick] = useState(null);
-  const [readMore, setReadMore] = useState(null);
-  const [city, setCity] = useState(null);
-  const [state, setState] = useState(null);
-  const [userInfos, setUserInfos] = useState(null);
-  const { setCampaignMode } = useCampaignContext();
-  const getRef = useSearchParams().getAll("ref");
+  const [expandedPost, setExpandedPost] = useState(null);
+  const promoVisitState = useSearchParams()?.getAll("ref").length === 1;
+  const readMore = promoVisitState ? expandedPost === post.slug : null;
+  const setReadMore = expanded => setExpandedPost(expanded ? post.slug : null);
   const doc = parse(post.content);
-  const pathname = usePathname() === "/" ? "home" : usePathname().slice(1, -1);
-  const fetchApiData = async () => {
-    const res = await fetch(`${general?.siteUrl}/geolocation`);
-    const data = await res.json();
-    // setMensen(data);
-    setUserInfos(data);
-    setState(data?.geo?.subdivision?.name || "California");
-    return setCity(data?.geo?.city || "Los Angeles");
-  };
+  const route = usePathname() || "/";
+  const pathname = route === "/" ? "home" : route.replace(/^\/|\/$/g, "");
+  const { city, state } = useLocation(`${general?.siteUrl}/geolocation`);
   // console.log("doc::::");
   // console.log(doc);
 
   const pSelect = doc?.querySelector("p");
-  const excerpt = pSelect?.childNodes[0]?._rawText || "";
+  const excerpt = pSelect?.text || "";
 
   let title = post?.frontmatter?.title?.replace(
     "{{city}}",
@@ -77,7 +68,7 @@ const SinglePost = ({ post, killSEO = false, draftMode = false }) => {
     title: killSEO ? "NO SEO" : `${title} - ${business?.brandName}`,
     description: excerpt || post?.frontmatter?.description,
     author: post?.frontmatter?.author || business?.brandName,
-    featuredImage: post?.frontmatter?.image.includes("http")
+    featuredImage: post?.frontmatter?.image?.includes("http")
       ? post?.frontmatter?.image
       : `${general?.siteUrl}/posts/${post?.frontmatter?.image}`,
     datePublished: post?.frontmatter?.date || general?.publishedDate,
@@ -88,40 +79,17 @@ const SinglePost = ({ post, killSEO = false, draftMode = false }) => {
     articleBody: doc,
   };
   const adClient =
-    integrations?.googleIntegration?.adsClientID === "" ||
-    integrations?.googleIntegration?.adsClientID === "ca-pub-"
+    googleIntegration?.adsClientID === "" ||
+    googleIntegration?.adsClientID === "ca-pub-"
       ? false
       : true;
 
   const gtagCounter = (id) => {
     if (btnGClick === null && typeof window !== "undefined" && adClient) {
-      window?.gtag("event", id);
+      window.gtag?.("event", id);
       setBtnGClick(null);
     }
   };
-
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      getRef?.length === 1 && promoVisitState === null
-        ? setPromoVisitState(true)
-        : null;
-      getRef?.length === 1 && promoVisitState === null
-        ? setReadMore(false)
-        : null;
-    }
-    // Fetch data from API if `location` object is set
-    if (!city || !state) {
-      fetchApiData()
-        .then(function (response) {
-          if (!response.ok) {
-            return null;
-          }
-        })
-        .catch(function () {
-          return null;
-        });
-    }
-  }, [city, state, promoVisitState, getRef]);
 
   return (
     <div className="single-post post-container">

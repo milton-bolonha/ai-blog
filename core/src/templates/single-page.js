@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 
 import general from "@/content/settings/general.json";
-import integrations from "@/content/settings/integrations.json";
+import googleIntegration from "@/src/lib/public-google-settings";
 import business from "@/content/settings/business.json";
 
 import SeoContainer from "@/containers/SeoContainer";
@@ -11,8 +11,8 @@ import FooterContainer from "@/containers/FooterContainer";
 const BlogPost = ({ page }) => {
   const [btnGClick, setBtnGClick] = useState(null);
   const adClient =
-    integrations?.googleIntegration?.adsClientID === "" ||
-    integrations?.googleIntegration?.adsClientID === "ca-pub-"
+    googleIntegration?.adsClientID === "" ||
+    googleIntegration?.adsClientID === "ca-pub-"
       ? false
       : true;
 

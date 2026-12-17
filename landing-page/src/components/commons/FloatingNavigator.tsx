@@ -54,7 +54,7 @@ interface FloatingNavigatorProps {
 }
 
 // Icon mapping
-const iconMap: Record<string, React.ComponentType<any>> = {
+const iconMap: Record<string, typeof FaHome> = {
   FaHome,
   FaUser,
   FaBriefcase,
@@ -85,18 +85,9 @@ export default function FloatingNavigator({
   sections = [],
   isMobile = false
 }: FloatingNavigatorProps & { isMobile?: boolean }) {
-  const [activeSection, setActiveSection] = useState<string>('inicio');
+  const [visibleSection, setVisibleSection] = useState('intro');
+  const activeSection = mode === 'horizontal' ? sections[currentSlide] : visibleSection;
   const [isExpanded, setIsExpanded] = useState(false);
-
-  // Sync active section with current slide (horizontal) OR scroll spy (vertical)
-  useEffect(() => {
-    if (mode === 'horizontal') {
-      // In horizontal mode, highlighted item is based on the current slide index
-      if (sections[currentSlide]) {
-        setActiveSection(sections[currentSlide]);
-      }
-    }
-  }, [mode, currentSlide, sections]);
 
   // Scroll spy for Vertical Mode (and Mobile if vertical?)
   useEffect(() => {
@@ -111,7 +102,7 @@ export default function FloatingNavigator({
     const observerCallback = (entries: IntersectionObserverEntry[]) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          setActiveSection(entry.target.id);
+          setVisibleSection(entry.target.id);
         }
       });
     };
@@ -127,27 +118,13 @@ export default function FloatingNavigator({
     return () => observer.disconnect();
   }, [config, mode]);
 
-  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string, index: number) => {
-    e.preventDefault();
-
-    if (mode === 'horizontal') {
-      // Horizontal behavior
-      const targetId = href.replace('#', '');
-      const slideIndex = sections.indexOf(targetId);
-
-      if (slideIndex !== -1) {
-        onNavigate(slideIndex);
-      }
-    } else {
-      // Vertical smooth scroll
-      const targetId = href.replace('#', '');
-      const element = document.getElementById(targetId);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }
+  function handleClick(event: React.MouseEvent<HTMLAnchorElement>, id: string) {
+    const index = sections.indexOf(id);
+    if (index < 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    onNavigate(index);
     setIsExpanded(false);
-  };
+  }
 
   const handlePrev = () => {
     if (currentSlide > 0) onNavigate(currentSlide - 1);
@@ -157,7 +134,7 @@ export default function FloatingNavigator({
     if (currentSlide < sections.length - 1) onNavigate(currentSlide + 1);
   };
 
-  if (!config?.enabled) return null;
+  if (!config?.enabled || !config.items?.length) return null;
 
   // HIDE if on the 'ad-transition' / Showcase 3D slide
   if (sections[currentSlide] === 'ad-transition') {
@@ -176,14 +153,14 @@ export default function FloatingNavigator({
         {isExpanded && (
           <div className="bg-black/80 backdrop-blur-md rounded-2xl border border-white/10 p-4 mb-2 animate-in slide-in-from-bottom-5 fade-in duration-300">
             <ul className="grid grid-cols-4 gap-4">
-              {config.items.map((item, index) => {
+              {config.items.map((item) => {
                 const Icon = iconMap[item.icon] || FaHome;
                 const isActive = activeSection === item.id;
                 return (
                   <li key={item.id}>
                     <a
                       href={item.href}
-                      onClick={(e) => handleClick(e, item.href, index)}
+                      onClick={(e) => handleClick(e, item.id)}
                       className={`flex flex-col items-center justify-center p-2 rounded-lg transition-all ${isActive ? 'text-white bg-white/10' : 'text-white/50 hover:text-white hover:bg-white/5'}`}
                     >
                       <Icon className="text-xl mb-1" />
@@ -201,7 +178,7 @@ export default function FloatingNavigator({
           className="bg-black/80 backdrop-blur-md rounded-full border border-white/10 p-2 flex items-center gap-4 shadow-lg"
         >
           {/* Prev */}
-          <button onClick={handlePrev} className="w-10 h-10 flex items-center justify-center rounded-full text-white/70 hover:text-white hover:bg-white/10">
+          <button aria-label="Seção anterior" onClick={handlePrev} className="w-10 h-10 flex items-center justify-center rounded-full text-white/70 hover:text-white hover:bg-white/10">
             <svg className="w-5 h-5 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
           </button>
 
@@ -211,12 +188,13 @@ export default function FloatingNavigator({
           </div>
 
           {/* Next */}
-          <button onClick={handleNext} className="w-10 h-10 flex items-center justify-center rounded-full text-white/70 hover:text-white hover:bg-white/10">
+          <button aria-label="Próxima seção" onClick={handleNext} className="w-10 h-10 flex items-center justify-center rounded-full text-white/70 hover:text-white hover:bg-white/10">
             <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
           </button>
 
           {/* Expand Trigger */}
           <button
+            aria-label="Seções da página" aria-expanded={isExpanded}
             onClick={() => setIsExpanded(!isExpanded)}
             className={`w-10 h-10 flex items-center justify-center rounded-full border border-white/20 transition-all ${isExpanded ? 'bg-white text-black' : 'text-white/70 hover:text-white'}`}
           >
@@ -245,7 +223,7 @@ export default function FloatingNavigator({
         }}
       >
         <ul className={`flex gap-2 ${mode === 'horizontal' ? 'flex-row' : 'flex-col'}`}>
-          {config.items.map((item, index) => {
+          {config.items.map((item) => {
             const Icon = iconMap[item.icon] || FaHome;
             const isActive = activeSection === item.id;
 
@@ -253,7 +231,7 @@ export default function FloatingNavigator({
               <li key={item.id}>
                 <a
                   href={item.href}
-                  onClick={(e) => handleClick(e, item.href, index)}
+                  onClick={(e) => handleClick(e, item.id)}
                   className="group relative flex items-center justify-center w-8 h-8 rounded-full transition-all duration-300 hover:scale-110 focus:outline-none focus:ring-0"
                   style={{
                     color: isActive ? config.style.activeColor : config.style.inactiveColor,

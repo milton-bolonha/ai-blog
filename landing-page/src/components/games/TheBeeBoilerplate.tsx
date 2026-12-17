@@ -13,7 +13,6 @@ export default function TheBeeBoilerplate() {
   // Refs for Three.js objects to persist across renders without causing re-renders
   const sceneRef = useRef<THREE.Scene | null>(null);
   const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
-  const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
   const playerRef = useRef<THREE.Group | null>(null);
   const requestRef = useRef<number>(0);
 
@@ -48,7 +47,6 @@ export default function TheBeeBoilerplate() {
     if (canvasRef.current) {
       canvasRef.current.appendChild(renderer.domElement);
     }
-    rendererRef.current = renderer;
 
     // --- 2. LIGHTING ---
     const ambientLight = new THREE.AmbientLight(0xffffff, 0.8); // Brighter ambient
@@ -69,7 +67,6 @@ export default function TheBeeBoilerplate() {
     // const gridHelper = new THREE.GridHelper(50, 50, 0x444422, 0x222211);
     // scene.add(gridHelper);
 
-    setIsLoading(true);
     loader.load(
       "/games/stranger-craft/models/bee.glb", 
       (gltf) => {
@@ -126,13 +123,9 @@ export default function TheBeeBoilerplate() {
       window.removeEventListener("resize", handleResize);
       if (requestRef.current) cancelAnimationFrame(requestRef.current);
       
-      if (rendererRef.current) {
-        rendererRef.current.dispose();
-        if (canvasRef.current && canvasRef.current.contains(rendererRef.current.domElement)) {
-          canvasRef.current.removeChild(rendererRef.current.domElement);
-        }
-      }
-      
+      renderer.dispose();
+      renderer.domElement.remove();
+
       scene.traverse((o) => {
         if ((o as THREE.Mesh).geometry) (o as THREE.Mesh).geometry.dispose();
         if ((o as THREE.Mesh).material) {

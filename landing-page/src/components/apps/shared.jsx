@@ -31,43 +31,6 @@ export const WORKFLOW_STATES = [
     { id: 'delivered', label: 'Entregue', icon: 'ph-package', activeColor: 'text-emerald-600', activeBg: 'bg-emerald-600 text-white', ring: 'ring-emerald-500/30' },
 ];
 
-// ---------------------------------------------------------
-// FUNÇÕES AUXILIARES
-// ---------------------------------------------------------
-export const getFGrid = (w, h, fValue) => {
-    let cols = 1, rows = 1;
-    let currentW = Math.max(w, h), currentH = Math.min(w, h);
-    let isLandscape = w >= h;
-    for (let i = 0; i < Math.log2(fValue); i++) {
-        if (currentW >= currentH) { currentW /= 2; if (isLandscape) cols *= 2; else rows *= 2; } 
-        else { currentH /= 2; if (isLandscape) rows *= 2; else cols *= 2; }
-    }
-    return { cols, rows, cellW: w / cols, cellH: h / rows };
-};
-
-export const calculateNesting = (fractW, fractH, itemW, itemH, margins) => {
-    const bleed = (margins.bleed || 0) / 10;
-    const spacing = (margins.spacing || 0) / 10;
-    const gripper = (margins.gripper || 0) / 10;
-    const usableW = fractW, usableH = fractH - gripper;
-
-    const calcFit = (w, h, iw, ih) => {
-        const tw = iw + (bleed * 2), th = ih + (bleed * 2);
-        const valid = iw > 0 && ih > 0 && w > 0 && h > 0 && tw + spacing > 0 && th + spacing > 0;
-        let c = valid ? Math.floor((w + spacing) / (tw + spacing)) : 0;
-        let r = valid ? Math.floor((h + spacing) / (th + spacing)) : 0;
-        return { cols: Math.max(0, c), rows: Math.max(0, r), total: Math.max(0, c) * Math.max(0, r), itemW: tw, itemH: th };
-    };
-
-    const fit1 = calcFit(usableW, usableH, itemW, itemH);
-    const fit2 = calcFit(usableW, usableH, itemH, itemW);
-    let bestFit = fit1.total >= fit2.total ? 
-                  { ...fit1, orientation: 'normal', originalItemW: itemW, originalItemH: itemH } : 
-                  { ...fit2, orientation: 'rotated', originalItemW: itemH, originalItemH: itemW };
-
-    return { ...bestFit, efficiency: fractW * fractH > 0 ? (bestFit.total * (itemW * itemH) / (fractW * fractH)) * 100 : 0, bleed, spacing, gripper, usableW, usableH };
-};
-
 export const CheckboxTag = ({ label, defaultChecked = false }) => {
     const [checked, setChecked] = React.useState(defaultChecked);
     return (
@@ -82,7 +45,3 @@ export const CheckboxTag = ({ label, defaultChecked = false }) => {
         </button>
     )
 };
-
-// ---------------------------------------------------------
-// VIEWS (TELAS)
-// ---------------------------------------------------------

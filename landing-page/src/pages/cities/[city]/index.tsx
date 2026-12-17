@@ -1,23 +1,23 @@
+import { CatalogImage } from "@/components/catalog/CatalogImage";
 import { GetStaticPaths, GetStaticProps } from 'next';
 import Head from "next/head";
 import Link from 'next/link';
 import { useRouter } from "next/router";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { getBusinessSettings, getGeneralSettings } from "@/lib/settings";
-import { getSortedPostsData, PostData } from "@/lib/posts";
+import { getSortedPostsData, PostSummary } from "@/lib/posts";
 import { ClientOnly } from "@/components/commons/ClientOnly";
 import { FaRobot, FaGlobe, FaBook, FaGamepad, FaChalkboardTeacher, FaRocket, FaMapMarkerAlt } from "react-icons/fa";
 import citiesData from "../../../../content/cities.json";
 import { GridBackground } from "@/components/commons/GridBackground";
 import ContactSection from "@/components/Home/ContactSection";
-import { normalizeImage } from "@/lib/media";
 import { getCategoryGradient, getCategoryColor } from "@/lib/colors";
 
 interface CityCatalogProps {
     businessSettings: any;
     generalSettings: any;
-    allPosts: PostData[];
+    allPosts: PostSummary[];
     city: { id: string, name: string };
 }
 
@@ -41,16 +41,7 @@ const CityCatalogContent = ({
     const { t } = useLanguage();
     const router = useRouter();
     const [selectedCategory, setSelectedCategory] = useState("Todos");
-    const [filteredPosts, setFilteredPosts] = useState<PostData[]>(allPosts);
-
-    // Filter posts when category changes
-    useEffect(() => {
-        if (selectedCategory === "Todos") {
-            setFilteredPosts(allPosts);
-        } else {
-            setFilteredPosts(allPosts.filter((post) => post.category === selectedCategory));
-        }
-    }, [selectedCategory, allPosts]);
+    const filteredPosts = selectedCategory === "Todos" ? allPosts : allPosts.filter(post => post.category === selectedCategory);
 
     return (
         <>
@@ -128,14 +119,11 @@ const CityCatalogContent = ({
                                         className="group flex flex-col bg-[#e6d8cc] rounded-2xl overflow-hidden border border-[#1d2d44]/15 hover:border-[#D47E30] hover:shadow-xl transition-all duration-300 h-full cursor-pointer relative shadow-sm"
                                     >
                                         <div className="aspect-video relative overflow-hidden bg-black/10">
-                                            <img
-                                                src={normalizeImage((post as any).featuredImage, post.title)}
-                                                alt={post.title}
+                                            <CatalogImage
+                                                sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                                                source={post.featuredImage}
+                                                title={post.title}
                                                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                                                onError={(e) => {
-                                                    const target = e.target as HTMLImageElement;
-                                                    target.src = normalizeImage(null, post.title);
-                                                }}
                                             />
 
                                             {/* Colored Badge */}
@@ -150,7 +138,7 @@ const CityCatalogContent = ({
                                             </h3>
 
                                             <div className="text-[#3b5068] text-sm mb-6 line-clamp-3 font-sans leading-relaxed">
-                                                {(post as any).description || `Produção autoral de ${post.category} disponível para ${city.name}. Clique para ver detalhes.`}
+                                                {post.description || `Produção autoral de ${post.category} disponível para ${city.name}. Clique para ver detalhes.`}
                                             </div>
 
                                             <div className="mt-auto pt-4 border-t border-[#1d2d44]/10 flex items-center justify-between">

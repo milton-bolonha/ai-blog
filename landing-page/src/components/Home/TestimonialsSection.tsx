@@ -123,7 +123,7 @@ const TestimonialCard = ({ item }: { item: Testimonial }) => {
 
         {/* Content */}
         <p className="text-zinc-300 text-sm leading-relaxed mb-4 font-sans">
-          "{item.content}"
+          &ldquo;{item.content}&rdquo;
         </p>
 
         {/* Stars / Footer */}

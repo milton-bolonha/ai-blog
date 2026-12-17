@@ -1,21 +1,7 @@
-// const path = require("path");
-
-// const general = require("../../../../content/settings/general.json");
-// const contentFolder = path.join(__dirname, "../../../../content");
-// const cacheSourceFolder = path.join(contentFolder, "cache");
-// const postsDatas = require(cacheSourceFolder + `/postsDatas.json`);
-// const pagesDatas = require(cacheSourceFolder + `/allPagesData.json`);
-
 const userRobots = async (postsDatas, pagesDatas, siteUrl) => {
-  if (!postsDatas)
-    return console.log("❌ [Posts Robots]: ERROR."), process.exit(1);
-  if (!pagesDatas)
-    return console.log("❌ [Pages Robots]: ERROR."), process.exit(1);
-
-  const postsSlugs = postsDatas.map((post) => `Allow: ${"/" + post.slug}`);
-  const pagesSlugs = pagesDatas.allPages.map(
-    (page) => `Allow: ${"/" + page.slug}`
-  );
+  const prefix = new URL(siteUrl).pathname.replace(/\/$/, "");
+  const postsSlugs = postsDatas.map(post => `Allow: ${prefix}/${encodeURIComponent(post.slug)}/`);
+  const pagesSlugs = pagesDatas.allPages.map(page => `Allow: ${prefix}/${encodeURIComponent(page.slug)}/`);
   const allowSlugs = pagesSlugs.concat(postsSlugs);
   async function allowsStrings(slugs) {
     return slugs
@@ -28,10 +14,10 @@ const userRobots = async (postsDatas, pagesDatas, siteUrl) => {
 
 User-agent: *
 ${await allowsStrings(allowSlugs)}
-Allow: /atom-feed.xml
-Allow: /rss-feed.xml
-Disallow: /draft/*
-Disallow: /admin/*
+Allow: ${prefix}/atom-feed.xml
+Allow: ${prefix}/rss-feed.xml
+Disallow: ${prefix}/draft/*
+Disallow: ${prefix}/admin/*
 Disallow: /wp-admin/*
 Disallow: /wp-content/*
 Disallow: /wp-json/tdw/save_css

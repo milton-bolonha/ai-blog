@@ -1,5 +1,5 @@
 import React from "react";
-import integrations from "@/content/settings/integrations.json";
+import googleIntegration from "@/src/lib/public-google-settings";
 import { Adsense } from "@ctrl/react-adsense";
 import RelatedPostsContainer from "@/containers/RelatedPostsContainer";
 
@@ -13,7 +13,7 @@ const PostFooter = ({
   state,
   mainPostSlug,
 }) => {
-  // console.log(integrations);
+
 
   return (
     <div className="post-footer-wrapper">
@@ -24,8 +24,8 @@ const PostFooter = ({
       >
         {!promoNOread && !killSEO && adClient ? (
           <Adsense
-            slot={integrations?.googleIntegration?.adsSlot}
-            client={integrations?.googleIntegration?.adsClientID}
+            slot={googleIntegration?.adsSlot}
+            client={googleIntegration?.adsClientID}
             style={{ display: "block", width: "750px", height: "120px" }}
             format="auto"
             layout="responsive"

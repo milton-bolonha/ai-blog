@@ -5,14 +5,8 @@ import { getAllPostSlugs, getPostData, PostData } from '@/lib/posts';
 import { getSeoSettings } from '@/lib/seoSettings';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { ClientOnly } from '@/components/commons/ClientOnly';
-import { CustomSignInButton } from "@/components/commons/clerk/SignInButton";
 import Seo from '@/components/commons/Seo';
-import dynamic from 'next/dynamic';
 
-// Importar SignedIn e SignedOut dinamicamente para garantir que sejam renderizados apenas no cliente
-const SignedIn = dynamic(() => import("@clerk/nextjs").then((mod) => mod.SignedIn), { ssr: false });
-const SignedOut = dynamic(() => import("@clerk/nextjs").then((mod) => mod.SignedOut), { ssr: false });
 
 interface PostProps {
   postData: PostData;
@@ -27,13 +21,13 @@ const Post = ({ postData, seoSettings }: PostProps) => {
   // Prepare SEO data
   const seoData = {
     title: postData.title,
-    description: (postData as any).description || postData.content.substring(0, 160),
-    keywords: (postData as any).keywords || [],
+    description: postData.description || postData.content.substring(0, 160),
+    keywords: postData.keywords || [],
     author: postData.author,
     siteUrl: seoSettings.siteUrl,
     slug: `/posts/${postData.slug}`,
     articleUrl: `${seoSettings.siteUrl}/posts/${postData.slug}`,
-    featuredImage: (postData as any).featuredImage || seoSettings.defaultImage,
+    featuredImage: postData.featuredImage || seoSettings.defaultImage,
     brandCardImage: seoSettings.brandCardImage,
     topology: 'post' as const,
     datePublished: postData.date,
@@ -68,81 +62,30 @@ const Post = ({ postData, seoSettings }: PostProps) => {
       <div className="container mx-auto px-4 py-8">
         <h1 className="text-4xl font-bold mb-8 text-center">{postData.title}</h1>
 
-        {postData.public ? (
-          <div className="flex flex-col md:flex-row gap-8 justify-center items-start">
-            <div className="md:w-1/2 flex flex-col items-center">
-              <ReactMarkdown
-                remarkPlugins={[remarkGfm]}
-                components={{
-                  img: ImageRenderer,
-                  p: ParagraphRenderer,
-                }}
-              >
-                {postData.content.split('\n').filter(line => line.startsWith('!')).join('\n')}
-              </ReactMarkdown>
-            </div>
-            <div className="md:w-1/2 flex flex-col items-start">
-              <ReactMarkdown
-                remarkPlugins={[remarkGfm]}
-                components={{
-                  p: ParagraphRenderer,
-                  img: () => null, // Não renderizar imagens aqui
-                }}
-              >
-                {postData.content.split('\n').filter(line => !line.startsWith('!')).join('\n')}
-              </ReactMarkdown>
-            </div>
+        <div className="flex flex-col md:flex-row gap-8 justify-center items-start">
+          <div className="md:w-1/2 flex flex-col items-center">
+            <ReactMarkdown
+              remarkPlugins={[remarkGfm]}
+              components={{
+                img: ImageRenderer,
+                p: ParagraphRenderer,
+              }}
+            >
+              {postData.content.split('\n').filter(line => line.startsWith('!')).join('\n')}
+            </ReactMarkdown>
           </div>
-        ) : (
-          <>
-            <ClientOnly>
-              {process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ? (
-                <>
-                  <SignedOut>
-                    <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
-                      <strong className="font-bold">Access Denied!</strong>
-                      <span className="block sm:inline"> This is a private post. Please log in to view it.</span>
-                    </div>
-                    <div className="mt-4 text-center">
-                      <CustomSignInButton />
-                    </div>
-                  </SignedOut>
-                  <SignedIn>
-                    <div className="flex flex-col md:flex-row gap-8 justify-center items-start">
-                      <div className="md:w-1/2 flex flex-col items-center">
-                        <ReactMarkdown
-                          remarkPlugins={[remarkGfm]}
-                          components={{
-                            img: ImageRenderer,
-                            p: ParagraphRenderer,
-                          }}
-                        >
-                          {postData.content.split('\n').filter(line => line.startsWith('!')).join('\n')}
-                        </ReactMarkdown>
-                      </div>
-                      <div className="md:w-1/2 flex flex-col items-start">
-                        <ReactMarkdown
-                          remarkPlugins={[remarkGfm]}
-                          components={{
-                            p: ParagraphRenderer,
-                            img: () => null, 
-                          }}
-                        >
-                          {postData.content.split('\n').filter(line => !line.startsWith('!')).join('\n')}
-                        </ReactMarkdown>
-                      </div>
-                    </div>
-                  </SignedIn>
-                </>
-              ) : (
-                <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
-                  <strong className="font-bold">Access Denied!</strong>
-                  <span className="block sm:inline"> This is a private post.</span>
-                </div>
-              )}
-            </ClientOnly>
-          </>
-        )}
+          <div className="md:w-1/2 flex flex-col items-start">
+            <ReactMarkdown
+              remarkPlugins={[remarkGfm]}
+              components={{
+                p: ParagraphRenderer,
+                img: () => null, // Não renderizar imagens aqui
+              }}
+            >
+              {postData.content.split('\n').filter(line => !line.startsWith('!')).join('\n')}
+            </ReactMarkdown>
+          </div>
+        </div>
 
         <p className="mt-8 text-center"><Link href="/" className="text-blue-500 hover:underline">Voltar para a Home</Link></p>
       </div>
@@ -159,7 +102,8 @@ export const getStaticPaths: GetStaticPaths = async () => {
 };
 
 export const getStaticProps: GetStaticProps<PostProps> = async ({ params }) => {
-  const postData = await getPostData(params?.slug as string);
+  const postData = getPostData(params?.slug);
+  if (!postData) return { notFound: true };
   const seoSettings = getSeoSettings();
   
   return {

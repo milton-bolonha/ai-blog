@@ -1,5 +1,6 @@
 import { CopyButton } from "@/components/commons/CopyButton";
 import React, { useState } from "react";
+import { submitContact } from "@/lib/submit-contact";
 import { FaEnvelope, FaWhatsapp, FaClipboardList } from "react-icons/fa";
 
 export interface Contact {
@@ -54,35 +55,10 @@ export default function ContactSection({
     e.preventDefault();
 
     try {
-      const response = await fetch(
-        process.env.NEXT_PUBLIC_NETLIFY_FUNCTION_URL ||
-          "/.netlify/functions/send-email",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(formData),
-        },
-      );
-
-      const data = await response.json();
-
-      if (response.ok) {
-        alert(
-          data.message ||
-            "Mensagem enviada com sucesso! Nossa equipe entrará em contato.",
-        );
-        setFormData({
-          name: "",
-          email: "",
-          message: "",
-        });
-      } else {
-        alert(data.message || "Ocorreu um erro ao enviar. Tente novamente.");
-      }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+      await submitContact(formData, process.env.NEXT_PUBLIC_NETLIFY_FUNCTION_URL);
+      alert("Mensagem enviada com sucesso! Nossa equipe entrará em contato.");
+      setFormData({ name: "", email: "", message: "" });
+    } catch {
       alert("Ocorreu um erro. Por favor, tente novamente mais tarde.");
     }
   };

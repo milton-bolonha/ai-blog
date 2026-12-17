@@ -16,7 +16,7 @@ import heroEN from "../../../content/home/hero.en.json";
 export const Inicio = ({
   onNavigate,
 }: {
-  onNavigate?: (index: number) => void;
+  onNavigate?: (section: string) => void;
 }) => {
   const { language } = useLanguage();
   const content = language === "pt" ? heroPT.hero : heroEN.hero;
@@ -131,14 +131,13 @@ export const Inicio = ({
                 </svg>
               </MagneticButton>
 
-              <MagneticButton>
                 <Link
                   href="/#planos"
                   onClick={(e) => {
                     trackEvent("click", "CTA", "View Syllabus - Hero");
-                    if (onNavigate) {
+                    if (onNavigate && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
                       e.preventDefault();
-                      onNavigate(6);
+                      onNavigate("planos");
                     }
                   }}
                   className="inline-flex items-center justify-center gap-3 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 hover:text-white font-medium py-4 px-8 rounded-full border border-zinc-700 transition-all duration-300 uppercase tracking-wider text-xs"
@@ -158,7 +157,6 @@ export const Inicio = ({
                     />
                   </svg>
                 </Link>
-              </MagneticButton>
             </div>
 
             {/* Stats */}

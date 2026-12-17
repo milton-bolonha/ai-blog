@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
+import useLocation from "../services/use-location";
 import { usePathname } from "next/navigation";
 import Head from "next/head";
 import dynamic from "next/dynamic";
@@ -6,7 +7,7 @@ import Image from "next/image";
 import { mostPopularCategory } from "../lib/getCategory";
 import postsDataJSON from "@/content/cache/postsDatas.json";
 import general from "@/content/settings/general.json";
-import integrations from "@/content/settings/integrations.json";
+import googleIntegration from "@/src/lib/public-google-settings";
 import { Adsense } from "@ctrl/react-adsense";
 // import theme from "@/content/settings/theme.json";
 import business from "@/content/settings/business.json";
@@ -41,19 +42,12 @@ const infos = {
 
 const Home = () => {
   const [btnGClick, handleBtnGClick] = useState(null);
-  const [userInfos, setUserInfos] = useState(null);
-  const [city, setCity] = useState(null);
-  const [state, setState] = useState(null);
-  const pathnameVAR = usePathname();
-  const pathname = pathnameVAR === "/" ? "home" : pathnameVAR.slice(1, -1);
-  const adsSlot = integrations?.googleIntegration?.adsSlot;
-  const adsClientID = integrations?.googleIntegration?.adsClientID;
+  const route = usePathname() || "/";
+  const pathname = route === "/" ? "home" : route.replace(/^\/|\/$/g, "");
+  const adsSlot = googleIntegration?.adsSlot;
+  const adsClientID = googleIntegration?.adsClientID;
 
-  const noAdsConfig = (adsSlot,
-  adsClientID === "" && typeof adsSlot,
-  adsClientID !== "string")
-    ? false
-    : true;
+  const noAdsConfig = !adsSlot || !adsClientID || adsClientID === "ca-pub-";
   // Função para remover posts já usados
   const removeUsedPosts = (usedPosts, posts) => {
     return posts.filter((post) => !usedPosts.includes(post.slug));
@@ -107,40 +101,20 @@ const Home = () => {
   );
   usedPosts = [...usedPosts, ...manualCategoryPosts2.map((post) => post.slug)];
 
-  const fetchApiData = async () => {
-    const res = await fetch(`${general?.scope}/geolocation`);
-    const data = await res.json();
-    setUserInfos(data);
-    setState(data?.geo?.subdivision?.name || "California");
-    return setCity(data?.geo?.city || "Los Angeles");
-  };
+  const { city, state } = useLocation(`${general?.scope}/geolocation`);
 
   const adClient =
-    integrations?.googleIntegration?.adsClientID === "" ||
-    integrations?.googleIntegration?.adsClientID === "ca-pub-"
+    googleIntegration?.adsClientID === "" ||
+    googleIntegration?.adsClientID === "ca-pub-"
       ? false
       : true;
 
   const gtagCounter = (id) => {
     if (btnGClick === null && typeof window !== "undefined" && adClient) {
-      window?.gtag("event", id);
+      window.gtag?.("event", id);
       handleBtnGClick(null);
     }
   };
-
-  useEffect(() => {
-    if (!city || !state) {
-      fetchApiData()
-        .then(function (response) {
-          if (!response.ok) {
-            return null;
-          }
-        })
-        .catch(function () {
-          return null;
-        });
-    }
-  }, [city, state]);
 
   return (
     <div className="index-page">
@@ -212,8 +186,8 @@ const Home = () => {
 
               <div className={`ads`}>
                 <Adsense
-                  slot={integrations?.googleIntegration?.adsSlot}
-                  client={integrations?.googleIntegration?.adsClientID}
+                  slot={googleIntegration?.adsSlot}
+                  client={googleIntegration?.adsClientID}
                   style={{
                     display: "block",
                     width: "720px",
@@ -330,8 +304,8 @@ const Home = () => {
                     - Advertisement -
                   </span>
                   <Adsense
-                    slot={integrations?.googleIntegration?.adsSlot}
-                    client={integrations?.googleIntegration?.adsClientID}
+                    slot={googleIntegration?.adsSlot}
+                    client={googleIntegration?.adsClientID}
                     style={{
                       display: "block",
                       width: "300px",

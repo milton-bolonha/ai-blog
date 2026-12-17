@@ -12,7 +12,7 @@ const pipeline = new DigestPipeline(
       rss: true,
       ampStories: true,
     },
-    essentialFiles: { decapCMS: true, scss: true },
+    essentialFiles: { decapCMS: true, scss: true, robotsTxt: true },
     finalPipe: { syncPublicFolder: true },
   },
   {},

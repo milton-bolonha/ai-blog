@@ -59,14 +59,13 @@ class DigestPipeline {
    * Safe require function to handle module loading and error catching.
    *
    * @param {string} path - The path of the module to be required.
-   * @returns {Object|null} The required module or null if loading failed.
+   * @returns {Object} The required module.
    */
   safeRequire(path) {
     try {
       return require(path);
-    } catch (error) {
-      console.error(`Error loading file at ${path}:`, error);
-      return null;
+    } catch {
+      throw new Error("Could not load required editorial input: " + path);
     }
   }
 
@@ -86,13 +85,9 @@ class DigestPipeline {
    * Executes the initial step of the pipeline.
    */
   async initialStep() {
-    debugMe(
-      true,
-      "GO: initialStep()",
-      Object.keys(this.configs?.initialPipe).length
-    );
+    debugMe(this.debug, "GO: initialStep()");
     Object.keys(this.configs?.initialPipe).length >= 1
-      ? initialPipe(this.configs.initialPipe, this.workflowsDir)
+      ? await initialPipe(this.configs.initialPipe, this.workflowsDir)
       : null;
   }
 
@@ -100,7 +95,7 @@ class DigestPipeline {
    * Processes prompts and generates posts, images, and uploads images to Cloudinary.
    */
   async processPrompts() {
-    debugMe(true, "GO: processPrompts()", this.configs.promptDigestion);
+    debugMe(this.debug, "GO: processPrompts()");
 
     this.configs.promptDigestion
       ? await promptDigestion(
@@ -126,11 +121,7 @@ class DigestPipeline {
    * Generates static files with various options disabled.
    */
   async generateStaticFiles() {
-    debugMe(
-      true,
-      "GO: generateStaticFiles()",
-      Object.keys(this.configs?.staticFiles).length
-    );
+    debugMe(this.debug, "GO: generateStaticFiles()");
 
     Object.keys(this.configs?.staticFiles).length >= 1
       ? await staticPostFilesGenerate(
@@ -154,11 +145,7 @@ class DigestPipeline {
    * Sets up essential files with specific options.
    */
   async setupEssentialFiles() {
-    debugMe(
-      true,
-      "GO: setupEssentialFiles()",
-      Object.keys(this.configs?.essentialFiles).length
-    );
+    debugMe(this.debug, "GO: setupEssentialFiles()");
     Object.keys(this.configs?.essentialFiles).length >= 1
       ? await essentialFiles(
           this.configs.essentialFiles,
@@ -187,11 +174,7 @@ class DigestPipeline {
    * @returns {Promise<void>}
    */
   async finalStep() {
-    debugMe(
-      true,
-      "GO: finalStep()",
-      Object.keys(this.configs.finalPipe).length
-    );
+    debugMe(this.debug, "GO: finalStep()");
     return await finalPipe(
       this.configs.finalPipe,
       this.scheduledPosts,

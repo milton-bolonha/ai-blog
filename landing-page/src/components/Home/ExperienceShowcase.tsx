@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, ReactNode } from "react";
+import Link from "next/link";
 import MagneticButton from "@/components/ui/MagneticButton";
 
 // ============================================================================
@@ -77,7 +78,7 @@ function ActionButton({ button, onAction }: ActionButtonProps) {
     <MagneticButton
       onClick={handleClick}
       className={`
-        group relative inline-flex items-center gap-3 font-medium py-4 px-8 rounded-full 
+        group relative inline-flex items-center gap-3 font-medium py-4 px-8 rounded-full
         transition-all duration-300 cursor-pointer uppercase tracking-wider text-xs
         ${isPrimary
           ? 'bg-[#d4af37] text-black hover:bg-[#eab308] shadow-lg font-bold'
@@ -226,7 +227,6 @@ export default function ExperienceShowcase({
   const [isGameActive, setIsGameActive] = useState(false);
   const [activeGameKey, setActiveGameKey] = useState<string | null>(null);
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [hoveredButtonIndex, setHoveredButtonIndex] = useState<number | null>(null);
   const [isPageVisible, setIsPageVisible] = useState(true);
 
   const [modalSlide, setModalSlide] = useState<{ bg: string; fg: string; title: string } | null>(null);
@@ -244,12 +244,7 @@ export default function ExperienceShowcase({
     return () => document.removeEventListener("visibilitychange", handleVisibilityChange);
   }, []);
 
-  // Update current slide on hover (Manual Mode)
-  useEffect(() => {
-    if (isManual && hoveredButtonIndex !== null) {
-      setCurrentSlide(hoveredButtonIndex);
-    }
-  }, [isManual, hoveredButtonIndex]);
+
 
   // Slideshow Interval (Pauses if game active or page hidden or Manual Mode)
   useEffect(() => {
@@ -332,7 +327,7 @@ export default function ExperienceShowcase({
                     setIsGameActive(true);
                   }
                 }}
-                onHover={setHoveredButtonIndex}
+                onHover={index => { if (isManual && index !== null) setCurrentSlide(index); }}
                 onOpenModal={(slide) => setModalSlide(slide)}
               />
             )}
@@ -423,13 +418,13 @@ export default function ExperienceShowcase({
                 </div>
 
                 <div className="pt-6 border-t border-[#1d2d44]/15">
-                  <a
+                  <Link
                     href="/contato"
                     onClick={() => setModalSlide(null)}
                     className="inline-flex items-center justify-center w-full bg-[#D47E30] text-white hover:bg-[#b86924] font-semibold py-3.5 px-6 rounded-full transition-all duration-300 uppercase tracking-wider text-xs shadow-md"
                   >
                     Solicitar Ensaio Semelhante
-                  </a>
+                  </Link>
                 </div>
               </div>
             </motion.div>

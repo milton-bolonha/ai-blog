@@ -1,6 +1,6 @@
 import React from "react";
 
-import integrations from "@/content/settings/integrations.json";
+import googleIntegration from "@/src/lib/public-google-settings";
 import theme from "@/content/settings/theme.json";
 
 import PostLeftColumn from "./PostLeftColumn";
@@ -9,9 +9,9 @@ import PostMainColumn from "./PostMainColumn";
 import PostFooter from "./PostFooter";
 
 const adClient =
-  integrations?.googleIntegration?.adsClientID === null ||
-  integrations?.googleIntegration?.adsClientID === "" ||
-  integrations?.googleIntegration?.adsClientID === "ca-pub-"
+  googleIntegration?.adsClientID === null ||
+  googleIntegration?.adsClientID === "" ||
+  googleIntegration?.adsClientID === "ca-pub-"
     ? false
     : true;
 
@@ -37,11 +37,9 @@ const SinglePostWrapper = ({
   city,
   state,
   killSEO,
-  injectionJSref,
 }) => {
   return (
     <article>
-      <div ref={injectionJSref}></div>
       <section>
         <div className={`main-post ${promoNOread ? "promoVisit" : ""}`}>
           {theme?.postsSettings?.leftColumn ? (
@@ -81,7 +79,7 @@ const SinglePostWrapper = ({
               promoNOread={promoNOread}
               killSEO={killSEO}
               adClient={adClient}
-              client={integrations?.googleIntegration?.adsClientID}
+              client={googleIntegration?.adsClientID}
               city={city}
               state={state}
               mainPostSlug={slug}
@@ -93,7 +91,7 @@ const SinglePostWrapper = ({
             promoNOread={promoNOread}
             killSEO={killSEO}
             adClient={adClient}
-            client={integrations?.googleIntegration?.adsClientID}
+            client={googleIntegration?.adsClientID}
             relatedPosts={relatedPosts}
             mainPostSlug={slug}
             city={city}

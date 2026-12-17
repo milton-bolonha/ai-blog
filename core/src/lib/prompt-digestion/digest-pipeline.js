@@ -79,21 +79,7 @@ async function promptDigestion(
   debug
 ) {
   if (!config) return null;
-  debugMe(debug, "Prompt Digestion", {
-    config,
-    contentFolderPath,
-    draftsFolder,
-    // ai,
-    // authorsData,
-    // general,
-    gptKey,
-    folderName,
-    cloudName,
-    cloudApiKey,
-    cloudinaryApiSecret,
-    autoPost,
-    debug,
-  });
+  debugMe(debug, "Prompt Digestion");
 
   // Content Generation Step
   // A.I. Post Generator ChatGPT + Cloudinary
@@ -203,7 +189,7 @@ async function staticPostFilesGenerate(
         },
         publicSourceFolder,
       ])
-    : console.log("fakeeeeeeee");
+    : null;
 
   config?.rss
     ? await executeStep("📝 - Generate: RSS", writeRSS, [
@@ -309,6 +295,7 @@ async function finalPipe(
   config?.schedulingPosts
     ? await executeStep("📝 - Write: Schedule Files", schedulingPosts, [
         scheduledPosts,
+        workflowsFolderPath,
       ])
     : null;
 

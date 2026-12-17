@@ -39,11 +39,7 @@ async function uploadCloudinary(
         folder: `${folderName || "boilerplate-times"}/ai`, // Sets the destination folder in Cloudinary
       });
 
-      debugMe(
-        debug,
-        "Cloudinary Upload Succeed",
-        cloudinaryResponse.secure_url
-      );
+      debugMe(debug, "Cloudinary Upload Succeed");
 
       // Store the image URL in the array, differentiating between the main image and heading images
       if (index === 0) {
@@ -56,11 +52,11 @@ async function uploadCloudinary(
         });
       }
     } catch (error) {
-      console.log("Cloudinary Upload Fail:", error);
+      console.error("Falha no upload de imagem.");
     }
   }
 
-  debugMe(debug, "Cloudinary Images URL", cloudinaryImgsUrl);
+  debugMe(debug, "Cloudinary Images URL");
 
   // Return the URLs of the images stored on Cloudinary
   return cloudinaryImgsUrl;

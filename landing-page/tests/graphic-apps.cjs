@@ -3,21 +3,11 @@ const { chromium, expect } = require('@playwright/test');
 const fs = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
-const http = require('node:http');
+const { createExportServer } = require('../../scripts/serve-export.cjs');
 
 (async () => {
-  const root = path.resolve(__dirname, '../out');
-  const server = http.createServer(async (req, res) => {
-    try {
-      const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
-      let file = path.resolve(root, '.' + pathname);
-      if (!file.startsWith(root + path.sep) && file !== root) throw new Error('Invalid path');
-      if (!path.extname(file)) file = path.join(file, 'index.html');
-      const types = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2' };
-      res.setHeader('Content-Type', types[path.extname(file)] || 'application/octet-stream');
-      res.end(await fs.readFile(file));
-    } catch { res.statusCode = 404; res.end('Not found'); }
-  });
+  const root = path.resolve(process.env.APP_EXPORT_DIR || path.join(__dirname, '../out'));
+  const server = createExportServer(root);
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const browser = await chromium.launch({ headless: true, channel: process.env.PLAYWRIGHT_CHANNEL || 'msedge' });
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
@@ -40,11 +30,27 @@ const http = require('node:http');
 
     await page.getByRole('button', { name: 'Calcular Medidas' }).click();
     await expect(page.getByRole('row').filter({ hasText: 'Lombada (Spine)' })).toContainText('17.16');
+    const downloadButton = page.getByRole('button', { name: 'Baixar Blueprint (PDF)' });
+    const pageCount = page.getByRole('spinbutton');
+    await pageCount.fill('0');
+    await page.getByRole('button', { name: 'Calcular Medidas' }).click();
+    await expect(page.getByText('Informe um número inteiro de pelo menos 24 páginas.')).toBeVisible();
+    await expect(downloadButton).toHaveCount(0);
+    await pageCount.fill('600');
+    await expect(downloadButton).toHaveCount(0);
+    await page.getByRole('button', { name: 'Calcular Medidas' }).click();
+    await expect(page.getByRole('row').filter({ hasText: 'Lombada (Spine)' })).toContainText('34.32');
+    // The document exporter must also work when third-party hosts are unavailable.
+    await page.route('**/*', route => new URL(route.request().url()).origin === new URL(base).origin
+      ? route.continue() : route.abort());
     const downloadPromise = page.waitForEvent('download');
-    await page.getByRole('button', { name: 'Baixar Blueprint (PDF)' }).click();
+    await downloadButton.click();
     const pdf = await downloadPromise;
+    expect(pdf.suggestedFilename()).toBe('blueprint-livro-600p.pdf');
     const bytes = await fs.readFile(await pdf.path());
     expect(bytes.subarray(0, 4).toString()).toBe('%PDF');
+    expect(bytes.toString('latin1')).toContain('34.32 x');
+    await page.unroute('**/*');
     console.log('OK medidas e exportação PDF');
 
     await page.goto(`${base}/apps/modelagem/`);
@@ -95,6 +101,7 @@ const http = require('node:http');
     for (const slug of slugs) await expect(page.locator(`#apps a[href="/apps/${slug}/"]`)).toHaveCount(1);
     expect(errors).toEqual([]);
     console.log('OK links da landing e ausência de erros JavaScript');
+    await require('./home-navigation.cjs')(browser, base);
   } finally {
     await browser.close();
     server.close();

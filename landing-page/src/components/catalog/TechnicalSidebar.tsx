@@ -1,10 +1,9 @@
+import { CatalogImage } from "@/components/catalog/CatalogImage";
 import { TechnicalSpec } from '@/lib/extractTableData';
-import { useState, useEffect } from 'react';
 import { ImageGallery } from './ImageGallery';
 import { FaCheckCircle, FaExternalLinkAlt, FaPlus, FaCode, FaDatabase, FaServer, FaTools } from 'react-icons/fa';
 import Link from 'next/link';
-import { PostData } from '@/lib/posts';
-import { normalizeImage } from '@/lib/media';
+import { PostSummary } from '@/lib/posts';
 import { BsOpenai, BsAmazon } from 'react-icons/bs';
 import {
     SiNextdotjs, SiMongodb, SiClerk, SiStripe, SiTailwindcss,
@@ -18,37 +17,22 @@ interface TechnicalSidebarProps {
     title: string;
     link?: string;
     technologies?: string[];
-    relatedPosts?: PostData[];
+    relatedPosts?: PostSummary[];
     category?: string;
 }
 
 // Subcomponent to handle individual post card logic, specifically robust image error handling
-const RelatedPostCard = ({ post }: { post: PostData }) => {
-    const [imgSrc, setImgSrc] = useState(normalizeImage(post.featuredImage, post.title));
-    const [hasError, setHasError] = useState(false);
-
-    useEffect(() => {
-        setImgSrc(normalizeImage(post.featuredImage, post.title));
-        setHasError(false);
-    }, [post]);
-
-    const handleImageError = () => {
-        if (!hasError) {
-            setImgSrc(normalizeImage(null, post.title));
-            setHasError(true);
-        }
-    };
-
+const RelatedPostCard = ({ post }: { post: PostSummary }) => {
     return (
         <Link
             href={`/catalogo/${post.slug}`}
             className="block group relative rounded-xl overflow-hidden bg-[#e6d8cc] border border-[#1d2d44]/15 hover:border-[#D47E30] transition-all duration-300 shadow-sm"
         >
             <div className="h-32 w-full relative">
-                <img
-                    src={imgSrc}
-                    alt={post.title}
-                    onError={handleImageError}
+                <CatalogImage
+                    sizes="(min-width: 1024px) 280px, 100vw"
+                    source={post.featuredImage}
+                    title={post.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1d2d44]/90 to-transparent" />

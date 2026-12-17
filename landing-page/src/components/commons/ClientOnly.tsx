@@ -1,19 +1,14 @@
-import React, { useEffect, useState } from 'react';
+import { useSyncExternalStore, type ReactNode } from "react";
 
-interface ClientOnlyProps {
-  children: React.ReactNode;
+const subscribe = () => () => {};
+const clientSnapshot = () => true;
+const serverSnapshot = () => false;
+
+// useSyncExternalStore supplies the same snapshot for SSR and first hydration.
+export function useHydrated() {
+  return useSyncExternalStore(subscribe, clientSnapshot, serverSnapshot);
 }
 
-export const ClientOnly: React.FC<ClientOnlyProps> = ({ children }) => {
-  const [hasMounted, setHasMounted] = useState(false);
-
-  useEffect(() => {
-    setHasMounted(true);
-  }, []);
-
-  if (!hasMounted) {
-    return null;
-  }
-
-  return <>{children}</>;
-};
+export function ClientOnly({ children }: { children: ReactNode }) {
+  return useHydrated() ? <>{children}</> : null;
+}

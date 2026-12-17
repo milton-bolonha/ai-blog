@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
 import { Adsense } from "@ctrl/react-adsense";
-import integrations from "@/content/settings/integrations.json";
+import googleIntegration from "@/src/lib/public-google-settings";
 import theme from "@/content/settings/theme.json";
 import { renderToString } from "react-dom/server";
 
@@ -27,10 +27,9 @@ const PostContainer = ({
   state,
   siteKeywords,
   tag,
-  setCampaignMode,
 }) => {
   const [toggle, setToggle] = useState(false);
-  const injectionJSref = useRef(null);
+  const lastRampRequest = useRef(null);
   const doc = parseContent;
   const postHeadings =
     doc?.querySelectorAll("h2").length > 0
@@ -48,11 +47,11 @@ const PostContainer = ({
 
   const headingAds = renderToString(
     <div className={`ads-inner-post`}>
-      {integrations?.googleIntegration?.adsClientID &&
-      integrations?.googleIntegration?.adsSlot ? (
+      {googleIntegration?.adsClientID &&
+      googleIntegration?.adsSlot ? (
         <Adsense
-          slot={integrations?.googleIntegration?.adsSlot}
-          client={integrations?.googleIntegration?.adsClientID}
+          slot={googleIntegration?.adsSlot}
+          client={googleIntegration?.adsClientID}
           style={{ display: "block", width: "300px", height: "300px" }}
           format="auto"
           layout="responsive"
@@ -107,40 +106,27 @@ const PostContainer = ({
   const promoNEVERread = promoVisitState === true && readMore !== null;
   const noPromoNEVERread = promoVisitState === false && readMore === null;
 
-  let termsCount = tag.length <= 5;
-  let termsString = [];
-  postHeadings.forEach((x) =>
-    x?.innerText.split(" ").length <= 1 ? null : termsString.push(x?.innerText)
-  );
-  termsString = termsCount ? tag.concat(termsString) : tag.concat(siteKeywords);
-  termsString =
-    termsString?.length >= 6
-      ? termsString?.slice(0, 5).toString()
-      : termsString;
-
-  const script = `<script id="js-injection">
-          (function () {
-            function rampjsInt () {
-              (function(w,r){w[r]=w[r]||function(){(w[r]['q']=w[r]['q']||[]).push(
-                arguments)},w[r]['t']=1*new Date})(window,'_rampJs');
-                _rampJs({ testMode: ${custom.rampTestMode}, "targetDivs":["rampjs_slot1","rampjs_slot5"], 
-                terms: "${termsString}", init: {segment: "${custom.rampSegment}"} });
-            }
-            rampjsInt();
-            console.log('ramp init');
-          })();
-        </script>`;
+  const headings = (postHeadings || []).map(heading => heading.innerText).filter(heading => heading.includes(" "));
+  const terms = tag.concat(tag.length <= 5 ? headings : siteKeywords).slice(0, 5).join(",");
   useEffect(() => {
-    if (injectionJSref) {
-      // creates a document range (grouping of nodes in the document). In this case, we instantiate it as empty, on purpose
-      const range = document.createRange();
-      // creates a mini-document (lightweight version), in our range with our script in it
-      const documentFragment = range.createContextualFragment(script);
-      // appends it on the same level of annex div - so that it renders in the correct location
-      injectionJSref.current.appendChild(documentFragment);
+    const request = JSON.stringify([slug, terms]);
+    if (lastRampRequest.current === request) return;
+    lastRampRequest.current = request;
+    if (!window._rampJs) {
+      function queueRequest() {
+        queueRequest.q.push(arguments);
+      }
+      queueRequest.q = [];
+      queueRequest.t = Date.now();
+      window._rampJs = queueRequest;
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [injectionJSref]);
+    window._rampJs({
+      testMode: custom.rampTestMode,
+      targetDivs: ["rampjs_slot1", "rampjs_slot5"],
+      terms,
+      init: { segment: custom.rampSegment },
+    });
+  }, [slug, terms]);
 
   return (
     <SinglePostWrapper
@@ -168,7 +154,6 @@ const PostContainer = ({
       city={city}
       state={state}
       killSEO={killSEO}
-      injectionJSref={injectionJSref}
     />
   );
 };

@@ -25,23 +25,18 @@ async function writeAdminConfigs(
   publicSourceFolder
 ) {
   const configYmlPath = `${publicSourceFolder}/admin/config.yml`;
-  try {
-    return fs.writeFileSync(
-      configYmlPath,
-      decapConfig(
-        gitRepo,
-        siteUrl,
-        cloudName,
-        cloudApiKey,
-        markLogo,
-        nextVersion,
-        version
-      )
-    );
-  } catch (error) {
-    console.log(error);
-    return console.log(`❌ [User Admin]: ERROR.`);
-  }
+  return fs.writeFileSync(
+    configYmlPath,
+    decapConfig(
+      gitRepo,
+      siteUrl,
+      cloudName,
+      cloudApiKey,
+      markLogo,
+      nextVersion,
+      version
+    )
+  );
 }
 
 module.exports = writeAdminConfigs;

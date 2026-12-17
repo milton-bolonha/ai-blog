@@ -18,15 +18,10 @@ async function writeRobotsTxt(
 ) {
   const fileRobotsPath = `${publicSourceFolder}/robots.txt`;
 
-  try {
-    return fs.writeFileSync(
-      fileRobotsPath,
-      await userRobots(postsDatas, pagesDatas, siteUrl)
-    );
-  } catch (error) {
-    console.log(`❌ [robots.txt]: ERROR.`);
-    return console.log(error);
-  }
+  return fs.writeFileSync(
+    fileRobotsPath,
+    await userRobots(postsDatas, pagesDatas, siteUrl)
+  );
 }
 
 module.exports = writeRobotsTxt;

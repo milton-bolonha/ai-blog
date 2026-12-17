@@ -1,4 +1,4 @@
-function debugMe(debug, string, res) {
-  return debug ? console.log(`[💬 - ${string}]: `, res) : null;
-}
-module.exports = debugMe;
+// Diagnostic labels are fixed at the call sites. Never log provider payloads or credentials.
+module.exports = function debugMe(enabled, stage) {
+  if (enabled) console.log(`[editorial] ${stage}`);
+};

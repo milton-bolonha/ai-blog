@@ -2,14 +2,9 @@
   command = "npm run build"
   publish = "landing-page/out"
 
-[[plugins]]
-  package = "@netlify/plugin-local-install-core"
-
-[[plugins]]
-  package = "@netlify/plugin-emails"
-
-# Edge functions removed as they depend on core (now static).
-# If you need them, they must be migrated to landing-page.
+[functions."draft-preview"]
+  node_bundler = "esbuild"
+  included_files = ["content/posts/**/*.md"]
 
 [[headers]]
   for = "/blog/*"

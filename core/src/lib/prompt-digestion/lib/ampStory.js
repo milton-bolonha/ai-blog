@@ -1,9 +1,8 @@
 const path = require("path");
 const fs = require("fs-extra");
-const showdown = require("showdown");
+const { escapeMarkup, webUrl } = require("./markup");
 const { ampStorieHTML, ampStoryPage, lastStory } = require("../bin/ampStories");
 
-// const converter = new showdown.Converter();
 
 /**
  * Constructs an AMP story from the given content.
@@ -29,8 +28,8 @@ function storyConstructor(
   postAuthorLogo,
   siteUrl
 ) {
-  return `<amp-story title="${title}" publisher="${brandName}" publisher-logo-src="${postAuthorLogo}" poster-portrait-src="${cardLogo}"> 
-      ${ampStoryPage(srcImg, title, 1, canonical, brandName)}
+  return `<amp-story title="${escapeMarkup(title)}" publisher="${escapeMarkup(brandName)}" publisher-logo-src="${escapeMarkup(webUrl(postAuthorLogo, siteUrl))}" poster-portrait-src="${escapeMarkup(webUrl(cardLogo, siteUrl))}">
+      ${ampStoryPage(srcImg, title, 1, canonical, brandName, siteUrl)}
       ${postImages
         .map((img, indx) =>
           ampStoryPage(
@@ -38,7 +37,8 @@ function storyConstructor(
             headings[indx] || `Visit ${canonical}`,
             indx + 2,
             canonical,
-            brandName
+            brandName,
+            siteUrl
           )
         )
         .join("")}
@@ -69,11 +69,10 @@ const generateAmpStories = async (
 
   postsDatas?.concat(pagesDatas).forEach((item, index) => {
     const title = item?.frontmatter?.title;
-    // const content = converter.makeHtml(item?.content);
     const srcImg = item?.frontmatter?.image || postAuthorLogo;
     const postImages = item?.innerImgs || [];
     const headings = item?.headings || [];
-    const canonical = siteUrl + "/" + item?.slug;
+    const canonical = webUrl(encodeURIComponent(item.slug), siteUrl + "/");
     const slug = item?.slug;
 
     const ampAssembleContent = ampStorieHTML(
@@ -121,17 +120,8 @@ async function writeAmpStories({
 }) {
   const ampFolder = path.join(publicSourceFolder, "amp");
 
-  // Step 1: Ensure the folder exists and clean it
-  if (!fs.existsSync(ampFolder)) {
-    fs.mkdirSync(ampFolder, { recursive: true });
-  } else {
-    const files = fs.readdirSync(ampFolder);
-    for (const file of files) {
-      fs.unlinkSync(path.join(ampFolder, file));
-    }
-  }
-
-  // Step 2: Generate AMP stories
+  fs.mkdirSync(ampFolder, { recursive: true });
+  if (!fs.lstatSync(ampFolder).isDirectory()) throw new Error("Invalid AMP directory.");
   const ampStories = await generateAmpStories(
     pagesDatas,
     postsDatas,
@@ -141,28 +131,20 @@ async function writeAmpStories({
     cardLogo
   );
 
-  // Step 3: Write new AMP stories to the folder
-  ampStories.forEach((storie, index) => {
-    const slug = storie?.slug;
-
-    if (!slug) {
-      console.error(
-        `❌ [Amp Storie]: Missing slug for AMP story at index ${index}, skipping file generation.`
-      );
-      return; // Skip if no slug is available
+  const current = new Set();
+  for (const { slug, ampAssembleContent } of ampStories) {
+    if (typeof slug !== "string" || !slug || /[/\\:]/.test(slug)) throw new Error("Invalid AMP slug.");
+    const name = slug + ".stories.amp.html";
+    const target = path.join(ampFolder, name);
+    if (fs.lstatSync(target, { throwIfNoEntry: false })?.isSymbolicLink()) throw new Error("Invalid AMP target.");
+    fs.writeFileSync(target, ampAssembleContent);
+    current.add(name);
+  }
+  for (const entry of fs.readdirSync(ampFolder, { withFileTypes: true })) {
+    if (entry.isFile() && entry.name.endsWith(".stories.amp.html") && !current.has(entry.name)) {
+      fs.unlinkSync(path.join(ampFolder, entry.name));
     }
-
-    const storyPath = `${ampFolder}/${slug}.stories.amp.html`;
-    try {
-      fs.writeFileSync(storyPath, storie.ampAssembleContent);
-      // console.log(`✔️ [Amp Storie]: AMP Story "${slug}" stored successfully.`);
-    } catch (error) {
-      console.error(
-        `❌ [Amp Storie]: ERROR storing AMP Story "${slug}".`,
-        error
-      );
-    }
-  });
+  }
 }
 
 module.exports = { generateAmpStories, writeAmpStories };

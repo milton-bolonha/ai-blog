@@ -1,5 +1,5 @@
 const fs = require("fs");
-const matter = require("gray-matter");
+const parseFrontmatter = require("../../../../../shared/parse-frontmatter.mjs").default;
 const generatePostContent = require("./generate-content");
 const debugMe = require("../utils/debug-me");
 
@@ -26,18 +26,7 @@ async function processDraftFromFile(
   cloudinaryApiSecret,
   debug
 ) {
-  debugMe(debug, "Process Draft", {
-    filePath,
-    aiSettings,
-    autoPostData,
-    authorsData,
-    i18n,
-    gptKey,
-    cloudName,
-    cloudApiKey,
-    cloudinaryApiSecret,
-    debug,
-  });
+  debugMe(debug, "Process Draft");
 
   try {
     // Step 1: Extract frontmatter and content from the draft file
@@ -61,7 +50,7 @@ async function processDraftFromFile(
       debug
     );
   } catch (err) {
-    console.error("Error processing draft file:", err);
+    throw new Error("Falha ao processar rascunho.");
   }
 }
 
@@ -75,20 +64,19 @@ async function processDraftFromFile(
  * @returns {object|null} An object containing the frontmatter, content, and draft file path, or null if an error occurs.
  */
 async function readDraftFrontmatter(filePath, autoPost, debug) {
-  debugMe(debug, "Read Draft", { filePath, autoPost, debug });
+  debugMe(debug, "Read Draft");
   if (autoPost) {
     return { frontmatter: {}, content: "", draftFilePath: null };
   }
   try {
     // Read the content of the draft file
     const fileContent = fs.readFileSync(filePath, "utf8");
-    const { data, content } = matter(fileContent); // Extract frontmatter and content using gray-matter
+    const { data, content } = parseFrontmatter(fileContent);
     const draftData = { frontmatter: data, content, draftFilePath: filePath };
-    debugMe(debug, "Assemble Draft", draftData); // Log the extracted data if debugging
+    debugMe(debug, "Assemble Draft"); // Log the extracted data if debugging
     return draftData;
   } catch (error) {
-    console.error(`Erro ao ler o arquivo ${filePath}:`, error);
-    return null;
+    throw new Error("Falha ao ler o rascunho.");
   }
 }
 

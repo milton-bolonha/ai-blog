@@ -1,3 +1,4 @@
+import serializeJsonLd from '../../../../shared/serialize-json-ld.cjs';
 import React from "react";
 import Head from "next/head";
 
@@ -274,7 +275,7 @@ const Seo: React.FC<SeoProps> = ({ children, data = null }) => {
         type="application/ld+json"
         data-schema="Person"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(personSchema),
+          __html: serializeJsonLd(personSchema),
         }}
       />
 
@@ -283,7 +284,7 @@ const Seo: React.FC<SeoProps> = ({ children, data = null }) => {
           type="application/ld+json"
           data-schema="Article"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(articleSchema),
+            __html: serializeJsonLd(articleSchema),
           }}
         />
       )}
@@ -292,7 +293,7 @@ const Seo: React.FC<SeoProps> = ({ children, data = null }) => {
         type="application/ld+json"
         data-schema="WebSite"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(webSiteSchema),
+          __html: serializeJsonLd(webSiteSchema),
         }}
       />
 
@@ -300,7 +301,7 @@ const Seo: React.FC<SeoProps> = ({ children, data = null }) => {
         type="application/ld+json"
         data-schema="Organization"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(orgSchema),
+          __html: serializeJsonLd(orgSchema),
         }}
       />
 
@@ -309,7 +310,7 @@ const Seo: React.FC<SeoProps> = ({ children, data = null }) => {
           type="application/ld+json"
           data-schema="ProfilePage"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(profilePageSchema),
+            __html: serializeJsonLd(profilePageSchema),
           }}
         />
       )}
@@ -318,7 +319,7 @@ const Seo: React.FC<SeoProps> = ({ children, data = null }) => {
         type="application/ld+json"
         data-schema="BreadcrumbList"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(breadcrumbSchema),
+          __html: serializeJsonLd(breadcrumbSchema),
         }}
       />
 

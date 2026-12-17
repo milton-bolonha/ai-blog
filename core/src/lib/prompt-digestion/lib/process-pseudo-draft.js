@@ -37,12 +37,7 @@ async function processPseudoDraft(
   cloudinarySecret,
   debug
 ) {
-  debugMe(debug, "Pseudo Draft", {
-    dataInput,
-    gptKey,
-    i18n,
-    debug,
-  });
+  debugMe(debug, "Pseudo Draft");
 
   try {
     // Step 1: Construct pseudo frontmatter from direct data input
@@ -69,7 +64,7 @@ async function processPseudoDraft(
       debug
     );
   } catch (err) {
-    console.error("Error processing direct data:", err);
+    throw new Error("Falha ao processar pauta automática.");
   }
 }
 module.exports = processPseudoDraft;

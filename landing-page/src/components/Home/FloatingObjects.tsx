@@ -1,3 +1,4 @@
+import Image from "next/image";
 import React from "react";
 
 type FloatingObj = {
@@ -103,7 +104,7 @@ export const FloatingObjects = () => {
             } as React.CSSProperties
           }
         >
-          <img
+          <Image
             src={obj.src}
             alt=""
             width={obj.size}

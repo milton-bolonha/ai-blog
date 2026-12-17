@@ -10,7 +10,7 @@ const MARK_IMAGES = ["/3d-mark.png", "/3d-mark-2.png", "/3d-mark-3.png"];
 export const IntroSection = ({
   onNavigate,
 }: {
-  onNavigate?: (index: number) => void;
+  onNavigate?: (section: string) => void;
 }) => {
   const sectionRef = useRef<HTMLDivElement>(null);
 
@@ -123,6 +123,7 @@ export const IntroSection = ({
   // E quando o usuário rolar para cima no topo, reabre os fundos de imediato
   useEffect(() => {
     const onWheel = (e: WheelEvent) => {
+      if (sectionRef.current?.closest('[inert]') || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       const scrollY = window.scrollY || document.documentElement.scrollTop;
 
       // Se estamos no topo da página
@@ -261,7 +262,7 @@ export const IntroSection = ({
           </MagneticButton>
 
           <MagneticButton
-            onClick={() => onNavigate && onNavigate(2)}
+            onClick={() => onNavigate && onNavigate("inicio")}
             className="group inline-flex items-center justify-center gap-2 bg-white/50 hover:bg-white/80 text-[#1d2d44] font-medium py-3.5 px-7 rounded-full border border-white/70 hover:border-white transition-all duration-300 uppercase tracking-widest text-[11px] backdrop-blur-sm"
           >
             <span>Conheça o Manual</span>

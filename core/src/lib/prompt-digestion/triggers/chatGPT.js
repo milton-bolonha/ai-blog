@@ -15,11 +15,10 @@ const pipeline = new DigestPipeline(
     initialPipe: { deleteOldCrons: true },
     promptDigestion: true,
   },
+  {},
   {
-    apiKeys: {
-      chatGPT: process.env.CHATGPT_API_KEY,
-      cloudinary: process.env.CLOUDINARY_API_SECRET,
-    },
+    chatGPT: process.env.CHATGPT_API_KEY,
+    cloudinary: process.env.CLOUDINARY_API_SECRET,
   },
   false,
   false

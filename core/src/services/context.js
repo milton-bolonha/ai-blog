@@ -1,4 +1,4 @@
-import { createContext, useState, useContext, useEffect } from "react";
+import { createContext, useState, useContext } from "react";
 import { useSearchParams } from "next/navigation"; // Ajuste conforme sua versão do Next.js
 
 // Cria o contexto
@@ -9,15 +9,9 @@ export const useCampaignContext = () => useContext(CampaignContext);
 
 // Provider que vai envolver os componentes e compartilhar o estado
 export const CampaignProvider = ({ children }) => {
-  const [campaignMode, setCampaignMode] = useState(false);
   const [firstShot, setFirstShot] = useState(false);
-  const getRef = useSearchParams().getAll("ref");
-
-  useEffect(() => {
-    if (typeof window !== "undefined")
-      if (getRef?.length === 1) setCampaignMode(true);
-    if (firstShot) setCampaignMode(false);
-  }, [getRef]);
+  const refs = useSearchParams()?.getAll("ref");
+  const campaignMode = refs?.length === 1 && !firstShot;
 
   return (
     <CampaignContext.Provider value={{ campaignMode, setFirstShot }}>

@@ -31,16 +31,7 @@ async function promptsToPostProcessor(
   autoPost,
   debug
 ) {
-  debugMe(debug, "GPT Prompt", {
-    contentFolderPath,
-    draftsFolder,
-    // aiSettings,
-    // authorsData,
-    // general,
-    gptKey,
-    autoPost,
-    debug,
-  });
+  debugMe(debug, "GPT Prompt");
 
   const i18n = general.i18n;
 

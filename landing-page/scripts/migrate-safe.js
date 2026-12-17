@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const matter = require('gray-matter');
+const parseFrontmatter = require('../../shared/parse-frontmatter.mjs').default;
 
 const postsDirectory = path.join(__dirname, '../content/posts');
 const filesToProcess = [
@@ -32,7 +33,7 @@ filesToProcess.forEach(filename => {
     }
 
     const fileContents = fs.readFileSync(filePath, 'utf8');
-    const { data, content } = matter(fileContents);
+    const { data, content } = parseFrontmatter(fileContents);
     
     if (!content) {
         console.log(`Skipping ${filename} (empty content)`);
@@ -113,7 +114,7 @@ filesToProcess.forEach(filename => {
     // Clean up excessive newlines
     newContent = newContent.replace(/\n{3,}/g, '\n\n').trim() + '\n';
 
-    const newFileContent = matter.stringify(newContent, data);
+    const newFileContent = matter.stringify({ content: newContent }, data);
     fs.writeFileSync(filePath, newFileContent);
     console.log(`Processed ${filename}`);
 });

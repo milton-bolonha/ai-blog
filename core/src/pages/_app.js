@@ -1,50 +1,39 @@
 import React from "react";
 import Script from "next/script";
+import serializeJsonLd from "../../../shared/serialize-json-ld.cjs";
 import "@fontsource-variable/inter";
 import { usePathname } from "next/navigation";
-import { ThemeProvider, useTheme } from "next-themes";
+import { ThemeProvider } from "next-themes";
 
 import "../styles/styles.scss";
 // import postsData from "@/content/cache/allPostsData.json";
 import general from "@/content/settings/general.json";
-import integrations from "@/content/settings/integrations.json";
+import googleIntegration from "@/src/lib/public-google-settings";
 // import CookieConsent from "react-cookie-consent";
 import { CampaignProvider } from "@/services/context";
 function App({ Component, pageProps }) {
   const location = usePathname();
-  const { theme, setTheme } = useTheme();
-  if (general.darkModeSwitcher === false)
-    setTheme("light") || setTheme(theme || "light");
-  const ThemeComponent = ({ children }) => {
-    if (general.darkModeSwitcher === false)
-      return (
-        <ThemeProvider enableColorScheme={false} forcedTheme="light">
-          {children}
-        </ThemeProvider>
-      );
-    return <ThemeProvider enableColorScheme={false}>{children}</ThemeProvider>;
-  };
   return (
-    <ThemeComponent>
-      {integrations?.googleIntegration?.gaID &&
-      integrations?.googleIntegration?.gaID !== "" ? (
+    <ThemeProvider forcedTheme={general.darkModeSwitcher === false ? "light" : undefined} enableColorScheme={false}>
+      {googleIntegration?.gaID &&
+      googleIntegration?.gaID !== "" ? (
         <>
           <Script
             strategy="afterInteractive"
             async
             crossOrigin="anonymous"
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${integrations?.googleIntegration?.gaID}`}
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${googleIntegration?.gaID}`}
           />
         </>
       ) : null}
-      {integrations?.googleIntegration?.gaID &&
-      integrations?.googleIntegration?.gaID !== "" ? (
+      {googleIntegration?.gaID &&
+      googleIntegration?.gaID !== "" ? (
         <>
           <Script
             id="googletagmanager"
             crossOrigin="anonymous"
             strategy="afterInteractive"
-            src={`https://www.googletagmanager.com/gtag/js?id=${integrations?.googleIntegration?.gaID}`}
+            src={`https://www.googletagmanager.com/gtag/js?id=${googleIntegration?.gaID}`}
           />
           <Script
             id="gtag"
@@ -56,7 +45,7 @@ function App({ Component, pageProps }) {
                 function gtag(){dataLayer.push(arguments);}
                 gtag('js', new Date());
                 
-                gtag('config', '${integrations?.googleIntegration?.gaID}', {
+                gtag('config', ${JSON.stringify(googleIntegration.gaID).replace(/</g, '\\u003c')}, {
                   page_path: window.location.pathname,
                 });
               `,
@@ -107,7 +96,7 @@ function App({ Component, pageProps }) {
           This website collect data to enhance the user experience.{" "}
         </CookieConsent>
       )} */}
-    </ThemeComponent>
+    </ThemeProvider>
   );
 }
 

@@ -11,12 +11,7 @@ async function writeAdsTxt(adsClient, publicSourceFolder) {
     return console.log(`⚠️ [📝 - Ads.txt]: Warn, no adsClient.`);
   const adsTxt = `google.com, pub-${adsClient[1]}, DIRECT, f08c47fec0942fa0`;
   const filePath = `${publicSourceFolder}/ads.txt`;
-  try {
-    return fs.writeFileSync(filePath, adsTxt);
-  } catch (error) {
-    console.log(`❌ [Ads.txt]: ERROR.`);
-    return console.log(error);
-  }
+  return fs.writeFileSync(filePath, adsTxt);
 }
 
 module.exports = writeAdsTxt;

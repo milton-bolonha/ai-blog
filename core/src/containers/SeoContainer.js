@@ -2,7 +2,7 @@ import React from "react";
 import SEO from "@/components/SEO";
 import Head from "next/head";
 
-import integrations from "@/content/settings/integrations.json";
+import googleIntegration from "@/src/lib/public-google-settings";
 import general from "@/content/settings/general.json";
 import theme from "@/content/settings/theme.json";
 import business from "@/content/settings/business.json";
@@ -159,7 +159,7 @@ const SeoContainer = ({ data, killSeo = true }) => {
         orgSchema: orgSchema,
         questionSchema: questionSchema,
         brandPerson: business?.brandName,
-        adsAccount: integrations?.googleIntegration?.adsAccount,
+        adsAccount: googleIntegration?.adsAccount,
       }}
     />
   );

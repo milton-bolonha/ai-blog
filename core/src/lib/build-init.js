@@ -22,14 +22,7 @@ const {
   writeUserUpdateYML,
 } = require("./build-lib");
 
-async function executeStep(stepName, stepFunction) {
-  try {
-    await stepFunction();
-    process.stdout.write(`✔️ [${stepName}] - success.\n`);
-  } catch (error) {
-    console.log(`❌ [${stepName}]: ERROR.`, error);
-  }
-}
+const executeStep = require("./prompt-digestion/utils/execute-step");
 
 async function main() {
   // Sitemaps
@@ -62,4 +55,7 @@ async function main() {
   await executeStep("📝 - Write Schedule Files", schedulingPosts);
 }
 
-main();
+main().catch(error => {
+  console.error(error.message);
+  process.exitCode = 1;
+});

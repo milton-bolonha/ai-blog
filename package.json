@@ -18,17 +18,16 @@
   "scripts": {
     "docs": "npm run docs -w core",
     "build:core": "npm run build -w core",
-    "precopy": "npx rimraf landing-page/public/blog",
-    "copy:core": "npx -y cpx \"core/out/**/*\" landing-page/public/blog",
+    "copy:core": "node scripts/stage-blog.cjs",
     "build:landing": "npm run build -w landing-page",
-    "build": "node generate-sitemap.js && npm run build:core && npm run precopy && npm run copy:core && npm run build:landing",
-    "serve": "npm run serve -w core",
+    "build": "node scripts/build-site.cjs",
+    "start": "node scripts/serve-export.cjs landing-page/out",
+    "serve": "npm start",
+    "preview": "npm run build && npm start",
+    "preview:drafts": "node scripts/preview-drafts.cjs",
     "clean": "npm run clean -w core",
     "update": "npm run update -w core",
     "emails": "echo './core/content/emails/index.mjml' && mjml ./core/content/emails/index.mjml -o ./core/content/emails/index.html",
-    "preinstall": "npx only-allow npm",
-    "predev": "npm run sync",
-    "prebuild": "npm run sync",
     "develop": "concurrently \"npm run dev -w landing-page\" \"npm run dev -w core\"",
     "dev": "concurrently \"npm run dev -w landing-page\" \"npm run dev -w core\"",
     "sync": "node core/sync.js",
@@ -46,7 +45,8 @@
     "static": "npm run static -w core",
     "workflows": "npm run workflows -w core",
     "analyze": "npx cross-env ANALYZE=true npm run build",
-    "lint": "eslint ."
+    "lint": "eslint --config eslint.config.mjs core/src core/sync.js landing-page/src",
+    "test:repo": "node --test tests/*.test.cjs core/tests/*.test.cjs landing-page/tests/*.test.mjs"
   },
   "repository": {
     "type": "git",
@@ -62,28 +62,23 @@
   },
   "devDependencies": {
     "@netlify/plugin-sitemap": "^0.8.1",
-    "@next/bundle-analyzer": "16.1.6",
-    "@stackbit/cms-git": "^1.0.6",
+    "@next/bundle-analyzer": "16.5.2",
     "@types/three": "^0.183.1",
     "chokidar": "^3.6.0",
     "concurrently": "^9.2.1",
     "eslint": "^9.39.2",
-    "eslint-config-next": "^16.1.6",
+    "eslint-config-next": "16.5.2",
     "fs-extra": "^11.2.0",
     "jsdoc": "^4.0.3"
   },
   "dependencies": {
-    "@stackbit/types": "^2.0.5",
     "cloudinary": "^2.5.0",
     "cross-env": "^7.0.3",
     "cross-fetch": "^4.0.0",
     "dirty-json": "^0.9.2",
     "dotenv": "^16.4.5",
-    "next": "^16.1.6",
-    "openai": "^4.67.0",
-    "puppeteer": "^24.37.2",
+    "next": "16.5.2",
     "react": "19.2.4",
-    "react-cookie-consent": "^9.0.0",
     "react-dom": "19.2.4",
     "three": "^0.183.2",
     "youtube-captions-scraper": "^2.0.3",
@@ -91,6 +86,8 @@
   },
   "overrides": {
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "handlebars": "4.7.10",
+    "cross-spawn@^7.0.0": "^7.1.1"
   }
 }

@@ -1,6 +1,7 @@
 "use client";
 import { useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { submitContact } from '@/lib/submit-contact';
 
 interface FormData {
   name: string;
@@ -87,44 +88,10 @@ export const ContactForm = () => {
     setIsSubmitting(true);
 
     try {
-      // 1. Enviar dados para Netlify Forms (notificação por email)
-      const netlifyResponse = await fetch('/__forms.html', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({
-          'form-name': 'contato',
-          'name': formData.name,
-          'email': formData.email,
-          'message': formData.message
-        }).toString()
-      });
-
-      // 2. Adicionar contato ao Mailchimp (executar em paralelo, não bloquear o envio)
-      fetch('/.netlify/functions/mailchimp-subscribe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          message: formData.message
-        })
-      })
-        .then(response => response.json())
-        .then(data => {
-          console.log('✅ Mailchimp:', data.status || 'success');
-        })
-        .catch(error => {
-          console.warn('⚠️ Mailchimp falhou (não-crítico):', error);
-        });
-
-      if (netlifyResponse.ok) {
-        setIsSubmitted(true);
-        setFormData({ name: '', email: '', message: '' });
-      } else {
-        alert('Erro ao enviar mensagem. Tente novamente.');
-      }
-    } catch (error) {
-      console.error('Erro ao enviar formulário:', error);
+      await submitContact(formData);
+      setIsSubmitted(true);
+      setFormData({ name: '', email: '', message: '' });
+    } catch {
       alert('Erro ao enviar mensagem. Tente novamente.');
     } finally {
       setIsSubmitting(false);

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useSyncExternalStore } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaCheck, FaPaperPlane } from 'react-icons/fa';
 import { SquareAd } from '../commons/SquareAd'; // Import SquareAd
@@ -13,6 +13,12 @@ const OPTIONS = [
     'Outros'
 ];
 
+const subscribeToStorage = (refresh: () => void) => {
+    window.addEventListener("storage", refresh);
+    return () => window.removeEventListener("storage", refresh);
+};
+const pollCompleted = () => localStorage.getItem("hasInteractedWithPoll") === "true";
+
 export const PollSection = () => {
     const [selectedOptions, setSelectedOptions] = useState<string[]>([]);
     const [email, setEmail] = useState('');
@@ -22,22 +28,13 @@ export const PollSection = () => {
     const [emailError, setEmailError] = useState('');
     const [isVisible, setIsVisible] = useState(false);
 
-    // New State for fallback Ad
-    const [showSquareAd, setShowSquareAd] = useState(false);
-
+    const completed = useSyncExternalStore(subscribeToStorage, pollCompleted, () => false);
+    const showSquareAd = completed && (step !== "success" || !isVisible);
     useEffect(() => {
-        const hasInteracted = localStorage.getItem('hasInteractedWithPoll');
-        if (!hasInteracted) {
-            // If NOT interacted, show Poll (delayed)
-            const timer = setTimeout(() => {
-                setIsVisible(true);
-            }, 2000);
-            return () => clearTimeout(timer);
-        } else {
-            // If already interacted, show SquareAd
-            setShowSquareAd(true);
-        }
-    }, []);
+        if (completed) return;
+        const timer = setTimeout(() => setIsVisible(true), 2000);
+        return () => clearTimeout(timer);
+    }, [completed]);
 
     const toggleOption = (option: string) => {
         if (selectedOptions.includes(option)) {
@@ -72,7 +69,7 @@ export const PollSection = () => {
         const finalOptions = selectedOptions.map(o => o === 'Outros' ? `Outros: ${otherText}` : o).join(', ');
 
         try {
-            await fetch('/__forms.html', {
+            const response = await fetch('/__forms.html', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
                 body: new URLSearchParams({
@@ -81,6 +78,7 @@ export const PollSection = () => {
                     'email': email
                 }).toString()
             });
+            if (!response.ok) throw new Error("Falha ao registrar a resposta");
             setStep('success');
         } catch (err) {
             console.error("Poll error", err);

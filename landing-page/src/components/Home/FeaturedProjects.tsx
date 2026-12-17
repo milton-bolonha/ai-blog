@@ -40,29 +40,25 @@ const ICON_MAP: Record<string, any> = {
 
 export const FeaturedProjects = ({ categories }: FeaturedProjectsProps) => {
   const { t } = useLanguage();
-  const tiltRefs = useRef<(HTMLDivElement | null)[]>([]);
+  type TiltCard = HTMLDivElement & { vanillaTilt?: { destroy(): void } };
+  const tiltRefs = useRef<(TiltCard | null)[]>([]);
 
   useEffect(() => {
-    import("vanilla-tilt").then((VanillaTilt) => {
-      tiltRefs.current.forEach((ref) => {
-        if (ref) {
-          VanillaTilt.default.init(ref, {
-            max: 5,
-            speed: 400,
-            glare: true,
-            "max-glare": 0.08,
-            scale: 1.015,
-          });
-        }
+    const cards = tiltRefs.current.filter((card): card is TiltCard => card !== null);
+    let active = true;
+    import("vanilla-tilt").then(({ default: VanillaTilt }) => {
+      if (!active) return;
+      VanillaTilt.init(cards, {
+        max: 5,
+        speed: 400,
+        glare: true,
+        "max-glare": 0.08,
+        scale: 1.015,
       });
     });
-
     return () => {
-      tiltRefs.current.forEach((ref) => {
-        if (ref && (ref as any).vanillaTilt) {
-          (ref as any).vanillaTilt.destroy();
-        }
-      });
+      active = false;
+      cards.forEach(card => card.vanillaTilt?.destroy());
     };
   }, [categories]);
 

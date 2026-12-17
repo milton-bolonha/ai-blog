@@ -1,135 +1,91 @@
-import fs from "fs";
-import path from "path";
-import matter from "gray-matter";
+import fs from "node:fs";
+import path from "node:path";
+import parseFrontmatter from "../../../shared/parse-frontmatter.mjs";
 
-const postsDirectory = path.join(process.cwd(), "content", "posts");
-
-export interface PostData {
+export interface PostSummary {
   slug: string;
   title: string;
   date: string;
   author: string;
-  public: boolean;
-  published?: boolean;
+  public: true;
+  published: true;
   featured?: boolean;
   technologies?: string[];
+  keywords?: string[];
   link?: string;
   category?: string;
   description?: string;
   featuredImage?: string;
+}
+
+export interface PostData extends PostSummary {
   content: string;
 }
 
-export function getSortedPostsData() {
-  // Get file names under /posts
-  const fileNames = fs.readdirSync(postsDirectory);
-  const allPostsData = fileNames
-    .filter((fileName) => fileName.endsWith(".md"))
-    .map((fileName) => {
-    // Remove ".md" from file name to get id
-    const slug = fileName.replace(/\.md$/, "");
-
-    // Read markdown file as string
-    const fullPath = path.join(postsDirectory, fileName);
-    const fileContents = fs.readFileSync(fullPath, "utf8");
-
-    // Use gray-matter to parse the post metadata section
-    const matterResult = matter(fileContents);
-
-    // Combine the data with the slug
-    const data = matterResult.data as {
-      title: string;
-      date: Date | string;
-      author: string;
-      public: boolean;
-      published?: boolean;
-      featured?: boolean;
-      category?: string;
-      description?: string;
-    };
-    const dateString =
-      data.date instanceof Date ? data.date.toISOString() : data.date;
-
-    return {
-      slug,
-      ...data,
-      date: dateString,
-      content: matterResult.content, // Incluindo content para previews se necessário
-    };
-  });
-
-  // Filter out unpublished posts
-  const publishedPosts = allPostsData.filter((post) => post.published === true);
-
-  // Sort posts by date
-  return publishedPosts.sort((a, b) => {
-    if (a.date < b.date) {
-      return 1;
-    } else {
-      return -1;
-    }
-  });
+// Only these frontmatter fields are part of the public catalogue.
+function readPublicPost(directory: string, filename: string): PostData | undefined {
+  const { data, content } = parseFrontmatter(fs.readFileSync(path.join(directory, filename), "utf8"));
+  if (data.published !== true || data.public !== true || Boolean(data.draft)) return;
+  const date = data.date instanceof Date ? data.date.toISOString() : data.date;
+  if (typeof date !== "string" || !Number.isFinite(Date.parse(date))) {
+    throw new Error("Invalid publication date in " + filename);
+  }
+  if (Date.parse(date) > Date.now()) return;
+  if (typeof data.title !== "string" || typeof data.author !== "string") {
+    throw new Error("Invalid publication metadata in " + filename);
+  }
+  const post: PostData = {
+    slug: filename.slice(0, -3), title: data.title, author: data.author,
+    date, public: true, published: true, content,
+  };
+  for (const field of ["link", "category", "description", "featuredImage"] as const) {
+    if (typeof data[field] === "string") post[field] = data[field];
+  }
+  for (const field of ["keywords", "technologies"] as const) {
+    if (Array.isArray(data[field])) post[field] = data[field].filter((v: unknown) => typeof v === "string");
+  }
+  if (typeof data.featured === "boolean") post.featured = data.featured;
+  return post;
 }
 
-export function getAllPosts() {
-  return getSortedPostsData();
+export function buildPublicPostIndex(directory: string) {
+  const bySlug = new Map<string, PostData>();
+  const summaries: PostSummary[] = [];
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    if (!entry.isFile() || !entry.name.endsWith(".md")) continue;
+    const post = readPublicPost(directory, entry.name);
+    if (!post) continue;
+    bySlug.set(post.slug, post);
+    const { content: _body, ...summary } = post;
+    summaries.push(summary);
+  }
+  summaries.sort((a, b) => Date.parse(b.date) - Date.parse(a.date) || a.slug.localeCompare(b.slug));
+  return { summaries, bySlug };
 }
+
+let buildIndex: ReturnType<typeof buildPublicPostIndex> | undefined;
+
+function publicPostIndex() {
+  const directory = path.join(process.cwd(), "content", "posts");
+  // Next runs getStaticProps in separate workers. In dev, re-read after CMS edits.
+  if (process.env.NODE_ENV !== "production") return buildPublicPostIndex(directory);
+  return buildIndex ??= buildPublicPostIndex(directory);
+}
+
+export function getSortedPostsData(): PostSummary[] {
+  return publicPostIndex().summaries;
+}
+
+export const getAllPosts = getSortedPostsData;
 
 export function getFeaturedPosts(count: number) {
-  const allPosts = getSortedPostsData();
-  return allPosts.filter((post) => post.featured).slice(0, count);
+  return getSortedPostsData().filter((post) => post.featured).slice(0, count);
 }
 
-export async function getPostData(slug: string): Promise<PostData> {
-  const fullPath = path.join(postsDirectory, `${slug}.md`);
-  const fileContents = fs.readFileSync(fullPath, "utf8");
-
-  // Use gray-matter to parse the post metadata section
-  const matterResult = matter(fileContents);
-
-  const data = matterResult.data as {
-    title: string;
-    date: Date | string;
-    author: string;
-    public: boolean;
-    published?: boolean;
-    featured?: boolean;
-    category?: string;
-    description?: string;
-  };
-  const dateString =
-    data.date instanceof Date ? data.date.toISOString() : data.date;
-
-  // Não converter mais para HTML aqui, retornar o conteúdo Markdown bruto
-
-  // Combine the data with the id and contentHtml
-  return {
-    slug,
-    ...data,
-    date: dateString,
-    content: matterResult.content, // Retornar conteúdo bruto
-  };
+export function getPostData(slug?: string | string[]): PostData | undefined {
+  return typeof slug === "string" ? publicPostIndex().bySlug.get(slug) : undefined;
 }
 
 export function getAllPostSlugs() {
-  const fileNames = fs.readdirSync(postsDirectory);
-  return fileNames
-    .filter((fileName) => fileName.endsWith(".md"))
-    .map((fileName) => {
-      const fullPath = path.join(postsDirectory, fileName);
-      const fileContents = fs.readFileSync(fullPath, "utf8");
-      const matterResult = matter(fileContents);
-      return {
-        fileName,
-        published: matterResult.data.published,
-      };
-    })
-    .filter((post) => post.published === true)
-    .map((post) => {
-      return {
-        params: {
-          slug: post.fileName.replace(/\.md$/, ""),
-        },
-      };
-    });
+  return getSortedPostsData().map(({ slug }) => ({ params: { slug } }));
 }

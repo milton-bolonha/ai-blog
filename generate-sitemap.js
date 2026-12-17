@@ -1,110 +1,39 @@
-const fs = require("fs");
-const path = require("path");
-// Helper to get posts - simplified for script
-// In a real scenario, we might import the lib if converted to CommonJS or use ts-node
-// For now, I'll read the file system directly as the lib does.
+const fs = require("node:fs");
+const path = require("node:path");
+const { siteUrl } = require("./landing-page/content/settings/general.json");
 
-const postsDirectory = path.join(process.cwd(), "landing-page/content/posts");
-const citiesPath = path.join(process.cwd(), "landing-page/content/cities.json");
+const landing = path.join(__dirname, "landing-page");
+const excluded = new Set(["/404", "/500", "/index-antiga"]);
 
-function getAllPostSlugs() {
-  if (!fs.existsSync(postsDirectory)) return [];
-  const fileNames = fs.readdirSync(postsDirectory);
-  return fileNames.map((fileName) => {
-    return {
-      params: {
-        slug: fileName.replace(/\.md$/, ""),
-      },
-    };
+function getPublishedPaths(manifest, output) {
+  // Next lists the concrete static paths (including SSG expansions) in the export.
+  const routes = Object.keys(manifest).filter(route =>
+    route.startsWith("/") && !route.startsWith("/_") && !route.includes("[")
+  );
+  const paths = new Set();
+  for (const route of routes) {
+    if (excluded.has(route)) continue;
+    const file = path.join(output, route, "index.html");
+    if (fs.existsSync(file)) paths.add(route);
+  }
+  if (fs.existsSync(path.join(output, "blog", "index.html"))) paths.add("/blog");
+  return [...paths].sort();
+}
+
+function writeSitemap() {
+  const output = path.join(landing, "out");
+  const read = name => JSON.parse(fs.readFileSync(path.join(landing, ".next", name), "utf8"));
+  const routes = getPublishedPaths({
+    ...read("server/pages-manifest.json"),
+    ...read("prerender-manifest.json").routes,
+  }, output);
+  if (!routes.includes("/")) throw new Error("Export sem página inicial.");
+  const entries = routes.map(route => {
+    const url = new URL(route.endsWith("/") ? route : route + "/", siteUrl).href;
+    return `  <url><loc>${url.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</loc></url>`;
   });
+  fs.writeFileSync(path.join(output, "sitemap.xml"),
+    ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', ...entries, '</urlset>', ''].join('\n'));
 }
-
-function generateSiteMap() {
-  const baseUrl = "https://blog-instituto.netlify.app";
-  const date = new Date().toISOString();
-
-  const posts = getAllPostSlugs();
-  const cities = JSON.parse(fs.readFileSync(citiesPath, "utf8"));
-
-  const staticPages = [
-    "",
-    "/catalogo",
-    "/contato",
-    "/sobre",
-    "/blog",
-  ];
-
-  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<?xml-stylesheet type="text/xsl" href="/blog/template.xsl"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Static Core Pages -->
-  ${staticPages
-    .map((url) => {
-      return `
-     <url>
-       <loc>${baseUrl}${url}</loc>
-       <lastmod>${date}</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>1.0</priority>
-     </url>
-   `;
-    })
-    .join("")}
-
-  <!-- Catalog Items -->
-  ${posts
-    .map(({ params }) => {
-      return `
-       <url>
-           <loc>${baseUrl}/catalogo/${params.slug}</loc>
-           <lastmod>${date}</lastmod>
-           <changefreq>daily</changefreq>
-           <priority>0.8</priority>
-       </url>
-     `;
-    })
-    .join("")}
-
-  <!-- City Catalog Indexes -->
-  ${cities
-    .map((city) => {
-      return `
-       <url>
-           <loc>${baseUrl}/cities/${city.id}</loc>
-           <lastmod>${date}</lastmod>
-           <changefreq>weekly</changefreq>
-           <priority>0.8</priority>
-       </url>
-     `;
-    })
-    .join("")}
-
-  <!-- City Catalog Items -->
-  ${cities
-    .map((city) => {
-      return posts.map(({ params }) => {
-        return `
-        <url>
-            <loc>${baseUrl}/cities/${city.id}/${params.slug}</loc>
-            <lastmod>${date}</lastmod>
-            <changefreq>weekly</changefreq>
-            <priority>0.7</priority>
-        </url>
-      `;
-      }).join("");
-    })
-    .join("")}
-</urlset>`;
-
-  return sitemap;
-}
-
-const sitemapXml = generateSiteMap();
-// Write to landing-page/out/sitemap.xml (since it runs after build)
-// Or better: write to landing-page/public/sitemap.xml BEFORE build
-const publicDir = path.join(process.cwd(), "landing-page/public");
-if (!fs.existsSync(publicDir)) {
-    fs.mkdirSync(publicDir, { recursive: true });
-}
-fs.writeFileSync(path.join(publicDir, "sitemap.xml"), sitemapXml);
-console.log(`✅ Sitemap generated at ${path.join(publicDir, "sitemap.xml")}`);
+if (require.main === module) writeSitemap();
+module.exports = { getPublishedPaths };

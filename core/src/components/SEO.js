@@ -1,5 +1,6 @@
 import React from "react";
 import Head from "next/head";
+import serializeJsonLd from "../../../shared/serialize-json-ld.cjs";
 const Seo = ({ children, data = null }) => {
   if (!data) {
     return (
@@ -63,7 +64,7 @@ const Seo = ({ children, data = null }) => {
           type="application/ld+json"
           data-schema="Article"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(data?.articleSchema),
+            __html: serializeJsonLd(data?.articleSchema),
           }}
         />
       ) : null}
@@ -71,13 +72,13 @@ const Seo = ({ children, data = null }) => {
         type="application/ld+json"
         data-schema="WebSite"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(data?.webSiteSchema),
+          __html: serializeJsonLd(data?.webSiteSchema),
         }}
       />
       <script
         type="application/ld+json"
         data-schema="Organization"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(data?.orgSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(data?.orgSchema) }}
       />
       {data?.adsAccount && data?.adsAccount !== "" ? (
         <meta name="google-adsense-account" content={data?.adsAccount} />

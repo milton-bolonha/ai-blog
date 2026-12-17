@@ -1,18 +1,13 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useCallback, useRef, useSyncExternalStore } from "react";
 import { useRouter } from "next/router";
 import dynamic from "next/dynamic";
 import { Inicio } from "@/components/Home/Inicio";
 import { IntroSection } from "@/components/Home/IntroSection";
-import { AboutMe as TAboutMe } from "@/types/Home";
 import { GetStaticProps } from "next";
-import { getSortedPostsData, PostData } from "@/lib/posts";
-import { useLanguage } from "@/contexts/LanguageContext";
 import {
-  getBusinessSettings,
   getGeneralSettings,
   getNavigatorSettings,
   getThemeSettings,
-  getCategoriesSettings,
 } from "@/lib/settings";
 import Seo from "@/components/commons/Seo";
 import FloatingNavigator from "@/components/commons/FloatingNavigator";
@@ -22,7 +17,6 @@ import {
 } from "@/components/commons/SectionWrapper";
 import { SlideshowLayout } from "@/components/layouts/SlideshowLayout";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
-import homeData from "../../public/home.json";
 import { ImmersiveModal } from "@/components/commons/ImmersiveModal";
 import { Header } from "@/components/commons/Header";
 import { FloatingObjects } from "@/components/Home/FloatingObjects";
@@ -79,74 +73,73 @@ const Footer = dynamic(
   { loading: () => null },
 );
 
+const sections = ["intro", "header", "inicio", "depoimentos", "panorama", "o-que-faco", "planos", "contato", "apps", "cta"];
+
 interface HomeProps {
-  home: {
-    aboutMe: TAboutMe;
-  };
-  allPostsData: PostData[];
-  businessSettings: any;
-  generalSettings: any;
-  navigatorSettings: any;
-  themeSettings: any;
-  categoriesSettings: any;
+  siteUrl: string;
+  navigatorSettings: React.ComponentProps<typeof FloatingNavigator>["config"];
+  layoutMode: "vertical" | "horizontal";
 }
 
-const HomeContent = ({
-  home,
-  allPostsData,
-  businessSettings,
-  generalSettings,
-  navigatorSettings,
-  themeSettings,
-  categoriesSettings,
-}: HomeProps) => {
-  const { t } = useLanguage();
-  const [currentSlide, setCurrentSlide] = useState(0);
+export default function Home({ siteUrl, navigatorSettings, layoutMode }: HomeProps) {
   const router = useRouter();
+  const sectionContent = useRef<HTMLDivElement>(null);
 
   const isMobile = useMediaQuery("(max-width: 768px)");
-  const themeLayout =
-    themeSettings?.generalThemeSettings?.layoutMode || "vertical";
-  const layoutMode = themeLayout;
-
-  // SECTIONS (Slides)
-  const sections = [
-    "intro",
-    "header",
-    "inicio",
-    "depoimentos",
-    "panorama",
-    "o-que-faco",
-    "planos",
-    "contato",
-    "apps",
-    "cta",
-  ];
-
-  const [isLoaded, setIsLoaded] = useState(false);
+  const subscribeToSection = useCallback((notify: () => void) => {
+    router.events.on("hashChangeComplete", notify);
+    window.addEventListener("hashchange", notify);
+    return () => {
+      router.events.off("hashChangeComplete", notify);
+      window.removeEventListener("hashchange", notify);
+    };
+  }, [router.events]);
+  const id = useSyncExternalStore(subscribeToSection, () => window.location.hash.slice(1), () => "");
+  const currentSlide = Math.max(0, sections.indexOf(id));
 
   useEffect(() => {
-    if (layoutMode !== "horizontal") return;
-    const index = sections.indexOf(router.asPath.split("#")[1]);
-    if (index >= 0) setCurrentSlide(index);
-  }, [router.asPath, layoutMode]);
+    if (layoutMode !== "vertical" || !sections.includes(id) || !sectionContent.current) return;
+    let previousTop: number | undefined;
+    function alignSection() {
+      const target = document.getElementById(id);
+      if (!target) return;
+      const top = Math.round(target.getBoundingClientRect().top + window.scrollY);
+      if (top === previousTop) return;
+      previousTop = top;
+      target.scrollIntoView({ block: "start", behavior: "instant" });
+    }
 
-  useEffect(() => {
-    const timer = setTimeout(() => setIsLoaded(true), 100);
-    return () => clearTimeout(timer);
-  }, []);
+    // Lazy sections can grow above the fragment after the router finishes scrolling.
+    // Keep the anchor in view until the reader takes control of the page.
+    const observer = new ResizeObserver(alignSection);
+    observer.observe(sectionContent.current);
+    alignSection();
+    const events = new AbortController();
+    function stop() {
+      observer.disconnect();
+      events.abort();
+    }
+    for (const event of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+      window.addEventListener(event, stop, { passive: true, signal: events.signal });
+    }
+    return stop;
+  }, [layoutMode, id]);
 
-  // SLIDE TRANSITION LOGIC
-  const handleSlideChange = (newIndex: number) => {
-    setCurrentSlide(newIndex);
-  };
+  function navigateTo(destination: string) {
+    if (!sections.includes(destination)) return;
+    if (window.location.hash === "#" + destination) {
+      if (layoutMode === "vertical") document.getElementById(destination)?.scrollIntoView({ block: "start" });
+      return;
+    }
+    void router.push("#" + destination, undefined, { shallow: true, scroll: false });
+  }
 
   const seoData = {
     title:
       "Arte-Final para Designers: Manual da Impressão Digital e Offset | Escola de Artes Gráficas e Design",
     description:
       "Formação profissional em Arte-Final, Pré-Impressão, Fechamento de Arquivos, Impressão Digital e Offset com mais de 20 anos de experiência de mercado.",
-    siteUrl: generalSettings?.siteUrl || "https://escoladeartesgraficas.com.br",
+    siteUrl: siteUrl,
     slug: "/",
     author: "Escola de Artes Gráficas e Design",
     keywords: [
@@ -160,7 +153,7 @@ const HomeContent = ({
       "cmyk",
       "escola de artes graficas",
     ],
-    featuredImage: `${generalSettings?.siteUrl || ""}/img/og-image.jpg`,
+    featuredImage: `${siteUrl}/img/og-image.jpg`,
     topology: "page" as const,
   };
 
@@ -169,48 +162,36 @@ const HomeContent = ({
       <Seo data={seoData} />
       <ImmersiveModal />
       <ScrollContainer>
-        {!isLoaded && (
-          <div className="fixed inset-0 z-50 bg-[#09090b] text-white flex items-center justify-center">
-            <div className="text-center">
-              <div className="w-16 h-16 border-4 border-zinc-800 border-t-[#d4af37] rounded-full animate-spin mx-auto mb-4"></div>
-              <p className="text-zinc-400 tracking-wider uppercase text-xs font-mono">
-                Carregando Escola de Artes Gráficas...
-              </p>
-            </div>
-          </div>
-        )}
 
         {/* Floating Navigator */}
         <FloatingNavigator
           config={navigatorSettings}
           mode={layoutMode}
           currentSlide={currentSlide}
-          onNavigate={(index) => handleSlideChange(index)}
+          onNavigate={(index) => navigateTo(sections[index])}
           sections={sections}
           isMobile={isMobile}
         />
 
-        <div
-          className={`transition-opacity duration-1000 ${isLoaded ? "opacity-100" : "opacity-0"}`}
-        >
-          <div className="relative">
+        <div>
+          <div ref={sectionContent} className="relative">
             <FloatingObjects />
             <SlideshowLayout
               mode={layoutMode}
               currentSlide={currentSlide}
-              onSlideChange={handleSlideChange}
+              onSlideChange={(index) => navigateTo(sections[index])}
               sections={sections}
             >
             {/* Slide 0: Selo 3D Circular Centralizado */}
             <SectionWrapper id="intro" vPadding="py-0" fullHeight>
-              <IntroSection onNavigate={handleSlideChange} />
+              <IntroSection onNavigate={navigateTo} />
             </SectionWrapper>
 
             <Header />
 
             {/* Slide 1: Hero 3D Perspective */}
             <SectionWrapper id="inicio" vPadding="py-0" fullHeight>
-              <Inicio onNavigate={handleSlideChange} />
+              <Inicio onNavigate={navigateTo} />
             </SectionWrapper>
 
             {/* Slide 2: Depoimentos de alunos e profissionais */}
@@ -219,7 +200,7 @@ const HomeContent = ({
             </SectionWrapper>
 
             {/* Slide 3: Panorama Scroll Horizontal (+20 Anos de História) */}
-            <SectionWrapper id="panorama" vPadding="py-0">
+            <SectionWrapper vPadding="py-0">
               <HorizontalPanoramaSection />
             </SectionWrapper>
 
@@ -234,15 +215,14 @@ const HomeContent = ({
 
             {/* Slide 5: Planos & Kits (Tabela de Preços) */}
             <SectionWrapper
-              id="planos"
               vPadding="py-0"
               className="relative flex flex-col w-full bg-[#09090b]"
             >
-              <PricingSection onNavigate={handleSlideChange} />
+              <PricingSection />
             </SectionWrapper>
 
             {/* Slide 8: Contact Section */}
-            <SectionWrapper id="contato" vPadding="pt-0 pb-0">
+            <SectionWrapper vPadding="pt-0 pb-0">
               <ContactSection
                 contacts={[
                   {
@@ -280,38 +260,10 @@ const HomeContent = ({
   );
 };
 
-const Home = (props: HomeProps) => {
-  return <HomeContent {...props} />;
-};
-
-const loadHome = async () => {
-  return homeData;
-};
-
-export const getStaticProps: GetStaticProps<HomeProps> = async () => {
-  const home = await loadHome();
-  const allPostsData = getSortedPostsData();
-
-  const businessSettings = getBusinessSettings();
-  const generalSettings = getGeneralSettings();
-  const navigatorSettings =
-    typeof getNavigatorSettings === "function"
-      ? getNavigatorSettings()
-      : { enabled: true, showProgress: true }; // Temporary safety
-  const themeSettings = getThemeSettings();
-  const categoriesSettings = getCategoriesSettings();
-
-  return {
-    props: {
-      home,
-      allPostsData,
-      businessSettings,
-      generalSettings,
-      navigatorSettings,
-      themeSettings,
-      categoriesSettings,
-    },
-  };
-};
-
-export default Home;
+export const getStaticProps: GetStaticProps<HomeProps> = async () => ({
+  props: {
+    siteUrl: getGeneralSettings()?.siteUrl || "https://escoladeartesgraficas.com.br",
+    navigatorSettings: getNavigatorSettings(),
+    layoutMode: getThemeSettings()?.generalThemeSettings?.layoutMode === "horizontal" ? "horizontal" : "vertical",
+  },
+});

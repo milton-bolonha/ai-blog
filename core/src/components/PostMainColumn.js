@@ -52,7 +52,7 @@ const PostMainColumn = ({
         <nav className="breadcrumb">
           <Link href="/" className="mark">
             <Image
-              src={logos.markLogo || `/brandimages/logomark.png`}
+              src={logos.markLogo || `/blog/mark.png`}
               alt={"logomark"}
               width={20}
               height={20}
@@ -81,10 +81,7 @@ const PostMainColumn = ({
 
       {promoNOread ? (
         <>
-          <p
-            className="excerpt"
-            dangerouslySetInnerHTML={{ __html: excerpt }}
-          />
+          <p className="excerpt">{excerpt}</p>
         </>
       ) : null}
       {!killSEO ? <div id="rampjs_slot1"></div> : null}

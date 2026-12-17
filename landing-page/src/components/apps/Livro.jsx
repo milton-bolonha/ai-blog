@@ -1,5 +1,4 @@
 import React from "react";
-import { loadPdf } from "./pdf";
 
 const BookCalculatorView = () => {
     const [calcData, setCalcData] = React.useState({ binding: 'capa-dura', interior: 'preto-branco', paper: 'branco', direction: 'esq-dir', trim: '152.4x228.6', pages: 300 });
@@ -7,10 +6,16 @@ const BookCalculatorView = () => {
     const [exportError, setExportError] = React.useState('');
     const [isGenerating, setIsGenerating] = React.useState(false);
 
+    const updateField = (field, value) => {
+        setCalcData(current => ({ ...current, [field]: value }));
+        setResults(null);
+        setExportError('');
+    };
+
     const calculateDimensions = () => {
         const [w, h] = calcData.trim.split('x').map(Number);
         const pages = Number(calcData.pages);
-        if (!Number.isInteger(pages) || pages < 24) {
+        if (!Number.isSafeInteger(pages) || pages < 24) {
             setExportError('Informe um número inteiro de pelo menos 24 páginas.');
             return;
         }
@@ -40,7 +45,7 @@ const BookCalculatorView = () => {
         setIsGenerating(true);
         try {
             setExportError('');
-            const jsPDF = await loadPdf();
+            const { jsPDF } = await import('jspdf');
             const pdf = new jsPDF('p', 'mm', 'a4');
             pdf.setFont('helvetica', 'bold');
             pdf.setFontSize(20);
@@ -62,7 +67,7 @@ const BookCalculatorView = () => {
             pdf.save(`blueprint-livro-${calcData.pages}p.pdf`);
         } catch (err) {
             console.error("Erro ao gerar PDF:", err);
-            setExportError("Não foi possível gerar o PDF. Verifique sua conexão e tente novamente.");
+            setExportError("Não foi possível gerar o PDF. Tente novamente.");
         } finally {
             setIsGenerating(false);
         }
@@ -72,21 +77,21 @@ const BookCalculatorView = () => {
         <div className="w-full h-full overflow-y-auto custom-scrollbar bg-[#f8fafc] px-4 md:px-12 pt-12 pb-32">
             <div className="max-w-[1200px] mx-auto">
                 
-                <>{exportError && <p role="alert" className="mb-4 text-red-700">{exportError}</p>}</>
+                {exportError && <p role="alert" className="mb-4 text-red-700">{exportError}</p>}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
                     <div className="lg:col-span-4 bg-white rounded-[2rem] p-8 shadow-soft border border-slate-200 h-fit space-y-6">
                         <h2 className="text-2xl font-black text-slate-800 mb-8 flex items-center gap-3"><i className="ph-fill ph-book-open text-indigo-500"></i> Calculadora de Livro</h2>
                         
                         <div className="flex flex-col">
                             <label className="op-label text-slate-600">Tipo de encadernação</label>
-                            <select className="op-select" value={calcData.binding} onChange={e => setCalcData({...calcData, binding: e.target.value})}>
+                            <select className="op-select" value={calcData.binding} onChange={e => updateField('binding', e.target.value)}>
                                 <option value="capa-dura">Capa dura (Case Laminate)</option>
                                 <option value="capa-comum">Capa comum (Paperback)</option>
                             </select>
                         </div>
                         <div className="flex flex-col">
                             <label className="op-label text-slate-600">Tipo de conteúdo interno</label>
-                            <select className="op-select" value={calcData.interior} onChange={e => setCalcData({...calcData, interior: e.target.value})}>
+                            <select className="op-select" value={calcData.interior} onChange={e => updateField('interior', e.target.value)}>
                                 <option value="preto-branco">Preto e branco</option>
                                 <option value="cor-premium">Cor premium</option>
                                 <option value="cor-padrao">Cor padrão</option>
@@ -94,14 +99,14 @@ const BookCalculatorView = () => {
                         </div>
                         <div className="flex flex-col">
                             <label className="op-label text-slate-600">Tipo de papel</label>
-                            <select className="op-select" value={calcData.paper} onChange={e => setCalcData({...calcData, paper: e.target.value})}>
+                            <select className="op-select" value={calcData.paper} onChange={e => updateField('paper', e.target.value)}>
                                 <option value="branco">Papel branco</option>
                                 <option value="creme">Papel creme</option>
                             </select>
                         </div>
                         <div className="flex flex-col">
                             <label className="op-label text-slate-600">Dimensões finais (mm)</label>
-                            <select className="op-select" value={calcData.trim} onChange={e => setCalcData({...calcData, trim: e.target.value})}>
+                            <select className="op-select" value={calcData.trim} onChange={e => updateField('trim', e.target.value)}>
                                 <option value="139.7x215.9">139,7 × 215,9 mm</option>
                                 <option value="152.4x228.6">152,4 × 228,6 mm</option>
                                 <option value="155.96x233.93">155,96 × 233,93 mm</option>
@@ -111,7 +116,7 @@ const BookCalculatorView = () => {
                         </div>
                         <div className="flex flex-col">
                             <label className="op-label text-slate-600">Número de páginas</label>
-                            <input type="number" min="24" className="op-input font-bold" value={calcData.pages} onChange={e => setCalcData({...calcData, pages: e.target.value})} />
+                            <input type="number" min="24" className="op-input font-bold" value={calcData.pages} onChange={e => updateField('pages', e.target.value)} />
                         </div>
 
                         <button onClick={calculateDimensions} className="w-full mt-4 bg-slate-800 hover:bg-slate-900 text-white font-bold py-4 rounded-xl transition-all shadow-md active:scale-95 flex justify-center items-center gap-2">

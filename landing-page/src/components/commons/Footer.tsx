@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import Image from "next/image";
 import { getGeneralSettings, getLinkTreeData } from "@/lib/settings";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -19,26 +19,11 @@ interface FooterProps {
 
 export const Footer = ({ className = "" }: FooterProps) => {
   const { t } = useLanguage();
-  const [mounted, setMounted] = useState(false);
   const linkTreeData = getLinkTreeData();
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   const businessSettings = businessData;
 
-  if (!mounted) {
-    return (
-      <footer
-        className={`bg-[#1d2d44] text-[#f4ece4] border-t border-[#f4ece4]/10 ${className}`}
-      >
-        <div className="max-w-7xl mx-auto px-6 py-12">
-          <div className="h-64"></div>
-        </div>
-      </footer>
-    );
-  }
 
   const getIcon = (iconName: string): (() => React.JSX.Element) => {
     const icons: { [key: string]: () => React.JSX.Element } = {

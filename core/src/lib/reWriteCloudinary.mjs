@@ -1,6 +1,6 @@
 import { visit } from "unist-util-visit";
 
-const reWriteCloudinary = options => tree => {
+const reWriteCloudinary = () => tree => {
   return visit(
     tree,
     // only visit p tags that contain an img element

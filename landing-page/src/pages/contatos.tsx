@@ -1,5 +1,6 @@
 ﻿import { CopyButton } from '@/components/commons/CopyButton';
 import Head from 'next/head';
+import { submitContact } from '@/lib/submit-contact';
 import React, { useState } from 'react';
 import { FaEnvelope, FaWhatsapp, FaInstagram, FaYoutube, FaLink } from 'react-icons/fa';
 
@@ -31,17 +32,9 @@ const Contatos = ({ contacts }: ContatosProps) => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const response = await fetch(process.env.NEXT_PUBLIC_NETLIFY_FUNCTION_URL || '/.netlify/functions/send-email', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
-      });
-      if (response.ok) {
-        setStatus('success');
-        setFormData({ name: '', email: '', message: '' });
-      } else {
-        setStatus('error');
-      }
+      await submitContact(formData, process.env.NEXT_PUBLIC_NETLIFY_FUNCTION_URL);
+      setStatus('success');
+      setFormData({ name: '', email: '', message: '' });
     } catch {
       setStatus('error');
     }

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { FaCamera, FaLightbulb, FaCube, FaEye, FaChevronUp, FaChevronDown } from 'react-icons/fa';
 
 interface SceneDebuggerProps {
@@ -18,11 +18,8 @@ export const SceneDebugger: React.FC<SceneDebuggerProps> = ({
 }) => {
     const [isOpen, setIsOpen] = useState(false);
     const [activeTab, setActiveTab] = useState<'camera' | 'lights' | 'material' | 'mesh'>('camera');
-    const [values, setValues] = useState(initialValues);
-
-    useEffect(() => {
-        setValues(initialValues);
-    }, [initialValues]);
+    const [edited, setEdited] = useState<{ source: typeof initialValues; values: typeof initialValues } | null>(null);
+    const values = edited && edited.source === initialValues ? edited.values : initialValues;
 
     const handleChange = (category: string, key: string, value: number | boolean) => {
         const newValues = {
@@ -32,7 +29,7 @@ export const SceneDebugger: React.FC<SceneDebuggerProps> = ({
                 [key]: value
             }
         };
-        setValues(newValues);
+        setEdited({ source: initialValues, values: newValues });
 
         if (category === 'camera') onUpdateCamera(newValues.camera);
         if (category === 'lights') onUpdateLights(newValues.lights);

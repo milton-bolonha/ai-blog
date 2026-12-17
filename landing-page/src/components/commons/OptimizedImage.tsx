@@ -34,15 +34,16 @@ export const OptimizedImage = ({
 
   useEffect(() => {
     const img = new window.Image();
-    img.src = src as string;
     img.onload = () => {
-      setImgSrc(src as string);
+      setImgSrc(img.src);
       setLoading(false);
     };
     img.onerror = () => {
       setError(true);
       setLoading(false);
     };
+    img.src = typeof src === "string" ? src : "default" in src ? src.default.src : src.src;
+    return () => { img.onload = null; img.onerror = null; };
   }, [src]);
 
   // Initialize framer-blocks when cubeFrame is enabled
@@ -76,13 +77,8 @@ export const OptimizedImage = ({
   const [is3DReady, setIs3DReady] = useState(false);
 
   useEffect(() => {
-    // Se não for frame 3D, já está pronto
-    if (!cubeFrame) {
-      setIs3DReady(true);
-      return;
-    }
-
     if (
+      !cubeFrame ||
       !containerRef.current ||
       loading ||
       error ||
@@ -91,7 +87,6 @@ export const OptimizedImage = ({
     )
       return;
 
-    let cleanup: (() => void) | undefined;
 
     const initVoxels = () => {
       // Pure CSS 3D mode: No WebGL/Three.js library loaded
@@ -104,8 +99,6 @@ export const OptimizedImage = ({
 
     return () => {
       clearTimeout(timer);
-      if (cleanup) cleanup();
-      rendererRef.current = null;
       setIs3DReady(false); // Resetar ao desmontar
     };
   }, [

@@ -1,7 +1,7 @@
 
 import fs from "fs";
 import path from "path";
-import matter from "gray-matter";
+import parseFrontmatter from "../shared/parse-frontmatter.mjs";
 
 const postsDirectory = path.join(process.cwd(), "content", "posts");
 
@@ -24,7 +24,7 @@ function checkPosts() {
     
     const fullPath = path.join(postsDirectory, fileName);
     const fileContents = fs.readFileSync(fullPath, "utf8");
-    const matterResult = matter(fileContents);
+    const matterResult = parseFrontmatter(fileContents);
     const data = matterResult.data;
 
     const published = data.published;

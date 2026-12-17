@@ -1,15 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { FaBug } from 'react-icons/fa';
 
 export const DebugControls = () => {
-    const [isVisible, setIsVisible] = useState(false);
-
-    useEffect(() => {
-        // Only show in development or if a specific flag is set
-        if (process.env.NODE_ENV === 'development' || typeof window !== 'undefined') {
-            setIsVisible(true);
-        }
-    }, []);
+    if (process.env.NODE_ENV !== "development") return null;
 
     const handleReset = () => {
         // Reset specific keys or clear all
@@ -20,7 +13,6 @@ export const DebugControls = () => {
         window.location.reload();
     };
 
-    if (!isVisible) return null;
 
     return (
         <div className="fixed bottom-28 right-6 z-[9999] font-mono text-xs">

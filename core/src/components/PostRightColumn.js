@@ -1,5 +1,5 @@
 import React from "react";
-import integrations from "@/content/settings/integrations.json";
+import googleIntegration from "@/src/lib/public-google-settings";
 import { Adsense } from "@ctrl/react-adsense";
 import RelatedPostsContainer from "@/containers/RelatedPostsContainer";
 
@@ -26,8 +26,8 @@ const PostRightColumn = ({
     >
       {!promoNOread && !killSEO && adClient ? (
         <Adsense
-          slot={integrations?.googleIntegration?.adsSlot || ""}
-          client={integrations?.googleIntegration?.adsClientID || ""}
+          slot={googleIntegration?.adsSlot || ""}
+          client={googleIntegration?.adsClientID || ""}
           style={{ display: "block", width: "300px", height: "300px" }}
           format="auto"
           layout="responsive"
@@ -61,8 +61,8 @@ const PostRightColumn = ({
     >
       {!promoNOread && !killSEO && adClient ? (
         <Adsense
-          slot={integrations?.googleIntegration?.adsSlot || ""}
-          client={integrations?.googleIntegration?.adsClientID || ""}
+          slot={googleIntegration?.adsSlot || ""}
+          client={googleIntegration?.adsClientID || ""}
           style={{ display: "block", width: "300px", height: "300px" }}
           format="auto"
           layout="responsive"

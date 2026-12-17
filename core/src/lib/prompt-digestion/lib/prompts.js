@@ -166,8 +166,7 @@ ${json}`;
  *                   from the specified mixed content.
  */
 function scrapeContentPrompt(scrape) {
-  console.log("scrapeContentPrompt::scrape");
-  console.log(scrape);
+
 
   return `
 [BLOG POST REGENERATOR] - The following text contains a blog post mixed with page structure content such as header, footer, privacy policy text, copyright and some random text. 

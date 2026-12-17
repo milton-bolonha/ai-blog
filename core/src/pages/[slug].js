@@ -5,7 +5,8 @@ import pagesData from "@/content/cache/allPagesData.json";
 import postsData from "@/content/cache/allPostsData.json";
 
 import { getDataBySlug } from "../lib/getDatas";
-import markdownToHtml from "../lib/markdownToHtml";
+import remarkOembed from "remark-oembed";
+import markdownToHtml from "../lib/markdownToHtml.mjs";
 import SinglePost from "../templates/single-post";
 import SinglePage from "../templates/single-page";
 import CategoryPage from "../templates/category-page";
@@ -40,7 +41,7 @@ export const getStaticProps = async (context) => {
 
   const mdFileData = getDataBySlug(slug);
 
-  let content = await markdownToHtml(mdFileData?.content || "");
+  let content = await markdownToHtml(mdFileData?.content || "", remarkOembed);
 
   return {
     props: {

@@ -1,72 +1,9 @@
-// const fs = require("fs-extra");
-// const { generateAtom, generateRSS } = require("./generateAtomRSS");
-// const { generateAmpStories } = require("./apmStories");
-
-// async function writeAtom(publicSourceFolder) {
-//   const fileAtomPath = `${publicSourceFolder}/atom-feed.xml`;
-
-//   try {
-//     return fs.writeFileSync(fileAtomPath, await generateAtom());
-//   } catch (error) {
-//     process.stdout.write(error);
-//     return process.stdout.write(`❌ [Atom.xml]: ERROR.`);
-//   }
-// }
-
-// async function writeRSS() {
-//   const fileRSSPath = `${publicSourceFolder}/rss-feed.xml`;
-//   return fs.writeFileSync(fileRSSPath, await generateRSS());
-// }
-
-// async function writeAmpStories(
-//   params
-// ) {
-//   const {pagesDatas,
-//     postsDatas,
-//     siteUrl,
-//     postAuthorLogo,
-//     brandName,
-//     cardLogo,
-//     publicSourceFolder}=params
-//   const ampStories = await generateAmpStories(
-//     pagesDatas,
-//     postsDatas,
-//     siteUrl,
-//     postAuthorLogo,
-//     brandName,
-//     cardLogo
-//   );
-//   ampStories.forEach((storie) => {
-//     const storyPath = `${publicSourceFolder}/amp/${storie?.slug}.stories.amp.html`;
-//     try {
-//       return fs.writeFileSync(storyPath, storie.ampStory);
-//       // console.log(`✔️ [Amp Storie]: AMP Story stored successfully.`);
-//     } catch (error) {
-//       console.log(error);
-//       console.log(`❌ [Amp Storie]: ERROR storing AMP Story.`);
-//     }
-//   });
-// }
-
-// module.exports = {
-//   writeAtom,
-//   writeRSS,
-//   writeAmpStories,
-// };
-// const fs = require("fs-extra");
 const { Feed } = require("feed");
+const path = require("node:path");
+const showdown = require("showdown");
+const sanitizeHtml = require("sanitize-html");
+const { webUrl } = require("./markup");
 
-// const { generateAtom } = require("./atom");
-// const { generateRSS } = require("./rss");
-// const { generateAmpStories } = require("./apmStories");
-
-/**
- * Function to add seconds to a date.
- *
- * @param {Date} date - The date object to modify.
- * @param {number} seconds - The number of seconds to add.
- * @returns {Date} The modified date.
- */
 function addHackSeconds(date, seconds) {
   date.setSeconds(date.getSeconds() + seconds);
   return date;
@@ -115,7 +52,64 @@ function createFeed({
   });
 }
 
-module.exports = {
-  createFeed,
-  addHackSeconds,
-};
+function createEditorialFeed(params) {
+  const {
+    postsDatas,
+    pagesDatas,
+    siteDescription,
+    siteUrl,
+    i18n,
+    brandName,
+    brandEmail,
+    logos,
+    categories,
+  } = params;
+
+  if (!Array.isArray(postsDatas) || !Array.isArray(pagesDatas)) throw new Error("Missing feed data");
+
+  const feed = createFeed({
+    brandName: brandName,
+    brandEmail: brandEmail,
+    brandDescription: siteDescription,
+    siteUrl: siteUrl,
+    i18n: i18n,
+    cardLogo: webUrl(logos.cardLogo, siteUrl + "/"),
+    faviconLogo: webUrl(logos.faviconLogo || logos.favicon || "/blog/brandimages/favicon.ico", siteUrl + "/"),
+  });
+
+  const converter = new showdown.Converter();
+
+  postsDatas.concat(pagesDatas).forEach((item, index) => {
+    let image = item.frontmatter.image || logos.cardLogo;
+    const imageExt = path.extname(image);
+    if (imageExt === "") image += ".jpg";
+    const content = sanitizeHtml(converter.makeHtml(item.content), {
+      allowedTags: [...sanitizeHtml.defaults.allowedTags, "img"],
+    });
+
+    feed.addItem({
+      title: item.frontmatter.title,
+      id: `${siteUrl}/${item.slug}`,
+      link: `${siteUrl}/${item.slug}`,
+      description: item.frontmatter.pageDescription || "no description",
+      content,
+      author: [
+        {
+          name: item.frontmatter.author || brandName,
+          email: brandEmail,
+          link: siteUrl,
+        },
+      ],
+      date: new Date(item.date || addHackSeconds(new Date(), index)),
+      image: webUrl(image, siteUrl + "/"),
+    });
+  });
+
+  categories.forEach((cat) => {
+    feed.addCategory(cat);
+  });
+
+  return feed;
+}
+
+module.exports = { createFeed, addHackSeconds, createEditorialFeed };

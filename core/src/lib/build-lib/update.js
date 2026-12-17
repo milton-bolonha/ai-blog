@@ -1,274 +1,113 @@
-const path = require("path");
-const fs = require("fs-extra");
-const version = require("../../../../content/cache/version.json");
+const fs = require("node:fs");
+const path = require("node:path");
+const version = require("../../../../content/settings/version.json");
+const workflows = path.resolve(__dirname, "../../../../.github/workflows");
 
-const commonUpdateYML = `name: Common Update core/src from nextjs-source
+const checkout = "actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683";
+const setupNode = "actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020";
 
-on: workflow_call
-
-jobs:
-  update-core-src:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4.1.1
-        with:
-          token: \${{ inputs.pat_token }}
-
-      - name: Remove old core/src files
-        run: rm -rf core/src
-
-      - name: Clone nextjs-source repository
-        env:
-          GITHUB_TOKEN: \${{ inputs.pat_token }}
-        run: |
-          git clone --depth 1 https://$GITHUB_TOKEN@github.com/${
-            version.customNextSource && version.customNextSource !== ""
-              ? version.customNextSource
-              : "milton-bolonha/core"
-          }.git temp-source
-          mkdir core/src
-          cp -R temp-source/* core/src/
-          rm -rf temp-source
-
-      - name: Commit changes if there are any
-        run: |
-          npm install
-          npm run build
-          git config --global user.name '${version.gitUser}'
-          git config --global user.email '${version.gitEmail}'
-          git add core/src/
-          git add content/public/*.xml content/cache/*.json .github/workflows/*.yml
-          if git diff-index --quiet HEAD --; then
-            echo "No changes to commit"
-          else
-            git commit -m "✔️ [Auto Commit]: Staging before rebase"
-          fi
-
-      - name: Pull with rebase
-        run: git pull --rebase
-
-      - name: Push changes
-        env:
-          GITHUB_TOKEN: \${{ inputs.pat_token }}
-        run: |
-          if git diff-index --quiet HEAD --; then
-            echo "No changes to push"
-          else
-            git push https://$GITHUB_TOKEN@github.com/${version.gitUser}/${
-  version.gitRepo
-}.git HEAD:master
-          fi
-`;
-const monthlyUpdateYML = `name: Update core/src from nextjs-source
-
+function commonUpdate(versionSettings) {
+  const sourceRepo = versionSettings.customNextSource || "milton-bolonha/core";
+  if (!/^[a-zA-Z0-9_-]+\/[a-zA-Z0-9_.-]+$/.test(sourceRepo) || sourceRepo.endsWith("/..")) {
+    throw new Error("Invalid core source repository");
+  }
+  return `name: Update core source
 on:
-  schedule:
-    - cron: "0 8 1-7 * 1" # Every first monday at 08am
-
+  workflow_call:
+    inputs:
+      manual:
+        type: boolean
+        required: true
+    secrets:
+      PAT:
+        required: true
+      CORE_SOURCE_READ_TOKEN:
+        required: false
+permissions:
+  contents: read
 jobs:
-  call-common-update:
+  update:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: ${checkout}
+        with:
+          persist-credentials: false
+      - id: gate
+        env:
+          MANUAL: \${{ inputs.manual }}
+        run: |
+          if [[ "$MANUAL" == "true" ]]; then
+            enabled=$(jq -r '.update == true' content/settings/version.json)
+          elif [[ $(date -u +%-d) -le 7 ]]; then
+            enabled=$(jq -r '.automaticUpdates == true' content/settings/version.json)
+          else
+            enabled=false
+          fi
+          if [[ "$enabled" == true ]]; then echo 'enabled=true' >> "$GITHUB_OUTPUT"; fi
+      - uses: ${checkout}
+        if: steps.gate.outputs.enabled == 'true'
+        with:
+          repository: '${sourceRepo}'
+          path: .core-update-source
+          persist-credentials: false
+          token: \${{ secrets.CORE_SOURCE_READ_TOKEN || github.token }}
+      - uses: ${setupNode}
+        if: steps.gate.outputs.enabled == 'true'
+        with:
+          node-version-file: .nvmrc
+      - name: Build with the updated source
+        if: steps.gate.outputs.enabled == 'true'
+        run: |
+          rsync -a --delete --exclude='.git' .core-update-source/ core/src/
+          jq '.update = false' content/settings/version.json > "$RUNNER_TEMP/version.json"
+          cp "$RUNNER_TEMP/version.json" content/settings/version.json
+          npm ci
+          npm run build
+      - name: Publish verified core update
+        if: steps.gate.outputs.enabled == 'true'
+        env:
+          PUBLISH_TOKEN: \${{ secrets.PAT }}
+        run: bash .github/scripts/publish-editorial.sh core/src content/settings/version.json content/public .github/workflows
+`;
+}
+
+function caller(trigger, manual) {
+  return `name: Apply core updates
+on:
+${trigger}
+permissions:
+  contents: read
+jobs:
+  apply-update:
     uses: ./.github/workflows/common-update-core-src.yml
+    with:
+      manual: ${manual}
+    secrets:
+      PAT: \${{ secrets.PAT }}
+      CORE_SOURCE_READ_TOKEN: \${{ secrets.CORE_SOURCE_READ_TOKEN }}
 `;
-
-const userUpdateYML = `name: Update core/src from nextjs-source
-
-on:
-  push:
-    paths:
-      - "content/cache/version.json"
-
-jobs:
-  check-and-update:
-    runs-on: ubuntu-latest
-    permissions:
-      actions: write
-      contents: read
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4.1.1
-        with:
-          token: \${{ secrets.PAT }}
-
-      - name: Echo Repository Name
-        run: |
-          echo "\${{ github.event.repository.name }}"
-          echo "\${{ github.actor }}"
-          echo "\${{ github.action_repository }}"
-          echo "\${{ github.event_name }}"
-          echo "\${{ github.repository }}"
-          echo "\${{ github.repository_owner }}"
-          echo foi
-
-      - name: Check version.json for update trigger
-        id: check_update
-        run: |
-          UPDATE=$(jq -r '.update' content/cache/version.json)
-          if [ "$UPDATE" != "true" ]; then
-            echo "No update required. Exiting..."
-            exit 0
-          fi
-
-      - name: Remove old core/src files
-        if: \${{ steps.check_update.outcome == 'success' }}
-        run: rm -rf core/src
-
-      - name: Clone nextjs-source repository
-        env:
-          GITHUB_TOKEN: \${{ secrets.PAT }}
-        run: |
-          git clone --depth 1 https://$GITHUB_TOKEN@github.com/${
-            version.customNextSource && version.customNextSource !== ""
-              ? version.customNextSource
-              : "milton-bolonha/core"
-          }.git temp-source
-          mkdir core/src
-          cp -R temp-source/* core/src/
-          rm -rf temp-source
-          
-      - name: Reset update trigger
-        if: \${{ steps.check_update.outcome == 'success' }}
-        run: |
-          npm install
-          npm run build
-          git config --global user.name '${version.gitUser}'
-          git config --global user.email '${version.gitEmail}'
-          jq '.update = false' content/cache/version.json > temp.json
-          mv temp.json content/cache/version.json
-          git add content/cache/version.json
-          git add .github/workflows/*.yml
-          git commit -m "Reset update trigger"
-          git push https://$GITHUB_TOKEN@github.com/${version.gitUser}/${
-  version.gitRepo
-}.git
-`;
-
-async function writeCommomUpdate() {
-  const commonFilePath = path.join(
-    __dirname,
-    "../../../../.github/workflows/common-update-core-src.yml"
-  );
-
-  // Verificar se o arquivo já existe
-  if (fs.existsSync(commonFilePath)) {
-    try {
-      fs.unlinkSync(commonFilePath);
-    } catch (error) {
-      console.log(error);
-      console.error(`Error deleting file ${file}`, error);
-    }
-  }
-
-  try {
-    return fs.writeFileSync(commonFilePath, commonUpdateYML);
-  } catch (error) {
-    console.log(error);
-    console.log(`❌ [UPDATE SYSTEM]: Workflow ERROR.`);
-    return process.exit(1);
-  }
 }
 
-async function writeMonthlyUpdateYML() {
-  const monthlyFilePath = path.join(
-    __dirname,
-    "../../../../.github/workflows/update-core-src-first-monday.yml"
-  );
-  if (version.automaticUpdates === false) {
-    // Verificar se o arquivo já existe
-    if (fs.existsSync(monthlyFilePath)) {
-      try {
-        fs.unlinkSync(monthlyFilePath);
-      } catch (error) {
-        console.log(error);
-        console.error(`Error deleting file ${file}`, error);
-      }
-    }
-
-    return console.log(`☮️ [🔄 - AUTO UPDATE] - No, tks.`);
-  }
-
-  const commonFilePath = path.join(
-    __dirname,
-    "../../../../.github/workflows/common-update-core-src.yml"
-  );
-
-  // Verificar se o arquivo já existe
-  if (!fs.existsSync(commonFilePath)) {
-    try {
-      await writeCommomUpdate();
-    } catch (error) {
-      console.log(error);
-      console.error(`Error creating file ${file}`, error);
-    }
-  }
-
-  // Verificar se o arquivo já existe
-  if (fs.existsSync(monthlyFilePath)) {
-    try {
-      fs.unlinkSync(monthlyFilePath);
-    } catch (error) {
-      console.log(error);
-      console.error(`Error deleting file ${file}`, error);
-    }
-  }
-
-  try {
-    return fs.writeFileSync(monthlyFilePath, monthlyUpdateYML);
-  } catch (error) {
-    console.log(error);
-    console.log(`❌ [MONTHLY UPDATE]: Monthly workflow ERROR.`);
-    return process.exit(1);
-  }
+function writeCommomUpdate(dir = workflows, settings = version) {
+  fs.writeFileSync(path.join(dir, "common-update-core-src.yml"), commonUpdate(settings));
 }
 
-async function writeUserUpdateYML() {
-  const userFilePath = path.join(
-    __dirname,
-    "../../../../.github/workflows/update-core-src-user-trigger.yml"
-  );
-
-  const commonFilePath = path.join(
-    __dirname,
-    "../../../../.github/workflows/common-update-core-src.yml"
-  );
-
-  // Verificar se o commom arquivo não já existe
-  if (!fs.existsSync(commonFilePath)) {
-    try {
-      await writeCommomUpdate();
-    } catch (error) {
-      console.log(error);
-      console.error(`Error creating file ${file}`, error);
-    }
+function writeMonthlyUpdateYML(dir = workflows, settings = version) {
+  const target = path.join(dir, "update-core-src-first-monday.yml");
+  if (!settings.automaticUpdates) {
+    fs.rmSync(target, { force: true });
+    return;
   }
-
-  // Verificar se o arquivo já existe
-  if (fs.existsSync(userFilePath)) {
-    try {
-      if (version.update === false) {
-        return fs.unlinkSync(userFilePath);
-      } else {
-        fs.unlinkSync(userFilePath);
-      }
-    } catch (error) {
-      console.log(error);
-      console.error(`Error deleting file ${file}`, error);
-    }
-  }
-
-  try {
-    return fs.writeFileSync(userFilePath, userUpdateYML);
-  } catch (error) {
-    console.log(error);
-    console.log(`❌ [USER UPDATE]: User workflow ERROR.`);
-    return process.exit(1);
-  }
+  writeCommomUpdate(dir, settings);
+  fs.writeFileSync(target, caller("  schedule:\n    - cron: '0 8 * * 1'", false));
 }
 
-module.exports = {
-  writeCommomUpdate,
-  writeMonthlyUpdateYML,
-  writeUserUpdateYML,
-};
+function writeUserUpdateYML(dir = workflows, settings = version) {
+  writeCommomUpdate(dir, settings);
+  fs.writeFileSync(path.join(dir, "update-core-src-user-trigger.yml"), caller(
+    '  push:\n    paths:\n      - "content/settings/version.json"', true
+  ));
+}
+
+module.exports = { writeCommomUpdate, writeMonthlyUpdateYML, writeUserUpdateYML };

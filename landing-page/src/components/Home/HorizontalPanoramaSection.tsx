@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 
@@ -104,7 +105,9 @@ export const HorizontalPanoramaSection = () => {
               key={item.id}
               className="relative w-[85vw] md:w-[60vw] lg:w-[42vw] h-[55vh] rounded-3xl overflow-hidden shadow-xl border border-zinc-800 bg-zinc-950 group shrink-0"
             >
-              <img
+              <Image
+                fill
+                sizes="(min-width: 1024px) 42vw, (min-width: 768px) 60vw, 85vw"
                 src={item.image}
                 alt={item.title}
                 loading="lazy"

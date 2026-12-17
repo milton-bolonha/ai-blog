@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useContext, useEffect } from "react";
 
 interface LanguageContextType {
   language: string;
@@ -22,18 +22,16 @@ const translations = {
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const [language, setLanguageState] = useState("pt");
+  const language = "pt";
 
   useEffect(() => {
     // Carregar idioma do localStorage apenas no cliente
     if (typeof window !== "undefined") {
       localStorage.setItem("language", "pt");
-      setLanguageState("pt");
     }
   }, []);
 
   const setLanguage = (_lang: string) => {
-    setLanguageState("pt");
     if (typeof window !== "undefined") {
       localStorage.setItem("language", "pt");
     }

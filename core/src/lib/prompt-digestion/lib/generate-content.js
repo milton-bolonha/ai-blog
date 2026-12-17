@@ -34,15 +34,7 @@ async function generatePostContent(
   autoPost,
   debug
 ) {
-  debugMe(debug, "Generate Content", {
-    contentFolderPath,
-    // aiSettings,
-    // frontmatter,
-    // authorsData,
-    i18n,
-    autoPost,
-    debug,
-  });
+  debugMe(debug, "Generate Content");
 
   try {
     // Step 2: Use AI to generate content and images based on the frontmatter
@@ -79,7 +71,7 @@ async function generatePostContent(
       debug
     );
   } catch (err) {
-    console.error("Error generating post content:", err);
+    throw new Error("Falha ao gerar conteúdo editorial.");
   }
 }
 /**
@@ -98,25 +90,11 @@ function savePostContent(
   autoPost,
   debug
 ) {
-  debugMe(debug, "Save Post", {
-    postContent,
-    aiResponse,
-    draftFilePath,
-    contentFolder,
-    autoPost,
-  });
+  debugMe(debug, "Save Post");
 
   const postFilePath = path.join(contentFolder, "/posts");
   const postSlug = slugify(aiResponse?.title);
   const postFilename = `${postSlug || "fail-post"}.md`;
-  console.log("postFilePath");
-  console.log(postFilePath);
-  console.log("postSlug");
-  console.log(postSlug);
-  console.log("postFilename");
-  console.log(postFilename);
-  console.log("postContent");
-  console.log(postContent);
 
   try {
     fs.writeFileSync(`${postFilePath}/${postFilename}`, postContent, "utf8");
@@ -130,7 +108,7 @@ function savePostContent(
       `Post gerado com sucesso: ${postFilePath}/${postFilename}`
     );
   } catch (error) {
-    return console.error("Erro ao gravar post:", error);
+    throw new Error("Falha ao gravar o artigo.");
   }
 }
 
@@ -160,24 +138,14 @@ async function scrapeToAiPipeline(
   const { aiUrlSource } = autoPostData;
   const { gptModel, body, jsonResponse, mdTransformPrompt } = aiSettings;
   // gptModel, prompts, gptKey, debug
-  debugMe(debug, "ChatGPT", {
-    gptModel,
-    // gptKey,
-    autoPost: autoPost,
-    debug,
-  });
+  debugMe(debug, "ChatGPT");
   // console.log(
   //   "aiUrlSourceaiUrlSourceaiUrllSourceaiUrlSourceaiUrlSourceaiUrlSourceaiUrlSourceaiUrlSource"
   // );
-  console.log(aiUrlSource);
 
   const frontmatter = draftFrontmatter?.frontmatter || null;
   const content = draftFrontmatter?.content || null;
   const author = draftFrontmatter?.author || null;
-  console.log("frontmatter>>>>>>>>>>>", frontmatter);
-  console.log("frontmatter>>>>>>>>>>>", frontmatter);
-  console.log("content>>>>>>>>>>>", content);
-  console.log("content>>>>>>>>>>>", content);
 
   let webScrape = null;
   if (autoPost) {
@@ -200,7 +168,7 @@ async function scrapeToAiPipeline(
       autoPost,
       debug
     );
-    debugMe(debug, "Web Scraping", webScrape);
+    debugMe(debug, "Web Scraping");
   }
 
   // Generate prompts for AI based on the frontmatter, content, and optionally the latest news
@@ -219,11 +187,11 @@ async function scrapeToAiPipeline(
     .filter(Boolean)
     .join("\n\n");
 
-  debugMe(debug, "Prompts to Send", promptText);
+  debugMe(debug, "Prompts to Send");
 
   // Send the prompts to ChatGPT and get the AI-generated response
   const aiResponse = await chatGPT(gptModel, promptText, gptKey, debug);
-  debugMe(debug, "A.I. Response", aiResponse);
+  debugMe(debug, "A.I. Response");
 
   // Generate images based on the prompts using DALL-E
   const gptImgsUrl = await processImageGeneration(
@@ -233,7 +201,7 @@ async function scrapeToAiPipeline(
     debug
   );
 
-  debugMe(debug, "Dall-E Images", gptImgsUrl);
+  debugMe(debug, "Dall-E Images");
 
   // Upload the generated images to Cloudinary and get their URLs
   const postImgsUrl = await uploadCloudinary(
@@ -244,7 +212,7 @@ async function scrapeToAiPipeline(
     cloudinarySecret
   );
 
-  debugMe(debug, "Cloudinary Upload", postImgsUrl);
+  debugMe(debug, "Cloudinary Upload");
 
   return { aiResponse, postImgsUrl };
 }

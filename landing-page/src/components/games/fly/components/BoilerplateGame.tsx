@@ -13,7 +13,6 @@ export default function BoilerplateGame() {
   // Refs for Three.js objects to persist across renders without causing re-renders
   const sceneRef = useRef<THREE.Scene | null>(null);
   const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
-  const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
   const playerRef = useRef<THREE.Group | null>(null);
   const requestRef = useRef<number>(0);
 
@@ -49,7 +48,6 @@ export default function BoilerplateGame() {
     if (canvasRef.current) {
       canvasRef.current.appendChild(renderer.domElement);
     }
-    rendererRef.current = renderer;
 
     // --- 2. LIGHTING ---
     const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
@@ -70,7 +68,6 @@ export default function BoilerplateGame() {
     const gridHelper = new THREE.GridHelper(50, 50, 0x444444, 0x222222);
     scene.add(gridHelper);
 
-    setIsLoading(true);
     loader.load(
       "/games/stranger-craft/models/drone-3d.glb", // Using existing model as space_plane.glb is missing
       (gltf) => {
@@ -126,14 +123,9 @@ export default function BoilerplateGame() {
       window.removeEventListener("resize", handleResize);
       if (requestRef.current) cancelAnimationFrame(requestRef.current);
       
-      if (rendererRef.current) {
-        rendererRef.current.dispose();
-        if (canvasRef.current && canvasRef.current.contains(rendererRef.current.domElement)) {
-          canvasRef.current.removeChild(rendererRef.current.domElement);
-        }
-      }
-      
-      // Dispose Geometries/Materials
+      renderer.dispose();
+      renderer.domElement.remove();
+
       scene.traverse((o) => {
         if ((o as THREE.Mesh).geometry) (o as THREE.Mesh).geometry.dispose();
         if ((o as THREE.Mesh).material) {

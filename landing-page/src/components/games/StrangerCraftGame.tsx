@@ -89,8 +89,24 @@ export default function StrangerCraftGame({ onExit }: { onExit?: () => void }) {
     });
 
     // --- INITIALIZATION ---
+    const updateReactHotbar = (dim: string, mode: string, configs: any) => {
+        if (!configs.BLOCKS) return;
+        let items = [];
+        if (mode === 'BLOCK') {
+            const blocks = getHotbarBlocks(dim);
+            items = blocks.map(b => ({ type: 'block', id: b, color: configs.BLOCK_PROPS[b]?.color }));
+        } else {
+            // Blueprints
+            items = [1, 2, 3].map(i => ({ type: 'bp', id: i, label: `Proj ${i}` }));
+        }
+        setUiState(s => ({ ...s, hotbar: items }));
+    };
+
     useEffect(() => {
         if (!isStarted) return;
+
+        const e = engineRef.current;
+        let active = true;
 
         const initGame = async () => {
             setIsLoading(true);
@@ -105,8 +121,9 @@ export default function StrangerCraftGame({ onExit }: { onExit?: () => void }) {
                     fetch("/games/stranger-craft/config/inline-data.json").then((r) => r.json()),
                 ]);
 
+                if (!active) return;
+
                 // Store configs
-                const e = engineRef.current;
                 e.configs = {
                     BLOCKS: blocksConfig.BLOCKS,
                     BLOCK_PROPS: blocksConfig.BLOCK_PROPS,
@@ -168,6 +185,7 @@ export default function StrangerCraftGame({ onExit }: { onExit?: () => void }) {
 
                 // Textures
                 const textureAtlas = await createTextureAtlas();
+                if (!active) return;
                 const materialOpaque = new THREE.MeshBasicMaterial({ map: textureAtlas, vertexColors: true, side: THREE.DoubleSide });
                 const materialTrans = new THREE.MeshBasicMaterial({ map: textureAtlas, transparent: true, opacity: 1.0, alphaTest: 0.1, side: THREE.DoubleSide, vertexColors: true });
 
@@ -199,6 +217,7 @@ export default function StrangerCraftGame({ onExit }: { onExit?: () => void }) {
 
                 setLoadingText("Inicializando Física...");
                 const physicsData = await initPhysics(PLAYER_HALF_HEIGHT, PLAYER_RADIUS, getTerrainHeightWrapper);
+                if (!active) return;
                 e.physicsWorld = physicsData.physicsWorld;
                 e.playerBody = physicsData.playerBody;
                 e.playerCollider = physicsData.playerCollider;
@@ -209,6 +228,7 @@ export default function StrangerCraftGame({ onExit }: { onExit?: () => void }) {
 
                 setLoadingText("Gerando Mundo...");
                 await generateInitialChunks(scene, e.physicsWorld, e.playerBody.translation(), CHUNK_SIZE, RENDER_DISTANCE, generateChunkWrapper, e.chunks, markChunkDirtyWrapper);
+                if (!active) return;
 
                 // Build Physics for Initial Chunks
                 buildInitialPhysics(scene, e.physicsWorld, e.playerBody, e.chunks, CHUNK_SIZE, CHUNK_HEIGHT, PHYSICS_DISTANCE, BLOCKS, BLOCK_PROPS, materialOpaque, materialTrans, getFaceUVsWrapper, isSolidWrapper, getBlockWrapper);
@@ -546,8 +566,7 @@ export default function StrangerCraftGame({ onExit }: { onExit?: () => void }) {
                 const stepSize = 1 / 60; // Fixed 60Hz Physics
 
                 const renderLoop = () => {
-                    if (!isStarted) return; // Stop if stopped
-                    const e = engineRef.current;
+                    if (!active) return;
                     if (!e || !e.scene || !e.camera || !e.renderer) return;
 
                     const newTime = performance.now();
@@ -649,34 +668,24 @@ export default function StrangerCraftGame({ onExit }: { onExit?: () => void }) {
                 };
 
             } catch (err) {
+                if (!active) return;
                 console.error(err);
                 setLoadingText("Erro no Carregamento.");
             }
         };
 
-        if (isStarted) initGame();
+        initGame();
 
         return () => {
-            if (engineRef.current.requestID) cancelAnimationFrame(engineRef.current.requestID);
+            active = false;
+            cancelAnimationFrame(e.requestID);
             cleanupWorkers();
-            if (engineRef.current.cleanup) engineRef.current.cleanup();
+            e.cleanup?.();
+            e.cleanup = undefined;
         };
     }, [isStarted]);
 
     // UI Updates
-    const updateReactHotbar = (dim: string, mode: string, configs: any) => {
-        if (!configs.BLOCKS) return;
-        let items = [];
-        if (mode === 'BLOCK') {
-            const blocks = getHotbarBlocks(dim);
-            items = blocks.map(b => ({ type: 'block', id: b, color: configs.BLOCK_PROPS[b]?.color }));
-        } else {
-            // Blueprints
-            items = [1, 2, 3].map(i => ({ type: 'bp', id: i, label: `Proj ${i}` }));
-        }
-        setUiState(s => ({ ...s, hotbar: items }));
-    };
-
     // --- RENDER ---
     return (
         <div ref={containerRef} className="relative w-full h-full min-h-[600px] mt-[120px] bg-black overflow-hidden font-sans select-none">

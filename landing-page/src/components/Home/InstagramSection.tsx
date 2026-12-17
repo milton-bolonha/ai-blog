@@ -1,3 +1,4 @@
+import Image from "next/image";
 import React from "react";
 import { FaInstagram, FaHeart, FaComment } from "react-icons/fa";
 import Link from "next/link";
@@ -72,7 +73,9 @@ export const InstagramSection = () => {
               rel="noopener noreferrer"
               className="group relative aspect-square rounded-2xl overflow-hidden shadow-sm border border-zinc-300 bg-zinc-900"
             >
-              <img
+              <Image
+                fill
+                sizes="(min-width: 768px) 25vw, 50vw"
                 src={post.img}
                 alt="Escola de Artes Gráficas e Design"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-95"

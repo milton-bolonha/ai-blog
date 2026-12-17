@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import React from 'react';
 import dynamic from 'next/dynamic';
 import { ClientOnly } from '@/components/commons/ClientOnly';
@@ -29,9 +30,9 @@ export default function StrangerCraftPage() {
 
                     {/* Back Button Overlay */}
                     <div className="absolute top-4 left-4 z-50 pointer-events-none">
-                        <a href="/" className="pointer-events-auto px-4 py-2 bg-black/50 text-white/70 hover:text-white border border-white/20 rounded backdrop-blur transition-all text-sm font-bold uppercase tracking-widest">
+                        <Link href="/" className="pointer-events-auto px-4 py-2 bg-black/50 text-white/70 hover:text-white border border-white/20 rounded backdrop-blur transition-all text-sm font-bold uppercase tracking-widest">
                             ← Voltar
-                        </a>
+                        </Link>
                     </div>
                 </div>
             </ClientOnly>

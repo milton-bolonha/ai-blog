@@ -14,12 +14,7 @@ async function processImageGeneration(
   gptKey,
   debug
 ) {
-  debugMe(debug, "Prompts to Image", {
-    main_image_prompt,
-    additional_image_prompts,
-    gptKey,
-    debug,
-  });
+  debugMe(debug, "Prompts to Image");
 
   const imagesPrompts = [];
 
@@ -34,23 +29,13 @@ async function processImageGeneration(
   const generatedImageUrls = [];
 
   for (const prompt of imagesPrompts) {
-    console.log("!!!prompt.image_prompt || prompt, gptKey, debug!!!!");
-    console.log("prompt.image_prompt");
-    console.log(prompt.image_prompt);
-    console.log("prompt");
-    console.log(prompt);
-    console.log("gptKey");
-    console.log(gptKey);
-    console.log("debug");
-    console.log(debug);
-
     // Generate the image using DALL-E
     const imageUrl = await dallE(prompt?.image_prompt || prompt, gptKey, debug);
     if (imageUrl) {
       generatedImageUrls.push(imageUrl);
     }
   }
-  debugMe(debug, "DALL-E Images", generatedImageUrls);
+  debugMe(debug, "DALL-E Images");
 
   return generatedImageUrls;
 }

@@ -12,12 +12,9 @@ const PreflightView = () => {
     const timerRef = React.useRef(null);
     const [previewUrl, setPreviewUrl] = React.useState('');
     React.useEffect(() => () => clearInterval(timerRef.current), []);
-    React.useEffect(() => {
-        if (!file || !file.type.startsWith('image/')) return;
-        const url = URL.createObjectURL(file);
-        setPreviewUrl(url);
-        return () => URL.revokeObjectURL(url);
-    }, [file]);
+    React.useEffect(() => () => {
+        if (previewUrl) URL.revokeObjectURL(previewUrl);
+    }, [previewUrl]);
 
     const handleDrop = (e) => {
         e.preventDefault();
@@ -29,26 +26,26 @@ const PreflightView = () => {
 
     const startAnalysis = (uploadedFile) => {
         clearInterval(timerRef.current);
+        setPreviewUrl(uploadedFile.type.startsWith('image/') ? URL.createObjectURL(uploadedFile) : '');
         setFile(uploadedFile);
         setAnalysisState('analyzing');
         setProgress(0);
         setZoom(1);
         setShowRisks(false);
         
-        const interval = setInterval(() => {
-            setProgress(p => {
-                if (p >= 100) {
-                    clearInterval(interval);
-                    setAnalysisState('result');
-                    return 100;
-                }
-                return p + 15;
-            });
+        let percent = 0;
+        timerRef.current = setInterval(() => {
+            percent = Math.min(100, percent + 15);
+            setProgress(percent);
+            if (percent === 100) {
+                clearInterval(timerRef.current);
+                setAnalysisState('result');
+            }
         }, 400);
-        timerRef.current = interval;
     };
 
     const reset = () => {
+        setPreviewUrl('');
         setFile(null);
         setAnalysisState('idle');
     };
@@ -142,6 +139,7 @@ const PreflightView = () => {
                 <div className="flex-1 w-full h-full flex items-center justify-center overflow-auto custom-scrollbar relative p-12">
                     <div style={{ transform: `scale(${zoom})`, transformOrigin: 'center' }} className="transition-transform duration-200 ease-out flex items-center justify-center">
                         {isImage && file ? (
+                            // eslint-disable-next-line @next/next/no-img-element -- Local blob URL.
                             <img src={previewUrl || undefined} alt="Prévia do arquivo enviado" className="max-w-[80vw] max-h-[80vh] object-contain drop-shadow-2xl rounded-sm" />
                         ) : (
                             <div className="w-[400px] h-[550px] bg-white shadow-2xl flex flex-col items-center justify-center border border-slate-200 relative overflow-hidden">

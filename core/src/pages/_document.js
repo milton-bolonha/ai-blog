@@ -24,8 +24,8 @@ export default class MyDocument extends Document {
       <Html lang="en-US">
         <Head>
           <link
-            rel="icon prefetch"
-            href={logos.faviconLogo || "/brandimages/favicon.png"}
+            rel="icon"
+            href={logos.faviconLogo || "/blog/brandimages/favicon.ico"}
             sizes="any"
           />
           <link rel="preconnect" href="https://fonts.googleapis.com" />
