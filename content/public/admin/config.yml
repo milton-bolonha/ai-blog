@@ -2,7 +2,7 @@ backend:
   name: git-gateway
   repo: ai-blog
   branch: master
-  site_domain: https://escoladeartesgraficas.com.br/blog
+  site_domain: https://arte.instituto.app/blog
 
 media_folder: "core/public/posts"
 public_folder: ""

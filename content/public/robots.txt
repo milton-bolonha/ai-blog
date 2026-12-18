@@ -1392,7 +1392,7 @@ Disallow:/
 User-agent: zgrab
 Disallow:/
 
-Sitemap: https://escoladeartesgraficas.com.br/blog/sitemaps.xml
-Sitemap: https://escoladeartesgraficas.com.br/blog/post-sitemap.xml
-Sitemap: https://escoladeartesgraficas.com.br/blog/page-sitemap.xml
+Sitemap: https://arte.instituto.app/blog/sitemaps.xml
+Sitemap: https://arte.instituto.app/blog/post-sitemap.xml
+Sitemap: https://arte.instituto.app/blog/page-sitemap.xml
   
