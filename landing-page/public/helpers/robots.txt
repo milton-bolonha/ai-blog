@@ -1529,10 +1529,6 @@ User-agent: oBot
 Disallow:/
 User-agent: omgili
 Disallow:/
-User-agent: openai
-Disallow:/
-User-agent: openai.com
-Disallow:/
 User-agent: page scorer
 Disallow:/
 User-agent: pcBrowser
