@@ -58,10 +58,10 @@ export default function ReadingDirectory({ entries, levels, tutorials = false })
               <h1>{heading}</h1>
               <p>{description}</p>
               <div className={styles.actions}>
-                {first && <Link className="blog-reading-cta blog-reading-cta--trail" href={routeFor(first.slug, tutorials)}>
+                {first && <Link className="blog-reading-cta blog-reading-cta--primary" href={routeFor(first.slug, tutorials)}>
                   {tutorials ? "Começar pelos tutoriais" : "Começar a trilha"} <span aria-hidden="true">→</span>
                 </Link>}
-                <Link className="blog-reading-cta blog-reading-cta--tutorials" href={tutorials ? "/trilha/" : "/tutoriais/"}>
+                <Link className="blog-reading-cta blog-reading-cta--secondary" href={tutorials ? "/trilha/" : "/tutoriais/"}>
                   {tutorials ? "Ver trilha completa" : "Explorar tutoriais"}
                 </Link>
               </div>

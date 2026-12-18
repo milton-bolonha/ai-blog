@@ -3,6 +3,8 @@ import Link from "next/link";
 import Image from "next/image";
 
 import { markLogo } from "../lib/blog-brand";
+import slugify from "slugify";
+import social from "@/content/settings/linkTree.json";
 import mainMenu from "@/content/settings/mainMenu.json";
 import general from "@/content/settings/general.json";
 import business from "@/content/settings/business.json";
@@ -22,6 +24,24 @@ const Footer = ({ topCategories }) => {
               style={{ objectFit: 'contain' }}
             />
           </Link>
+          <p className="footer-intro">
+            O Instituto Organizacionista capacita profissionais para o novo mercado gráfico com manuais práticos de arte-final e apps pedagógicos.
+          </p>
+          {social.linkTree.length > 0 && (
+            <nav className="footer-social" aria-labelledby="footer-social-heading">
+              <h2 id="footer-social-heading" className="footer-heading">Acompanhe a escola</h2>
+              <ul>
+                {social.linkTree.map(({ label, href }) => (
+                  <li key={href}>
+                    <a href={href} target="_blank" rel="noreferrer">
+                      <Image src={`/blog/brandimages/${slugify(label).toLowerCase()}.svg`} alt="" width={20} height={20} />
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
         </div>
         {theme?.header?.bottomMainMenu ? (
           <div className="right footer-bottom">

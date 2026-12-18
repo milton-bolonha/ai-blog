@@ -43,13 +43,13 @@ a.blog-reading-cta {
   font-weight: 700;
   text-decoration: none;
 }
-a.blog-reading-cta--trail {
+a.blog-reading-cta--primary {
   background: var(--blog-yellow, #ffd400);
   border-color: transparent;
   color: var(--blog-ink, #09090b);
   &:hover { background: #ffe566; color: #09090b !important; }
 }
-a.blog-reading-cta--tutorials {
+a.blog-reading-cta--secondary {
   background: transparent;
   border-color: var(--reading-cta-outline, #71717a);
   color: var(--reading-cta-ink, #09090b);

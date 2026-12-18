@@ -119,10 +119,10 @@ export default function PostReadingPath({ path, tutorialMode }) {
             fallbackLabel={tutorialMode ? "Concluir os tutoriais" : "Concluir a trilha"} fallbackTitle={indexTitle} />
         </div>
         <div className="reading-index-links">
-          <Link className="blog-reading-cta blog-reading-cta--trail" href={tutorialMode ? `/${path.slug}/` : "/trilha/"}>
+          <Link className="blog-reading-cta blog-reading-cta--primary" href={tutorialMode ? `/${path.slug}/` : "/trilha/"}>
             {tutorialMode ? "Ler na ordem da trilha completa" : "Ver a trilha completa"}
           </Link>
-          <Link className="blog-reading-cta blog-reading-cta--tutorials" href="/tutoriais/">Ver todos os tutoriais</Link>
+          <Link className="blog-reading-cta blog-reading-cta--secondary" href="/tutoriais/">Ver todos os tutoriais</Link>
         </div>
       </nav>
     </div>

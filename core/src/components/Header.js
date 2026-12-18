@@ -9,13 +9,9 @@ import business from "@/content/settings/business.json";
 import { mainLogo } from "../lib/blog-brand";
 import { headerCategories } from "../lib/getCategory";
 
-const shortcuts = [
-  { label: "Trilha de leitura", href: "trilha", variant: "trail" },
-  { label: "Tutoriais", href: "tutoriais", variant: "tutorials" },
-];
 const menuPosition = theme.header.headerMainMenu;
 const configuredMenu = theme.header.headerMainMenuType === "category" ? headerCategories : (mainMenu.mainMenu || []);
-const sections = configuredMenu.filter(item => !shortcuts.some(shortcut => shortcut.href === item.href));
+const sections = configuredMenu.filter(({ href }) => href !== "trilha" && href !== "tutoriais");
 
 export default function Header({ pathname, gtagCounter, logoW, logoH, campaignMode }) {
   const [open, setOpen] = useState(false);
@@ -70,15 +66,28 @@ export default function Header({ pathname, gtagCounter, logoW, logoH, campaignMo
             <nav id="site-navigation" aria-label="Menu principal do blog"
               className="blog-menu" data-open={open} itemScope itemType="https://schema.org/SiteNavigationElement">
               <ul id="mainmenu">
-                {[...sections, ...shortcuts].map(({ href, label, variant }) => (
+                {sections.map(({ href, label }) => (
                   <li key={href}>
                     <Link href={"/" + href} itemProp="url" onClick={() => setOpen(false)}
-                      className={variant ? `blog-reading-cta blog-reading-cta--${variant}` : "blog-menu__category"}
+                      className="blog-menu__category"
                       aria-current={pathname === href ? "page" : undefined}>
                       {label}
                     </Link>
                   </li>
                 ))}
+                <li>
+                  {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- The origin root belongs to the landing app, outside the blog basePath. */}
+                  <a href="/" itemProp="url" className="blog-reading-cta blog-reading-cta--primary">
+                    Kit Arte Finalista
+                  </a>
+                </li>
+                <li>
+                  <Link href="/trilha/" itemProp="url" onClick={() => setOpen(false)}
+                    className="blog-reading-cta blog-reading-cta--secondary"
+                    aria-current={pathname === "trilha" ? "page" : undefined}>
+                    Trilha de leitura
+                  </Link>
+                </li>
               </ul>
             </nav>
           </>

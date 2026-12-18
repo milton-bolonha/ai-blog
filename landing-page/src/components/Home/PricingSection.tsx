@@ -16,8 +16,13 @@ const planIcons: Record<string, React.ComponentType<any>> = {
   Empresarial: FaBuilding,
 };
 
+// Home presents the standard kit, the featured kit, then the business offer.
+const homePosition = (plan: { highlight: boolean; business?: boolean }) =>
+  plan.business ? 2 : Number(plan.highlight);
+
 export const PricingSection = (_props: PricingSectionProps) => {
   const content = pricingData.pricingSection;
+  const plans = [...content.plans].sort((a, b) => homePosition(a) - homePosition(b));
 
   return (
     <section
@@ -50,7 +55,7 @@ export const PricingSection = (_props: PricingSectionProps) => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
-          {content.plans.map((plan: any, index: number) => {
+          {plans.map((plan, index) => {
             const IconComp = planIcons[plan.name] || FaBook;
             return (
               <div

@@ -4,7 +4,7 @@
         <title>Escola de Artes Gráficas e Design Atom Feed</title>
         <link>https://escoladeartesgraficas.com.br/blog/</link>
         <description>Mais de 20 anos de experiência formando profissionais em Design Gráfico, Arte-Final, Pré-Impressão, Gráfica Digital e Offset.</description>
-        <lastBuildDate>Thu, 17 Dec 2026 19:33:58 GMT</lastBuildDate>
+        <lastBuildDate>Fri, 18 Dec 2026 02:13:31 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>Mais de 20 anos de experiência formando profissionais em Design Gráfico, Arte-Final, Pré-Impressão, Gráfica Digital e Offset. Feed</generator>
         <language>pt-br</language>
@@ -15,10 +15,10 @@
         </image>
         <copyright>© 2026 Escola de Artes Gráficas e Design. All Rights Reserved.</copyright>
         <category>fundamentos</category>
-        <category>imposicao</category>
-        <category>acabamento</category>
-        <category>producao-grafica</category>
         <category>pre-impressao</category>
+        <category>producao-grafica</category>
+        <category>acabamento</category>
+        <category>imposicao</category>
         <atom:link href="https://escoladeartesgraficas.com.br/blog/rss-feed.xml" rel="self" type="application/rss+xml"/>
         <item>
             <title><![CDATA[Corte, vinco, dobra e laminação em uma pasta impressa]]></title>

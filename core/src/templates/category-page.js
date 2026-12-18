@@ -95,8 +95,8 @@ export default function CategoryPage({ categorySlug, category, featured, article
             )}
           </div>
           <nav className={styles.shortcuts} aria-label="Guias de leitura">
-            <Link className="blog-reading-cta blog-reading-cta--trail" href="/trilha/">Trilha de leitura</Link>
-            <Link className="blog-reading-cta blog-reading-cta--tutorials" href="/tutoriais/">Tutoriais</Link>
+            <Link className="blog-reading-cta blog-reading-cta--primary" href="/trilha/">Trilha de leitura</Link>
+            <Link className="blog-reading-cta blog-reading-cta--secondary" href="/tutoriais/">Tutoriais</Link>
           </nav>
         </div>
         {lead && (

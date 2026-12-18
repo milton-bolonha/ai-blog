@@ -23,7 +23,8 @@
     max-width: 14rem;
     text-decoration: none;
     line-height: 1.15;
-    font-size: 1rem;
+    font-size: .9375rem;
+    letter-spacing: -.025em;
     font-weight: 700;
     color: #fafafa;
   }
@@ -32,7 +33,7 @@
     height: auto;
     border-radius: 8px;
   }
-  &__brand:hover { color: #ffd400 !important; }
+  &__brand:hover { color: #ffd400; text-decoration: none; }
   :focus-visible { outline: 2px solid #ffd400; outline-offset: 3px; }
 
   @media (min-width: $media960) {

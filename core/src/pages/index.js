@@ -1,5 +1,4 @@
 import { usePathname } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
 import { categorySlug, getArchiveLabels } from "../lib/category-groups.cjs";
 import { mostPopularCategory } from "../lib/getCategory";
@@ -7,7 +6,6 @@ import postsData from "@/content/cache/postsDatas.json";
 import general from "@/content/settings/general.json";
 import business from "@/content/settings/business.json";
 import logos from "@/content/settings/logos.json";
-import linkTree from "@/content/settings/linkTree.json";
 import useLocation, { hasLocationPlaceholder } from "../services/use-location";
 import { trackBlogClick } from "../lib/public-google-settings";
 import AdUnit from "../components/AdUnit";
@@ -57,8 +55,7 @@ export default function Home() {
     <>
       <SeoContainer killSeo={false} data={infos} />
       <HeaderContainer pathname={pathname} opt={{ pageHasMenu: true }} gtagCounter={trackBlogClick} />
-      <main className={styles.page}>
-        <h1>{title}</h1>
+      <main className={styles.page} aria-label="Blog">
         {featured.length > 0 && <BlogList posts={featured} variant="features" {...location} />}
         <AdUnit />
         {popular.length > 0 && (
@@ -74,17 +71,6 @@ export default function Home() {
           </section>
         )}
         <AdUnit />
-        {linkTree.linkTree.length > 0 && (
-          <nav aria-label="Redes sociais da escola" className={styles.social}>
-            <h2>Acompanhe a escola</h2>
-            {linkTree.linkTree.map(({ label, href }) => (
-              <a key={href} href={href} target="_blank" rel="noreferrer">
-                <Image src={`/blog/brandimages/${categorySlug(label)}.svg`} alt="" width={22} height={22} />
-                {label} <span aria-hidden="true">↗</span>
-              </a>
-            ))}
-          </nav>
-        )}
       </main>
       <FooterContainer />
       <ScrollTop />
