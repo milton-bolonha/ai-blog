@@ -240,7 +240,7 @@ export default function Home({ siteUrl, navigatorSettings, layoutMode }: HomePro
 
 export const getStaticProps: GetStaticProps<HomeProps> = async () => ({
   props: {
-    siteUrl: getGeneralSettings()?.siteUrl || "https://escoladeartesgraficas.com.br",
+    siteUrl: getGeneralSettings()?.siteUrl || "https://arte.instituto.app",
     navigatorSettings: getNavigatorSettings(),
     layoutMode: getThemeSettings()?.generalThemeSettings?.layoutMode === "horizontal" ? "horizontal" : "vertical",
   },
