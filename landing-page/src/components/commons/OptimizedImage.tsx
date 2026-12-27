@@ -28,23 +28,9 @@ export const OptimizedImage = ({
 }: OptimizedImageProps) => {
   const [error, setError] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [imgSrc, setImgSrc] = useState(fallback);
+  const imgSrc = typeof src === "string" ? src : "default" in src ? src.default.src : src.src;
   const containerRef = useRef<HTMLDivElement>(null);
   const rendererRef = useRef<any>(null);
-
-  useEffect(() => {
-    const img = new window.Image();
-    img.onload = () => {
-      setImgSrc(img.src);
-      setLoading(false);
-    };
-    img.onerror = () => {
-      setError(true);
-      setLoading(false);
-    };
-    img.src = typeof src === "string" ? src : "default" in src ? src.default.src : src.src;
-    return () => { img.onload = null; img.onerror = null; };
-  }, [src]);
 
   // Initialize framer-blocks when cubeFrame is enabled
   // Lazy load state (priority loads immediately)
@@ -152,8 +138,10 @@ export const OptimizedImage = ({
             unoptimized
             quality={100}
             className={`${className} ${shape === "circle" ? "rounded-full" : ""} object-contain`}
-            loading={priority ? undefined : "lazy"}
-            priority={priority}
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : undefined}
+            onLoad={() => setLoading(false)}
+            onError={() => { setError(true); setLoading(false); }}
             {...props}
           />
           {/* Overlay Estático "Sinta-se Bem-Vind@!" - Transição Suave */}

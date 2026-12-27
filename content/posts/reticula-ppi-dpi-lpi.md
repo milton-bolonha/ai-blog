@@ -10,6 +10,9 @@ layout: post
 image: "/3d-mark-2.png"
 featuredPost: false
 draft: false
+faq:
+  - question: "Como medir uma retícula de 150 lpi usando uma lupa graduada?"
+    answer: "Escolha uma região com uma tinta e meça perpendicularmente do centro da primeira linha ao da vigésima primeira. Esses 20 intervalos ocupam cerca de 3,39 mm."
 ---
 
 A foto indica 300 ppi no layout, a gráfica especificou uma retícula de 150 lpi e a ficha da gravadora de chapas informa 2.400 dpi. Os três números podem descrever corretamente a mesma página. Antes de redimensionar a imagem, identifique o que cada medida está contando em uma polegada.

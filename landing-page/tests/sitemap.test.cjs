@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { getPublishedPaths } = require('../../generate-sitemap');
+const { getPublishedPaths } = require('../../.workspace/scripts/generate-sitemap');
 
 test('indexes concrete published routes, skips missing/template and error pages', t => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sitemap-'));
@@ -19,7 +19,7 @@ test('indexes concrete published routes, skips missing/template and error pages'
 test('includes the mounted blog sitemap on a standalone landing export', t => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sitemap-blog-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
-  const base = require('../content/settings/general.json').siteUrl;
+  const base = require('../../content/settings/business.json').siteUrl;
   for (const route of ['blog', 'blog/impresso', 'blog/404', 'blog/500', 'blog/draft', 'blog/externo']) {
     fs.mkdirSync(path.join(dir, route), { recursive: true });
     fs.writeFileSync(path.join(dir, route, 'index.html'), '');

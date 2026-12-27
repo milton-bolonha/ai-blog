@@ -2,8 +2,6 @@
 @import "tailwindcss";
 
 /* Fontsource packages */
-@import "@fontsource-variable/inter";
-@import "@fontsource-variable/geologica";
 @import "@fontsource/space-mono";
 @import "@fontsource-variable/noto-serif";
 
@@ -264,25 +262,34 @@ p {
   letter-spacing: -0.01em;
 }
 
-/* Remove ALL button outlines */
-button,
-button:focus,
-button:active,
-button:focus-visible {
-  outline: none !important;
-  box-shadow: none !important;
-  -webkit-tap-highlight-color: transparent !important;
+button {
+  -webkit-tap-highlight-color: transparent;
 }
 
-*:focus {
-  outline: none !important;
-  box-shadow: none !important;
+:focus:not(:focus-visible) { outline: none; }
+
+:focus-visible {
+  outline: 3px solid #006073;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+  scroll-margin-block: 6rem 4rem;
 }
 
-*:focus-visible {
-  outline: none !important;
-  box-shadow: none !important;
+.skip-content {
+  position: fixed;
+  top: .75rem;
+  left: .75rem;
+  z-index: 1000;
+  padding: .75rem 1rem;
+  color: #09090b;
+  background: #ffd400;
+  border-radius: .5rem;
+  transform: translateY(-200%);
 }
+
+.skip-content:focus { transform: none; }
+html:has(dialog:modal) { overflow: hidden; }
+dialog.site-overlay::backdrop { background: transparent; }
 
 /* Estilos para posts e páginas */
 /* Estilos para posts e páginas - DARK THEME DEFAULT */

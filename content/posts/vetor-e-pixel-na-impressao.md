@@ -10,6 +10,9 @@ layout: post
 image: "/3d-mark-2-d.png"
 featuredPost: false
 draft: false
+faq:
+  - question: "Colocar a captura do logotipo em um PDF permite ampliá-lo para uma caixa?"
+    answer: "A captura mantém os pixels originais dentro do PDF e pode perder nitidez ao ampliar. Peça o arquivo vetorial da marca e confira a borda das curvas no tamanho de uso."
 ---
 
 A padaria tem uma marca bem pequena no ícone do celular e quer imprimi-la grande em uma caixa. Se o único arquivo disponível é a captura daquele ícone, a curva do pão pode ficar serrilhada. A pergunta a fazer ao designer é simples: você ainda tem a versão vetorial da marca? Se você só tiver a marca em pixels, veja [como conferir a resolução no tamanho de impressão](/blog/resolucao-efetiva-da-imagem/).

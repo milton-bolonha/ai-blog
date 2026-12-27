@@ -10,6 +10,9 @@ layout: post
 image: "/bg-fundo-white.jpg"
 featuredPost: false
 draft: false
+faq:
+  - question: "Como pedir orçamento para 200 cardápios distribuídos entre quatro restaurantes?"
+    answer: "Indique 50 unidades de cada versão e peça o custo de preparação de cada arte. Pergunte se a gráfica consegue agrupar as versões e quanto custaria repor 50 unidades."
 ---
 
 Você precisa de 200 cardápios para sexta-feira. Daqui a um mês, metade dos preços vai mudar. Ao cotar offset e digital, comece pela quantidade de exemplares **idênticos que serão usados antes da próxima revisão**. Imprimir mais para baixar o valor unitário pode deixar uma caixa inteira de cardápios vencidos.

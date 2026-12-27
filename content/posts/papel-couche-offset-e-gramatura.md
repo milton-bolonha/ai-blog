@@ -10,6 +10,9 @@ layout: post
 image: "/bg-fundo-white.jpg"
 featuredPost: false
 draft: false
+faq:
+  - question: "Como testar se o verso do cartão aceita escrita sem borrar?"
+    answer: "Escreva a mesma palavra nas amostras de papel. Aguarde o tempo que o participante terá na oficina e passe o dedo sobre a escrita. Identifique a amostra escolhida."
 ---
 
 Uma oficina vai entregar um cartão com a foto da atividade na frente e espaço para o participante escrever no verso. Ao pedir papel, você ouve “couché” e “offset”. Comece pedindo uma amostra de cada um. Olhe a foto, vire o cartão e experimente a caneta que será usada no evento. Se as folhas vão formar um livro, vale conferir também [o sentido da fibra na encadernação](/blog/fibra-do-papel-na-encadernacao/).

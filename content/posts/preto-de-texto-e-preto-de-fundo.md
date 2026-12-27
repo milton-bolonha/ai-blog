@@ -10,6 +10,9 @@ layout: post
 image: "/3d-mark-2-d.png"
 featuredPost: false
 draft: false
+faq:
+  - question: "Posso usar a amostra Registro nos preços em preto do cardápio?"
+    answer: "A amostra Registro imprime em todas as separações. Para preços especificados em preto único, use apenas K e confira se os números aparecem só nessa separação."
 ---
 
 Uma legenda preta de corpo pequeno sobre papel branco pode sair só na tinta preta, o K da quadricromia. Assim, a borda de cada letra depende de uma única impressão. Já uma capa com um grande campo escuro pode pedir um preto composto, em que outras tintas reforçam o fundo. Vale tratar a legenda e a capa como duas decisões distintas, mesmo quando ambas aparecem igualmente escuras no monitor.

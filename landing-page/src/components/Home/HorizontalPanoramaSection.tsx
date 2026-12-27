@@ -67,7 +67,7 @@ export const HorizontalPanoramaSection = () => {
     <div
       id="panorama"
       ref={containerRef}
-      className="relative h-[300vh] bg-[#09090b] text-white"
+      className="relative h-[300vh] overflow-x-clip bg-[#09090b] text-white"
     >
       <div className="absolute inset-0 bg-[#09090b]/55" aria-hidden="true" />
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-size-[60px_60px] pointer-events-none" />

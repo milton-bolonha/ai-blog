@@ -10,6 +10,9 @@ tags: [lombada, papel, capa]
 layout: post
 featuredPost: true
 draft: false
+faq:
+  - question: "Uso 150 ou 300 na conta de um miolo de 300 páginas?"
+    answer: "Use 150 quando a ficha informar a espessura de cada folha. Se a gráfica fornecer um fator por página, multiplique esse fator por 300."
 ---
 
 Para estimar a lombada, descubra primeiro se o fornecedor informou a espessura **por folha** ou um fator **por página**. Um miolo de 300 páginas tem 150 folhas no livro acabado. Aplicar um fator por folha às 300 páginas dobra a estimativa e desloca as duas dobras da capa.

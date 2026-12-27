@@ -1,4 +1,5 @@
-import type { CSSProperties } from "react";
+import { useEffect, type CSSProperties } from "react";
+import { registerCatalogTool } from "@/lib/catalog-tool";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/router";
@@ -33,7 +34,7 @@ function CatalogCard({ item }: { item: GraphicCatalogItem }) {
     <li className={styles.card} data-feature={isBook}>
       {item.image && (
         <div className={styles.thumbnail} data-cover={cover}>
-          <Image src={item.image.src} alt="" fill sizes={isBook ? "(max-width: 600px) 105px, 250px" : "(max-width: 600px) 92vw, 380px"} />
+          <Image src={item.image.src} alt="" fill loading={isBook ? "eager" : "lazy"} fetchPriority={isBook ? "high" : undefined} sizes={isBook ? "(max-width: 600px) 105px, 250px" : "(max-width: 600px) 92vw, 380px"} />
         </div>
       )}
       <div className={styles.cardBody}>
@@ -61,6 +62,7 @@ function CatalogCard({ item }: { item: GraphicCatalogItem }) {
 
 export default function Catalogo() {
   const router = useRouter();
+  useEffect(registerCatalogTool, []);
   const selected = groups.find(group => group.id === router.query.category);
 
   function selectCategory(category?: CatalogCategory) {

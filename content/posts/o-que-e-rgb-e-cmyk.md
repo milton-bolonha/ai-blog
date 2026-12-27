@@ -10,6 +10,9 @@ layout: post
 image: "/3d-mark-2.png"
 featuredPost: false
 draft: false
+faq:
+  - question: "Por que a estrela branca da etiqueta fica marrom no papel kraft?"
+    answer: "Na impressão só com CMYK, a área sem tinta mostra o próprio kraft. Se o branco for indispensável, consulte a gráfica sobre tinta branca ou escolha outro papel."
 ---
 
 **RGB descreve a cor em três canais de luz. CMYK descreve as quantidades de quatro tintas da impressão.** Para perceber a diferença, abra uma página branca no celular e segure uma folha branca ao lado dela. O celular produz o branco emitindo luz. A folha aparece branca porque reflete a luz que recebe.

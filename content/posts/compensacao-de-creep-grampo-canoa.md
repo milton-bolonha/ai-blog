@@ -10,6 +10,9 @@ layout: post
 image: "/box-3.jpg"
 featuredPost: false
 draft: false
+faq:
+  - question: "Posso digitar no InDesign o deslocamento medido em uma única página?"
+    answer: "Confira a unidade e a distribuição do ajuste. O InDesign reparte o valor pela dupla de páginas, então copiar a medida de um lado pode produzir só metade do deslocamento esperado."
 ---
 
 Num livreto grampeado na dobra, a folha externa precisa contornar todas as outras. Ao fechar o conjunto, as folhas internas avançam na borda oposta à lombada. Esse deslocamento progressivo é o **creep**. A guilhotina refila o livreto fechado e retira mais papel das folhas que avançaram. Por isso um número de página bem posicionado no começo da revista pode ficar apertado no centro.

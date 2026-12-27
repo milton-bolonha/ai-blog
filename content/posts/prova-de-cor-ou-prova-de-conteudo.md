@@ -10,6 +10,9 @@ layout: post
 image: "/3d-mark-3.png"
 featuredPost: false
 draft: false
+faq:
+  - question: "Como aprovar os textos do catálogo enquanto a prova de cor está pendente?"
+    answer: "Registre a revisão do catálogo e indique quais textos e códigos foram aprovados. Deixe explícito quais cores ainda dependem da avaliação da prova identificada."
 ---
 
 Um catálogo de revestimentos tem três riscos diferentes: o código de um produto pode estar trocado, uma legenda pode cair sobre a dobra e duas amostras de bege podem parecer iguais na foto impressa. Cada risco pede uma prova diferente. Antes de responder “aprovado” à gráfica, escreva o que você conseguiu verificar e a qual versão do arquivo a resposta se refere.

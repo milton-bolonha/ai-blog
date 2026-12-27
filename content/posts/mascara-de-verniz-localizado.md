@@ -10,6 +10,9 @@ tags: [verniz localizado, máscara, registro]
 layout: post
 featuredPost: false
 draft: false
+faq:
+  - question: "Como distinguir erro de escala e de posição na máscara de verniz?"
+    answer: "Sobreponha a máscara à arte em tamanho real. Se só uma borda escapar, confira a escala. Se ambas se deslocarem para o mesmo lado, revise a posição."
 ---
 
 A máscara de verniz localizado é o desenho das áreas que receberão o acabamento. Para fazer o brilho acompanhar um símbolo impresso, duplique o símbolo na posição original e preserve o tamanho e a origem da página. Um arquivo só com o símbolo, exportado com a página ajustada ao desenho, pode perder a referência que o alinha à impressão.

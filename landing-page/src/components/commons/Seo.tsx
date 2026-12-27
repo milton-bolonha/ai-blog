@@ -1,4 +1,6 @@
-import serializeJsonLd from "../../../../core/src/lib/serialize-json-ld.cjs";
+import { siteConfig as site } from "@/config/site";
+import serializeJsonLd from "../../../../blog/src/lib/serialize-json-ld.cjs";
+import pricing from "../../../content/home/pricing.json";
 import React from "react";
 import Head from "next/head";
 import settings from "../../../content/settings/seo.json";
@@ -16,6 +18,9 @@ export interface SeoData {
   brandCardImage?: string;
   topology?: "post" | "page";
   bookTitle?: string;
+  faq?: { question: string; answer: string }[];
+  appName?: string;
+  noindex?: boolean;
   datePublished?: string;
   dateModified?: string;
   themeColor?: string;
@@ -37,15 +42,17 @@ export default function Seo({ children, data }: SeoProps) {
     dateModified, bookTitle, fbAppID, adsAccount, twitterHandle, locale = "pt_BR" } = data;
   const canonical = new URL(slug, siteUrl).href;
   const home = new URL("/", siteUrl).href;
-  const isSchool = home === new URL("/", settings.organization.url).href;
+  const isSchool = home === new URL("/", site.url).href;
   const siteName = isSchool ? settings.organization.name : author;
   const publisher = { "@id": home + "#publisher" };
   const website = { "@id": home + "#website" };
   const page = { "@id": canonical + "#webpage" };
   const book = { "@id": home + "#manual" };
-  const image = new URL(data.featuredImage || data.brandCardImage || settings.defaultImage, siteUrl).href;
+  const image = new URL(isSchool && (bookTitle || !data.featuredImage) ? "/blog/social/manual-impresso.png" : data.featuredImage || data.brandCardImage || settings.defaultImage, siteUrl).href;
   const imageAlt = data.imageAlt || (data.featuredImage || data.brandCardImage ? title : "Capa do manual Arte-Final para Designers");
   const language = locale.replace("_", "-");
+  const plan = pricing.pricingSection.plans.find(p => slug === "/catalogo/" + p.slug + "/");
+  const price = plan?.ctaLabel.match(/^R\$\s*(\d+),(\d{2})$/);
   const nodes = [
     {
       ...publisher,
@@ -65,9 +72,25 @@ export default function Seo({ children, data }: SeoProps) {
     }] : []),
     ...(topology === "post" ? [{
       "@type": "BlogPosting", "@id": canonical + "#article",
-      headline: title, description, image, datePublished, dateModified: dateModified || datePublished,
+      headline: title, description, image, datePublished, dateModified,
       author: author === siteName ? publisher : { "@type": "Person", name: author },
       publisher, mainEntityOfPage: page, keywords: keywords?.join(", "),
+    }] : []),
+    ...(plan && price && !plan.business ? [{
+      "@type": "Product", "@id": canonical + "#produto", name: plan.name,
+      description: plan.tagline, image, url: canonical, mainEntityOfPage: page,
+      offers: { "@type": "Offer", priceCurrency: "BRL", price: price[1] + "." + price[2], url: canonical },
+    }] : []),
+    ...(data.appName ? [{
+      "@type": "WebApplication", "@id": canonical + "#app", name: data.appName,
+      applicationCategory: "EducationalApplication", operatingSystem: "Web", inLanguage: language,
+      description, url: canonical, publisher, mainEntityOfPage: page,
+    }] : []),
+    ...(data.faq?.length ? [{
+      "@type": "FAQPage", "@id": canonical + "#duvidas", isPartOf: page,
+      mainEntity: data.faq.map(({ question, answer }) => ({
+        "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer },
+      })),
     }] : []),
     ...(canonical !== home ? [{
       "@type": "BreadcrumbList",
@@ -82,7 +105,7 @@ export default function Seo({ children, data }: SeoProps) {
   return (
     <Head>
       <title>{title}</title>
-      <meta name="robots" content="index, follow" />
+      <meta name="robots" content={data.noindex ? "noindex, follow" : "index, follow, max-image-preview:large"} />
       <meta name="description" content={description} />
       <meta name="author" content={author} />
       <meta name="image" content={image} />

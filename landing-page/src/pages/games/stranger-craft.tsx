@@ -1,3 +1,4 @@
+import business from '../../../../content/settings/business.json';
 import Link from 'next/link';
 import React from 'react';
 import dynamic from 'next/dynamic';
@@ -13,8 +14,9 @@ export default function StrangerCraftPage() {
     const seoData = {
         title: "Stranger Craft - Modo Arquiteto",
         description: "Explore o Mundo Invertido e construa estruturas incríveis neste jogo voxel 3D.",
-        siteUrl: "https://miltonbolonha.com.br",
-        slug: "/games/stranger-craft",
+        siteUrl: business.siteUrl,
+        noindex: true,
+        slug: "/games/stranger-craft/",
         author: "Milton Bolonha",
         keywords: ["game", "voxel", "three.js", "react", "minecraft", "stranger things"],
         featuredImage: "/games/stranger-craft/thumb-stranger-a.jpg", // Placeholder

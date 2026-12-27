@@ -10,6 +10,9 @@ layout: post
 image: "/box-1.jpg"
 featuredPost: false
 draft: false
+faq:
+  - question: "Oito folhas com seis posições garantem 48 credenciais diferentes?"
+    answer: "A quantidade de posições só confirma o espaço para 48 peças. Compare os códigos do PDF com a lista aprovada e confira se cada código aparece uma única vez."
 ---
 
 Uma credencial perfeita na primeira página só prova que aquele registro coube no modelo. Para aprovar o lote, confira três coisas separadamente: a lista de participantes autorizada, a capacidade do layout de acomodar os casos difíceis e a correspondência entre registros e peças geradas. A soma final pode estar certa mesmo quando um código saiu duas vezes e outro ficou faltando.

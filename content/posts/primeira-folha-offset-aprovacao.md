@@ -10,6 +10,9 @@ layout: post
 image: "/3d-mark-2.png"
 featuredPost: false
 draft: false
+faq:
+  - question: "O que fazer se uma mancha aparece em apenas uma das quatro pastas da folha?"
+    answer: "Circule a área na cópia de controle e compare a mesma posição no PDF, na saída processada e em outra folha. Depois da correção, confira as quatro posições em uma nova amostra."
 ---
 
 A gráfica colocou na mesa uma folha recém-impressa com quatro pastas iguais. Quem está aprovando olha a primeira pasta, confere a cor do logotipo e dá o trabalho por liberado. Se há um risco só na quarta posição, essa decisão deixa passar um defeito em uma peça de cada folha. Na aprovação, examine **a folha inteira** e identifique a versão que ela representa.

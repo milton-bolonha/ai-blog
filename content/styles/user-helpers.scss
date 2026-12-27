@@ -1,14 +1,16 @@
 // automatic generated file, don't change it manually
+@use "./user-vars" as theme;
+
 // THEME SETTINGS
 .main-container-wrapper .main-container.main-page{
     margin-top: 22px;
     margin-bottom: 30px;
-    max-width: $page__size;
+    max-width: theme.$page__size;
 }
 
 // HEADER
 body header .main-header{
-    height: $header_height__size;
-    max-width: $page__size;
-    grid-template-columns: 0.2fr 1fr 0.2fr !important !important;
+    height: theme.$header_height__size;
+    max-width: theme.$page__size;
+    grid-template-columns: 0.2fr 1fr 0.2fr !important;
 }

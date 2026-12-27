@@ -11,9 +11,6 @@ A **Escola de Artes Gráficas e Design** foi fundada com a missão de transforma
 
 Nosso principal programa, **Design Arte-Finalista — Gráfica Digital e Offset**, prepara designers, diagramadores e profissionais de pré-impressão para dominarem fechamento de arquivos, gerenciamento de cores (CMYK, RGB, perfis ICC), sangrias, dobras, facas especiais, imposição de páginas e automação com softwares padrão da indústria, como PitStop Pro e Enfocus Switch.
 
-## Contato & Atendimento
+## Atendimento
 
-**Escola de Artes Gráficas e Design**  
-E-mail: [contato@escoladeartesgraficas.com.br](mailto:contato@escoladeartesgraficas.com.br)  
-WhatsApp: +55 (16) 99999-9999  
-Brasil
+[Fale com a escola](/contato/) para tirar dúvidas sobre o manual, os kits e os aplicativos pedagógicos.

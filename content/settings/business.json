@@ -1,7 +1,8 @@
 {
+  "siteUrl": "https://arte.instituto.app",
   "brandName": "Escola de Artes Gráficas e Design",
   "brandDescription": "Mais de 20 anos de experiência formando profissionais em Design Gráfico, Arte-Final, Pré-Impressão, Gráfica Digital e Offset.",
-  "brandEmail": "contato@arte.instituto.app",
+  "brandEmail": "arte@instituto.app",
   "brandKeywords": [
     "Escola de Artes Gráficas",
     "Design Gráfico",
@@ -12,5 +13,5 @@
     "Impressão Offset",
     "Cursos de Design"
   ],
-  "brandPhone": "+55 (16) 99999-9999"
+  "brandPhone": "+5512981062959"
 }

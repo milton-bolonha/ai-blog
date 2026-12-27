@@ -1,6 +1,6 @@
 import Head from "next/head";
 import { useEffect } from "react";
-import settings from "../../../content/settings/general.json";
+import settings from "../../../../content/settings/business.json";
 
 export default function StaticRedirect({ href, label }: { href: string; label: string }) {
   const target = new URL(href, settings.siteUrl);

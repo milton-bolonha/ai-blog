@@ -10,7 +10,10 @@ import { useEffect } from "react";
 import * as gtag from "@/lib/gtag";
 import "@/styles/globals.css";
 import type { AppProps } from "next/app";
-import { ClerkProvider } from "@clerk/nextjs";
+import dynamic from "next/dynamic";
+
+// Preserve server rendering while keeping the optional account client out of the public entry.
+const ClerkProvider = dynamic(() => import("@clerk/nextjs").then(mod => mod.ClerkProvider));
 
 function App({ Component, pageProps }: AppProps) {
   const PUBLISHABLE_KEY = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;

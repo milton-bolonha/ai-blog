@@ -21,8 +21,9 @@ export const IntroSection = ({
 
   // Pré-carregar imagens para troca instantânea sem delay
   useEffect(() => {
-    MARK_IMAGES.forEach((src) => {
+    MARK_IMAGES.slice(1).forEach((src) => {
       const img = new window.Image();
+      img.fetchPriority = "low";
       img.src = src;
     });
   }, []);
@@ -175,10 +176,10 @@ export const IntroSection = ({
       >
         <Image
           src="/bg-fundo-a.png"
-          alt="Frame de Fundo"
+          alt=""
           fill
           unoptimized
-          priority
+          loading="eager"
           className="object-cover object-center select-none"
         />
       </motion.div>
@@ -188,12 +189,11 @@ export const IntroSection = ({
         <div className="flex justify-center items-center perspective-1000 w-full max-w-90">
           {/* Container de Giro 360° ao Clicar */}
           <motion.div
-            onClick={handleCardClick}
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
             animate={{ rotateY: spinY }}
             transition={{ duration: 0.75, ease: [0.4, 0.0, 0.2, 1] }}
-            className="w-full aspect-square origin-center will-change-transform"
+            className="relative w-full aspect-square origin-center will-change-transform"
             style={{
               perspective: 1000,
               transformStyle: "preserve-3d",
@@ -223,9 +223,10 @@ export const IntroSection = ({
                 <OptimizedImage
                   key={MARK_IMAGES[imageIndex]}
                   src={MARK_IMAGES[imageIndex]}
-                  alt={`Larissa Canhas 3D Mark ${imageIndex + 1}`}
+                  alt=""
                   fill
-                  priority
+                  loading="eager"
+                  fetchPriority="high"
                   cubeFrame={false}
                   enableFlip={false}
                   shape="rect"
@@ -233,6 +234,8 @@ export const IntroSection = ({
                   className="object-contain"
                 />
               </div>
+              <button type="button" onClick={handleCardClick} aria-label="Girar a ilustração da escola"
+                style={{ transform: "translateZ(31px)" }} className="absolute inset-0 z-10 cursor-pointer rounded-full" />
             </motion.div>
           </motion.div>
         </div>
@@ -303,10 +306,10 @@ export const IntroSection = ({
       >
         <Image
           src="/bg-fundo-b-e.png"
-          alt="Elemento gráfico lateral esquerdo"
+          alt=""
           fill
           className="object-contain object-left select-none"
-          priority
+          loading="eager"
         />
       </motion.div>
       <motion.div
@@ -321,10 +324,10 @@ export const IntroSection = ({
       >
         <Image
           src="/bg-fundo-b-d.png"
-          alt="Elemento gráfico lateral direito"
+          alt=""
           fill
           className="object-contain object-right select-none"
-          priority
+          loading="eager"
         />
       </motion.div>
     </div>

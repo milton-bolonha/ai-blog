@@ -10,6 +10,9 @@ layout: post
 image: "/3d-mark-2.png"
 featuredPost: false
 draft: false
+faq:
+  - question: "O que entregar à gráfica se cada convite levar um nome diferente?"
+    answer: "Marque na arte onde o nome deve aparecer e envie a lista revisada. Peça uma prova com um nome curto e outro comprido para conferir o espaço."
 ---
 
 O mesmo convite pode sair em offset ou em digital. A diferença começa dentro da máquina: na offset convencional, prepara-se uma chapa que vai repetir uma imagem. Na digital, o equipamento forma a imagem a partir dos dados de cada página. Tanto a offset quanto a digital podem começar com um PDF enviado pelo cliente. Para orçar os convites, veja [como comparar offset e digital pela tiragem](/blog/offset-ou-digital-tiragem/).

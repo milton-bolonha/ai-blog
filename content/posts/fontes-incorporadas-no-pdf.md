@@ -10,6 +10,9 @@ layout: post
 image: "/3d-mark-3.png"
 featuredPost: false
 draft: false
+faq:
+  - question: "Preciso transformar todo o texto de um livro em curvas?"
+    answer: "Em geral, você pode incorporar as fontes e manter o texto pesquisável. Se precisar editar um logotipo como vetor, converta só esse objeto e guarde uma cópia editável."
 ---
 
 Para enviar um livro à gráfica, normalmente você pode manter o miolo como texto e incorporar as fontes na exportação do PDF. Isso permite reproduzir as letras com os desenhos escolhidos. Verifique o PDF exportado antes de converter centenas de páginas em curvas: a fonte pode já estar incorporada, inclusive quando o programa menciona um “subconjunto”.

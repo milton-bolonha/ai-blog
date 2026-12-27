@@ -10,6 +10,9 @@ layout: post
 image: "/box-5.jpg"
 featuredPost: false
 draft: false
+faq:
+  - question: "Como saber qual painel será a capa de um folder carteira?"
+    answer: "Dobre o gabarito em tamanho real, marque a capa e o topo com a peça fechada e depois abra a folha. Transfira essas marcas para o arquivo conferindo a posição da aba."
 ---
 
 Um folder dividido em três painéis lado a lado pede **duas dobras**. A impressão frente e verso dá seis faces para distribuir o conteúdo. Ao pedir orçamento, descreva também a abertura. Duas dobras paralelas permitem tanto uma sanfona quanto uma carteira, e as duas peças revelam a mensagem em ordens diferentes.

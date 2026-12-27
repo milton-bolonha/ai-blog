@@ -1,0 +1,10 @@
+{
+  "name": "cmyk-guidance",
+  "private": true,
+  "scripts": {
+    "mwg": "modern-web-guidance"
+  },
+  "dependencies": {
+    "modern-web-guidance": "1.0.5"
+  }
+}

@@ -1,6 +1,6 @@
 import { CopyButton } from "@/components/commons/CopyButton";
-import React, { useState } from "react";
-import { BOOK_SLUG, CONTACT_EMAIL, purchaseMessage, WHATSAPP_URL } from "@/lib/contacts";
+import React, { useEffect, useRef, useState } from "react";
+import { BOOK_SLUG, CONTACT_EMAIL, contactProducts, purchaseMessage, WHATSAPP_URL } from "@/lib/contacts";
 import { submitContact } from "@/lib/submit-contact";
 import { FaEnvelope, FaWhatsapp, FaClipboardList } from "react-icons/fa";
 
@@ -16,7 +16,8 @@ export interface ContactSectionProps {
   contacts?: Contact[];
   title?: string;
   formTitle?: string;
-  initialMessage?: string;
+  product?: string;
+  onProductChange?: (slug: string) => void;
   heading?: "h1" | "h2";
 }
 
@@ -28,13 +29,14 @@ export default function ContactSection({
   heading: Heading = "h2",
   title = "Garanta Seu Exemplar",
   formTitle = "Fale com a Equipe",
-  initialMessage = purchaseMessage(BOOK_SLUG),
+  product = BOOK_SLUG,
+  onProductChange,
 }: ContactSectionProps) {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: initialMessage,
-  });
+  const [details, setDetails] = useState({ name: "", email: "" });
+  // Rascunhos existem somente enquanto este contato estiver aberto.
+  const [drafts, setDrafts] = useState<Record<string, string>>({});
+  const message = drafts[product] ?? purchaseMessage(product);
+  const PanelHeading = Heading === "h1" ? "h2" : "h3";
   const whatsappContact = contacts.find((contact) => contact.isWhatsapp);
   const emailContact = contacts.find((contact) => contact.isMail);
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
@@ -42,25 +44,46 @@ export default function ContactSection({
     whatsappContact ? "whatsapp" : "form",
   );
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-  ) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
+  const busy = useRef(false);
+  const warning = useRef<HTMLParagraphElement>(null);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (status === "sending") return;
+  useEffect(() => {
+    if (status === "error" || status === "success") warning.current?.focus();
+  }, [status]);
+
+  function updateDraft(next: string) {
+    setDrafts(previous => ({ ...previous, [product]: next }));
+    setStatus("idle");
+  }
+
+  function handleChange(event: React.ChangeEvent<HTMLInputElement>) {
+    setDetails({ ...details, [event.target.name]: event.target.value });
+    setStatus("idle");
+  }
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (busy.current) return;
+    const form = event.currentTarget;
+    if (!details.name.trim() || !message.trim()) {
+      const invalid = !details.name.trim() ? "name" : "message";
+      form.querySelector<HTMLElement>("#" + invalid)?.focus();
+      return;
+    }
+    busy.current = true;
     setStatus("sending");
-
     try {
-      await submitContact(formData, process.env.NEXT_PUBLIC_NETLIFY_FUNCTION_URL);
+      const honeypot = String(new FormData(form).get("bot-field") ?? "");
+      await submitContact({ ...details, message, honeypot }, process.env.NEXT_PUBLIC_NETLIFY_FUNCTION_URL);
+      setDetails({ name: "", email: "" });
+      setDrafts(previous => ({ ...previous, [product]: "" }));
       setStatus("success");
-      setFormData({ name: "", email: "", message: "" });
     } catch {
       setStatus("error");
+    } finally {
+      busy.current = false;
     }
-  };
+  }
 
   return (
     <div
@@ -93,26 +116,40 @@ export default function ContactSection({
 
         <div className="mx-auto w-full max-w-3xl">
           <div className="relative min-h-107.5 rounded-3xl border border-gray-200 bg-white/95 p-6 pb-24 shadow-lg md:p-10 md:pb-24">
+            {onProductChange && (
+              <div className="mb-5">
+                <label htmlFor="produto" className="mb-2 block text-sm font-bold text-zinc-800">Assunto</label>
+                <select id="produto" value={product} disabled={status === "sending"}
+                  onChange={event => { setStatus("idle"); onProductChange(event.target.value); }}
+                  className="w-full rounded-xl border border-zinc-400 bg-white p-3 text-base text-zinc-900">
+                  <option value="">Contato geral</option>
+                  {contactProducts.map(item => <option value={item.slug} key={item.slug}>{item.name}</option>)}
+                </select>
+              </div>
+            )}
             {activePanel === "whatsapp" && whatsappContact && (
               <form action={whatsappContact.link} method="get" target="_blank" rel="noopener noreferrer"
                 className="flex min-h-82.5 flex-col items-start justify-center">
                 <FaWhatsapp aria-hidden="true" className="mb-4 text-4xl text-green-600" />
-                <h3
+                <PanelHeading
                   className="text-2xl font-bold text-zinc-950"
                   style={{ fontFamily: "Federo, serif" }}
                 >
                   Atendimento pelo WhatsApp
-                </h3>
+                </PanelHeading>
                 <label htmlFor="whatsapp-message" className="mt-5 mb-2 text-sm font-bold text-zinc-800">
                   Sua mensagem
                 </label>
                 <textarea id="whatsapp-message" name="text" rows={3} required
-                  value={formData.message}
-                  onChange={event => setFormData({ ...formData, message: event.target.value })}
+                  value={message}
+                  onChange={event => updateDraft(event.target.value)}
+                  aria-describedby="aviso-whatsapp"
                   placeholder="O que você gostaria de saber sobre o livro ou os kits?"
                   className="w-full rounded-xl border border-zinc-400 bg-white p-3.5 text-base text-zinc-900 focus-visible:outline-2 focus-visible:outline-zinc-900" />
-                <p className="mt-2 text-sm text-zinc-600">Você pode editar a mensagem antes de continuar.</p>
-                <button type="submit" disabled={!formData.message.trim()}
+                <p id="aviso-whatsapp" role="status" className="mt-2 text-sm text-zinc-600">
+                  {message.trim() ? "Você pode editar a mensagem antes de continuar em uma nova aba." : "Escreva uma mensagem para continuar no WhatsApp."}
+                </p>
+                <button type="submit" disabled={!message.trim()}
                   className="mt-5 inline-flex items-center gap-3 rounded-full bg-[#09090b] px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-[#ffd400] transition-colors hover:bg-[#ffd400] hover:text-black disabled:opacity-50">
                   Continuar no WhatsApp
                 </button>
@@ -122,19 +159,19 @@ export default function ContactSection({
             {activePanel === "email" && (
               <div className="flex min-h-82.5 flex-col items-center justify-center text-center">
                 <FaEnvelope className="mb-5 text-5xl text-[#00a8c6]" />
-                <h3
+                <PanelHeading
                   className="text-2xl font-bold text-zinc-950"
                   style={{ fontFamily: "Federo, serif" }}
                 >
                   Atendimento por E-mail
-                </h3>
+                </PanelHeading>
                 <p className="mt-3 max-w-md text-sm leading-relaxed text-zinc-600">
                   Envie sua dúvida e receba as informações do manual e
                   material complementar.
                 </p>
                 {emailContact && (
                   <div className="mt-7 flex items-center gap-3 rounded-xl bg-zinc-100 px-4 py-3 text-sm font-medium text-zinc-900">
-                    <a href={`mailto:${emailContact.link}${formData.message ? "?body=" + encodeURIComponent(formData.message) : ""}`} className="underline">{emailContact.link}</a>
+                    <a href={`mailto:${emailContact.link}${message ? "?body=" + encodeURIComponent(message) : ""}`} className="underline">{emailContact.link}</a>
                     <CopyButton textToCopy={emailContact.link} />
                   </div>
                 )}
@@ -146,18 +183,19 @@ export default function ContactSection({
                 <div className="mb-6 flex items-center gap-3">
                   <FaClipboardList className="text-2xl text-[#e4007d]" />
                   <div>
-                    <h3
+                    <PanelHeading
                       className="text-2xl font-bold text-zinc-950"
                       style={{ fontFamily: "Federo, serif" }}
                     >
                       {formTitle}
-                    </h3>
+                    </PanelHeading>
                     <p className="text-xs text-zinc-500 font-sans">
                       Preencha os dados para falar com a equipe.
                     </p>
                   </div>
                 </div>
-                <form className="space-y-5" onSubmit={handleSubmit}>
+                <form className="space-y-5" onSubmit={handleSubmit} aria-busy={status === "sending"}>
+                  <label hidden>Deixe em branco<input type="text" name="bot-field" autoComplete="off" tabIndex={-1} /></label>
                   <div>
                     <label
                       htmlFor="name"
@@ -169,7 +207,11 @@ export default function ContactSection({
                       type="text"
                       id="name"
                       name="name"
-                      value={formData.name}
+                      value={details.name}
+                      autoComplete="name"
+                      pattern={".*\\S.*"}
+                      title="Informe seu nome."
+                      disabled={status === "sending"}
                       onChange={handleChange}
                       className="w-full p-3.5 rounded-xl bg-white text-zinc-900 placeholder-zinc-400 border border-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#ffd400] transition-all font-sans text-sm"
                       placeholder="Seu Nome Completo"
@@ -187,7 +229,10 @@ export default function ContactSection({
                       type="email"
                       id="email"
                       name="email"
-                      value={formData.email}
+                      value={details.email}
+                      autoComplete="email"
+                      spellCheck={false}
+                      disabled={status === "sending"}
                       onChange={handleChange}
                       className="w-full p-3.5 rounded-xl bg-white text-zinc-900 placeholder-zinc-400 border border-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#ffd400] transition-all font-sans text-sm"
                       placeholder="seu.email@exemplo.com"
@@ -205,13 +250,18 @@ export default function ContactSection({
                       id="message"
                       name="message"
                       rows={4}
-                      value={formData.message}
-                      onChange={handleChange}
+                      value={message}
+                      disabled={status === "sending"}
+                      aria-describedby="mensagem-aviso"
+                      onChange={event => updateDraft(event.target.value)}
                       className="w-full p-3.5 rounded-xl bg-white text-zinc-900 placeholder-zinc-400 border border-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#ffd400] transition-all resize-none font-sans text-sm"
                       placeholder="Ex: Sou designer freelancer e quero aprender a fechar arquivos para gráfica offset..."
                       required
                     />
                   </div>
+                  <p id="mensagem-aviso" role="status" className="text-sm text-zinc-700">
+                    {status !== "success" && !message.trim() && "Escreva sua mensagem antes de enviar."}
+                  </p>
                   <button
                     type="submit"
                     disabled={status === "sending"}
@@ -219,7 +269,7 @@ export default function ContactSection({
                   >
                     {status === "sending" ? "Enviando…" : "Enviar mensagem"}
                   </button>
-                  <p role="status" className="text-sm text-zinc-700">
+                  <p ref={warning} tabIndex={-1} role="status" className="text-sm text-zinc-700">
                     {status === "success" && "Mensagem enviada. A equipe responderá pelo e-mail informado."}
                     {status === "error" && <>Falha no envio. Tente novamente ou escreva para <a className="underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</>}
                   </p>
@@ -233,6 +283,7 @@ export default function ContactSection({
             >
               {whatsappContact && <button
                 type="button"
+                aria-pressed={activePanel === "whatsapp"} disabled={status === "sending"}
                 onClick={() => setActivePanel("whatsapp")}
                 aria-label="Abrir WhatsApp"
                 className={`flex h-12 w-12 items-center justify-center rounded-xl transition-all duration-200 hover:-translate-y-1 hover:shadow-md ${activePanel === "whatsapp" ? "bg-green-600 text-white shadow-md" : "text-zinc-500 hover:bg-green-50 hover:text-green-600"}`}
@@ -241,6 +292,7 @@ export default function ContactSection({
               </button>}
               <button
                 type="button"
+                aria-pressed={activePanel === "email"} disabled={status === "sending"}
                 onClick={() => setActivePanel("email")}
                 aria-label="Abrir e-mail"
                 className={`flex h-12 w-12 items-center justify-center rounded-xl transition-all duration-200 hover:-translate-y-1 hover:shadow-md ${activePanel === "email" ? "bg-[#00a8c6] text-white shadow-md" : "text-zinc-500 hover:bg-cyan-50 hover:text-[#00a8c6]"}`}
@@ -249,6 +301,7 @@ export default function ContactSection({
               </button>
               <button
                 type="button"
+                aria-pressed={activePanel === "form"} disabled={status === "sending"}
                 onClick={() => setActivePanel("form")}
                 aria-label="Abrir formulário de contato"
                 className={`flex h-12 w-12 items-center justify-center rounded-xl transition-all duration-200 hover:-translate-y-1 hover:shadow-md ${activePanel === "form" ? "bg-[#e4007d] text-white shadow-md" : "text-zinc-500 hover:bg-pink-50 hover:text-[#e4007d]"}`}

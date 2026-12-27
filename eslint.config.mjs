@@ -10,5 +10,5 @@ export default [
     "landing-page/src/components/novo-estilo/**",
   ] },
   ...nextCoreWebVitals,
-  { settings: { next: { rootDir: [path.join(root, "core"), path.join(root, "landing-page")] } } },
+  { settings: { next: { rootDir: [path.join(root, "blog"), path.join(root, "landing-page")] } } },
 ];

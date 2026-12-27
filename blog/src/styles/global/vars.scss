@@ -1,0 +1,51 @@
+@use "sass:color";
+@forward "../../../../content/styles/user-vars";
+
+// Estas misturas usavam a paleta editorial antes de carregar as cores da empresa.
+$-editorial-brand: #b82632;
+
+// Colors
+$primary__colorTwo: #e6e6dd;
+$cta__second_color: #9b00dd;
+$orange: #ff950a;
+
+$dark_mix_black_02: color.mix(rgba(0, 0, 0, 0.2), $orange, 25%);
+
+$primary_light: #e6e6dd;
+$grayscale_500__color: #0c0c0c;
+$grayscale_100__color: #f0f2f4;
+$black: $grayscale_500__color;
+
+$mix_brands: color.mix($-editorial-brand, $primary__colorTwo, 35%);
+$mix_black_05: rgb(0 108 170 / 93%);
+$mix_white_15: color.mix(white, $-editorial-brand, 85%);
+$mix_white_70: color.mix(white, $-editorial-brand, 70%);
+$mix_black_90: color.mix(black, $-editorial-brand, 90%);
+// #005593
+$heading__top-padding: 30px;
+$heading__bottom-padding: 0px;
+
+// Breakpoints n screen vars
+$logo__max-width: 450px;
+$ext_page__size: 1100px;
+$tablet__size: 768px;
+$tabletHack__size: 959px;
+$tabletHackMinimal__size: 425px;
+$boxed__tabletHackMaxWidth: 730px;
+$desktopIndexButtons__maxWidth: 520px;
+$mobileIndexButtons__maxWidth: 280px;
+$tabletIndexButtons__maxWidth: 350px;
+$boxedMobile__maxWidth: 375px;
+$media960: 960px;
+
+// typograph
+$alternative__font: "Arial";
+$main__font: "Tenor Sans", $alternative__font, sans-serif;
+
+$h1__fontSize: 30pt;
+$h2__fontSize: 24pt;
+$h3__fontSize: 22pt;
+$h4__fontSize: 20pt;
+$h5__fontSize: 18pt;
+$paragraph__fontSize: 16px;
+$news_card__heading: 14px;

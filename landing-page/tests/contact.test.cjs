@@ -26,6 +26,8 @@ test("a compra abre o contato com uma mensagem específica para cada produto", (
 test("o contato usa uma única submissão e envia apenas os campos declarados", async t => {
   const message = { name: "Pessoa", email: "user@example.org", message: "E-mail & contato", extra: "interno" };
   const fetch = t.mock.method(globalThis, "fetch", async () => ({ ok: true }));
+  await assert.rejects(submitContact({ ...message, honeypot: "preenchido" }));
+  assert.equal(fetch.mock.callCount(), 0);
   await submitContact(message);
   assert.equal(fetch.mock.callCount(), 1);
   const [target, request] = fetch.mock.calls[0].arguments;
@@ -33,7 +35,7 @@ test("o contato usa uma única submissão e envia apenas os campos declarados", 
   assert.equal(request.mode, "same-origin");
   assert.equal(request.method, "POST");
   assert.deepEqual(Object.fromEntries(new URLSearchParams(request.body)), {
-    "form-name": "contato", name: message.name, email: message.email, message: message.message,
+    "form-name": "contato", "bot-field": "", name: message.name, email: message.email, message: message.message,
   });
   fetch.mock.mockImplementation(async () => ({ ok: false }));
   await assert.rejects(submitContact(message));

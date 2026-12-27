@@ -2,7 +2,7 @@
 desktop.ini
 
 # dependencies
-core/node_modules
+blog/node_modules
 /node_modules
 /.pnp
 .pnp.js
@@ -11,18 +11,18 @@ core/node_modules
 /coverage
 
 # next.js
-core/public/
-core/.next/
-core/out/
+blog/public/
+blog/.next/
+blog/out/
 .next/
 
 # github workspaces
 ../../node_modules
-core/node_modules
+blog/node_modules
 ../out
-core/out
+blog/out
 ../.next
-core/.next
+blog/.next
 
 landing-page/node_modules
 landing-page/out
@@ -48,10 +48,10 @@ yarn-error.log*
 .env
 .env.*
 !.env.example
-core/.env*
-core/.env.local
+blog/.env*
+blog/.env.local
 .env.local
-!core/.env.local.example
+!blog/.env.local.example
 
 # vercel
 .vercel
@@ -70,7 +70,15 @@ deno.lock
 # content/public/admin/config.yml
 # # content/public/amp/*
 
-# core/public/*.xml
-# core/public/robots.txt
-# core/public/ads.txt
-# core/public/admin/config.yml
+# blog/public/*.xml
+# blog/public/robots.txt
+# blog/public/ads.txt
+# blog/public/admin/config.yml
+
+# Saídas locais, outras edições e arquivos de referência
+/.build/
+/crm/.cache/
+/crm/.local/
+/crm/dist/
+/landing-page/public/blog/
+/content/cache/categoryLinks.json

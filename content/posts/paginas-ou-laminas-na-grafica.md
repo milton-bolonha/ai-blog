@@ -10,6 +10,9 @@ layout: post
 image: "/box-3.jpg"
 featuredPost: false
 draft: false
+faq:
+  - question: "Devo manter no PDF a página em branco que faz o capítulo começar à direita?"
+    answer: "Sim. Mantenha essa página no miolo e confira a posição na sequência de leitura. Uma face em branco também ocupa espaço no livreto."
 ---
 
 Uma lâmina dobrada uma vez ao meio forma quatro páginas de livreto. Pegue uma folha, dobre e escreva 1 na frente. Abra e escreva 2 e 3 nas duas faces internas. Feche e escreva 4 atrás. O papel continua sendo uma única folha aberta quando você desfaz a dobra.

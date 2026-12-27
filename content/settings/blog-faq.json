@@ -1,0 +1,18 @@
+[
+  {
+    "question": "Nunca fechei um arquivo para gráfica. Por onde começo?",
+    "answer": "Abra a trilha no nível básico. Comece pelo papel, pelo formato final e pelas diferenças entre RGB e CMYK. Depois prepare um cartão com sangria e margem de segurança."
+  },
+  {
+    "question": "Qual app ajuda a preparar a capa de um livro?",
+    "answer": "O app Livro estima a lombada e as dimensões da capa aberta. Confirme o papel e a encadernação com a gráfica antes de usar as medidas no arquivo final."
+  },
+  {
+    "question": "Como encontro apenas as atividades práticas?",
+    "answer": "Abra Tutoriais na trilha e escolha seu nível. Os exercícios indicam a ferramenta correspondente quando houver uma para aquela tarefa."
+  },
+  {
+    "question": "O preflight do site aprova meu PDF para impressão?",
+    "answer": "O app apresenta exemplos simulados. Confira seu arquivo em um programa de pré-impressão com as especificações da gráfica responsável."
+  }
+]

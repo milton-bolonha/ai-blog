@@ -1,15 +1,14 @@
 {
-  "successMessage": "Thank you for your message. We will reach you soon.",
-  "feedbackSubject": "Message Request",
-  "siteUrl": "https://arte.instituto.app/blog",
+  "successMessage": "Mensagem recebida. A equipe da escola entrará em contato.",
+  "feedbackSubject": "Contato da escola",
   "footerText": "Blog da Escola de Artes Gráficas e Design sobre arte-final, pré-impressão e produção gráfica.",
   "postsToShow": 9,
   "scope": "",
   "cookieConsent": false,
-  "feedbackEmail": "general@moderntips.com",
+  "feedbackEmail": "arte@instituto.app",
   "darkModeSwitcher": false,
   "publishedDate": "2024-01-01 23:44:00",
   "homeCategory": "Produção gráfica",
   "i18n": "pt-br",
-  "errorMessage": "Hmm... something is wrong, try again later or e-mail us: general@moderntips.com"
+  "errorMessage": "Não foi possível concluir. Tente novamente ou entre em contato com a escola."
 }

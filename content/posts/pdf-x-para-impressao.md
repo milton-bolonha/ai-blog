@@ -10,6 +10,9 @@ tags: [PDF/X, fechamento de arquivo, preflight]
 layout: post
 featuredPost: true
 draft: false
+faq:
+  - question: "Uma capa aprovada na verificação PDF/X pode estar no tamanho errado?"
+    answer: "Sim. Uma capa de 210 mm pode passar na verificação técnica e ainda exceder os 200 mm do pedido. Compare as dimensões do corte com a ficha do livro."
 ---
 
 A escolha entre PDF/X-1a e PDF/X-4 depende de onde a cor será convertida, de como as transparências serão processadas e do arquivo que a gráfica aceita. Peça a especificação de fechamento para aquele trabalho. Se houver uma predefinição fornecida pela produção, confira para qual processo e papel ela foi preparada.

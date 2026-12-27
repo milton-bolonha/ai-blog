@@ -1,11 +1,11 @@
 backend:
   name: git-gateway
   repo: ai-blog
-  branch: master
+  branch: cmyk
   site_domain: https://arte.instituto.app/blog
 
-media_folder: "core/public/posts"
-public_folder: ""
+media_folder: "content/public/posts"
+public_folder: "/blog/posts"
 media_library:
   name: cloudinary
   config:
@@ -335,6 +335,11 @@ collections:
         file: "content/settings/business.json"
         description: "Business Settings"
         fields:
+          - label: "Domínio principal (sem /blog)"
+            name: siteUrl
+            widget: string
+            hint: "https://example.com"
+            required: true
           - label: "Brand Name"
             name: brandName
             widget: string
@@ -348,8 +353,7 @@ collections:
             name: brandPhone
             widget: string
             required: false
-            default: "+1"
-            hint: "+1 XXXXXXXX"
+            hint: "Inclua o código do país e o DDD"
           - label: "Brand Email"
             name: brandEmail
             widget: string
@@ -577,11 +581,6 @@ collections:
             widget: datetime
             format: "YYYY-MM-DD HH:mm:ss"
             required: false
-          - label: "Site Url"
-            name: siteUrl
-            widget: string
-            hint: "https://example.com"
-            required: true
           - label: "Scope (not working)"
             name: scope
             widget: string
@@ -605,14 +604,14 @@ collections:
           - label: "Footer Text"
             name: footerText
             widget: string
-            default: "Disclaimer: The content provided on this site is intended for general information purposes only and should not be considered a replacement for professional financial and/or medical advice. All materials, including text, graphics, images, and information, are subject to change without prior notice. The information, materials, terms, conditions, and descriptions presented on these pages are subject to change without prior notice."
+            default: "Escola de Artes Gráficas e Design"
             required: false
           - label: "Standard Feedback Subject"
             name: feedbackSubject
             widget: string
             required: false
-            default: "Message Request"
-            hint: "Message Request"
+            default: "Contato com a escola"
+            hint: "Contato com a escola"
           - label: "Feedback Email"
             name: feedbackEmail
             widget: string
@@ -763,7 +762,7 @@ collections:
           - label: "Custom NextJS Source"
             name: customNextSource
             widget: string
-            hint: "Set to your own custom `core/src` repository."
+            hint: "Set to your own custom `blog/src` repository."
             required: false
           - label: "Beta Tester (not working yet)"
             name: beta

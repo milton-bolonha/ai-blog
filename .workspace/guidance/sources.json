@@ -1,0 +1,25 @@
+{
+  "repository": "https://github.com/vercel-labs/agent-skills",
+  "revision": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+  "archiveSha256": "5b6020a6c88cd3744dfada92d9e1bb3897e86b2c170ae470b018b2ff039d9c95",
+  "skills": [
+    {
+      "name": "vercel-composition-patterns",
+      "files": 14,
+      "sha256": "a629dd0b117479fb0528314203aa73e887692eb412e146af3cf5091e42536d08",
+      "path": "skills/composition-patterns"
+    },
+    {
+      "name": "vercel-react-best-practices",
+      "files": 76,
+      "sha256": "639a98690fa8f55ab654535717476054cf1e9c7426bcc9751970b09084c4673e",
+      "path": "skills/react-best-practices"
+    },
+    {
+      "name": "web-design-guidelines",
+      "files": 2,
+      "sha256": "fcbcb524bfd79565d5140f0e6e29d36a88359b408551f1d27240b6c9cdb5b130",
+      "path": "skills/web-design-guidelines"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+# Atualização da edição CMYK
+
+Integração local de 27 de dezembro de 2026. A escola continua vendendo **Arte-Final para Designers — Manual de Impressão Digital e Offset** e os kits pelo domínio `arte.instituto.app`.
+
+## Sumário
+
+1. [Base e recuperação](#base)
+2. [C0 · Estrutura e publicação](#estrutura)
+3. [C1 · Compra e aplicativos](#compra)
+4. [C2 · Leitura, Stories e busca](#leitura)
+5. [C3 · Escopo da escola](#escopo)
+6. [O que foi verificado](#testes)
+7. [Antes de publicar](#publicar)
+
+<a id="base"></a>
+## 1. Base e recuperação
+
+A base local `cmyk` e a referência local de `origin/cmyk` apontavam para `7fa3f3a`. A cópia de segurança `backup/cmyk` guarda esse estado, inclusive o README e os scripts anteriores. A integração foi feita em `integracao/cmyk`. As alterações desta etapa são locais.
+
+O plano original na edição Ponto está no histórico em `950ed91:docs/update.md`. Esse commit já reúne o site de produção da Ponto e as melhorias daquela edição. Na CMYK, as referências aproveitadas foram os guias, o isolamento da geração, as verificações de publicação e os recursos editoriais. Importar o projeto inteiro substituiria a identidade da escola e os canais de atendimento.
+
+Para comparar a versão integrada à antiga, use `git diff --stat backup/cmyk...integracao/cmyk`. Para consultar um arquivo anterior, use, por exemplo, `git show backup/cmyk:README.md`. Com a árvore limpa, voltar à branch `cmyk` ainda permite abrir a versão anterior enquanto ela permanecer em `7fa3f3a`. Não publique a versão anterior por engano. As pastas locais ignoradas não fazem parte da cópia Git.
+
+<a id="estrutura"></a>
+## 2. C0 · Estrutura e publicação
+
+- Conferi os 180 caminhos originais de `core/` em `blog/`. A URL pública continua `/blog/`. Atualizei os workspaces, lockfile, imports, prévia, tarefas, testes e configuração de publicação. Os aliases antigos de build foram mantidos.
+- Isolei o desenvolvimento, o build do blog, o processamento de Stories e a entrega integrada. O build usa fontes selecionadas. Arquivos de ambiente, o bundle de referência, um currículo sem uso, cópias de trabalho de jogos e fontes de uma demonstração React ficam fora do export. Os originais continuam preservados.
+- Centralizei a origem e os canais comerciais em [business.json](../content/settings/business.json). O build deriva URLs, feeds, sitemaps e robots. Fontes locais e licenças entram pelo preparador do site.
+- O Decap aponta para a edição `cmyk`, conserva as imagens em `content/public/posts/` e oferece campos de descrição, texto alternativo e perguntas. A prévia de rascunhos mantém autenticação e saída separadas. As páginas de publicidade, termos, privacidade e apresentação passaram a falar da escola. As URLs existentes foram mantidas.
+- O verificador de exposição roda dentro do build. O filtro de documentos Markdown dos módulos foi aplicado à saída já compilada e testado novamente com os originais intactos. O verificador da edição usa o próprio conteúdo preparado para aquela compilação e confere links, âncoras, imagens, dados estruturados e trilha.
+
+<a id="compra"></a>
+## 3. C1 · Compra e aplicativos
+
+O catálogo reúne opções de estudo e compra. Serviços gráficos conservam uma página própria. O Kit Premium permanece no centro em telas largas. A home dá acesso direto a OP, Modelagem do contêiner e Livro. As chamadas de Imposição e Preflight nessa seção levam ao Kit Premium. As cinco rotas existentes continuam públicas.
+
+| Produto | Condição preservada | Parâmetro de contato |
+| --- | --- | --- |
+| Manual | Consultar a escola | `arte-final-para-designers` |
+| Kit Premium | R$ 159,90 | `kit-premium` |
+| Kit Completo | R$ 129,90 | `kit-completo` |
+| Empresarial | Solicitar proposta | `empresarial` |
+
+A mensagem é editável e preservada por produto durante a troca de opção. WhatsApp, e-mail e formulário seguem disponíveis. A interface evita envios simultâneos e conserva a mensagem se houver falha. A definição de contato do Netlify Forms inclui a armadilha oculta `bot-field`. Um clique ou a abertura do WhatsApp não comprovam venda.
+
+Foram corrigidos o padrão do campo de nome, os rótulos do app Livro, os nomes de botões, o contraste e a posição das âncoras quando as seções terminam de carregar. O login opcional sai do carregamento inicial quando está desativado. A abertura, a rolagem, o menu e os dois modos de navegação foram mantidos.
+
+<a id="leitura"></a>
+## 4. C2 · Leitura, Stories e busca
+
+A trilha conserva 16 leituras básicas, 17 intermediárias e 9 avançadas. Os 20 tutoriais usam o mesmo acervo. Acabamento e Imposição aparecem também em Fundamentos, com páginas próprias preservadas. O artigo inclui a sequência, links para apps e manual quando pertinentes, progresso local e recomendações sem repetir o mesmo destino.
+
+Os 42 Markdown receberam somente o bloco de pergunta e resposta. As perguntas visíveis alimentam o JSON-LD. Loja e blog também têm perguntas próprias. Há marcação para manual, kits com preço, aplicativos e artigos, com canônicas e cartões de compartilhamento. As 86 artes sociais correspondem a duas orientações para cada artigo e para o manual.
+
+A faixa de Stories da home exclui posts já destacados. A sequência respeita a origem e limita a lista a 20. A duração de uma tela varia entre 6 e 15 segundos. O leitor integrado pausa com movimento reduzido e permite avançar, sair e devolver o foco. O AMP direto tem ordem editorial independente, chamada para o próximo Story e acesso ao artigo. O comportamento dos controles nativos do visualizador AMP pertence ao próprio visualizador.
+
+O `llms.txt` é gerado pelo build. As consultas WebMCP são somente de leitura no catálogo e nas páginas de trilha e tutoriais. Os testes cobrem navegadores sem a API e registro simulado. Os guias internos ficam fora da publicação.
+
+<a id="escopo"></a>
+## 5. C3 · Escopo da escola
+
+- O CRM, o banco, a autenticação da Ponto e o workshop da Portaria 671 ficam fora desta edição.
+- Não foi criado curso, certificado, preço avulso ou barreira de acesso aos apps. Caso algum material exija acesso exclusivo, será necessário definir a autorização antes de anunciá-lo como restrito.
+- As posições de anúncio são opcionais. Não foram instaladas etiquetas comerciais de outra marca, ativados anúncios, feitos pedidos nem configurados serviços externos.
+- O [I/O Guidance](guidance.md) foi adaptado para CMYK. O leitor, as três referências da Vercel e o MWG 1.0.5 são ferramentas de desenvolvimento.
+
+<a id="testes"></a>
+## 6. O que foi verificado
+
+| Verificação | Resultado local |
+| --- | --- |
+| Dependências | Simulação offline de `npm ci` em pasta separada com os três manifestos e o lockfile. A execução usa os módulos locais disponíveis |
+| Desenvolvimento | Início, blog, artigo e Livro responderam 200. Redirecionamentos 307 de tutoriais, app e contato preservaram caminho e produto |
+| Tipos, lint e testes | TypeScript sem diagnóstico, ESLint sem avisos, 72 testes do projeto e 5 do guia aprovados |
+| Export | 479 arquivos de texto conferidos, 76 páginas no sitemap da loja, 371 destinos internos, 42 artigos, 20 tutoriais, 5 apps, 2 kits com oferta e 86 imagens sociais |
+| AMP | 42 Web Stories, 187 telas e zero arquivos inválidos no validador AMP, inclusive o de boneco de papel |
+| Chrome a 390 e 1440 px | Fluxo do artigo de lombada até o app, manual e Kit Premium. Seleção de livro e Kit Completo, edição de texto, honeypot, falha, reenvio simulado, menu, teclado, histórico e âncoras nos dois modos |
+| Apps | Cinco rotas, cálculo e PDF da lombada, JSON da modelagem, ajustes F4 e F8, preflight demonstrativo e retorno à escola |
+| Leitura | Artigo completo sem JavaScript. Atraso de 750 ms e falha do módulo de leitura com recuperação sem recarregar. Trilha, tutoriais, foco, teclado, Stories, movimento reduzido e WebMCP com e sem suporte simulado |
+| Acessibilidade | Axe nas 12 rotas em duas larguras. A comparação inicial apontou 15 grupos de alertas. A rodada final registrou zero e não houve estouro lateral |
+| Larguras extras | Oito rotas em 320, 720, 768 e 1024 px, sem falhas de carregamento, erros de página, excesso horizontal ou duplicidade de H1 e main. A tela de 720 usou escala de dispositivo 2, sem simular zoom real do navegador |
+
+### JavaScript inicial
+
+KiB gzip dos scripts locais distintos declarados no HTML. O ponto de partida foi o primeiro export isolado da própria CMYK, antes da atualização visual. O teste estabelece limites por rota em `.workspace/scripts/audit-portal.cjs`.
+
+| Rota | Antes | Depois |
+| --- | ---: | ---: |
+| Início | 301,6 | 252,1 |
+| Catálogo | 262,6 | 212,1 |
+| Kit Premium | 256,7 | 205,4 |
+| Contato | 266,8 | 216,2 |
+| Serviços | 260,3 | 209,1 |
+| App Livro | 250,0 | 200,1 |
+| Blog | 206,2 | 166,5 |
+| Fundamentos | 294,1 | 166,7 |
+| Trilha e tutoriais, por página | 205,4 | 164,9 |
+| Artigos de lombada e boneco, por página | 294,1 | 191,3 |
+
+As evidências de tela e medições locais ficam em `.build/evidencias-cmyk/`. O teste compara arquivos iniciais. Imagens, carregamentos posteriores e desempenho em campo exigem medições próprias. A simulação de celular no Chrome não substitui um aparelho físico. Validação automatizada não comprova conformidade integral de acessibilidade.
+
+Repita a sequência no [README](../README.md#verificacao). O servidor de teste intercepta o WhatsApp e o formulário. A verificação de links percorre destinos internos. Serviços de terceiros, publicação no CMS e entrega de e-mail ficam fora do teste.
+
+<a id="publicar"></a>
+## 7. Antes de publicar
+
+### Integridade do ambiente local
+
+**Suspenda o uso do npm da instalação local de Node 24.16.0 até revisar o computador.** Ao investigar códigos de saída 1 intermitentes, identifiquei uma alteração em `node_modules/npm/lib/cli.js` da instalação do NVM, fora do Git. O arquivo local tem 69.105 bytes. Após normalizar as quebras de linha e desconsiderar espaços finais, ele começa com o [código oficial do npm 11.13.0](https://github.com/npm/cli/blob/v11.13.0/lib/cli.js) e tem mais 68.686 caracteres, incluindo código ofuscado. O SHA-256 local observado foi `D065BE7E31428095D0970112B9A518002BB5C1FF517036B68F0C03558BF1A23B`.
+
+O executável Node 24.16.0 apresentou assinatura válida da OpenJS Foundation. Essa assinatura não atesta os arquivos JavaScript do npm. Os dois marcadores verificados não apareceram no índice do Git. O mesmo arquivo nas instalações 26.15.0 e 26.15.1 coincidiu com o texto de referência normalizado. Esse exame limitado não certifica as outras instalações nem identifica quem fez a alteração ou se houve acesso a dados.
+
+Usei o npm antes de descobrir a alteração, inclusive em retentativas fora do sandbox. Interrompi a execução quando a identifiquei. Os testes diretos usam o executável assinado, sem o npm no PATH e com os módulos locais existentes. Não alterei o NVM nem as contas. A compilação, a auditoria do navegador, o AMP e os testes diretos passaram nessa execução. O comando via npm local segue sem validação confiável. A entrega local precisa ser reproduzida em ambiente limpo com dependências reinstaladas antes de publicar.
+
+Em um dispositivo confiável, revise sessões e credenciais que estavam acessíveis à máquina e substitua os segredos potencialmente expostos. Faça uma verificação de segurança do Windows e restaure as ferramentas a partir de fontes oficiais antes de usar o npm novamente. Referências para a revisão incluem [Microsoft Defender Offline](https://support.microsoft.com/en-us/windows/help-protect-my-pc-with-microsoft-defender-offline-9306d528-64bf-4668-5b80-ff533f183d6c) e [histórico de segurança do GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/reviewing-your-security-log).
+
+### Conferência da loja
+
+1. Revise a integração local e confirme a branch de entrega da escola. A referência original e seu backup continuam separados. Nenhum push ou deploy foi realizado.
+2. Confira o projeto e o domínio na Netlify. O [arquivo de configuração](../netlify.toml) usa a raiz, `npm run build` e **`.build/cmyk/landing-page/out`**. O diretório antigo era `landing-page/out`. Evite sobrepor essa configuração no painel.
+3. Valide os textos de privacidade, publicidade e termos com o responsável. Confira também o cadastro, preços, materiais e canais da escola. Os textos descrevem o funcionamento observado, sem validação jurídica.
+4. Caso use Decap, confira a identificação do repositório em `content/settings/version.json`, a branch `cmyk` e o Git Gateway antes de editar. As automações editoriais herdadas têm condições de branch padrão. Não foram disparadas nem redirecionadas para outra edição.
+5. Se usar a prévia externa, defina a senha da função exclusivamente no ambiente da escola. Para o canal do site, confirme a detecção de `contato` e destinatários das notificações no projeto publicado. Um teste real de recebimento depende dessa publicação e não fez parte dos testes locais.
+6. Depois da publicação, confira as canônicas, sitemaps e URLs AMP no domínio final. A validação local não garante indexação nem a exibição de resultados enriquecidos.

@@ -207,7 +207,6 @@ export const Inicio = ({
           {/* Hero 3D Card com Perspectiva Reativa & Flip CSS */}
           <div className="flex justify-center lg:justify-center lg:pr-10 order-1 lg:order-2 perspective-1000">
             <motion.div
-              onClick={handleCardClick}
               onMouseMove={handleMouseMove}
               onMouseLeave={handleMouseLeave}
               animate={{ rotateY: spinY }}
@@ -239,7 +238,7 @@ export const Inicio = ({
                     src="/img/foto-perfil-png.png"
                     alt={content.photo.alt}
                     fill
-                    priority
+                    loading="lazy"
                     cubeFrame={false}
                     enableFlip={false}
                     bgColor="transparent"
@@ -259,6 +258,8 @@ export const Inicio = ({
                     </span>
                   </div>
                 </div>
+                <button type="button" onClick={handleCardClick} aria-label="Girar a capa do manual"
+                  style={{ transform: "translateZ(31px)" }} className="absolute inset-0 z-10 cursor-pointer" />
               </motion.div>
             </motion.div>
           </div>

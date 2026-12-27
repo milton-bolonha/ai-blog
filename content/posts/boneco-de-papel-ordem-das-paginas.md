@@ -10,6 +10,9 @@ layout: post
 image: "/box-3.jpg"
 featuredPost: false
 draft: false
+faq:
+  - question: "Por que metade das páginas do meu livreto saiu de cabeça para baixo?"
+    answer: "Se a numeração estiver certa, confira a virada da folha. Imprima uma prova com uma seta no topo de cada página e teste como recolocar o papel na bandeja."
 ---
 
 Se o arquivo de impressão mostra a página 8 ao lado da 1, uma dobra pode explicar a aparente troca. Duas folhas de rascunho bastam para conferir como um livreto de oito páginas, grampeado na dobra e lido da esquerda para a direita, vai abrir nas mãos do leitor.

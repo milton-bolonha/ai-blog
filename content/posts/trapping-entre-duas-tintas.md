@@ -10,6 +10,9 @@ layout: post
 image: "/box-4.jpg"
 featuredPost: false
 draft: false
+faq:
+  - question: "A faixa entre duas tintas apareceu só depois do RIP. Devo aumentar o trapping?"
+    answer: "Primeiro peça uma amostra da saída processada e descubra onde a compensação é aplicada. Um ajuste manual somado ao do RIP pode duplicar o efeito e fechar detalhes finos."
 ---
 
 Um rótulo tem uma faixa laranja encostada em um fundo azul. Na amostra impressa apareceu um fio branco entre elas. Antes de mandar o designer engrossar a faixa, descubra se o branco já está no desenho ou se surgiu porque as duas tintas chegaram ao papel em posições ligeiramente diferentes. Cada hipótese leva a uma correção diferente.

@@ -1,12 +1,16 @@
 ---
-title: "Advertising Disclosure"
+title: Publicidade e recomendações
 layout: page
 date: 2024-07-16 00:52:51
-pageDescription: "I/O Blog.com has a financial relationship with some of the companies mentioned throughout the site and this site may be compensated through the credit card issuer or advertiser’s partner programs."
+pageDescription: Como reconhecer as ofertas da escola e distinguir exemplos técnicos de anúncios.
 ---
 
-moderntips.com has a financial relationship with some of the companies mentioned throughout the site and this site may be compensated through the credit card issuer or advertiser’s partner programs. We do not make recommendations based on these relationships alone. Compensation may impact which companies we review and write about and how and where products appear on this site (including, for example, the order in which they appear).
+## Produtos da escola
 
-## Disclaimer:
+As chamadas para o manual **Arte-Final para Designers** e para os kits apresentam produtos da própria escola. Ao seguir uma dessas chamadas, você pode consultar os materiais ou pedir informações de compra.
 
-We try to keep information accurate and up to date, however we cannot make warranties regarding the accuracy of our information. Opinions expressed here are author’s alone, not those of the financial institution, lender, credit card issuer, advertiser, business, service provider, etc. and have not been reviewed, approved, or otherwise endorsed by the respective company. Please verify FDIC Insurance / NCUA Insurance status, credit card information, and interest rates during the application process. We strongly suggest you read the terms of use and privacy policies of advertised companies as they may be substantially different than I/O Blog policies.
+## Exemplos nos artigos
+
+As referências a softwares e equipamentos ajudam a explicar etapas da produção gráfica. Ao comparar as opções, considere o formato exigido pela gráfica e os recursos que você já utiliza.
+
+Se tiver dúvidas sobre uma oferta ou referência em um artigo, [envie o endereço da página à escola](/contato/).

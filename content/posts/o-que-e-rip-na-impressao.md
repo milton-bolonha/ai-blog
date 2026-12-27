@@ -10,6 +10,9 @@ layout: post
 image: "/box-4.jpg"
 featuredPost: false
 draft: false
+faq:
+  - question: "O PDF está completo, mas a prévia do RIP mostra uma versão antiga. O que conferir?"
+    answer: "Confira qual arquivo entrou na fila e peça o processamento da revisão correta. Compare a nova saída com o PDF aprovado antes de liberar a impressão."
 ---
 
 Você enviou um PDF de duas páginas e a gráfica respondeu que ele “está no RIP”. O RIP, sigla de *Raster Image Processor*, interpreta os textos, vetores e imagens de cada página e calcula uma grade de pontos para o equipamento de saída. Um trabalho pode estar na fila, já ter sido processado ou até ter uma cópia impressa. Para saber o que falta aprovar, descubra em qual dessas etapas ele está.

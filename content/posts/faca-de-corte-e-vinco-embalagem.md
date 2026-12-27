@@ -10,6 +10,9 @@ tags: [embalagem, corte e vinco, protótipo]
 layout: post
 featuredPost: false
 draft: false
+faq:
+  - question: "A trava da caixa não alcança a fenda. Posso mover o vinco na arte?"
+    answer: "Marque a falha na amostra montada e peça a revisão do desenho estrutural. Mudar apenas a arte deixaria a faca de produção na mesma posição."
 ---
 
 Antes de colocar a arte numa caixa, peça o **gabarito da faca aprovada** com medidas, escala, sentido de montagem e revisão. O desenho planificado indica onde o cartão será cortado e onde ficará o sulco de dobra, chamado vinco. Dois cartuchos com a mesma frente podem usar travas, abas e larguras laterais diferentes. A arte precisa acompanhar a estrutura escolhida para aquele produto.

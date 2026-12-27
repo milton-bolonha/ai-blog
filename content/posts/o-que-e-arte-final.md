@@ -10,6 +10,9 @@ layout: post
 featuredPost: true
 draft: false
 image: "/box-1.jpg"
+faq:
+  - question: "O cliente mudou o endereço depois de aprovar a arte. E agora?"
+    answer: "Gere uma nova revisão e peça ao cliente que confira o endereço no PDF atualizado. O arte-finalista deve verificar se o arquivo de produção corresponde à nova aprovação."
 ---
 
 A cliente aprovou um convite pelo celular. Ao receber o arquivo, a gráfica pergunta quanto ele mede fechado e como o verso deve ficar quando alguém virar o papel. A imagem aprovada pode estar perfeita e ainda deixar as duas perguntas em aberto. A arte-final começa justamente aí: transformar o desenho aprovado em um arquivo que outra pessoa consiga produzir e conferir.

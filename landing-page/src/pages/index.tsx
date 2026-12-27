@@ -24,6 +24,12 @@ import { Header } from "@/components/commons/Header";
 import { FloatingObjects } from "@/components/Home/FloatingObjects";
 import { AppsSection } from "@/components/Home/AppsSection";
 
+import { BookQuestions } from "@/components/Home/BookQuestions";
+import questions from "../../content/home/faq.json";
+import { getAdsenseConfig } from "@/lib/adsense";
+import integrations from "../../../content/settings/integrations.json";
+
+const HomeAdUnit = dynamic(() => import("@/components/Home/HomeAdUnit"), { ssr: false });
 const sectionFallback = () => (
   <div className="min-h-[50vh] w-full bg-[#09090b]" aria-hidden />
 );
@@ -78,12 +84,13 @@ const Footer = dynamic(
 const sections = ["intro", "header", "inicio", "depoimentos", "panorama", "apps", "contato", "o-que-faco", "planos", "cta"];
 
 interface HomeProps {
+  unit: ReturnType<typeof getAdsenseConfig>["unit"];
   siteUrl: string;
   navigatorSettings: React.ComponentProps<typeof FloatingNavigator>["config"];
   layoutMode: "vertical" | "horizontal";
 }
 
-export default function Home({ siteUrl, navigatorSettings, layoutMode }: HomeProps) {
+export default function Home({ unit, siteUrl, navigatorSettings, layoutMode }: HomeProps) {
   const router = useRouter();
   const sectionContent = useRef<HTMLDivElement>(null);
 
@@ -113,12 +120,17 @@ export default function Home({ siteUrl, navigatorSettings, layoutMode }: HomePro
 
     // Lazy sections can grow above the fragment after the router finishes scrolling.
     // Keep the anchor in view until the reader takes control of the page.
+    const container = sectionContent.current;
+    // Let the fragment own positioning while lazy sections settle. Native scroll
+    // anchoring can otherwise apply the height change a second time.
+    container.style.overflowAnchor = "none";
     const observer = new ResizeObserver(alignSection);
-    observer.observe(sectionContent.current);
+    observer.observe(container);
     alignSection();
     const events = new AbortController();
     function stop() {
       observer.disconnect();
+      container.style.removeProperty("overflow-anchor");
       events.abort();
     }
     for (const event of ["wheel", "touchstart", "pointerdown", "keydown"]) {
@@ -158,6 +170,7 @@ export default function Home({ siteUrl, navigatorSettings, layoutMode }: HomePro
     featuredImage: heroPT.hero.photo.url,
     imageAlt: "Capa do manual Arte-Final para Designers",
     bookTitle,
+    faq: questions,
     topology: "page" as const,
   };
 
@@ -215,6 +228,8 @@ export default function Home({ siteUrl, navigatorSettings, layoutMode }: HomePro
               className="relative flex flex-col w-full bg-[#09090b]"
             >
               <PricingSection />
+              <BookQuestions />
+              {unit && <HomeAdUnit {...unit} />}
             </SectionWrapper>
 
             <SectionWrapper id="cta" vPadding="pt-0 pb-0">
@@ -240,7 +255,8 @@ export default function Home({ siteUrl, navigatorSettings, layoutMode }: HomePro
 
 export const getStaticProps: GetStaticProps<HomeProps> = async () => ({
   props: {
-    siteUrl: getGeneralSettings()?.siteUrl || "https://arte.instituto.app",
+    siteUrl: getGeneralSettings().siteUrl,
+    unit: getAdsenseConfig(integrations.googleIntegration).unit,
     navigatorSettings: getNavigatorSettings(),
     layoutMode: getThemeSettings()?.generalThemeSettings?.layoutMode === "horizontal" ? "horizontal" : "vertical",
   },

@@ -17,12 +17,12 @@ const OrdemProducaoView = ({ presetData = null }) => {
                 {/* Header OP */}
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-4">
                     <div>
-                        <h1 className="text-4xl md:text-5xl font-black text-slate-800 tracking-tight flex items-center gap-4">
+                        <h2 className="text-4xl md:text-5xl font-black text-slate-800 tracking-tight flex items-center gap-4">
                             <div className="w-16 h-16 bg-slate-800 text-white rounded-2xl shadow-md flex items-center justify-center">
                                 <i className="ph-bold ph-clipboard-text text-3xl"></i>
                             </div>
                             Ordem de Produção
-                        </h1>
+                        </h2>
                     </div>
                     <div className="flex gap-4 w-full md:w-auto">
                         <button className="px-6 py-3.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold rounded-xl text-[15px] transition-all shadow-sm active:scale-95 flex items-center gap-2">

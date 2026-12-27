@@ -10,6 +10,9 @@ layout: post
 image: "/box-4.jpg"
 featuredPost: false
 draft: false
+faq:
+  - question: "Uma data em branco pode exigir a troca de duas chapas?"
+    answer: "Sim. Quando os algarismos deixam o papel à mostra sobre um fundo de ciano e amarelo, a troca de um dígito altera o recorte nas duas separações."
 ---
 
 Uma data mudou de 14 para 17 depois da gravação das chapas. Antes de orçar o retrabalho, descubra em quais separações a mudança alterou a imagem. A resposta depende da composição da data, do fundo e da posição da peça na folha. Uma emenda de um caractere pode atingir mais de uma chapa.

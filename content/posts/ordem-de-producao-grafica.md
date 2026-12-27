@@ -10,6 +10,9 @@ layout: post
 featuredPost: false
 draft: false
 image: "/box-1.jpg"
+faq:
+  - question: "Só um dos três postais mudou. Como registrar a nova aprovação?"
+    answer: "Identifique o postal alterado e a nova revisão na OP. Registre se a aprovação vale só para ele ou para todo o conjunto e mova o PDF anterior para o histórico."
 ---
 
 “São 600 postais, pode rodar.” Uma pessoa entende 600 de cada ilustração. Outra divide as 600 unidades entre as três artes. A ordem de produção, ou OP, deve dar a mesma resposta para quem imprime, corta e embala. Comece escrevendo a distribuição da tiragem por versão.

@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from "@/lib/contacts";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { trackEvent } from "@/lib/analytics";
 import MagneticButton from "@/components/ui/MagneticButton";
@@ -70,11 +71,11 @@ export const CTASection = () => {
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-8 pt-8 text-zinc-500 text-sm font-sans">
             <a
-              href="mailto:arte@instituto.app"
+              href={"mailto:" + CONTACT_EMAIL}
               className="flex items-center gap-2 hover:text-[#ffd400] transition-colors font-medium"
             >
               <FaEnvelope className="text-[#ffd400]" />
-              <span>arte@instituto.app</span>
+              <span>{CONTACT_EMAIL}</span>
             </a>
           </div>
         </div>

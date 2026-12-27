@@ -3,16 +3,21 @@ const { chromium, expect } = require('@playwright/test');
 const fs = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
-const { createExportServer } = require('../../scripts/serve-export.cjs');
+const { createExportServer } = require('../../.workspace/scripts/serve-export.cjs');
 
 (async () => {
-  const root = path.resolve(process.env.APP_EXPORT_DIR || path.join(__dirname, '../out'));
+  const root = path.resolve(process.env.APP_EXPORT_DIR || path.join(__dirname, '../../.build/cmyk/landing-page/out'));
   const server = createExportServer(root);
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-  const browser = await chromium.launch({ headless: true, channel: process.env.PLAYWRIGHT_CHANNEL || 'msedge' });
+  const browser = await chromium.launch({ headless: true, channel: process.env.PLAYWRIGHT_CHANNEL || 'chrome' });
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   const base = process.env.APP_BASE_URL || `http://127.0.0.1:${server.address().port}`;
   page.setDefaultNavigationTimeout(60000);
+  await page.context().route('**/*', route => {
+    const request = route.request();
+    const local = new URL(request.url()).origin === new URL(base).origin;
+    return local && ['GET', 'HEAD'].includes(request.method()) ? route.continue() : route.abort();
+  });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   const slugs = ['imposicao', 'op', 'modelagem', 'preflight', 'livro'];
@@ -20,7 +25,8 @@ const { createExportServer } = require('../../scripts/serve-export.cjs');
     for (const slug of slugs) {
       const response = await page.goto(`${base}/apps/${slug}/`, { waitUntil: 'load' });
       expect(response.status()).toBe(200);
-      await expect(page.locator('.app-page-title')).toBeVisible();
+      await expect(page.locator('h1.app-page-title')).toBeVisible();
+      await expect(page.locator('h1')).toHaveCount(1);
       await expect(page.getByRole('link', { name: 'Voltar à escola' })).toBeVisible();
       expect(await page.locator('a[href^="/apps/"]').count()).toBe(0);
       expect(await page.getByTitle('Início / Onboarding').count()).toBe(0);
@@ -77,7 +83,8 @@ const { createExportServer } = require('../../scripts/serve-export.cjs');
     for (const slug of slugs) {
       await page.setViewportSize({ width: 390, height: 844 });
       await page.goto(`${base}/apps/${slug}/`, { waitUntil: 'load' });
-      await expect(page.locator('.app-page-title')).toBeVisible();
+      await expect(page.locator('h1.app-page-title')).toBeVisible();
+      await expect(page.locator('h1')).toHaveCount(1);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       if (slug === 'imposicao') {
         const button = page.getByRole('button', { name: /Fração F4/ });
@@ -98,7 +105,11 @@ const { createExportServer } = require('../../scripts/serve-export.cjs');
     }
     console.log('OK rotas em viewport mobile');
     await page.goto(`${base}/`, { waitUntil: 'domcontentloaded' });
-    for (const slug of slugs) await expect(page.locator(`#apps a[href="/apps/${slug}/"]`)).toHaveCount(1);
+    for (const slug of ['op', 'modelagem', 'livro']) {
+      await expect(page.locator('#apps a[href="/apps/' + slug + '/"]')).toHaveCount(1);
+    }
+    await expect(page.locator('#apps a[href^="/apps/"]')).toHaveCount(3);
+    await expect(page.locator('#apps a[href="/contato/?produto=kit-premium"]')).toHaveCount(2);
     expect(errors).toEqual([]);
     console.log('OK links da landing e ausência de erros JavaScript');
     await require('./home-navigation.cjs')(browser, base);

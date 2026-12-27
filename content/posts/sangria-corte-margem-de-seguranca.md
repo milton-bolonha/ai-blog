@@ -10,6 +10,9 @@ layout: post
 featuredPost: false
 draft: false
 image: "/box-2.jpg"
+faq:
+  - question: "O fundo chega ao corte, mas o telefone está perto da borda. O que ajustar?"
+    answer: "Estenda o fundo até a sangria e mova o telefone para dentro da margem de segurança. No cartão do exercício, o texto precisa ficar a pelo menos 4 mm do corte."
 ---
 
 Num cartão com fundo azul até a borda, o azul precisa passar da linha de corte e o telefone precisa ficar para dentro dela. São duas folgas com funções diferentes. A primeira evita um filete branco se o corte variar. A segunda protege o que precisa continuar legível depois do refile.

@@ -76,12 +76,12 @@ const PreflightView = () => {
             <div className="w-full h-full overflow-y-auto custom-scrollbar bg-[#f8fafc] px-4 md:px-12 pt-8 pb-16">
                 <div className="max-w-[1000px] mx-auto space-y-10">
                     <div>
-                        <h1 className="text-4xl font-black text-slate-800 tracking-tight flex items-center gap-4">
+                        <h2 className="text-4xl font-black text-slate-800 tracking-tight flex items-center gap-4">
                             <div className="w-14 h-14 bg-purple-500 text-white rounded-2xl shadow-md flex items-center justify-center">
                                 <i className="ph-bold ph-stethoscope text-3xl"></i>
                             </div>
                             Preflight 4.0
-                        </h1>
+                        </h2>
                         <p className="text-slate-500 text-lg ml-[72px] mt-1">Demonstração de preflight com resultados simulados.</p>
                     </div>
 

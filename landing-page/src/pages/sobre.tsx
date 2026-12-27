@@ -1,3 +1,4 @@
+import { siteConfig as site } from "@/config/site";
 import Image from "next/image";
 import Link from "next/link";
 import { FaArrowRight, FaBookOpen, FaCogs, FaLayerGroup, FaPalette, FaPrint, FaRulerCombined } from "react-icons/fa";
@@ -25,7 +26,7 @@ export default function Sobre() {
       <Seo data={{
         title: "O livro Arte-Final para Designers | Escola de Artes Gráficas e Design",
         description: "Conheça o manual de impressão digital e offset, os temas de pré-impressão e os apps para praticar com um projeto gráfico.",
-        siteUrl: seo.siteUrl,
+        siteUrl: site.url,
         author: seo.defaultAuthor,
         slug: "/sobre/",
         featuredImage: cover.url,

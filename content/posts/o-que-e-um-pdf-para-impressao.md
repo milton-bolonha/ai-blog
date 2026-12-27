@@ -10,6 +10,9 @@ layout: post
 image: "/3d-mark-3.png"
 featuredPost: false
 draft: false
+faq:
+  - question: "Qual arquivo devo guardar para corrigir um convite mais tarde?"
+    answer: "Guarde o projeto editável. Após a alteração, exporte outra revisão do PDF e abra a cópia que vai para a gráfica para conferir a correção e o verso."
 ---
 
 Há três arquivos na pasta de um convite: o projeto em que o designer trabalhou, uma foto tirada com o celular e um PDF. Se o convite tem frente e verso, abra o PDF e procure as duas páginas. Você consegue passar de uma para a outra, ler o endereço e conferir qual é a frente? Esse é o primeiro passo para identificar o arquivo que representa a peça. Se a gráfica pedir um PDF/X, veja [como escolher a versão de PDF/X para impressão](/blog/pdf-x-para-impressao/).

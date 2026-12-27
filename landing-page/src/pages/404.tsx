@@ -14,7 +14,7 @@ const NotFound: NextPage = () => {
 
       <Header />
 
-      <main className="flex-1 flex flex-col items-center justify-center text-center px-6 py-24 max-w-4xl mx-auto">
+      <div className="flex-1 flex flex-col items-center justify-center text-center px-6 py-24 max-w-4xl mx-auto">
         <div className="inline-block px-4 py-1.5 bg-zinc-100 rounded-full border border-zinc-200 mb-6 shadow-sm">
           <span className="text-xs font-bold text-[#d4af37] tracking-widest uppercase flex items-center gap-2">
             <FaCompass /> Erro 404
@@ -40,7 +40,7 @@ const NotFound: NextPage = () => {
           <FaHome className="text-sm" />
           Voltar para a Página Inicial
         </Link>
-      </main>
+      </div>
 
       <Footer />
     </div>

@@ -10,6 +10,9 @@ layout: post
 image: "/box-5.jpg"
 featuredPost: false
 draft: false
+faq:
+  - question: "O brilho da capa confirma que a pasta foi laminada?"
+    answer: "O próprio papel ou um verniz também podem refletir a luz. Confira a ficha de produção ou compare a capa com uma amostra identificada."
 ---
 
 Pegue uma pasta de apresentação com bolso. Aberta sobre a mesa, ela mostra onde termina o papel, onde a capa se articula e como a aba segura os documentos. Cada detalhe ajuda a entender o que pedir à gráfica quando você precisar produzir outra igual. Se você vai desenhar outra pasta com bolso, veja [como indicar corte e vinco no desenho da faca](/blog/faca-de-corte-e-vinco-embalagem/).

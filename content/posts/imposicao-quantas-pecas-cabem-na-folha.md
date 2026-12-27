@@ -10,6 +10,9 @@ tags: [aproveitamento, pinça, corte]
 layout: post
 featuredPost: false
 draft: false
+faq:
+  - question: "Quantas folhas preciso para 1.003 cartões se cabem oito por folha?"
+    answer: "Reserve pelo menos 126 folhas antes das perdas de produção. Com 125 folhas você teria apenas 1.000 cartões, mesmo imprimindo frente e verso."
 ---
 
 Cabem oito cartões de 10 × 15 cm em uma folha de 33 × 48 cm no arranjo que vamos montar. Na outra orientação, cabem seis. A diferença aparece quando você reserva a faixa de pinça da máquina, acrescenta a sangria de cada peça e deixa o espaço combinado entre elas. Dividir a área total da folha pela área do cartão esconde esses limites.

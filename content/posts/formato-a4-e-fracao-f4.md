@@ -10,6 +10,9 @@ layout: post
 image: "/box-2.jpg"
 featuredPost: false
 draft: false
+faq:
+  - question: "Que tamanho deve ter a página do PDF de um cartaz A4 impresso em F4?"
+    answer: "A página de corte deve medir 210 × 297 mm. Acrescente a sangria pedida e registre separadamente na ficha as medidas do papel que entra na máquina."
 ---
 
 Se a ordem pede um cartaz **A4** e o estoque separou papel **F4**, você ainda precisa de uma medida para conferir o pedido. A4 identifica um formato final de **210 × 297 mm**. No vocabulário de produção usado neste exercício, F4 designa uma fração de um quarto da folha bruta. O tamanho dessa fração depende da folha de partida e do plano de corte. [Formatos de papel da série A na ISO 216](https://www.iso.org/standard/36631.html)

@@ -10,6 +10,9 @@ layout: post
 image: "/box-5.jpg"
 featuredPost: false
 draft: false
+faq:
+  - question: "Como conferir se o nome do autor vai cair na articulação da capa dura?"
+    answer: "Imprima uma tira em tamanho real, envolva as placas de teste respeitando as canaletas e abra a capa. Reposicione o texto se alguma letra entrar na articulação."
 ---
 
 Na capa dura revestida, uma parte da arte dá a volta na borda do papelão e fica colada pelo lado de dentro. Essa faixa é a **virada**. Já a **canaleta** fica junto à lombada e permite que a capa articule. Se o nome do autor cair numa dessas faixas, ele pode desaparecer por dentro ou deformar quando o livro abrir. Localize as duas áreas antes de centralizar o título.

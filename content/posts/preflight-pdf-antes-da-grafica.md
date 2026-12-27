@@ -10,6 +10,9 @@ layout: post
 featuredPost: true
 draft: false
 image: "/box-4.jpg"
+faq:
+  - question: "Preciso repetir o preflight depois de substituir uma única imagem?"
+    answer: "Sim. Exporte o PDF corrigido, execute a verificação nessa revisão e guarde o relatório junto dela. Anote a página, o objeto alterado e a decisão tomada."
 ---
 
 O relatório encontrou uma foto pequena, uma cor especial e uma fonte ausente. Qual erro impede a impressão? Responda olhando para a peça **e para a especificação do pedido**. Uma cor especial combinada faz parte do trabalho. A mesma separação em um folheto orçado apenas em CMYK exige investigação.

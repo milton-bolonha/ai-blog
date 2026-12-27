@@ -1,4 +1,4 @@
-import business from "../../content/settings/business.json" with { type: "json" };
+import business from "../../../content/settings/business.json" with { type: "json" };
 import pricing from "../../content/home/pricing.json" with { type: "json" };
 
 export const CONTACT_EMAIL = business.brandEmail;
@@ -6,6 +6,11 @@ const phoneDigits = business.brandPhone.replace(/\D/g, "");
 export const WHATSAPP_URL = /^\d{8,15}$/.test(phoneDigits) ? `https://wa.me/${phoneDigits}` : "";
 
 export const BOOK_SLUG = "arte-final-para-designers";
+
+export const contactProducts = [
+  { slug: BOOK_SLUG, name: "Arte-Final para Designers" },
+  ...pricing.pricingSection.plans.map(({ slug, name }) => ({ slug, name })),
+];
 
 export function purchaseUrl(slug: string) {
   return "/contato/?produto=" + encodeURIComponent(slug);

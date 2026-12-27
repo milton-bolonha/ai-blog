@@ -111,7 +111,7 @@ export const Footer = ({ className = "" }: FooterProps) => {
 
         {/* Bottom */}
         <div className="pt-8 text-center">
-          <div className="text-zinc-500 text-xs font-sans">
+          <div className="text-zinc-400 text-xs font-sans">
             <p>
               © {new Date().getFullYear()} Escola de Artes Gráficas e Design.
               Todos os direitos reservados.

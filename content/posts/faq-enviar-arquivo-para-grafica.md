@@ -10,6 +10,9 @@ layout: post
 image: "/bg-fundo-white.jpg"
 featuredPost: false
 draft: false
+faq:
+  - question: "Como evitar que a gráfica imprima uma versão antiga do convite?"
+    answer: "Identifique a revisão no nome do PDF, informe qual versão ela substitui e peça a confirmação de recebimento antes de liberar a tiragem."
 ---
 
 Se é seu primeiro envio, comece com uma frase que a gráfica possa confirmar: “Preciso de 300 convites de 100 × 150 mm, frente e verso, para entregar no dia combinado”. Peça o gabarito e a especificação do arquivo antes de exportar. As perguntas abaixo resolvem as dúvidas que costumam aparecer entre a cotação e a autorização para imprimir.

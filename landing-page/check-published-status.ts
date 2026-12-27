@@ -1,7 +1,7 @@
 
 import fs from "fs";
 import path from "path";
-import parseFrontmatter from "../core/src/lib/parse-frontmatter.mjs";
+import parseFrontmatter from "../blog/src/lib/parse-frontmatter.mjs";
 
 const postsDirectory = path.join(process.cwd(), "content", "posts");
 

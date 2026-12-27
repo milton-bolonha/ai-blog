@@ -10,6 +10,9 @@ layout: post
 image: "/3d-mark-2.png"
 featuredPost: false
 draft: false
+faq:
+  - question: "Um PDF com destino CMYK ainda pode conter uma foto RGB?"
+    answer: "Sim. A foto pode estar identificada para conversão posterior. Confira o espaço de cor da imagem e a condição de saída do PDF conforme o fluxo combinado com a gráfica."
 ---
 
 A foto da campanha vai para um catálogo em papel e para o site. Guarde o original RGB com o perfil incorporado. Para a versão impressa, pergunte à gráfica quem fará a conversão e qual condição de impressão deve orientar o PDF. A indicação “impressão em quatro cores” informa quais tintas entram no trabalho. Ainda falta saber para qual papel e processo os valores serão preparados.

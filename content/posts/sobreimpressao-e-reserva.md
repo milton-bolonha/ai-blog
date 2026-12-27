@@ -10,6 +10,9 @@ layout: post
 image: "/box-4.jpg"
 featuredPost: false
 draft: false
+faq:
+  - question: "Por que uma palavra em reserva não fica branca no adesivo transparente?"
+    answer: "A reserva deixa o material à vista. Para imprimir a palavra em branco opaco, confirme com a gráfica o nome da separação de branco, a ordem de impressão e os atributos da camada."
 ---
 
 Se o texto branco da contracapa desaparece quando você ativa a simulação de sobreimpressão, examine o fundo. Em uma impressão CMYK sobre papel branco, quem dá cor às letras brancas costuma ser o próprio papel. Para a palavra aparecer, é preciso abrir na tinta do fundo um espaço com a forma das letras. Essa abertura é a **reserva**, também chamada de vazado.

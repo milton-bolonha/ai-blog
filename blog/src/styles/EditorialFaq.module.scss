@@ -1,0 +1,54 @@
+.faq {
+  margin: clamp(2rem, 4vw, 3rem) 0;
+  color: var(--blog-ink);
+  scroll-margin-top: 6rem;
+  overflow-wrap: anywhere;
+}
+
+.faq h2 {
+  padding-left: .75rem;
+  border-left: 5px solid var(--blog-action);
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+  line-height: 1.2;
+}
+
+.faq details {
+  border-bottom: 1px solid var(--blog-line);
+  &:first-of-type { margin-top: 1rem; border-top: 1px solid var(--blog-line); }
+}
+
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem .25rem;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  &::-webkit-details-marker { display: none; }
+  &:hover { color: var(--blog-focus); }
+  &:focus-visible { outline: 3px solid var(--blog-focus); outline-offset: 2px; }
+  &::after {
+    content: "";
+    width: .5rem;
+    height: .5rem;
+    margin-right: .4rem;
+    flex: none;
+    border-right: 2px solid var(--blog-focus);
+    border-bottom: 2px solid var(--blog-focus);
+    transform: rotate(45deg);
+  }
+}
+
+.faq details[open] summary::after { transform: rotate(225deg); }
+.faq details p {
+  max-width: 70ch;
+  padding: 0 .25rem 1rem;
+  margin: 0;
+  color: var(--blog-muted);
+  font-size: 1rem;
+  line-height: 1.65;
+}

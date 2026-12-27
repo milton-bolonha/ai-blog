@@ -13,8 +13,8 @@
       "path": "./content/pages"
     },
     {
-      "name": "NextJS Core",
-      "path": "./core/"
+      "name": "Blog Next.js",
+      "path": "./blog/"
     },
     {
       "name": "User Styles SASS",
@@ -22,7 +22,7 @@
     },
     {
       "name": "Styles SASS",
-      "path": "./core/src/styles"
+      "path": "./blog/src/styles"
     },
     {
       "name": "Root",

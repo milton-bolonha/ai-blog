@@ -10,6 +10,9 @@ layout: post
 image: "/3d-mark-3.png"
 featuredPost: false
 draft: false
+faq:
+  - question: "Digitar 300 ppi recupera os detalhes perdidos de uma foto?"
+    answer: "Sem reamostragem, muda apenas a relação entre pixels e tamanho físico. Com reamostragem, o programa calcula pixels novos. Para recuperar detalhes, procure o original da câmera."
 ---
 
 Uma foto de 1.800 pixels de largura pode funcionar em uma coluna e perder definição quando ampliada para a capa. Para descobrir a resolução efetiva, divida a largura em pixels pela largura que a imagem ocupará na página, em polegadas. Se mediu em centímetros, divida primeiro os centímetros por 2,54.

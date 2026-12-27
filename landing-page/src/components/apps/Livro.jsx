@@ -83,30 +83,30 @@ const BookCalculatorView = () => {
                         <h2 className="text-2xl font-black text-slate-800 mb-8 flex items-center gap-3"><i className="ph-fill ph-book-open text-indigo-500"></i> Calculadora de Livro</h2>
                         
                         <div className="flex flex-col">
-                            <label className="op-label text-slate-600">Tipo de encadernação</label>
-                            <select className="op-select" value={calcData.binding} onChange={e => updateField('binding', e.target.value)}>
+                            <label htmlFor="livro-binding" className="op-label text-slate-600">Tipo de encadernação</label>
+                            <select id="livro-binding" className="op-select" value={calcData.binding} onChange={e => updateField('binding', e.target.value)}>
                                 <option value="capa-dura">Capa dura (Case Laminate)</option>
                                 <option value="capa-comum">Capa comum (Paperback)</option>
                             </select>
                         </div>
                         <div className="flex flex-col">
-                            <label className="op-label text-slate-600">Tipo de conteúdo interno</label>
-                            <select className="op-select" value={calcData.interior} onChange={e => updateField('interior', e.target.value)}>
+                            <label htmlFor="livro-interior" className="op-label text-slate-600">Tipo de conteúdo interno</label>
+                            <select id="livro-interior" className="op-select" value={calcData.interior} onChange={e => updateField('interior', e.target.value)}>
                                 <option value="preto-branco">Preto e branco</option>
                                 <option value="cor-premium">Cor premium</option>
                                 <option value="cor-padrao">Cor padrão</option>
                             </select>
                         </div>
                         <div className="flex flex-col">
-                            <label className="op-label text-slate-600">Tipo de papel</label>
-                            <select className="op-select" value={calcData.paper} onChange={e => updateField('paper', e.target.value)}>
+                            <label htmlFor="livro-paper" className="op-label text-slate-600">Tipo de papel</label>
+                            <select id="livro-paper" className="op-select" value={calcData.paper} onChange={e => updateField('paper', e.target.value)}>
                                 <option value="branco">Papel branco</option>
                                 <option value="creme">Papel creme</option>
                             </select>
                         </div>
                         <div className="flex flex-col">
-                            <label className="op-label text-slate-600">Dimensões finais (mm)</label>
-                            <select className="op-select" value={calcData.trim} onChange={e => updateField('trim', e.target.value)}>
+                            <label htmlFor="livro-trim" className="op-label text-slate-600">Dimensões finais (mm)</label>
+                            <select id="livro-trim" className="op-select" value={calcData.trim} onChange={e => updateField('trim', e.target.value)}>
                                 <option value="139.7x215.9">139,7 × 215,9 mm</option>
                                 <option value="152.4x228.6">152,4 × 228,6 mm</option>
                                 <option value="155.96x233.93">155,96 × 233,93 mm</option>
@@ -115,8 +115,8 @@ const BookCalculatorView = () => {
                             </select>
                         </div>
                         <div className="flex flex-col">
-                            <label className="op-label text-slate-600">Número de páginas</label>
-                            <input type="number" min="24" className="op-input font-bold" value={calcData.pages} onChange={e => updateField('pages', e.target.value)} />
+                            <label htmlFor="livro-pages" className="op-label text-slate-600">Número de páginas</label>
+                            <input id="livro-pages" type="number" min="24" className="op-input font-bold" value={calcData.pages} onChange={e => updateField('pages', e.target.value)} />
                         </div>
 
                         <button onClick={calculateDimensions} className="w-full mt-4 bg-slate-800 hover:bg-slate-900 text-white font-bold py-4 rounded-xl transition-all shadow-md active:scale-95 flex justify-center items-center gap-2">
@@ -133,7 +133,7 @@ const BookCalculatorView = () => {
                         {results && (
                             <div id="pdf-blueprint-content" className="bg-white p-10 rounded-[2rem] shadow-soft border border-slate-200">
                                 <h3 className="text-2xl font-black text-slate-800 mb-6">Especificações e Medidas (mm)</h3>
-                                <table className="w-full text-sm text-left mb-10 border-collapse">
+                                <table aria-label="Dimensões da capa e da lombada em milímetros" className="w-full text-sm text-left mb-10 border-collapse">
                                     <thead>
                                         <tr className="border-b border-slate-200 text-slate-500">
                                             <th className="py-3 px-2">ID</th>

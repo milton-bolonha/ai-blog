@@ -10,6 +10,9 @@ layout: post
 image: "/3d-mark-2.png"
 featuredPost: false
 draft: false
+faq:
+  - question: "Como descobrir se uma foto cinza usa outras tintas além do preto?"
+    answer: "Na prévia de separações do verso, oculte o canal K e deixe os demais ativos. Se a foto continuar visível, ela usa outra tinta e precisa de revisão para um verso apenas em preto."
 ---
 
 Um museu quer imprimir um postal com a fotografia de uma escultura na frente. O orçamento muda conforme a escolha para o verso: ele ficará livre para escrever à mão, levará uma legenda preta ou ganhará outra foto colorida? Em uma cotação convencional em CMYK, essas opções aparecem como **4×0, 4×1 e 4×4**. O primeiro número descreve a frente e o segundo descreve o verso.

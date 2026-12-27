@@ -10,6 +10,9 @@ layout: post
 image: "/box-3.jpg"
 featuredPost: false
 draft: false
+faq:
+  - question: "Quando devo somar as folhas de acerto à quantidade de papel?"
+    answer: "Some o acerto à quantidade de folhas de máquina quando ele for calculado à parte. Se a taxa global de perdas já o inclui, somá-lo outra vez aumenta o pedido sem necessidade."
 ---
 
 Se o cliente pediu 4.700 fichas, a conta do papel começa nas **4.700 peças boas que precisam ser entregues**. Calcule primeiro o consumo da tiragem. Some depois as folhas de acerto e converta o total para a unidade que o fornecedor vende. Fazer tudo em “folhas”, sem distinguir a folha bruta da que entra na máquina, pode quadruplicar uma compra.

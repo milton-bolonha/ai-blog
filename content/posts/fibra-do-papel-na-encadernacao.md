@@ -10,6 +10,9 @@ layout: post
 image: "/box-5.jpg"
 featuredPost: false
 draft: false
+faq:
+  - question: "Girar a página na folha de máquina pode afetar a encadernação?"
+    answer: "Sim. Ao girar o desenho em 90 graus, a lombada pode atravessar o sentido da fibra. Marque as duas direções no plano de corte e confirme a montagem com o acabamento."
 ---
 
 Para um miolo encadernado pela lateral, procure deixar a fibra do papel paralela à lombada, do pé à cabeça do livro. Na imposição, girar a página em 90° muda essa relação, mesmo que o formato acabado e o número de exemplares continuem iguais. A fabricante de papel Sappi recomenda verificar a direção da fibra na última dobra do caderno. [Guia técnico da Sappi sobre dobra e vinco](https://cdn-s3.sappi.com/s3fs-public/sappietc/Sappi-Technical-Series-Folding-and-Scoring.pdf#page=9)

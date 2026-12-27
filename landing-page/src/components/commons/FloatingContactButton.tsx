@@ -1,20 +1,26 @@
 "use client";
 import { motion, AnimatePresence } from 'framer-motion';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { CONTACT_EMAIL } from "@/lib/contacts";
 import Link from 'next/link';
 
 export const FloatingContactButton = () => {
+  const toggle = useRef<HTMLButtonElement>(null);
   const [isOpen, setIsOpen] = useState(false);
   const { t } = useLanguage();
 
   return (
-    <div className="fixed bottom-6 right-6 z-[100]" style={{ position: 'fixed' }}>
+    <div onKeyDown={event => {
+      if (isOpen && event.key === 'Escape') {
+        setIsOpen(false);
+        toggle.current?.focus();
+      }
+    }} className="fixed bottom-6 right-6 z-[100]" style={{ position: 'fixed' }}>
       {/* Botão flutuante - MINIMALISTA */}
-      <motion.button
+      <motion.button ref={toggle}
         onClick={() => setIsOpen(!isOpen)}
-        className="relative w-12 h-12 focus:outline-none focus:ring-0 cursor-pointer"
+        className="relative w-12 h-12 cursor-pointer"
         whileTap={{ scale: 0.95 }}
         aria-expanded={isOpen}
         aria-label={isOpen ? t('floatingButton.closeMenu') : t('floatingButton.openMenu')}

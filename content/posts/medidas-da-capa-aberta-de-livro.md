@@ -10,6 +10,9 @@ layout: post
 image: "/box-2.jpg"
 featuredPost: false
 draft: false
+faq:
+  - question: "Por que as guias da lombada mudam quando incluo a sangria na régua?"
+    answer: "O ponto de origem mudou. No exemplo com 3 mm de sangria à esquerda, as guias medidas em 148 e 160 mm a partir do corte passam a 151 e 163 mm a partir da borda externa."
 ---
 
 Uma brochura sem orelhas reúne contracapa, lombada e frente numa faixa contínua. No livro de leitura ocidental, com a face externa voltada para você e o topo para cima, a contracapa fica à esquerda. Comece pelo formato fechado e pela lombada aprovada para aquele miolo.

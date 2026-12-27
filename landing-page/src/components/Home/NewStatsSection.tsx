@@ -49,7 +49,7 @@ export const NewStatsSection = () => {
           {content.items.map((stat: any, index: number) => (
             <div
               key={index}
-              className="group relative flex flex-col items-center justify-center p-8 rounded-2xl border border-zinc-700 bg-zinc-900/80 hover:bg-zinc-800 hover:border-[#ffd400] hover:shadow-xl transition-all duration-300 shadow-sm"
+              className="group relative flex flex-col items-center justify-center px-2 py-8 sm:px-8 rounded-2xl border border-zinc-700 bg-zinc-900/80 hover:bg-zinc-800 hover:border-[#ffd400] hover:shadow-xl transition-all duration-300 shadow-sm"
             >
               <div className="relative flex items-center gap-2 mb-2">
                 <div
@@ -79,9 +79,23 @@ export const NewStatsSection = () => {
 
                 {(stat.info || stat.sublabel) && (
                   <button
-                    className="text-zinc-400 hover:text-zinc-800 transition-colors focus:outline-none"
-                    onMouseEnter={() => setActiveTooltip(index)}
-                    onMouseLeave={() => setActiveTooltip(null)}
+                    type="button"
+                    className="-m-1.5 p-1.5 text-zinc-400 hover:text-white transition-colors"
+                    aria-label={`${language === "pt" ? "Detalhes" : "Details"} · ${stat.label}`}
+                    aria-describedby={`stat-info-${index}`}
+                    onPointerEnter={event => {
+                      if (event.pointerType === "mouse") setActiveTooltip(index);
+                    }}
+                    onPointerLeave={event => {
+                      if (event.pointerType === "mouse") setActiveTooltip(null);
+                    }}
+                    onFocus={event => {
+                      if (event.currentTarget.matches(":focus-visible")) setActiveTooltip(index);
+                    }}
+                    onBlur={() => setActiveTooltip(null)}
+                    onKeyDown={event => {
+                      if (event.key === "Escape") setActiveTooltip(null);
+                    }}
                     onClick={() =>
                       setActiveTooltip(activeTooltip === index ? null : index)
                     }
@@ -92,7 +106,10 @@ export const NewStatsSection = () => {
 
                 {(stat.info || stat.sublabel) && (
                   <div
-                    className={`absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max max-w-55 px-3.5 py-2.5 bg-zinc-900 text-white border border-zinc-700 rounded-lg text-xs transform transition-all duration-200 pointer-events-none z-30 shadow-2xl ${activeTooltip === index ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-2 scale-95"}`}
+                    id={`stat-info-${index}`}
+                    role="tooltip"
+                    aria-hidden={activeTooltip !== index}
+                    className={`absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max max-w-[min(13.75rem,50vw)] px-3.5 py-2.5 bg-zinc-900 text-white border border-zinc-700 rounded-lg text-xs transform transition-all duration-200 pointer-events-none z-30 shadow-2xl ${activeTooltip === index ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-2 scale-95"}`}
                   >
                     <span>{stat.info || stat.sublabel}</span>
                     <div

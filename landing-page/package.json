@@ -3,9 +3,9 @@
   "version": "0.1.1",
   "private": true,
   "scripts": {
-    "dev": "next dev --webpack",
-    "build": "node ../scripts/build-site.cjs landing",
-    "start": "node ../scripts/serve-export.cjs out",
+    "dev": "node ../.workspace/scripts/dev-site.cjs landing",
+    "build": "node ../.workspace/scripts/build-site.cjs landing",
+    "start": "node ../.workspace/scripts/serve-export.cjs ../.build/cmyk/landing-page/out",
     "preview": "npm run build && npm start",
     "lint": "eslint --config ../eslint.config.mjs src"
   },

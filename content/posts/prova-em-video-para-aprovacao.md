@@ -10,6 +10,9 @@ layout: post
 image: "/3d-mark-3.png"
 featuredPost: false
 draft: false
+faq:
+  - question: "O cliente aprovou a posição pelo vídeo, mas estranhou a cor. O que vale?"
+    answer: "Registre na OP a aprovação da posição e deixe a cor pendente. Combine qual prova servirá de referência para a tinta, pois a gravação e a tela podem alterar a aparência."
 ---
 
 Uma loja encomendou um cartão-presente que desliza dentro de uma luva de papel. A dúvida da cliente é se a frase “puxe aqui” aparece com a peça fechada e se o saldo fica escondido até a retirada. Uma foto do conjunto aberto responderia apenas à metade da pergunta. Um vídeo curto pode mostrar, na ordem em que a pessoa vai descobrir cada informação, o que acontece com uma amostra específica.

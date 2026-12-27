@@ -10,6 +10,9 @@ layout: post
 image: "/3d-mark-2.png"
 featuredPost: false
 draft: false
+faq:
+  - question: "Posso unir duas tintas especiais com nomes quase iguais?"
+    answer: "Localize os objetos em cada separação e verifique se uma das cores veio de um logotipo importado. Só unifique as tintas depois de confirmar a equivalência com a gráfica."
 ---
 
 Dois fornecedores vão orçar uma pasta com fotos e um logotipo laranja. Um considera a marca reproduzida com as mesmas quatro tintas das fotos. O outro prevê uma tinta laranja específica além de CMYK. Os dois podem ter recebido um PDF que parece igual na tela. Para comparar os orçamentos, diga se a marca pode ser aproximada em quadricromia ou se o trabalho exige a tinta especial acordada.

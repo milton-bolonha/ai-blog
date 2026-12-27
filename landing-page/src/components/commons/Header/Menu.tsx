@@ -1,23 +1,11 @@
+import { useEffect, useRef } from "react";
 import { MenuCloseIcon } from "@/components/icons/MenuCloseIcon";
 import { useLanguage } from "@/contexts/LanguageContext";
 import Image from "next/image";
 import Link from "next/link";
-import dynamic from "next/dynamic";
-import { CustomSignInButton } from "@/components/commons/clerk/SignInButton";
-import { CustomSignOutButton } from "@/components/commons/clerk/SignOutButton";
-import { UserButton } from "@clerk/nextjs";
+import { UserButton, CustomSignInButton, CustomSignOutButton, SignedIn, SignedOut } from "./AccountControls";
 import { ACQUISITION_URL } from "@/lib/contacts";
 import menuSettings from "../../../../content/settings/mainMenu.json";
-
-// Importar SignedIn e SignedOut dinamicamente
-const SignedIn = dynamic(
-  () => import("@clerk/nextjs").then((mod) => mod.SignedIn),
-  { ssr: false },
-);
-const SignedOut = dynamic(
-  () => import("@clerk/nextjs").then((mod) => mod.SignedOut),
-  { ssr: false },
-);
 
 interface MenuProps {
   isVisible: boolean;
@@ -42,12 +30,27 @@ export function MainMenuLinks({ onClose }: { onClose?: () => void }) {
 
 export const Menu = ({ isVisible, onClose }: MenuProps) => {
   const { t } = useLanguage();
+  const overlay = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = overlay.current;
+    if (!isVisible || !dialog) return;
+    dialog.showModal();
+    dialog.querySelector("button")?.focus();
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    desktop.addEventListener("change", onClose);
+    return () => {
+      desktop.removeEventListener("change", onClose);
+      dialog.close();
+    };
+  }, [isVisible, onClose]);
 
   return (
-    <div
-      className={`${isVisible ? "flex" : "hidden"}
-      fixed inset-0 w-full h-dvh bg-black bg-opacity-40 backdrop-blur-sm lg:hidden
-    `}
+    <dialog
+      ref={overlay}
+      className="site-overlay fixed inset-0 m-0 h-dvh w-full max-h-none max-w-none border-0 bg-black/40 p-0 backdrop-blur-sm lg:hidden"
+      aria-label="Navegação da escola"
+      onCancel={onClose}
       onClick={onClose}
     >
       <div
@@ -55,7 +58,7 @@ export const Menu = ({ isVisible, onClose }: MenuProps) => {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex justify-between items-center mb-6">
-          <Link href="/" className="flex items-center gap-3">
+          <Link href="/" onClick={onClose} className="flex items-center gap-3">
             <Image
               src="/logo-mobile.png"
               alt="Instituto Organizacionista"
@@ -96,6 +99,6 @@ export const Menu = ({ isVisible, onClose }: MenuProps) => {
           )}
         </nav>
       </div>
-    </div>
+    </dialog>
   );
 };

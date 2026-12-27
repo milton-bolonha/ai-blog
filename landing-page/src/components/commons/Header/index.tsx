@@ -4,20 +4,7 @@ import Link from "next/link";
 import { MainMenuLinks, Menu } from "./Menu";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { MenuIcon } from "@/components/icons/MenuIcon";
-import { UserButton } from "@clerk/nextjs";
-import dynamic from "next/dynamic";
-import { CustomSignInButton } from "@/components/commons/clerk/SignInButton";
-import { CustomSignOutButton } from "@/components/commons/clerk/SignOutButton";
-
-// Importar SignedIn e SignedOut dinamicamente para garantir que sejam renderizados apenas no cliente
-const SignedIn = dynamic(
-  () => import("@clerk/nextjs").then((mod) => mod.SignedIn),
-  { ssr: false },
-);
-const SignedOut = dynamic(
-  () => import("@clerk/nextjs").then((mod) => mod.SignedOut),
-  { ssr: false },
-);
+import { UserButton, CustomSignInButton, CustomSignOutButton, SignedIn, SignedOut } from "./AccountControls";
 
 export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);

@@ -4,6 +4,11 @@ async function checkMode(browser, base, mode) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
   try {
     await context.addInitScript(() => localStorage.setItem('hasSeenImmersiveModal', 'true'));
+    await context.route('**/*', route => {
+      const request = route.request();
+      const local = new URL(request.url()).origin === new URL(base).origin;
+      return local && ['GET', 'HEAD'].includes(request.method()) ? route.continue() : route.abort();
+    });
     const page = await context.newPage();
     page.setDefaultNavigationTimeout(120000);
     let servedMode = false;
@@ -24,6 +29,11 @@ async function checkMode(browser, base, mode) {
     const visible = async id => {
       await expect(page).toHaveURL(new RegExp('#' + id + '$'));
       await expect(page.locator('#' + id)).toBeInViewport({ timeout: 12000 });
+      if (mode === 'horizontal') {
+        // Wait until the transition completes before issuing another key press.
+        await expect.poll(() => page.locator('#' + id).evaluate(el =>
+          Math.round(el.getBoundingClientRect().left))).toBe(0);
+      }
     };
     // The sections above Apps change its position when their JS chunks arrive.
     await expect(page.locator('#panorama, #planos, #contato')).toHaveCount(3, { timeout: 20000 });
@@ -42,9 +52,24 @@ async function checkMode(browser, base, mode) {
     await visible('planos');
     if (mode === 'horizontal') {
       await page.keyboard.press('ArrowRight');
-      await visible('contato');
+      await visible('cta');
       await page.keyboard.press('ArrowLeft');
       await visible('planos');
+      await page.keyboard.press('ArrowLeft');
+      await visible('o-que-faco');
+      await page.keyboard.press('ArrowLeft');
+      await visible('contato');
+    } else {
+      const details = page.locator('#o-que-faco button[aria-describedby]').first();
+      await details.focus();
+      await page.keyboard.press('Tab');
+      await page.keyboard.press('Shift+Tab');
+      await expect(details).toBeFocused();
+      const tooltip = page.locator('#' + await details.getAttribute('aria-describedby'));
+      await expect(tooltip).toHaveAttribute('aria-hidden', 'false');
+      await page.keyboard.press('Escape');
+      await expect(tooltip).toHaveAttribute('aria-hidden', 'true');
+      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
     }
   } finally {
     await context.close();

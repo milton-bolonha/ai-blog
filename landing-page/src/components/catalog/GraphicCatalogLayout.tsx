@@ -1,3 +1,4 @@
+import { siteConfig as site } from "@/config/site";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { Header } from "@/components/commons/Header";
@@ -23,7 +24,7 @@ export function GraphicCatalogLayout({ title, description, path, image, bookTitl
         title: `${title} | ${settings.organization.name}`,
         description,
         slug: path,
-        siteUrl: settings.siteUrl,
+        siteUrl: site.url,
         author: settings.organization.name,
         featuredImage: image?.src,
         imageAlt: image?.alt,
@@ -41,7 +42,7 @@ export function GraphicCatalogLayout({ title, description, path, image, bookTitl
 export function BookCover({ image }: { image: NonNullable<GraphicCatalogItem["image"]> }) {
   return (
     <div className={styles.coverPanel}>
-      <Image src={image.src} alt={image.alt} width={900} height={1350} sizes="(max-width: 720px) 101px, 210px" preload />
+      <Image src={image.src} alt={image.alt} width={900} height={1350} sizes="(max-width: 720px) 101px, 210px" loading="eager" fetchPriority="high" />
     </div>
   );
 }
@@ -49,7 +50,7 @@ export function BookCover({ image }: { image: NonNullable<GraphicCatalogItem["im
 export function CatalogIllustration({ image }: { image: NonNullable<GraphicCatalogItem["image"]> }) {
   return (
     <div className={styles.illustration}>
-      <Image src={image.src} alt={image.alt} fill sizes="(max-width: 720px) 100vw, 470px" />
+      <Image src={image.src} alt={image.alt} fill loading="eager" fetchPriority="high" sizes="(max-width: 720px) 100vw, 470px" />
     </div>
   );
 }

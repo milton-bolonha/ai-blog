@@ -10,6 +10,9 @@ layout: post
 image: "/box-2.jpg"
 featuredPost: false
 draft: false
+faq:
+  - question: "Aumentar a BleedBox resolve um fundo que termina no corte?"
+    answer: "A caixa apenas delimita a área de sangria. Estenda o fundo no arquivo de origem, exporte novamente e confira as quatro bordas do PDF."
 ---
 
 Você abriu o PDF de uma etiqueta encomendada em **80 × 120 mm**, mas o leitor mostra **100 × 140 mm**. Antes de reduzir a página, descubra qual retângulo está sendo medido. É possível que os 20 mm a mais acomodem marcas fora do corte e que a etiqueta já esteja no tamanho certo. Redimensioná-la agora também encolheria letras e logotipo.
