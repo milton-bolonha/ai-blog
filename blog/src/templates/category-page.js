@@ -40,7 +40,7 @@ function ArticleCard({ post, variant, showImage = true }) {
 }
 
 export default function CategoryPage({ categorySlug, category, featured, articles, stories, topics, parentCategory }) {
-  const allPosts = [...featured, ...stories, ...articles];
+  const allPosts = [...featured, ...articles];
   const [lead, ...secondary] = featured;
   const description = descriptions[categorySlug] || `Artigos sobre ${category} na ${business.brandName}.`;
   return (

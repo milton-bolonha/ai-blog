@@ -59,6 +59,16 @@ function getBlogSeo(data) {
   }
   crumbs.push({ name: headline, item: canonical });
   const collection = Array.isArray(data.items);
+  const course = !data.noindex && data.lessons?.length ? {
+    ...schema("Course"),
+    "@id": canonical + "#course", name: headline, url: canonical, description: data.description,
+    inLanguage: language, provider: { "@id": organization["@id"], name: organization.name },
+    educationalCredentialAwarded: "Certificado de participação",
+    hasPart: data.lessons.map(({ slug, title, summary }, index) => ({
+      "@type": "LearningResource", name: title, url: canonical + "#" + slug,
+      position: index + 1, description: summary, learningResourceType: "Aula",
+    })),
+  } : null;
   const webpage = !data.noindex && !isPost && {
     ...schema(collection ? "CollectionPage" : "WebPage"),
     "@id": canonical + "#webpage",
@@ -68,6 +78,7 @@ function getBlogSeo(data) {
     description: data.description,
     inLanguage: language,
     isPartOf: { "@id": website["@id"] },
+    ...(course && { mainEntity: { "@id": course["@id"] } }),
     ...(collection && {
       mainEntity: {
         "@type": "ItemList",
@@ -99,7 +110,7 @@ function getBlogSeo(data) {
 
   return {
     ...data,
-    canonical, blogUrl, organization, website, article, webpage, breadcrumb, image, faqPage,
+    canonical, blogUrl, organization, website, article, webpage, breadcrumb, image, faqPage, course,
     locale: language.replace("-", "_"),
   };
 }

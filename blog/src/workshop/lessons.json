@@ -1,0 +1,234 @@
+[
+  {
+    "slug": "pedido-da-grafica",
+    "title": "Do pedido à ordem de produção",
+    "summary": "Uma livraria precisa de 300 convites para um lançamento. Você vai preparar o mesmo convite do primeiro esboço até a entrega do PDF.",
+    "steps": [
+      {
+        "title": "Monte a peça de trabalho",
+        "text": "Use um editor de páginas que exporte PDF para impressão. Crie duas páginas verticais de 100 × 150 mm. Na frente, coloque uma foto, o título do livro e um fundo até a borda. Reserve o verso para data, horário e endereço fictícios."
+      },
+      {
+        "title": "Registre o que a livraria aprovou",
+        "text": "Abra uma ordem de produção, também chamada de OP. Anote 300 convites acabados, uma versão, quatro cores na frente e no verso (4 × 4), papel couché fosco de 250 g/m² e corte reto. O formato de 100 × 150 mm vale depois do corte."
+      },
+      {
+        "title": "Combine como entregar",
+        "text": "Nesta simulação, a gráfica pede um PDF/X-4 com duas páginas individuais em ordem, 3 mm de sangria por lado, 4 mm de margem interna e nenhuma marca de impressão. Em outro trabalho, peça a ficha da gráfica antes de repetir essas medidas."
+      }
+    ],
+    "exercise": "Salve o documento editável e uma OP de uma página. Desenhe duas miniaturas identificadas como frente e verso e anote qual borda deve ficar para cima ao virar o convite.",
+    "question": "A gráfica consegue imprimir oito convites por folha. Qual quantidade deve constar como tiragem final na OP?",
+    "answers": [
+      "38 folhas, arredondando o consumo de papel.",
+      "300 convites prontos, impressos dos dois lados.",
+      "600 unidades, somando as duas faces."
+    ],
+    "correctIndex": 1,
+    "explanation": "A livraria vai receber 300 peças. O aproveitamento da folha e as perdas de produção entram no cálculo de papel da gráfica. Cada convite tem duas faces.",
+    "postSlug": "ordem-de-producao-grafica"
+  },
+  {
+    "slug": "corte-e-sangria",
+    "title": "Prepare o corte, a sangria e a margem",
+    "summary": "Faça o fundo chegar à borda do convite sem colocar o endereço em risco no refile.",
+    "steps": [
+      {
+        "title": "Mantenha o tamanho final",
+        "text": "Deixe cada página com 100 × 150 mm. Nas configurações do documento, defina 3 mm de sangria nos quatro lados. A arte até o limite externo da sangria ocupará 106 × 156 mm."
+      },
+      {
+        "title": "Prolongue o que toca a borda",
+        "text": "Estenda o fundo até as guias externas. Se uma foto chegar ao corte, amplie o quadro e ajuste o enquadramento para cobrir a sobra. Examine os quatro cantos. Uma guia sobre uma faixa vazia ainda deixa papel branco exposto."
+      },
+      {
+        "title": "Proteja o conteúdo",
+        "text": "Trace guias 4 mm para dentro da linha de corte. A área interna mede 92 × 142 mm. Confira a última linha do endereço e o horário. Oculte as guias e visualize só a peça refilada para avaliar o equilíbrio das margens."
+      }
+    ],
+    "exercise": "Guarde duas capturas da frente, uma com todas as guias e outra limitada ao formato final. Marque na primeira onde o fundo ultrapassa o corte e meça a distância entre o texto e a borda mais próxima.",
+    "question": "O fundo termina na linha de corte, embora o documento tenha 3 mm de sangria configurada. O que precisa mudar?",
+    "answers": [
+      "Adicionar marcas de corte nos quatro cantos.",
+      "Aumentar o formato final da página para 106 × 156 mm.",
+      "Estender o fundo pelos 3 mm de sangria e incluir essa área na exportação."
+    ],
+    "correctIndex": 2,
+    "explanation": "A sangria precisa conter arte. As marcas só indicam a posição do corte e aumentar a página mudaria o formato combinado.",
+    "postSlug": "sangria-corte-margem-de-seguranca"
+  },
+  {
+    "slug": "resolucao-da-foto",
+    "title": "Calcule a resolução da foto no layout",
+    "summary": "Descubra se a imagem da capa do livro vai manter os detalhes no tamanho em que aparece no convite.",
+    "steps": [
+      {
+        "title": "Confira o arquivo vinculado",
+        "text": "No painel de vínculos do editor, confirme que a imagem corresponde à capa aprovada e está disponível. Para praticar a conta, considere uma foto de 900 pixels de largura, usada inteira e sem deformação."
+      },
+      {
+        "title": "Passe de milímetros para polegadas",
+        "text": "A foto ocupa 76,2 mm no convite. Divida 76,2 por 25,4 para obter 3 polegadas. Divida os 900 pixels por 3. O resultado é 300 pixels por polegada, ou 300 ppi, a resolução mínima pedida neste exercício."
+      },
+      {
+        "title": "Confira a escala depois de recortar",
+        "text": "Ao ampliar a foto dentro de um quadro fixo, você usa menos pixels para preencher a mesma área visível. Confira os ppi efetivos no editor ou faça a conta com a largura da foto inteira na escala aplicada. Repita a conferência depois de qualquer reenquadramento."
+      }
+    ],
+    "exercise": "Monte uma tabela com a largura em pixels da sua imagem, duas larguras de uso em milímetros e os ppi efetivos em cada uma. Assinale qual opção atende à ficha da gráfica e aplique-a ao convite.",
+    "question": "A livraria enviou outra capa com 600 pixels de largura. Usando a imagem inteira, qual é a maior largura que mantém os 300 ppi pedidos?",
+    "answers": [
+      "50,8 mm.",
+      "76,2 mm.",
+      "100 mm."
+    ],
+    "correctIndex": 0,
+    "explanation": "600 pixels divididos por 300 ppi dão 2 polegadas. Multiplique por 25,4 para chegar a 50,8 mm. Para manter a largura anterior de 76,2 mm, peça uma imagem com pelo menos 900 pixels.",
+    "postSlug": "resolucao-efetiva-da-imagem"
+  },
+  {
+    "slug": "cor-para-impressao",
+    "title": "Combine a conversão de cor",
+    "summary": "Decida como tratar uma foto em RGB e confira se a arte usa apenas as tintas contratadas.",
+    "steps": [
+      {
+        "title": "Identifique a origem da imagem",
+        "text": "Abra as informações da foto original. Anote o modo de cor e o perfil ICC, que informa como interpretar seus valores. Se o perfil estiver ausente, peça ao responsável pela imagem a versão identificada antes de escolher um perfil por tentativa."
+      },
+      {
+        "title": "Defina quem converte",
+        "text": "Para o convite, a gráfica aceita a foto em RGB com perfil incorporado e fará a conversão na produção. Guarde o original e registre a condição de saída indicada pela gráfica para o papel escolhido. Se ela pedir CMYK na entrega, combine o perfil de destino antes de converter."
+      },
+      {
+        "title": "Conte as tintas previstas",
+        "text": "Revise as amostras usadas no arquivo. A OP prevê ciano, magenta, amarelo e preto em cada face. Uma cor especial aplicada ao logotipo pode criar uma separação extra. Confira com a livraria se ela aprova reproduzir essa cor com as quatro tintas do pedido."
+      }
+    ],
+    "exercise": "Acrescente à OP o perfil da foto, quem fará a conversão e uma cor crítica para conferir na prova. Se faltar uma informação, escreva a pergunta que enviaria à gráfica e marque a decisão como pendente.",
+    "question": "O PDF/X-4 declara uma saída CMYK e a foto continua em RGB com perfil. A gráfica confirmou por escrito que fará a conversão. Como avaliar a foto?",
+    "answers": [
+      "Rejeitar a foto porque toda saída CMYK exige imagens já convertidas.",
+      "Atribuir à foto o perfil de saída da impressora para trocar o modo de cor.",
+      "Conferir o perfil da foto e a condição de saída com o combinado e manter a conversão na gráfica."
+    ],
+    "correctIndex": 2,
+    "explanation": "Nesse fluxo, a gráfica aceita a imagem identificada em RGB. A condição de saída descreve a impressão pretendida. Atribuir um perfil muda a interpretação dos valores e não realiza a conversão entre modos.",
+    "postSlug": "rgb-cmyk-perfil-de-saida"
+  },
+  {
+    "slug": "textos-e-fontes",
+    "title": "Revise textos e fontes incorporadas",
+    "summary": "Confira se o horário, os acentos e a última linha do endereço sobrevivem à exportação.",
+    "steps": [
+      {
+        "title": "Procure texto oculto",
+        "text": "No verso, experimente acrescentar um complemento ao endereço. Observe se a última linha sai da caixa de texto. Ajuste a caixa dentro da margem de segurança e confirme que o editor deixou de apontar texto excedente."
+      },
+      {
+        "title": "Compare os estilos",
+        "text": "Marque na prova aprovada um título em negrito, um trecho em itálico e uma palavra acentuada. Confira os mesmos trechos no layout. Uma substituição de fonte pode deslocar o horário para outra linha mesmo quando o texto está completo."
+      },
+      {
+        "title": "Abra uma exportação de teste",
+        "text": "No leitor de PDF, procure Fontes nas propriedades do documento. Confira o nome de cada estilo usado e a indicação de incorporação. Um subconjunto incorporado contém os caracteres usados. Se faltar uma fonte, verifique sua disponibilidade, licença e opções de exportação."
+      }
+    ],
+    "exercise": "Exporte uma prova de leitura. Registre o nome de dois estilos, a página em que aparecem e o estado de incorporação. Confira data, hora e endereço com o texto aprovado, inclusive os acentos.",
+    "question": "O leitor mostra “subconjunto incorporado” no título. Os caracteres, o desenho das letras e as quebras conferem com a prova. Qual decisão faz sentido?",
+    "answers": [
+      "Converter todos os textos em contornos para recuperar os caracteres ausentes.",
+      "Manter o texto e registrar a conferência dos caracteres usados.",
+      "Substituir a família por uma fonte instalada no computador da gráfica."
+    ],
+    "correctIndex": 1,
+    "explanation": "O subconjunto pode reproduzir todas as letras usadas no convite. Preserve o original editável para eventuais correções e repita a conferência se o texto mudar.",
+    "postSlug": "fontes-incorporadas-no-pdf"
+  },
+  {
+    "slug": "exportar-pdf-x",
+    "title": "Exporte frente e verso em PDF/X-4",
+    "summary": "Transforme as decisões da OP em opções de exportação e confira o arquivo que a gráfica vai abrir.",
+    "steps": [
+      {
+        "title": "Escolha a variante pedida",
+        "text": "Na exportação para impressão, selecione a predefinição PDF/X-4 indicada para o exercício. Confira a condição de saída e a política de conversão de cor da aula anterior. Se o editor não oferecer a variante solicitada, combine outro fluxo com a gráfica antes de liberar a peça."
+      },
+      {
+        "title": "Selecione as páginas e a sangria",
+        "text": "Exporte as páginas 1 e 2 individualmente no mesmo arquivo, com frente antes do verso. Inclua os 3 mm de sangria do documento e deixe as marcas de impressão desativadas. A montagem de várias cópias na folha ficará com a gráfica."
+      },
+      {
+        "title": "Inspecione o arquivo salvo",
+        "text": "Salve como convite-livraria-v01.pdf e reabra esse arquivo em um leitor com ferramentas de produção. Confira duas páginas, caixa de corte (TrimBox) de 100 × 150 mm e caixa de sangria (BleedBox) de 106 × 156 mm. Examine a foto, as letras e os encontros entre fundo e transparências."
+      }
+    ],
+    "exercise": "Produza a versão v01 e registre variante, número de páginas, ordem das faces, dimensões das caixas e presença de marcas. Se seu leitor não mostrar alguma propriedade, identifique qual verificação deverá ser feita com a gráfica.",
+    "question": "A prévia mostra uma única página larga com as duas faces lado a lado. A OP pede duas páginas individuais. O que você deve ajustar?",
+    "answers": [
+      "Exportar de novo como páginas individuais e conferir a ordem no PDF.",
+      "Manter a dupla e acrescentar uma marca de corte no centro.",
+      "Reduzir a dupla até caber em uma página de 100 × 150 mm."
+    ],
+    "correctIndex": 0,
+    "explanation": "A opção de páginas espelhadas pode reunir as duas faces numa única superfície. A gráfica precisa receber cada face em uma página com as dimensões de corte combinadas.",
+    "postSlug": "pdf-x-para-impressao"
+  },
+  {
+    "slug": "preflight-e-correcao",
+    "title": "Interprete o preflight e corrija a origem",
+    "summary": "Use a verificação técnica do PDF para localizar erros, resolver avisos e decidir o que ainda depende de aprovação.",
+    "steps": [
+      {
+        "title": "Comece pela análise",
+        "text": "Abra a v01 em uma ferramenta de preflight e selecione as verificações indicadas pela gráfica. Rode a análise antes de aplicar correções. Sem essa ferramenta, pratique com as ocorrências desta aula e deixe a validação do arquivo real para a produção."
+      },
+      {
+        "title": "Localize cada ocorrência",
+        "text": "Imagine que o relatório apontou uma foto de 180 ppi na frente e uma tinta especial no verso. A ficha exige 300 ppi e quatro tintas. Localize a foto no layout e descubra onde a amostra especial foi aplicada. Registre a página e o objeto de cada aviso."
+      },
+      {
+        "title": "Corrija e confira outra vez",
+        "text": "Troque a foto por uma versão com mais pixels ou reduza sua largura. Para a tinta extra, confirme a solução com a gráfica e a livraria. Corrija o original, exporte a v02 e repita a análise. Anexe o relatório à versão que ele examinou."
+      }
+    ],
+    "exercise": "Crie uma ficha de ocorrências com página, objeto, exigência, ação e resultado da nova conferência. Use os dois exemplos se não houver avisos no seu PDF. Identifique claramente o que é simulação e o que foi medido no arquivo.",
+    "question": "A v01 passou no preflight. Depois, a capa foi trocada e surgiu a v02. Qual relatório acompanha a nova versão?",
+    "answers": [
+      "O da v01, porque as opções de exportação foram mantidas.",
+      "O da v01 com o nome do PDF atualizado no cabeçalho.",
+      "O resultado de uma nova análise da v02, depois de conferir a capa substituída."
+    ],
+    "correctIndex": 2,
+    "explanation": "O relatório se refere ao arquivo analisado. A nova capa pode ter outra resolução ou outro perfil, mesmo com as mesmas opções de exportação.",
+    "postSlug": "preflight-pdf-antes-da-grafica"
+  },
+  {
+    "slug": "prova-aprovacao-e-entrega",
+    "title": "Aprove a prova e organize a entrega",
+    "summary": "Feche o trabalho com uma versão identificada, a aprovação correspondente e uma mensagem que a gráfica consiga executar.",
+    "steps": [
+      {
+        "title": "Confira a peça em mãos",
+        "text": "Imprima uma cópia de teste em tamanho real, sem ajustar à folha. Recorte no formato final, vire o convite como combinado na OP e confira se o verso fica na posição esperada. Leia a data e o endereço em voz alta e compare com o pedido."
+      },
+      {
+        "title": "Separe as aprovações",
+        "text": "Registre qual versão a livraria aprovou para texto, imagem e orientação. Para uma cor crítica, combine uma prova de cor com a gráfica. Uma impressão doméstica ajuda a conferir tamanho e leitura, mas não confirma a reprodução no papel da tiragem."
+      },
+      {
+        "title": "Prepare o envio",
+        "text": "Coloque na pasta de entrega somente o PDF aprovado e os documentos combinados. Faça uma última abertura a partir dessa pasta. Na mensagem, identifique arquivo, quantidade, formato, papel, ordem das faces, aprovações e pendências. Guarde as versões anteriores em outra pasta."
+      }
+    ],
+    "exercise": "Entregue para sua própria revisão uma pasta com o convite, a OP e a ficha de conferência. Escreva a mensagem de envio e destaque se a gráfica deve aguardar uma prova ou se a produção já foi autorizada. Use dados fictícios e mantenha o exercício local.",
+    "question": "A livraria aprovou a v02 e depois pediu para mudar o horário. A gráfica ainda aguarda a liberação. Qual é o próximo passo?",
+    "answers": [
+      "Editar a v02 e manter o mesmo nome para aproveitar a aprovação.",
+      "Gerar a v03, conferir o PDF, obter a aprovação atualizada e avisar que a v02 foi substituída.",
+      "Enviar as duas versões e pedir que a gráfica escolha a de data mais recente."
+    ],
+    "correctIndex": 1,
+    "explanation": "A aprovação acompanha o conteúdo de uma versão específica. Identificar a substituição e confirmar o horário corrigido evita que a gráfica produza um convite tecnicamente válido com uma informação antiga.",
+    "postSlug": "faq-enviar-arquivo-para-grafica"
+  }
+]

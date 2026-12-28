@@ -68,7 +68,8 @@ deno.lock
 
 # content/public/*.xml
 # content/public/admin/config.yml
-# # content/public/amp/*
+/content/public/amp/*.stories.amp.html
+/content/public/amp/*.stories.json
 
 # blog/public/*.xml
 # blog/public/robots.txt

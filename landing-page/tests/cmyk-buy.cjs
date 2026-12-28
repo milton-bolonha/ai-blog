@@ -7,6 +7,23 @@ const { brandPhone, siteUrl } = require("../../content/settings/business.json");
 
 const book = "arte-final-para-designers";
 
+async function checkWhatsAppHeading(page) {
+  const heading = page.getByRole("heading", { name: "Atendimento pelo WhatsApp" });
+  await expect(heading).toBeVisible();
+  const aligned = await heading.evaluate(async element => {
+    await document.fonts.ready;
+    const icon = element.querySelector("svg").getBoundingClientRect();
+    const text = document.createRange();
+    text.selectNodeContents(element.querySelector("span > span"));
+    const lines = text.getClientRects();
+    const bounds = element.getBoundingClientRect();
+    return lines.length === 1 && icon.width > 0 && icon.left >= bounds.left - 1 &&
+      icon.right <= lines[0].left && lines[0].right <= bounds.right + 1 &&
+      Math.abs(icon.top + icon.height / 2 - lines[0].top - lines[0].height / 2) < 4;
+  });
+  expect(aligned, "Ícone e título do WhatsApp na mesma linha, sem corte").toBe(true);
+}
+
 async function shop(browser, base, width) {
   const mobile = width === 390;
   const context = await browser.newContext({
@@ -47,6 +64,13 @@ async function shop(browser, base, width) {
       await expect(page.locator("h1")).toHaveCount(1);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     };
+    await visit("/#contato");
+    await checkWhatsAppHeading(page);
+    if (mobile) {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await checkWhatsAppHeading(page);
+      await page.setViewportSize({ width, height: 844 });
+    }
     await visit("/blog/calcular-lombada-de-livro/");
     const app = page.locator('a[href$="/apps/livro/"]').first();
     const href = new URL(await app.getAttribute("href"), base);
@@ -86,6 +110,7 @@ async function shop(browser, base, width) {
     }
 
     await checkProduct("kit-premium", "Kit Premium");
+    await checkWhatsAppHeading(page);
     const draft = (await message.inputValue()) + " Quero conferir os moldes.";
     await message.fill(draft);
     await subject.selectOption("kit-completo");

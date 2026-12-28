@@ -52,6 +52,10 @@ A seleção vem de `landing-page/src/lib/contacts.ts`. Um slug desconhecido não
 
 Edite artigos em `content/posts/`, as páginas em `content/pages/` e a sequência em `content/trilha-arte-final.json`. Marque tutoriais somente quando houver atividade prática. Confira o primeiro e o último artigo de cada nível. Acabamento e Imposição também aparecem em Fundamentos. Preserve os endereços das categorias. As recomendações devem complementar a trilha e evitar repetição da mesma leitura.
 
+Nas categorias, confira os artigos pelos títulos dos destaques e dos cartões **sem JavaScript**. O conjunto das três categorias do menu deve cobrir todo o acervo, mesmo com uma faixa de Stories limitada a 20. Não some os Stories aos cartões para calcular a quantidade de artigos ou o `ItemList`. Consulte [Stories e categorias](stories.md).
+
+O [workshop de fechamento de PDF](workshop.md) tem acesso pela home, pela trilha, pelos tutoriais e pelo rodapé. O programa e a marcação `Course` usam as mesmas aulas. Mantenha o progresso separado da trilha e o nome do participante fora de URL, métricas e armazenamento persistente. Confira o PDF em A4 horizontal.
+
 Adicione perguntas respondidas no próprio conteúdo. Cada par abaixo também alimenta os dados estruturados. As perguntas da loja e da home do blog ficam em `landing-page/content/home/faq.json` e `content/settings/blog-faq.json`.
 
 ```yaml
@@ -81,7 +85,7 @@ Para imagens editoriais, confira a ordem no celular, dimensões reservadas, text
 <a id="testing"></a>
 ## Testes e critérios de entrega
 
-Use a versão de Node de `.nvmrc` e os comandos da [raiz](../README.md#verificacao). Execute lint, testes locais, build, verificação do export e validação AMP. Teste uma troca de produto com falha de envio e confira a leitura de um artigo com e sem JavaScript. Compare a tela de abertura e os resultados dos apps antes e depois.
+Use a versão de Node de `.nvmrc` e os comandos da [raiz](../README.md#verificacao) em ambiente confiável. Se a versão ativa divergir, confira a origem do executável antes de trocar. Execute lint, testes locais, build, verificação do export e validação AMP. Teste uma troca de produto com falha de envio, confira o título e o ícone do WhatsApp em 320 px e leia um artigo com e sem JavaScript. Compare a tela de abertura e os resultados dos apps antes e depois.
 
 As capturas e as medições ficam em `.build/evidencias-cmyk/`. Compare os mesmos caminhos e larguras. A unidade KiB gzip soma scripts locais declarados no HTML. Não mede imagens, execução, rede ou desempenho de usuários reais. Uma auditoria automatizada sem alertas ainda precisa de revisão humana.
 

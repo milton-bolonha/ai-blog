@@ -47,8 +47,8 @@ test("cada categoria fica completa e sem repetição com listas curtas e longas"
     const posts = collection.slice(0, size);
     const archive = getCategoryArchive([...posts, posts[0], post("fora", undefined, "Pré-impressão")], "acabamento");
     const { featured, stories, articles } = categoryStories(archive);
-    assert.deepEqual(slugs([...featured, ...stories, ...articles]), slugs(posts));
-    assert.equal(stories.length, Math.min(STORY_LIMIT, size - featured.length));
+    assert.deepEqual(slugs([...featured, ...articles]), slugs(posts));
+    assert.deepEqual(slugs(stories), slugs(articles.slice(0, STORY_LIMIT)));
     assert.equal(stories.length > 0, size > 1);
     assert.ok(!stories.some(item => "excerpt" in item));
   }

@@ -58,7 +58,7 @@
     "stories:check": "node .workspace/scripts/validate-stories.cjs",
     "test:auditoria": "node .workspace/scripts/audit-portal.cjs",
     "test:site": "node landing-page/tests/cmyk-buy.cjs && node blog/tests/cmyk-flow.cjs && node blog/tests/cmyk-article-loading.cjs",
-    "test:export": "node .workspace/scripts/verify-cmyk.cjs && node landing-page/tests/cmyk-buy.cjs && node blog/tests/cmyk-flow.cjs && node blog/tests/cmyk-article-loading.cjs && node landing-page/tests/graphic-apps.cjs && node .workspace/scripts/audit-portal.cjs",
+    "test:export": "node .workspace/scripts/verify-cmyk.cjs && node landing-page/tests/cmyk-buy.cjs && node blog/tests/cmyk-flow.cjs && node blog/tests/cmyk-article-loading.cjs && node blog/tests/workshop-cmyk.cjs && node landing-page/tests/graphic-apps.cjs && node .workspace/scripts/audit-portal.cjs",
     "typecheck": "tsc --project landing-page --noEmit --incremental false"
   },
   "repository": {

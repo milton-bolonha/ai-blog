@@ -54,6 +54,7 @@ export default function Home({ featured, popular, selected, mostPopularCategory,
         <nav className={styles.guides} aria-label="Guias de leitura">
           <Link href="/trilha/">Trilha de leitura <span aria-hidden="true">→</span></Link>
           <Link prefetch={false} href="/tutoriais/">Ver tutoriais <span aria-hidden="true">→</span></Link>
+          <Link prefetch={false} href="/workshop/" className={styles.workshop}>Workshop de PDF com certificado <span aria-hidden="true">→</span></Link>
         </nav>
         <AdUnit />
         {popular.length > 0 && (

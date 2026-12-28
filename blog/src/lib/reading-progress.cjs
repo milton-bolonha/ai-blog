@@ -11,7 +11,7 @@ function readSlugs(value) {
 }
 
 // Keep one snapshot per tab. Nothing gets written until the reader clicks.
-function createReadingProgress(browser) {
+function createReadingProgress(browser, key = storageKey) {
   const listeners = new Set();
   let current = empty;
 
@@ -23,7 +23,7 @@ function createReadingProgress(browser) {
   function refresh() {
     if (current.temporary) return;
     try {
-      const read = readSlugs(browser.localStorage.getItem(storageKey));
+      const read = readSlugs(browser.localStorage.getItem(key));
       update(read, false);
     } catch {
       update(current.read, true);
@@ -31,7 +31,7 @@ function createReadingProgress(browser) {
   }
 
   function onStorage(event) {
-    if (event.key === storageKey || event.key === null) refresh();
+    if (event.key === key || event.key === null) refresh();
   }
 
   function subscribe(notify) {
@@ -57,8 +57,8 @@ function createReadingProgress(browser) {
     else read.add(slug);
     if (!current.temporary) {
       try {
-        if (read.size) browser.localStorage.setItem(storageKey, JSON.stringify([...read]));
-        else browser.localStorage.removeItem(storageKey);
+        if (read.size) browser.localStorage.setItem(key, JSON.stringify([...read]));
+        else browser.localStorage.removeItem(key);
       } catch {
         update(read, true);
         return;

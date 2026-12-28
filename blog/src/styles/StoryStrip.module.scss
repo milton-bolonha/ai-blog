@@ -121,10 +121,8 @@
   font-size: .825rem;
   font-weight: 600;
 }
-.article { display: flex; align-items: baseline; justify-content: center; gap: 2px; }
-.article > :last-child { font-size: .82rem; }
 @media (min-width: 760px) {
-  .track[data-articles="true"] { grid-auto-columns: max(12.5%, 7.3rem); }
+  .track[data-category] { grid-auto-columns: max(12.5%, 7.3rem); }
 }
 .tooltip {
   position: absolute;

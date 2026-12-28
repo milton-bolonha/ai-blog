@@ -43,8 +43,8 @@ function homeStories(publicPosts, sections) {
     }));
 }
 
-// Reserve room for a sequence in short archives. Every article remains reachable
-// via its headline, whether it is a feature, story caption or directory entry.
+// Stories são uma leitura alternativa. O limite da faixa nunca reduz o índice
+// de artigos e não altera a ordem dos títulos na página da categoria.
 function categoryStories({ featured, articles, ...archive }) {
   const unique = new Map();
   for (const post of [...featured, ...articles]) {
@@ -57,7 +57,7 @@ function categoryStories({ featured, articles, ...archive }) {
     ...archive,
     featured: entries.slice(0, leadCount),
     stories: rest.slice(0, STORY_LIMIT).map(({ slug, title, image, caption = "", icon = null }) => ({ slug, title, image, caption, icon })),
-    articles: rest.slice(STORY_LIMIT),
+    articles: rest.map(({ slug, title, image, level }) => ({ slug, title, image, level })),
   };
 }
 

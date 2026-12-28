@@ -76,7 +76,8 @@ async function checkStories(page, read) {
   const slugs = urls.map(url => url.match(/^\/blog\/amp\/([a-z0-9-]+)\.stories\.amp\.html$/)[1]);
   const cards = await hrefs(page.locator("main article a"));
   assert.equal(new Set(slugs).size, slugs.length);
-  for (const slug of slugs) assert.ok(!cards.includes(article({ slug })), slug);
+  const category = new URL(page.url()).pathname !== "/blog/";
+  for (const slug of slugs) assert.equal(cards.includes(article({ slug })), category, slug);
   await bubbles.first().focus();
   await page.keyboard.press("Enter");
   const dialog = page.getByRole("dialog", { name: "Leitor de stories" });
@@ -205,12 +206,37 @@ async function runViewport(browser, baseURL, width) {
   }
 }
 
+// Sem depender de Stories, dados do Next, links do rodapé ou JavaScript.
+async function checkCategoryCoverage(page) {
+  const posts = require("../../.build/cmyk/content/cache/postsDatas.json");
+  const expected = new Map(posts.map(post => [article(post), post.frontmatter.title]));
+  const covered = new Set();
+  await page.goto("/blog/");
+  const categories = await hrefs(page.locator("header .blog-menu__category"));
+  assert.deepEqual(categories.slice().sort(), ["/blog/fundamentos/", "/blog/pre-impressao/", "/blog/producao-grafica/"]);
+  for (const route of categories) {
+    await page.goto(route);
+    const cards = page.locator("main article a");
+    const links = await hrefs(cards);
+    assert.equal(new Set(links).size, links.length, route);
+    const titles = cards.locator("h3:visible");
+    assert.deepEqual(await titles.allInnerTexts(), links.map(url => expected.get(url)), route);
+    const schema = JSON.parse(await page.locator('script[data-schema="CollectionPage"]').textContent());
+    const list = schema.mainEntity;
+    assert.equal(list.numberOfItems, links.length, route);
+    assert.deepEqual(list.itemListElement.map(item => new URL(item.url).pathname), links, route);
+    for (const url of links) covered.add(url);
+  }
+  assert.deepEqual(covered, new Set(expected.keys()), "Artigos disponíveis nos cartões das categorias do menu");
+}
+
 async function checkStaticArticle(browser, baseURL) {
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false, serviceWorkers: "block" });
   try {
     await context.route("**/*", route => new URL(route.request().url()).origin === baseURL
       ? route.continue() : route.abort("blockedbyclient"));
     const page = await context.newPage();
+    await checkCategoryCoverage(page);
     const index = trail.findIndex(post => post.slug === "calcular-lombada-de-livro");
     assert.ok(index > 0 && index < trail.length - 1);
     const response = await page.goto(article(trail[index]));

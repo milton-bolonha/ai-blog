@@ -2,6 +2,21 @@ const assert = require("node:assert/strict");
 const test = require("node:test");
 const { createReadingProgress, storageKey } = require("../src/lib/reading-progress.cjs");
 
+test("a conclusão de uma aula não altera as leituras da trilha", () => {
+  const target = new EventTarget();
+  const data = new Map([[storageKey, '["artigo"]']]);
+  target.localStorage = {
+    getItem: key => data.get(key),
+    setItem: (key, value) => data.set(key, value),
+  };
+  const course = createReadingProgress(target, "aulas");
+  const end = course.subscribe(() => {});
+  course.toggle("aula");
+  assert.equal(data.get("aulas"), '["aula"]');
+  assert.equal(data.get(storageKey), '["artigo"]');
+  end();
+});
+
 test("só o leitor grava o progresso e abas diferentes acompanham as marcações", () => {
   const target = new EventTarget();
   const stored = new Map();

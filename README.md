@@ -13,7 +13,7 @@ Site da escola para conhecer o manual de impressão digital e offset, escolher u
 <a id="inicio"></a>
 ## Requisitos e início rápido
 
-Use Node.js **24.16.0** conforme `.nvmrc`, npm e uma instalação completa com dependências de desenvolvimento e binários da sua plataforma. O gerador de imagens usa Sharp. Para os testes de navegador, use Chrome ou instale o Chromium do Playwright e defina `PLAYWRIGHT_CHANNEL=chromium`. A validação AMP padrão consulta o validador do projeto AMP.
+Use Node.js **26.15.1** conforme `.nvmrc`, npm e uma instalação completa com dependências de desenvolvimento e binários da sua plataforma. O gerador de imagens usa Sharp. Para os testes de navegador, use Chrome ou instale o Chromium do Playwright e defina `PLAYWRIGHT_CHANNEL=chromium`. A validação AMP padrão consulta o validador do projeto AMP.
 
 Execute na raiz, em uma instalação limpa. Antes de rodar qualquer comando na máquina da integração, consulte o [alerta local sobre o npm](docs/update.md#publicar).
 
@@ -26,6 +26,7 @@ npm run dev
 | --- | --- |
 | Escola e catálogo | [Início](http://localhost:3000/) · [Catálogo](http://localhost:3000/catalogo/) |
 | Blog | [Artigos](http://localhost:3001/blog/) · [Trilha](http://localhost:3001/blog/trilha/) · [Tutoriais](http://localhost:3001/blog/tutoriais/) |
+| Workshop | [Fechamento de PDF para impressão](http://localhost:3001/blog/workshop/) · [Guia de edição e testes](docs/workshop.md) |
 | Apps | [OP](http://localhost:3000/apps/op/) · [Modelagem](http://localhost:3000/apps/modelagem/) · [Livro](http://localhost:3000/apps/livro/) · [Imposição](http://localhost:3000/apps/imposicao/) · [Preflight](http://localhost:3000/apps/preflight/) |
 
 O comando sobe as duas aplicações. A preparação das imagens vem antes dos servidores. Encerre a sessão com Ctrl+C. As rotas cruzadas usam redirecionamentos em desenvolvimento. A prévia dos rascunhos é separada e exige senha. Não há dependência de CRM ou banco de dados para ver a loja.
@@ -78,6 +79,7 @@ npm run stories:check -- --build
 O [netlify.toml](netlify.toml) prevê a raiz do repositório, `npm run build` e o diretório **`.build/cmyk/landing-page/out`**. Antes de publicar, confira o projeto da escola, a branch, o domínio, os formulários, as chaves opcionais e a prévia protegida. A hospedagem precisa servir somente o diretório final. Os artigos em rascunho são insumos da função de prévia, fora do site estático.
 
 - [Entrega, testes e pendências da integração](docs/update.md)
+- [Índice da documentação e planos da escola](docs/README.md)
 - [I/O Guidance, MWG e referências da Vercel](docs/guidance.md)
 - [Plano editorial](content/plano-editorial-arte-final.md)
 - [Licença](LICENSE) · [Segurança](SECURITY.md)

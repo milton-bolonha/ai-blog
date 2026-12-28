@@ -8,6 +8,7 @@ export default function SEO({ data, children }) {
   const schemas = {
     Article: data.article,
     FAQPage: data.faqPage,
+    Course: data.course,
     BreadcrumbList: data.breadcrumb,
     WebSite: data.website,
     [data.webpage?.["@type"] || "WebPage"]: data.webpage,

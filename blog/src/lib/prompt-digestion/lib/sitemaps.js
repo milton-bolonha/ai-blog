@@ -52,7 +52,7 @@ function generatePagesSitemap(pagesDatas, siteUrl, scope, directory, publicPosts
   const base = blogDirectory(siteUrl, scope);
   const pages = new Map(pagesDatas.map(page => [page.slug, page]));
   const archiveSlugs = getCategoryLinks(publicPosts).map(({ href }) => href);
-  for (const slug of ["", "trilha", "tutoriais", ...archiveSlugs]) {
+  for (const slug of ["", "trilha", "tutoriais", "workshop", ...archiveSlugs]) {
     if (!pages.has(slug)) pages.set(slug, { slug });
   }
   fs.writeFileSync(path.join(directory, "page-sitemap.xml"), contentSitemap([...pages.values()], base, false));

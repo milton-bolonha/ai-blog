@@ -95,7 +95,7 @@ export default function ContactSection({
         style={{ backgroundImage: "url('/bg-fundo-white.jpg')" }}
         aria-hidden="true"
       />
-      <div className="grow flex flex-col max-w-7xl mx-auto px-6 w-full relative z-10">
+      <div className="grow flex flex-col max-w-7xl mx-auto px-3 min-[23rem]:px-6 w-full relative z-10">
         <div className="text-center mb-16">
           <div className="inline-block px-4 py-1.5 bg-zinc-900 rounded-full border border-zinc-400 mb-4 shadow-sm">
             <span className="text-xs font-bold text-[#ffd400] tracking-widest uppercase">
@@ -129,13 +129,15 @@ export default function ContactSection({
             )}
             {activePanel === "whatsapp" && whatsappContact && (
               <form action={whatsappContact.link} method="get" target="_blank" rel="noopener noreferrer"
-                className="flex min-h-82.5 flex-col items-start justify-center">
-                <FaWhatsapp aria-hidden="true" className="mb-4 text-4xl text-green-600" />
+                className="@container flex min-h-82.5 flex-col items-start justify-center">
                 <PanelHeading
-                  className="text-2xl font-bold text-zinc-950"
+                  className="w-full font-bold text-zinc-950"
                   style={{ fontFamily: "Federo, serif" }}
                 >
-                  Atendimento pelo WhatsApp
+                  <span className="flex items-center gap-[0.4em] text-[clamp(1rem,6.25cqi,1.5rem)] tracking-tight">
+                    <FaWhatsapp aria-hidden="true" className="shrink-0 text-[1.4em] text-green-600" />
+                    <span>Atendimento pelo WhatsApp</span>
+                  </span>
                 </PanelHeading>
                 <label htmlFor="whatsapp-message" className="mt-5 mb-2 text-sm font-bold text-zinc-800">
                   Sua mensagem

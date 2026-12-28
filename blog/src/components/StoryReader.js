@@ -44,7 +44,7 @@ function useStoryReader(stories, { showStoryCount = false } = {}) {
 export function StoryShelf({ stories, category }) {
   const { move, dialog } = useStoryReader(stories);
   return <>
-    <StoryStrip stories={stories} onOpen={move} linkArticles={Boolean(category)} />
+    <StoryStrip stories={stories} onOpen={move} category={category} />
     {dialog}
   </>;
 }

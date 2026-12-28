@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import styles from "../styles/StoryStrip.module.scss";
 
@@ -36,7 +35,7 @@ function Arrow({ previous, onClick }) {
   );
 }
 
-function StoryRow({ stories, onOpen, linkArticles }) {
+function StoryRow({ stories, onOpen, category }) {
   const track = useRef(null);
   const [previous, setPrevious] = useState(false);
   const [next, setNext] = useState(false);
@@ -81,7 +80,7 @@ function StoryRow({ stories, onOpen, linkArticles }) {
       <div className={styles.rail}>
         {previous && <Arrow previous onClick={() => move(-1)} />}
         {next && <Arrow onClick={() => move(1)} />}
-        <ol className={styles.track} ref={track} data-articles={linkArticles}>
+        <ol className={styles.track} ref={track} data-category={category}>
           {stories.map(({ slug, title, image, caption, icon }, index) => (
             <li key={slug} onMouseEnter={positionTitle} onFocus={positionTitle}>
               <a className={styles.story} href={`/blog/amp/${encodeURIComponent(slug)}.stories.amp.html`}
@@ -91,13 +90,8 @@ function StoryRow({ stories, onOpen, linkArticles }) {
                     <Thumbnail icon={icon} image={image} index={index} />
                   </span>
                 </span>
-                {!linkArticles && <span className={styles.caption}>{caption || title}</span>}
+                <span className={styles.caption}>{caption || title}</span>
               </a>
-              {linkArticles && (
-                <Link href={`/${slug}/`} prefetch={false} className={styles.article} aria-label={`Ler artigo ${caption || title}`}>
-                  <span className={styles.caption}>{caption || title}</span><span aria-hidden="true">↗</span>
-                </Link>
-              )}
               <span className={styles.tooltip} aria-hidden="true">{title}</span>
             </li>
           ))}
@@ -107,6 +101,6 @@ function StoryRow({ stories, onOpen, linkArticles }) {
   );
 }
 
-export default function StoryStrip({ stories, onOpen, linkArticles = false }) {
-  return stories?.length ? <StoryRow stories={stories} onOpen={onOpen} linkArticles={linkArticles} /> : null;
+export default function StoryStrip({ stories, onOpen, category }) {
+  return stories?.length ? <StoryRow stories={stories} onOpen={onOpen} category={category} /> : null;
 }

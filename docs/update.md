@@ -11,6 +11,7 @@ Integração local de 27 de dezembro de 2026. A escola continua vendendo **Arte-
 5. [C3 · Escopo da escola](#escopo)
 6. [O que foi verificado](#testes)
 7. [Antes de publicar](#publicar)
+8. [Comparativo e revisão da CMYK](#comparativo)
 
 <a id="base"></a>
 ## 1. Base e recuperação
@@ -19,7 +20,7 @@ A base local `cmyk` e a referência local de `origin/cmyk` apontavam para `7fa3f
 
 O plano original na edição Ponto está no histórico em `950ed91:docs/update.md`. Esse commit já reúne o site de produção da Ponto e as melhorias daquela edição. Na CMYK, as referências aproveitadas foram os guias, o isolamento da geração, as verificações de publicação e os recursos editoriais. Importar o projeto inteiro substituiria a identidade da escola e os canais de atendimento.
 
-Para comparar a versão integrada à antiga, use `git diff --stat backup/cmyk...integracao/cmyk`. Para consultar um arquivo anterior, use, por exemplo, `git show backup/cmyk:README.md`. Com a árvore limpa, voltar à branch `cmyk` ainda permite abrir a versão anterior enquanto ela permanecer em `7fa3f3a`. Não publique a versão anterior por engano. As pastas locais ignoradas não fazem parte da cópia Git.
+Para comparar a versão integrada à antiga, use `git diff --stat backup/cmyk...integracao/cmyk`. Para consultar um arquivo anterior, use, por exemplo, `git show backup/cmyk:README.md`. Na revisão de 28 de dezembro, `cmyk` já continha a integração `d76bee1`. A versão prévia permanece em `backup/cmyk`. As pastas locais ignoradas não fazem parte da cópia Git.
 
 <a id="estrutura"></a>
 ## 2. C0 · Estrutura e publicação
@@ -61,12 +62,14 @@ O `llms.txt` é gerado pelo build. As consultas WebMCP são somente de leitura n
 ## 5. C3 · Escopo da escola
 
 - O CRM, o banco, a autenticação da Ponto e o workshop da Portaria 671 ficam fora desta edição.
-- Não foi criado curso, certificado, preço avulso ou barreira de acesso aos apps. Caso algum material exija acesso exclusivo, será necessário definir a autorização antes de anunciá-lo como restrito.
+- A escola aprovou um [workshop de fechamento de PDF](workshop.md) com oito exercícios, questões e certificado de participação. Não foi criado preço avulso ou barreira de acesso aos apps. Caso algum material exija acesso exclusivo, será necessário definir a autorização antes de anunciá-lo como restrito.
 - As posições de anúncio são opcionais. Não foram instaladas etiquetas comerciais de outra marca, ativados anúncios, feitos pedidos nem configurados serviços externos.
 - O [I/O Guidance](guidance.md) foi adaptado para CMYK. O leitor, as três referências da Vercel e o MWG 1.0.5 são ferramentas de desenvolvimento.
 
 <a id="testes"></a>
 ## 6. O que foi verificado
+
+Resultados da integração inicial de 27 de dezembro. A [revisão seguinte](#comparativo) inclui o novo programa do workshop e as medições da edição atual.
 
 | Verificação | Resultado local |
 | --- | --- |
@@ -111,7 +114,11 @@ Repita a sequência no [README](../README.md#verificacao). O servidor de teste i
 
 O executável Node 24.16.0 apresentou assinatura válida da OpenJS Foundation. Essa assinatura não atesta os arquivos JavaScript do npm. Os dois marcadores verificados não apareceram no índice do Git. O mesmo arquivo nas instalações 26.15.0 e 26.15.1 coincidiu com o texto de referência normalizado. Esse exame limitado não certifica as outras instalações nem identifica quem fez a alteração ou se houve acesso a dados.
 
-Usei o npm antes de descobrir a alteração, inclusive em retentativas fora do sandbox. Interrompi a execução quando a identifiquei. Os testes diretos usam o executável assinado, sem o npm no PATH e com os módulos locais existentes. Não alterei o NVM nem as contas. A compilação, a auditoria do navegador, o AMP e os testes diretos passaram nessa execução. O comando via npm local segue sem validação confiável. A entrega local precisa ser reproduzida em ambiente limpo com dependências reinstaladas antes de publicar.
+Na primeira integração, o npm foi executado antes da descoberta, inclusive em retentativas fora do ambiente restrito. A execução foi interrompida após o diagnóstico. Em 28 de dezembro, depois de verificar o arquivo inteiro e os primeiros 419 bytes, foram removidos apenas os bytes adicionais. O SHA-256 restaurado é `D97A2B1A2170D6094625956D6AD5BA5D5EDFCE26BC3787C51447C9737B6AFC2D`. Essa restauração tem alcance limitado ao arquivo confirmado.
+
+O projeto agora seleciona **26.15.1** por `.nvmrc`. O executável local coincidiu com o [SHA-256 oficial de win-x64/node.exe](https://nodejs.org/download/release/v26.15.1/SHASUMS256.txt). A conferência posterior do ZIP oficial validou todos os 1.939 arquivos do 26.15.1, sem arquivos extras ou ausentes. Após a restauração, os 1.942 arquivos da [distribuição do 24.16.0](https://nodejs.org/download/release/v24.16.0/SHASUMS256.txt) também coincidiram. A instalação global adicional do Gemini CLI ficou fora da comparação oficial. Esses resultados não atestam o estado do Windows nem determinam a origem da alteração.
+
+A revisão usou o executável direto e os módulos existentes, sem npm, npx ou troca de versão do sistema. A entrega local precisa ser reproduzida em ambiente limpo com dependências reinstaladas antes de publicar.
 
 Em um dispositivo confiável, revise sessões e credenciais que estavam acessíveis à máquina e substitua os segredos potencialmente expostos. Faça uma verificação de segurança do Windows e restaure as ferramentas a partir de fontes oficiais antes de usar o npm novamente. Referências para a revisão incluem [Microsoft Defender Offline](https://support.microsoft.com/en-us/windows/help-protect-my-pc-with-microsoft-defender-offline-9306d528-64bf-4668-5b80-ff533f183d6c) e [histórico de segurança do GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/reviewing-your-security-log).
 
@@ -123,3 +130,25 @@ Em um dispositivo confiável, revise sessões e credenciais que estavam acessív
 4. Caso use Decap, confira a identificação do repositório em `content/settings/version.json`, a branch `cmyk` e o Git Gateway antes de editar. As automações editoriais herdadas têm condições de branch padrão. Não foram disparadas nem redirecionadas para outra edição.
 5. Se usar a prévia externa, defina a senha da função exclusivamente no ambiente da escola. Para o canal do site, confirme a detecção de `contato` e destinatários das notificações no projeto publicado. Um teste real de recebimento depende dessa publicação e não fez parte dos testes locais.
 6. Depois da publicação, confira as canônicas, sitemaps e URLs AMP no domínio final. A validação local não garante indexação nem a exibição de resultados enriquecidos.
+
+<a id="comparativo"></a>
+## 8. Comparativo e revisão da CMYK
+
+O [índice interno](README.md) reúne o [plano histórico da escola](update-cmyk-historico.md) e as referências da integração original. Os dados comerciais e os sistemas de atendimento continuam próprios de cada edição.
+
+| Área | Ponto na referência de integração | CMYK na revisão de 28 de dezembro |
+| --- | --- | --- |
+| Compra ou pedido | Orçamento pelo catálogo, Function e MongoDB | Livro ou kit, mensagem por produto, WhatsApp, e-mail e formulário. Ícone e título do WhatsApp na mesma linha |
+| Rotas | Serviços remete ao catálogo | Serviços e catálogo têm finalidades distintas. Cinco apps com rotas próprias |
+| Leitura | Categorias agrupadas por assunto | Fundamentos com 23 artigos, Pré-impressão com 12 e Produção gráfica com 7. Todos os títulos têm cartão ou destaque, inclusive sem JavaScript |
+| Stories | Faixas e AMP gerado | 42 pares de HTML e JSON a partir dos artigos. As 46 cópias antigas com CSS inválido saíram de `content/public/amp` |
+| Formação | 24 aulas da Portaria 671 | [Fechamento de PDF](workshop.md) com oito aulas, leituras, exercícios e certificado local. A rota `/blog/workshop/` integra os sitemaps do site e do blog, o `llms.txt` e a marcação `Course` |
+| Conversão e privacidade | Acesso de equipe e integrações próprios | Sem credenciais, dados ou campanhas da outra edição. O certificado dispensa login e o nome permanece em memória |
+
+### Resultados da revisão em Node 26.15.1
+
+- ESLint sem avisos, TypeScript sem diagnóstico, 79 testes locais aprovados e compilação integrada concluída. Os comandos equivalentes foram executados diretamente pelo Node, sem chamar os scripts pelo npm.
+- O verificador do export conferiu 466 arquivos de texto, 77 páginas no sitemap da loja, 373 destinos internos, 42 artigos, 20 tutoriais, 86 imagens sociais, os cinco apps e dois kits com oferta. O validador AMP aprovou os 42 Stories, com 187 telas no total.
+- Chrome em 390 e 1440 px, com 26 combinações de rota e largura, sem alertas nas regras de acessibilidade verificadas. Também houve conferência do título de WhatsApp em 320 px. O teste percorreu as oito aulas, a recuperação de progresso, a emissão do certificado e o PDF de uma página, sem imprimir fisicamente. As capturas estão em `.build/evidencias-cmyk/depois/`.
+- Simulações de compra e falha de formulário, leitura com e sem JavaScript, categorias, Stories, recuperação de carregamento, PDF da lombada, modelagem, imposição e navegação nos dois modos passaram. Não houve envio de pedido, validação em aparelho físico ou publicação.
+- A pasta `landing-page/public/games/` estava ausente antes desta revisão. As exclusões preexistentes foram preservadas. A compilação ainda inclui a página antiga de jogo, fora do sitemap. A auditoria de compra e leitura não testa o funcionamento desse jogo.

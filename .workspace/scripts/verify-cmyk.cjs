@@ -81,7 +81,7 @@ function sitemap(name, expected, exact = true) {
   if (exact) check(paths.size === expected.length, "URLs extras em " + name);
   return paths;
 }
-const pages = ["/blog/", "/blog/trilha/", "/blog/tutoriais/", ...allPages.map(article),
+const pages = ["/blog/", "/blog/trilha/", "/blog/tutoriais/", "/blog/workshop/", ...allPages.map(article),
   ...categories.map(category => article({ slug: category.href }))];
 sitemap("blog/sitemaps.xml", ["/blog/page-sitemap.xml", "/blog/post-sitemap.xml", "/blog/stories-sitemap.xml"]);
 sitemap("blog/post-sitemap.xml", [...articles.keys()]);
@@ -169,6 +169,14 @@ function checkSeo(doc, route) {
     }
   });
   const entity = type => schema.find(entry => [entry["@type"]].flat().includes(type));
+  if (route === "/blog/workshop/") {
+    const course = entity("Course");
+    const lessons = fromBuild("blog/src/workshop/lessons.json");
+    check(course?.url === canonical && course.provider?.name === brandName &&
+      course.hasPart?.length === lessons.length && lessons.every(({ slug, title }, i) =>
+        course.hasPart[i].url === canonical + "#" + slug &&
+        doc.querySelector("main details#" + slug + " summary")?.text.includes(title)), "Programa divergente em " + route);
+  }
   if (route === "/" || route === manual) check(entity("Book")?.name, "Falta o livro em " + route);
   if (route === "/" || route === "/blog/" || post) {
     checkFaq(doc, entity("FAQPage"), route === "/" ? fromBuild("landing-page/content/home/faq.json") : post?.frontmatter.faq, route);

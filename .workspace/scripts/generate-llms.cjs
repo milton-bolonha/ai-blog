@@ -32,6 +32,7 @@ function overview(posts) {
     link("Preflight", "/apps/preflight/", "Diagnóstico simulado para aprender a interpretar avisos."), "",
     "## Guias de estudo", "",
     link("Blog de arte-final", "/blog/"), link("Trilha de leitura", "/blog/trilha/"), link("Tutoriais", "/blog/tutoriais/"),
+    link("Workshop de fechamento de PDF para impressão", "/blog/workshop/", "Pratique com exercícios. Conclua as atividades e as questões para gerar o certificado de participação no navegador."),
     ...LEVELS.flatMap(level => ["", "## " + level.title, "", ...trail.filter(item => item.level === level.slug)
       .map(item => link(item.title, "/blog/" + item.slug + "/", item.tutorial ? "Tutorial" : ""))]),
     "", "## Escola e atendimento", "",
