@@ -86,7 +86,9 @@ const workshops = new Map([
   ["/blog/workshop/", fromBuild("blog/src/workshop/lessons.json")],
   [coverWorkshop, fromBuild("blog/src/workshop/capa-dura.json")],
 ]);
-const pages = ["/blog/", "/blog/trilha/", "/blog/tutoriais/", ...workshops.keys(), ...allPages.map(article),
+const lessonPages = new Map([...workshops].flatMap(([base, lessons]) => lessons.map((lesson, index) =>
+  [base + lesson.slug + "/", { base, lessons, lesson, index }])));
+const pages = ["/blog/", "/blog/trilha/", "/blog/tutoriais/", ...workshops.keys(), ...lessonPages.keys(), ...allPages.map(article),
   ...categories.map(category => article({ slug: category.href }))];
 sitemap("blog/sitemaps.xml", ["/blog/page-sitemap.xml", "/blog/post-sitemap.xml", "/blog/stories-sitemap.xml"]);
 sitemap("blog/post-sitemap.xml", [...articles.keys()]);
@@ -179,24 +181,47 @@ function checkSeo(doc, route) {
     }
   });
   const entity = type => schema.find(entry => [entry["@type"]].flat().includes(type));
-  if (route === coverWorkshop) {
+  if (route.startsWith(coverWorkshop)) {
     check(card === siteUrl + "/" + coverCard, "Capa do workshop de capa dura incorreta em " + route);
   }
   if (workshops.has(route)) {
     const course = entity("Course");
     const lessons = workshops.get(route);
+    const links = doc.querySelectorAll("main ol li a");
+    check(!doc.querySelector("main details, main form") && links.length === lessons.length, "Confira o índice em " + route);
     check(course?.url === canonical && course.provider?.name === brandName &&
       course.name === doc.querySelector("main h1")?.text.trim() &&
       course.educationalCredentialAwarded === "Certificado de participação" &&
       course.hasPart?.length === lessons.length && lessons.every(({ slug, title, summary }, i) =>
-        course.hasPart[i]?.url === canonical + "#" + slug &&
+        course.hasPart[i]?.url === canonical + slug + "/" &&
         course.hasPart[i].name === title && course.hasPart[i].position === i + 1 &&
         course.hasPart[i].description === summary &&
-        doc.querySelector("main details#" + slug + " summary")?.text.includes(title)), "Programa divergente em " + route);
+        links[i]?.getAttribute("href") === route + slug + "/" &&
+        links[i].text.includes(title) && links[i].text.includes(summary)), "Programa divergente em " + route);
+  }
+  if (lessonPages.has(route)) {
+    const { base, lesson, index, lessons } = lessonPages.get(route);
+    const resource = entity("LearningResource");
+    check(resource?.url === canonical && resource.name === lesson.title && resource.position === index + 1 &&
+      resource.isPartOf?.["@id"] === siteUrl + base + "#course" &&
+      resource.description === lesson.summary && entity("WebPage")?.mainEntity?.["@id"] === resource["@id"],
+      "Dados da aula divergentes em " + route);
+    const article = doc.querySelector("main article");
+    check(article?.querySelector("h1")?.text === lesson.title && article.text.includes(lesson.exercise) &&
+      lesson.steps.every(step => article.text.includes(step.text)) && !article.querySelector("details") &&
+      article.querySelectorAll("form").length === 1, "Aula incompleta em " + route);
+    const pager = article?.querySelector('nav[aria-label="Sequência de aulas"]');
+    for (const item of [lessons[index - 1], lessons[index + 1]].filter(Boolean)) {
+      check(pager?.querySelector('a[href="' + base + item.slug + '/"]'), "Navegação incompleta em " + route);
+    }
   }
   if (route === "/" || route === manual) check(entity("Book")?.name, "Falta o livro em " + route);
-  if (route === "/" || route === "/blog/" || post) {
-    checkFaq(doc, entity("FAQPage"), route === "/" ? fromBuild("landing-page/content/home/faq.json") : post?.frontmatter.faq, route);
+  if (route === "/blog/") {
+    check(!doc.querySelector("main #duvidas") && !entity("FAQPage"), "FAQ indevido na home do blog");
+  }
+  if (route === "/" || route === "/blog/trilha/" || post) {
+    const faq = post ? post.frontmatter.faq : fromBuild(route === "/" ? "landing-page/content/home/faq.json" : "content/settings/blog-faq.json");
+    checkFaq(doc, entity("FAQPage"), faq, route);
   }
   if (apps.includes(route)) {
     const app = entity("WebApplication");

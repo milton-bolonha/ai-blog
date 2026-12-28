@@ -92,8 +92,8 @@ export default function CategoryPage({ categorySlug, category, featured, article
             </div>
           </section>
         )}
-        <StoryShelf key={categorySlug} stories={stories} category={category} />
-        <AdUnit key={categorySlug} />
+        <StoryShelf key={`stories-${categorySlug}`} stories={stories} category={category} />
+        <AdUnit key={`ad-${categorySlug}`} />
         {articles.length > 0 && (
           <section className={styles.directory} aria-labelledby="mais-artigos">
             <div className={styles.heading}><h2 id="mais-artigos">Mais artigos de {category}</h2></div>

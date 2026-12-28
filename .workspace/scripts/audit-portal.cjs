@@ -12,12 +12,14 @@ const budgets = {
   '/contato/': 230, '/servicos/': 225, '/apps/livro/': 215,
   '/blog/': 180, '/blog/fundamentos/': 180, '/blog/trilha/': 180, '/blog/tutoriais/': 180,
   '/blog/workshop/': 180, '/blog/workshop/capa-dura/': 180,
+  '/blog/workshop/pedido-da-grafica/': 180, '/blog/workshop/capa-dura/gabarito-e-viradas/': 180,
   '/blog/calcular-lombada-de-livro/': 205, '/blog/boneco-de-papel-ordem-das-paginas/': 205,
 };
 const pages = Object.keys(budgets);
 const captures = new Set([
   '/', '/blog/', '/catalogo/', '/blog/fundamentos/', '/blog/workshop/',
   '/blog/workshop/capa-dura/', '/blog/calcular-lombada-de-livro/',
+  '/blog/workshop/pedido-da-grafica/', '/blog/workshop/capa-dura/gabarito-e-viradas/',
 ]);
 const sizes=new Map();
 function jsSize(route) {

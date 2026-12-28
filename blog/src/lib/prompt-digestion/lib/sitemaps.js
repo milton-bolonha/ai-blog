@@ -4,6 +4,7 @@ const { escapeMarkup, webUrl } = require("./markup");
 const { postImagePath, storyPosterUrl } = require("../../post-image.cjs");
 const { storyPosts } = require("../../story-sequence.cjs");
 const { getCategoryLinks } = require("../../category-groups.cjs");
+const workshopSlugs = require("../../../workshop/sitemap-slugs.cjs");
 
 const namespace = 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"';
 const images = 'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"';
@@ -50,9 +51,11 @@ function generatePostsSitemap(postsDatas, siteUrl, scope, directory) {
 
 function generatePagesSitemap(pagesDatas, siteUrl, scope, directory, publicPosts = []) {
   const base = blogDirectory(siteUrl, scope);
-  const pages = new Map(pagesDatas.map(page => [page.slug, page]));
+  // O prefixo workshop é reservado aos programas e às suas aulas.
+  const pages = new Map(pagesDatas.filter(page => !/^workshop(?:\/|$)/.test(page.slug))
+    .map(page => [page.slug, page]));
   const archiveSlugs = getCategoryLinks(publicPosts).map(({ href }) => href);
-  for (const slug of ["", "trilha", "tutoriais", "workshop", "workshop/capa-dura", ...archiveSlugs]) {
+  for (const slug of ["", "trilha", "tutoriais", ...workshopSlugs, ...archiveSlugs]) {
     if (!pages.has(slug)) pages.set(slug, { slug });
   }
   fs.writeFileSync(path.join(directory, "page-sitemap.xml"), contentSitemap([...pages.values()], base, false));

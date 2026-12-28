@@ -13,6 +13,7 @@ Integração local de 27 de dezembro de 2026. A escola continua vendendo **Arte-
 7. [Antes de publicar](#publicar)
 8. [Comparativo e revisão da CMYK](#comparativo)
 9. [Workshop de capa dura](#capa-dura)
+10. [Aulas em páginas próprias e revisão do blog](#paginas-aulas)
 
 <a id="base"></a>
 ## 1. Base e recuperação
@@ -167,3 +168,18 @@ O [guia de manutenção](workshop.md) descreve o livro de receitas usado como ex
 - Export com 469 arquivos de texto, 78 páginas no sitemap, 379 destinos internos, 42 artigos, 20 tutoriais, dois workshops e 87 imagens sociais. Os 42 Stories passaram no validador AMP.
 - Chrome em 390 e 1440 px. O teste percorreu as 16 aulas nas duas ordens, recuperou o progresso separado, conferiu o título e gerou cada certificado em uma página de PDF em memória. A auditoria de 28 combinações de rota e largura terminou sem alertas. A home do blog usou 167,2 KiB de scripts comprimidos e o workshop de capa dura, 173,4 KiB, dentro do limite de 180 KiB de cada página.
 - A chamada, o acesso direto à aula 4 e a ficha B também foram conferidos em 320 px. Os fluxos de leitura, compra simulada e aplicativos passaram. As verificações usaram larguras simuladas, sem pedidos reais, impressão física ou publicação.
+
+<a id="paginas-aulas"></a>
+## 10. Aulas em páginas próprias e revisão do blog
+
+- Os índices dos [dois workshops](workshop.md) apresentam o programa e o acesso ao certificado. Cada uma das 16 aulas tem URL própria, leitura integral, exercício e links para avançar e voltar. O roteiro registra a etapa atual e as concluídas. Os favoritos com os antigos fragmentos continuam úteis. O progresso anterior usa as mesmas chaves.
+- O mapa da escola e o do blog incluem os índices e as aulas exportadas. A marcação `Course` liga cada aula à sua página. Cada `LearningResource` identifica a posição no programa e o curso de origem.
+- As perguntas gerais passaram da home para [o fim da trilha](http://localhost:3001/blog/trilha/#duvidas). A marcação `FAQPage` acompanha as respostas. A landing e os artigos conservam suas próprias perguntas.
+- Na troca de Produção gráfica para Fundamentos, a faixa de Stories e o anúncio compartilhavam uma chave do React. Isso mantinha os quatro Stories anteriores na página. Cada nova troca acrescentava outra fileira. Os componentes agora usam chaves distintas. O [teste da faixa](stories.md#faixa) precisa usar o menu sem recarregar a página, porque a abertura direta já exibia uma fileira.
+
+### Verificação das páginas de aula e do blog
+
+- Com Node 26.15.1 executado diretamente, sem npm, passaram o lint sem avisos, a checagem de tipos, os 85 testes locais e a compilação integrada. O verificador conferiu 506 arquivos de texto, 94 páginas no sitemap, 400 destinos internos, 42 artigos, 20 tutoriais e dois workshops. Os 42 Stories passaram na validação AMP.
+- No Chrome a 1366 px, as três trocas de categoria que acumulavam duas, três e quatro fileiras passaram a exibir uma por vez. A auditoria automatizada de 32 combinações de rota e largura terminou sem alertas. Também passaram os testes dos aplicativos e da compra simulada.
+- Em 390 e 1440 px, os testes percorreram as 16 aulas e verificaram os favoritos antigos, o simulador, a leitura sem JavaScript e a emissão dos dois certificados em PDF de uma página. Em 320 px, o teste com armazenamento bloqueado confirmou que o progresso dura até recarregar. As verificações foram locais, com larguras simuladas e sem publicação.
+- O [teste de carregamento](../blog/tests/cmyk-article-loading.cjs) agora aguarda a mensagem “Carregando artigo” durante a troca de página. Isso evita confundi-la com o contador de tutoriais que ainda pode estar na tela. Os cenários de espera e recuperação após falha passaram nas duas larguras.

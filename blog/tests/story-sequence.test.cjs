@@ -54,6 +54,20 @@ test("cada categoria fica completa e sem repetição com listas curtas e longas"
   }
 });
 
+test("a faixa distingue títulos com a mesma imagem e tag sem substituir legendas editoriais", () => {
+  const shared = [post("a"), post("b"), post("c"), post("d")];
+  shared[0].frontmatter.tags = ["RGB", "CMYK", "cor"];
+  shared[1].frontmatter.tags = ["rgb", "CMYK", "perfil ICC"];
+  shared[2].frontmatter.tags = ["RGB", "CMYK"];
+  shared[3].frontmatter.storyCaption = "Tintas";
+  const archive = getCategoryArchive([post("um"), post("dois"), post("três"), ...shared], "acabamento");
+  for (const stories of [homeStories(shared, {}), categoryStories(archive).stories]) {
+    assert.deepEqual(slugs(stories), slugs(shared));
+    assert.deepEqual(stories.map(item => item.caption), ["RGB", "Perfil ICC", "C", "Tintas"]);
+    assert.ok(stories.every(item => item.image === "/box-3.jpg"));
+  }
+});
+
 test("a posição usa o slug da própria faixa e recusa destinos externos, ausentes ou inválidos", () => {
   const list = [post("um"), post("dois")];
   assert.deepEqual(storyPosition(list, storyHash("dois", 3)), {index: 1, slide: 3});

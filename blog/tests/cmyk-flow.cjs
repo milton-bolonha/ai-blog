@@ -4,7 +4,7 @@ const { once } = require("node:events");
 const { createRequire } = require("node:module");
 const path = require("node:path");
 const { createExportServer } = require("../../.workspace/scripts/serve-export.cjs");
-const { chromium } = createRequire(require.resolve("../../landing-page/package.json"))("@playwright/test");
+const { chromium, expect } = createRequire(require.resolve("../../landing-page/package.json"))("@playwright/test");
 const { levels } = require("../../content/trilha-arte-final.json");
 
 const root = path.resolve(__dirname, "../../.build/cmyk/landing-page/out");
@@ -62,22 +62,52 @@ async function checkTool(page, enabled) {
   assert.deepEqual(result, { readOnly: true, strict: true, urls: urls.slice(0, 5).map(url => url.split("#")[0]) });
 }
 
-async function checkStories(page, read) {
-  const originalHash = new URL(page.url()).hash;
-  const shelf = page.locator('section[aria-label="Stories"]');
+async function checkShelf(page, category) {
+  const shelf = page.locator('main section[aria-label="Stories"]');
+  await expect(shelf).toHaveCount(1);
   const bubbles = shelf.locator('a[href$=".stories.amp.html"]');
   const urls = await hrefs(bubbles);
   assert.ok(urls.length >= 2 && urls.length <= 20);
+  const positions = await bubbles.evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().top));
+  assert.ok(Math.max(...positions) - Math.min(...positions) < 1, "Uma linha horizontal de Stories em " + page.url());
+  const slugs = urls.map(url => url.match(/^\/blog\/amp\/([a-z0-9-]+)\.stories\.amp\.html$/)[1]);
+  assert.equal(new Set(slugs).size, slugs.length);
+  if (category) {
+    const directory = await hrefs(page.locator('section[aria-labelledby="mais-artigos"] article a'));
+    assert.deepEqual(slugs.map(slug => article({ slug })), directory.slice(0, 20));
+  } else {
+    const cards = await hrefs(page.locator("main article a"));
+    for (const slug of slugs) assert.ok(!cards.includes(article({ slug })), slug);
+  }
+  const overflow = await shelf.locator("ol").evaluate(node => node.scrollWidth - node.clientWidth > 1);
   const later = shelf.getByRole("button", { name: "Mostrar próximos stories" });
   const earlier = shelf.getByRole("button", { name: "Mostrar stories anteriores" });
+  await expect(earlier).toHaveCount(0);
+  await expect(later).toHaveCount(overflow ? 1 : 0);
+  return { later, earlier, bubbles, slugs };
+}
+
+async function checkCategorySwitches(page, mobile) {
+  // Navegação interna em [slug]. Recarregar o documento ocultaria a faixa órfã.
+  const start = await page.evaluate(() => performance.timeOrigin);
+  for (const slug of ["pre-impressao", "producao-grafica", "fundamentos"]) {
+    const route = "/blog/" + slug + "/";
+    if (mobile) await page.getByRole("button", { name: "Abrir menu do blog" }).click();
+    const link = page.locator('header a[href="' + route + '"]');
+    await link.click();
+    await page.waitForURL(url => url.pathname === route);
+    await expect(link).toHaveAttribute("aria-current", "page");
+    assert.equal(await page.evaluate(() => performance.timeOrigin), start, route);
+    await checkShelf(page, true);
+  }
+}
+
+async function checkStories(page, read) {
+  const originalHash = new URL(page.url()).hash;
+  const { earlier, later, bubbles, slugs } = await checkShelf(page, read);
   await later.click();
   await earlier.click();
   await earlier.waitFor({ state: "detached" });
-  const slugs = urls.map(url => url.match(/^\/blog\/amp\/([a-z0-9-]+)\.stories\.amp\.html$/)[1]);
-  const cards = await hrefs(page.locator("main article a"));
-  assert.equal(new Set(slugs).size, slugs.length);
-  const category = new URL(page.url()).pathname !== "/blog/";
-  for (const slug of slugs) assert.equal(cards.includes(article({ slug })), category, slug);
   await bubbles.first().focus();
   await page.keyboard.press("Enter");
   const dialog = page.getByRole("dialog", { name: "Leitor de stories" });
@@ -190,9 +220,9 @@ async function runViewport(browser, baseURL, width) {
     await page.keyboard.press("Enter");
     await page.locator("main:focus").waitFor();
     await checkStories(page, false);
-    if (mobile) await page.getByRole("button", { name: "Abrir menu do blog" }).click();
-    await page.locator('header a[href="/blog/fundamentos/"]').click();
-    await page.waitForURL(/\/blog\/fundamentos\/$/);
+    if (!mobile) await page.setViewportSize({ width: 1366, height: 768 });
+    await checkCategorySwitches(page, mobile);
+    if (!mobile) await page.setViewportSize({ width, height: 960 });
     await inspect(page, "Fundamentos");
     await checkStories(page, true);
     await page.locator(".post-reading-path").waitFor();

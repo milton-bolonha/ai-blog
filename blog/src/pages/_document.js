@@ -7,7 +7,7 @@ import general from "@/content/settings/general.json";
 export default class MyDocument extends Document {
   render() {
     return (
-      <Html lang={Intl.getCanonicalLocales(general.i18n)[0]}>
+      <Html lang={Intl.getCanonicalLocales(general.i18n)[0]} data-scroll-behavior="smooth">
         <Head>
           {process.env.PORTAL_PRIMARY_FONT && <link rel="preload" as="font" type="font/woff2"
             href={process.env.PORTAL_PRIMARY_FONT} crossOrigin="anonymous" />}

@@ -1,7 +1,6 @@
 const { categorySlug: slugFor, fundamentals, subcategories, getArchiveLabels, getCategoryLinks } = require("./category-groups.cjs");
 const { buildReadingTrail, LEVELS } = require("./reading-trail.cjs");
 const { postImagePath } = require("./post-image.cjs");
-const { storyThumbnail } = require("./story-sequence.cjs");
 
 const levelTitles = new Map(LEVELS.map(level => [level.slug, level.title]));
 const maxFeatured = 3;
@@ -31,7 +30,9 @@ function getCategoryArchive(publicPosts, categorySlug) {
     slug,
     title: frontmatter.title,
     image: postImagePath(frontmatter.image),
-    ...storyThumbnail(frontmatter),
+    tags: frontmatter.tags,
+    storyCaption: frontmatter.storyCaption,
+    storyIcon: frontmatter.storyIcon,
     excerpt: frontmatter.description || excerpt || "",
     level: levelTitles.get(trail.get(slug)?.level) ?? null,
   });

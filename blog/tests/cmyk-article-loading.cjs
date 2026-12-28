@@ -50,9 +50,9 @@ async function checkTransition(browser, origin, chunk, width, failFirst) {
     await link.click();
     await page.waitForURL(target.href);
     assert.deepEqual(documents, ["/blog/tutoriais/"], "A navegação não foi feita no cliente.");
-    const status = page.locator('main [role="status"]');
+    // A URL pode mudar antes de o contador de resultados dos tutoriais sair da tela.
+    const status = page.locator('main [role="status"]').filter({ hasText: /Carregando artigo/ });
     await status.waitFor();
-    assert.match(await status.innerText(), /Carregando artigo/);
     const title = page.locator("main h1");
     const heading = await title.innerText();
     const excerpt = page.locator("main .excerpt");

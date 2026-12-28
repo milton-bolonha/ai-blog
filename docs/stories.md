@@ -3,6 +3,7 @@
 ## Sumário
 
 - [Catálogo de leitura](#catalogo)
+- [Faixa e troca de categoria](#faixa)
 - [Geração e validação AMP](#amp)
 
 <a id="catalogo"></a>
@@ -13,6 +14,17 @@ O menu oferece Fundamentos, Pré-impressão e Produção gráfica. Fundamentos r
 Cada página de categoria traz os destaques e todos os demais títulos em cartões. A sequência de Stories é um atalho adicional. Ela mostra até 20 artigos depois dos destaques. O JSON-LD conta cada leitura uma vez. Na home, a faixa exclui as leituras que aparecem nas outras seções. Consulte [as regras de sequência](../blog/src/lib/story-sequence.cjs).
 
 Com JavaScript, a faixa abre o leitor da página de origem e conserva a posição no fragmento do endereço. Sem JavaScript, as bolinhas apontam para as páginas AMP. Na visita direta ao AMP, a ordem editorial determina o próximo destino e o último aponta para o artigo. Os controles nativos dependem do visualizador.
+
+<a id="faixa"></a>
+## Faixa e troca de categoria
+
+Cada categoria tem uma única faixa horizontal. As setas aparecem nas extremidades apenas quando há itens fora da área visível naquela direção. Os links seguem a ordem dos cartões depois dos destaques. Sem JavaScript, use a rolagem nativa ou a tecla Tab para alcançar os demais Stories.
+
+Na [página de categoria](../blog/src/templates/category-page.js), a faixa de Stories e a posição opcional de anúncio usavam a mesma chave do React. Ao trocar de categoria pelo menu, a faixa anterior podia permanecer acima da nova. Mantenha chaves distintas para esses componentes mesmo com a publicidade desligada.
+
+As artes são compartilhadas entre assuntos relacionados. A legenda do círculo usa `storyCaption` quando o Markdown define esse campo. Caso a primeira tag já apareça como legenda na faixa, o gerador procura uma tag diferente das anteriores e, em último caso, usa o título. Assim, a home distingue a introdução a RGB do artigo sobre perfil ICC sem alterar a ordem das leituras.
+
+Para testar, abra o blog e siga **Pré-impressão → Produção gráfica → Fundamentos** pelo menu, sem recarregar. As quatro bolinhas de Produção gráfica devem desaparecer ao abrir Fundamentos. O [teste de navegação](../blog/tests/cmyk-flow.cjs) repete a troca no celular e na largura de 1366 px, confere a linha única, as setas, o limite de 20 e os links com a ordem dos cartões.
 
 <a id="amp"></a>
 ## Geração e validação AMP

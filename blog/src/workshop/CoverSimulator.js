@@ -11,7 +11,7 @@ export default function CoverSimulator() {
   const result = coverTemplate(values);
   return (
     <section className={styles.tool} data-cover-simulator="" aria-labelledby="simulator-title">
-      <h4 id="simulator-title">Simulador da capa aberta</h4>
+      <h3 id="simulator-title">Simulador da capa aberta</h3>
       <p>Use as medidas de cada placa de papelão. Deixe a sangria extra em zero se a gráfica pedir só a virada.</p>
       <div className={styles.inputs}>
         {fields.map(([key, label, min]) => (

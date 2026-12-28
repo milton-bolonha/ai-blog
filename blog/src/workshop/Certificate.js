@@ -37,7 +37,7 @@ export default function Certificate({ title, school, total }) {
 
   return (
     <section className={styles.panel} aria-labelledby="certificate-heading" data-clarity-mask="true">
-      <h2 id="certificate-heading">Certificado de participação</h2>
+      <h2 id="certificate-heading" tabIndex={-1}>Certificado de participação</h2>
       <p id="certificate-note">
         Digite seu nome como deve aparecer no certificado. Ele fica apenas nesta página.
         Salve o PDF antes de sair.

@@ -6,9 +6,6 @@ import { categorySlug, getCategoryLinks } from "../lib/category-groups.cjs";
 import postsData from "@/content/cache/postsDatas.json";
 import business from "@/content/settings/business.json";
 import general from "@/content/settings/general.json";
-import questions from "@/content/settings/blog-faq.json";
-import EditorialFaq from "../components/EditorialFaq";
-import { editorialFaq } from "../lib/editorial-faq.cjs";
 import { buildBlogHome } from "../lib/blog-home.cjs";
 import { homeStories, storyPosts } from "../lib/story-sequence.cjs";
 import { StoryShelf } from "../components/StoryReader";
@@ -29,7 +26,6 @@ const infos = {
   description: "Aprenda a preparar arquivos para impressão offset e digital. Explore a trilha de arte-final, tutoriais de pré-impressão e exercícios sobre papel, cor e acabamento.",
   author: business.brandName,
   topology: "page",
-  faq: editorialFaq(questions),
 };
 
 export function getStaticProps() {
@@ -81,7 +77,6 @@ export default function Home({ featured, popular, selected, mostPopularCategory,
             <BlogList posts={selected} variant="selected" />
           </section>
         )}
-        <EditorialFaq items={infos.faq} />
         <AdUnit />
       </main>
       <FooterContainer />

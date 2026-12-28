@@ -1,9 +1,11 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { siteUrl } = require("../../content/settings/business.json");
+const workshopSlugs = require("../../blog/src/workshop/sitemap-slugs.cjs");
 
 const landing = path.join(__dirname, "../../landing-page");
 const excluded = new Set(["/404", "/500", "/index-antiga", "/contatos", "/posts/design-arte-finalista"]);
+const workshops = new Set(workshopSlugs.map(slug => "/blog/" + slug + "/"));
 
 function publishedBlogPaths(output) {
   const blog = path.join(output, "blog");
@@ -16,10 +18,12 @@ function publishedBlogPaths(output) {
     for (const [, loc] of fs.readFileSync(sitemap, "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)) {
       const url = URL.parse(loc.trim());
       if (url?.origin !== origin || url.search || url.hash) continue;
-      // Preserve a lista de páginas públicas sem abrir outras subrotas do blog.
-      const match = /^\/blog\/([^/]+)\/?$/.exec(url.pathname);
-      const workshop = file === "page-sitemap.xml" && url.pathname === "/blog/workshop/capa-dura/";
-      if (!workshop && (!match || ["404", "500", "draft", "admin"].includes(match[1]))) continue;
+      if (/^\/blog\/workshop(?:\/|$)/.test(url.pathname)) {
+        if (file !== "page-sitemap.xml" || !workshops.has(url.pathname) || loc.trim() !== origin + url.pathname) continue;
+      } else {
+        const match = /^\/blog\/([^/]+)\/?$/.exec(url.pathname);
+        if (!match || ["404", "500", "draft", "admin"].includes(match[1])) continue;
+      }
       const route = url.pathname.replace(/\/$/, "");
       if (fs.existsSync(path.join(output, route, "index.html"))) paths.add(route);
     }

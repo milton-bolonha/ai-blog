@@ -20,6 +20,10 @@ const coverCourse = {
   key: "escola:workshop:capa-dura:v1",
 };
 
+function lessonPath(course, lesson) {
+  return course.route + lesson.slug + "/";
+}
+
 async function checkWidth(page, width) {
   const overflow = await page.evaluate(async () => {
     await document.fonts.ready;
@@ -29,8 +33,6 @@ async function checkWidth(page, width) {
 }
 
 async function checkSimulator(page, width) {
-  const lesson = page.locator("details#gabarito-e-viradas summary");
-  await lesson.click();
   const simulator = page.locator("[data-cover-simulator]");
   const flap = simulator.getByLabel("Virada por lado (mm)");
   const size = simulator.locator("output");
@@ -47,7 +49,6 @@ async function checkSimulator(page, width) {
   await simulator.getByRole("button", { name: "Restaurar exemplo" }).click();
   await expect(flap).toHaveValue("18");
   await expect(size).toContainText("398 × 272 mm");
-  await lesson.click();
 }
 
 async function checkStorage(page, completed) {
@@ -70,48 +71,71 @@ async function completeWorkshop(page, width, course, previous) {
   await link.click();
   await page.waitForURL(url => url.pathname === route);
   await expect(page.locator("main h1")).toHaveText(title);
-  const panels = page.locator("main details");
+  const main = page.locator("main");
+  const links = main.locator("ol a[href]");
   const name = page.getByLabel("Nome no certificado");
-  const progress = page.locator("main progress");
+  const progress = main.locator("progress");
   assert.equal(lessons.length, 8);
-  await expect(panels).toHaveCount(lessons.length);
+  await expect(links).toHaveCount(lessons.length);
+  for (const [index, lesson] of lessons.entries()) {
+    await expect(links.nth(index)).toHaveAttribute("href", lessonPath(course, lesson));
+    await expect(links.nth(index)).toContainText(lesson.title);
+  }
   await expect(progress).toHaveJSProperty("value", 0);
-  await expect(panels.locator('input[type="checkbox"]')).toHaveCount(lessons.length);
+  await expect(main.locator('input[type="radio"]')).toHaveCount(0);
   await expect(name).toBeHidden();
   await expect(page.locator("[data-certificate-preview], [data-certificate-print]")).toHaveCount(0);
   await checkStorage(page, previous);
-  if (course === coverCourse) await checkSimulator(page, width);
+  await checkWidth(page, width);
+  await links.first().click();
 
   for (const [index, lesson] of lessons.entries()) {
-    const panel = panels.nth(index);
-    const summary = panel.locator("summary");
-    await expect(summary).toContainText(lesson.title);
-    if (await panel.getAttribute("open") === null) await summary.click();
-    await panel.locator('input[type="checkbox"]').check();
-    const options = panel.locator('input[type="radio"]');
-    const check = panel.getByRole("button", { name: "Conferir resposta" });
-    const feedback = panel.locator('div[role="status"]');
-    const next = panel.getByRole("button", { name: "Próxima aula" });
-    await expect(options).toHaveCount(lesson.answers.length);
+    await page.waitForURL(url => url.pathname === lessonPath(course, lesson));
+    await expect(main.locator("h1")).toHaveText(lesson.title);
+    await expect(main.locator("h1")).toBeInViewport();
+    const nav = main.getByRole("navigation", { name: "Aulas do workshop" });
+    await expect(nav.locator('[aria-current="page"]')).toContainText(lesson.title);
+    const numbersFit = await nav.locator("a span").evaluateAll(nodes => nodes.every(node =>
+      node.getBoundingClientRect().height <= Math.ceil(parseFloat(getComputedStyle(node).lineHeight))));
+    assert.ok(numbersFit, "Número da aula quebrado no roteiro");
+    await expect(progress).toHaveJSProperty("value", index);
+    await expect(name).toBeHidden();
+    if (course === coverCourse && index === 3) {
+      assert.equal(lesson.slug, "gabarito-e-viradas");
+      await checkSimulator(page, width);
+    }
+    const confirmation = main.getByRole("checkbox");
+    const options = main.getByRole("radio");
+    const check = main.getByRole("button", { name: "Conferir resposta", exact: true });
+    const feedback = main.locator('div[role="status"]');
+    await expect(confirmation).toHaveCount(1);
+    await expect(options).toHaveCount(3);
+    await confirmation.check();
     if (index === 0) {
       await options.nth((lesson.correctIndex + 1) % lesson.answers.length).check();
       await check.click();
       await expect(feedback).toContainText(lesson.explanation);
       await expect(progress).toHaveJSProperty("value", 0);
-      await expect(next).toBeHidden();
+      await expect(check).toBeVisible();
+      await checkStorage(page, previous);
     }
     await options.nth(lesson.correctIndex).check();
     await check.click();
     await expect(feedback).toContainText(lesson.explanation);
     await expect(progress).toHaveJSProperty("value", index + 1);
     await checkWidth(page, width);
+    await expect(name).toBeHidden();
     if (index + 1 < lessons.length) {
-      await expect(name).toBeHidden();
+      const next = main.getByRole("link", { name: "Próxima aula", exact: true });
+      await expect(next).toHaveAttribute("href", lessonPath(course, lessons[index + 1]));
       await next.click();
-      await expect(panels.nth(index + 1).locator('input[type="checkbox"]')).toBeVisible();
     }
   }
 
+  const certificate = main.getByRole("link", { name: /^Gerar meu certificado de participação/ });
+  await expect(certificate).toHaveAttribute("href", route + "#certificate-heading");
+  await certificate.click();
+  await page.waitForURL(url => url.pathname === route && url.hash === "#certificate-heading");
   await expect(name).toBeVisible();
   await page.reload();
   await expect(progress).toHaveJSProperty("value", lessons.length);
@@ -144,18 +168,93 @@ async function completeWorkshop(page, width, course, previous) {
   await expect(name).toHaveValue("");
   await expect(preview).toHaveCount(0);
   await expect(print).toHaveCount(0);
+
+  // Favoritos antigos apontavam para âncoras no índice do curso.
+  const legacy = lessons[3];
+  await page.goto("/blog/");
+  await page.goto(route + "#" + legacy.slug);
+  await page.waitForURL(url => url.pathname === lessonPath(course, legacy));
+  await expect(main.locator("h1")).toHaveText(legacy.title);
+  await expect(progress).toHaveJSProperty("value", lessons.length);
+  await page.reload();
+  await expect(main.getByRole("radio").nth(legacy.correctIndex)).toBeChecked();
+  await expect(name).toBeHidden();
+}
+
+async function createContext(browser, baseURL, width, javaScriptEnabled) {
+  const mobile = width === 390;
+  const context = await browser.newContext({
+    baseURL, javaScriptEnabled, viewport: { width, height: mobile ? 844 : 960 }, locale: "pt-BR",
+    reducedMotion: "reduce", isMobile: mobile, hasTouch: mobile, serviceWorkers: "block",
+  });
+  await context.route("**/*", route => new URL(route.request().url()).origin === baseURL
+    ? route.continue() : route.abort("blockedbyclient"));
+  return context;
+}
+
+async function checkWithoutScripts(browser, baseURL, width) {
+  const context = await createContext(browser, baseURL, width, false);
+  try {
+    const page = await context.newPage();
+    const main = page.locator("main");
+    for (const course of [pdfCourse, coverCourse]) {
+      const lesson = course.lessons[3];
+      await page.goto(course.route);
+      await main.locator('ol a[href="' + lessonPath(course, lesson) + '"]').click();
+      await expect(main.locator("h1")).toHaveText(lesson.title);
+      await expect(main.getByText(lesson.summary, { exact: true })).toBeVisible();
+      for (const step of lesson.steps) {
+        await expect(main.getByText(step.text, { exact: true })).toBeVisible();
+      }
+      await expect(main.getByText(lesson.exercise, { exact: true })).toBeVisible();
+      await expect(main.locator('form button[type="submit"]')).toBeHidden();
+      await expect(main.locator('a[href="/blog/' + lesson.postSlug + '/"]')).toBeVisible();
+      for (const neighbor of [course.lessons[2], course.lessons[4]]) {
+        await expect(main.locator('a[href="' + lessonPath(course, neighbor) + '"]').first()).toBeVisible();
+      }
+      await checkWidth(page, width);
+    }
+  } finally {
+    await context.close();
+  }
+}
+
+async function checkTemporaryProgress(browser, baseURL) {
+  const context = await createContext(browser, baseURL, 320, true);
+  try {
+    await context.addInitScript(() => {
+      Object.defineProperty(window, "localStorage", {
+        get() { throw new DOMException("Armazenamento indisponível", "SecurityError"); },
+      });
+    });
+    const page = await context.newPage();
+    const [first, second] = coverCourse.lessons;
+    const main = page.locator("main");
+    await page.goto(lessonPath(coverCourse, first));
+    await expect(main.getByText(/O armazenamento está indisponível/)).toBeVisible();
+    await main.getByRole("checkbox").check();
+    await main.getByRole("radio").nth(first.correctIndex).check();
+    await main.getByRole("button", { name: "Conferir resposta" }).click();
+    await main.getByRole("link", { name: "Próxima aula", exact: true }).click();
+    await expect(main.locator("h1")).toHaveText(second.title);
+    await expect(main.locator("progress")).toHaveJSProperty("value", 1);
+    await checkWidth(page, 320);
+    await main.getByRole("link", { name: "Aula anterior", exact: true }).click();
+    await expect(main.locator("h1")).toHaveText(first.title);
+    await expect(main.getByRole("radio").nth(first.correctIndex)).toBeChecked();
+    await page.reload();
+    await expect(main.getByText(/O armazenamento está indisponível/)).toBeVisible();
+    await expect(main.locator("progress")).toHaveJSProperty("value", 0);
+    console.log("Workshops CMYK 320px OK · armazenamento bloqueado, ida e volta entre aulas, recarga");
+  } finally {
+    await context.close();
+  }
 }
 
 async function runViewport(browser, baseURL, width) {
-  const mobile = width === 390;
-  const context = await browser.newContext({
-    baseURL, viewport: { width, height: mobile ? 844 : 960 }, locale: "pt-BR",
-    reducedMotion: "reduce", isMobile: mobile, hasTouch: mobile, serviceWorkers: "block",
-  });
+  const context = await createContext(browser, baseURL, width, true);
   const failures = [];
   try {
-    await context.route("**/*", route => new URL(route.request().url()).origin === baseURL
-      ? route.continue() : route.abort("blockedbyclient"));
     await context.addInitScript(() => {
       window.print = () => { throw Error("Impressão real bloqueada no teste"); };
     });
@@ -166,7 +265,7 @@ async function runViewport(browser, baseURL, width) {
       if (response.status() >= 400 && new URL(response.url()).origin === baseURL) failures.push(response.url());
     });
     // A mesma aba mantém o progresso. A ordem inversa cobre os dois sentidos.
-    const [first, second] = mobile ? [pdfCourse, coverCourse] : [coverCourse, pdfCourse];
+    const [first, second] = width === 390 ? [pdfCourse, coverCourse] : [coverCourse, pdfCourse];
     await completeWorkshop(page, width, first, []);
     await completeWorkshop(page, width, second, [first]);
     await page.goto(first.route);
@@ -174,7 +273,8 @@ async function runViewport(browser, baseURL, width) {
     await expect(page.getByLabel("Nome no certificado")).toHaveValue("");
     await expect(page.locator("[data-certificate-preview], [data-certificate-print]")).toHaveCount(0);
     assert.deepEqual(failures, []);
-    console.log("Workshops CMYK " + width + "px OK · 16 aulas, simulador, progresso separado e certificados de uma página");
+    await checkWithoutScripts(browser, baseURL, width);
+    console.log("Workshops CMYK " + width + "px OK · 16 rotas, leitura sem JS, âncoras, simulador, progresso separado e certificados de uma página");
   } finally {
     await context.close();
   }
@@ -188,6 +288,7 @@ async function main() {
   try {
     browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || "chrome", headless: true });
     const origin = "http://127.0.0.1:" + server.address().port;
+    await checkTemporaryProgress(browser, origin);
     for (const width of [390, 1440]) await runViewport(browser, origin, width);
   } finally {
     await browser?.close();

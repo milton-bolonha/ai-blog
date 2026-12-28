@@ -14,7 +14,7 @@ import styles from "../styles/ReadingDirectory.module.scss";
 
 const routeFor = (slug, tutorials) => `/${slug}/${tutorials ? "#tutorial" : ""}`;
 
-export default function ReadingDirectory({ entries, levels, tutorials = false }) {
+export default function ReadingDirectory({ entries, levels, tutorials = false, faq, children }) {
   const { articles, activeLevels, tool } = useMemo(
     () => readingDirectory(entries, levels, tutorials),
     [entries, levels, tutorials]
@@ -46,7 +46,7 @@ export default function ReadingDirectory({ entries, levels, tutorials = false })
       <SeoContainer killSeo={false} data={{
         slug: "/" + route,
         title: `${heading} para impressão | ${business.brandName}`,
-        description, author: business.brandName, headline: heading, featuredImage: workbench.src, items: articles,
+        description, author: business.brandName, headline: heading, featuredImage: workbench.src, items: articles, faq,
       }} />
       <div className="page-wrapper">
         <HeaderContainer pathname={route} opt={{ pageHasMenu: true }} />
@@ -108,6 +108,7 @@ export default function ReadingDirectory({ entries, levels, tutorials = false })
               </section>;
             })}
           </div>
+          {children}
         </main>
         <FooterContainer />
       </div>

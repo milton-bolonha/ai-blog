@@ -9,6 +9,7 @@ export default function SEO({ data, children }) {
     Article: data.article,
     FAQPage: data.faqPage,
     Course: data.course,
+    LearningResource: data.lesson,
     BreadcrumbList: data.breadcrumb,
     WebSite: data.website,
     [data.webpage?.["@type"] || "WebPage"]: data.webpage,

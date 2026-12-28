@@ -54,11 +54,11 @@ Edite artigos em `content/posts/`, as páginas em `content/pages/` e a sequênci
 
 Nas categorias, confira os artigos pelos títulos dos destaques e dos cartões **sem JavaScript**. O conjunto das três categorias do menu deve cobrir todo o acervo, mesmo com uma faixa de Stories limitada a 20. Não some os Stories aos cartões para calcular a quantidade de artigos ou o `ItemList`. Consulte [Stories e categorias](stories.md).
 
-Os [workshops de capa dura e fechamento de PDF](workshop.md) têm acesso pela home, pela trilha, pelos tutoriais e pelo rodapé. O programa e a marcação `Course` usam as mesmas aulas de cada curso. Mantenha rotas e progresso independentes entre os dois cursos e a trilha. Confira o título de cada certificado em A4 horizontal. O nome do participante fica fora de URLs, métricas e armazenamento persistente.
+Os [workshops de capa dura e fechamento de PDF](workshop.md) têm acesso pela home, pela trilha, pelos tutoriais e pelo rodapé. Cada programa apresenta oito links. A aula abre em página própria, com texto completo, exercício e navegação anterior e próxima mesmo sem JavaScript. Confira a ordem dos links em HTML, no `Course` e nos dois sitemaps. Mantenha URLs estáveis e progresso independente entre os dois cursos e a trilha. Confira o título de cada certificado em A4 horizontal. O nome do participante fica fora de URLs, métricas e armazenamento persistente.
 
 Em exercícios de encadernação, separe as medidas do miolo das medidas das placas. Mantenha as fichas da encadernadora como exemplos. Confira as guias do simulador com e sem sangria adicional e evite somar a virada duas vezes.
 
-Adicione perguntas respondidas no próprio conteúdo. Cada par abaixo também alimenta os dados estruturados. As perguntas da loja e da home do blog ficam em `landing-page/content/home/faq.json` e `content/settings/blog-faq.json`.
+Mantenha a home do blog sem FAQ. As quatro perguntas gerais de `content/settings/blog-faq.json` ficam no fim da trilha, junto com o `FAQPage` dessa rota. A loja usa `landing-page/content/home/faq.json`. Nos artigos, cada par abaixo também alimenta os dados estruturados. Marque apenas respostas acessíveis na própria página, conforme as [diretrizes de dados estruturados do Google](https://developers.google.com/search/docs/appearance/structured-data/sd-policies?hl=pt-br).
 
 ```yaml
 faq:
@@ -66,7 +66,7 @@ faq:
     answer: "Confirme o papel e a encadernação com a gráfica e compare a medida calculada com uma amostra do miolo."
 ```
 
-O leitor integrado usa a ordem da origem de acesso. Na home, exclua artigos já destacados e mostre até 20 Stories. O AMP acessado diretamente segue a sequência editorial gerada, sem depender da sessão. Preserve a navegação por teclado, a pausa, o retorno do foco e a leitura com movimento reduzido. Ao repetir uma imagem, faça cada tela avançar a explicação.
+O leitor integrado usa a ordem da origem de acesso. Na home, exclua artigos já destacados e mostre até 20 Stories. Mude de categoria pelo menu, sem recarregar a página, e verifique se há uma única fileira com os Stories da categoria atual. O AMP acessado diretamente segue a sequência editorial gerada, sem depender da sessão. Preserve a navegação por teclado, a pausa, o retorno do foco e a leitura com movimento reduzido. Ao repetir uma imagem, faça cada tela avançar a explicação.
 
 A consulta WebMCP `localizar_leitura` em trilha e tutoriais usa apenas as entradas públicas. O guia público `/llms.txt` sai da mesma edição do conteúdo e indica como pedir o manual e escolher um kit. Não exponha ações de compra, edição ou envio pelo WebMCP.
 
