@@ -12,6 +12,7 @@ Integração local de 27 de dezembro de 2026. A escola continua vendendo **Arte-
 6. [O que foi verificado](#testes)
 7. [Antes de publicar](#publicar)
 8. [Comparativo e revisão da CMYK](#comparativo)
+9. [Workshop de capa dura](#capa-dura)
 
 <a id="base"></a>
 ## 1. Base e recuperação
@@ -152,3 +153,17 @@ O [índice interno](README.md) reúne o [plano histórico da escola](update-cmyk
 - Chrome em 390 e 1440 px, com 26 combinações de rota e largura, sem alertas nas regras de acessibilidade verificadas. Também houve conferência do título de WhatsApp em 320 px. O teste percorreu as oito aulas, a recuperação de progresso, a emissão do certificado e o PDF de uma página, sem imprimir fisicamente. As capturas estão em `.build/evidencias-cmyk/depois/`.
 - Simulações de compra e falha de formulário, leitura com e sem JavaScript, categorias, Stories, recuperação de carregamento, PDF da lombada, modelagem, imposição e navegação nos dois modos passaram. Não houve envio de pedido, validação em aparelho físico ou publicação.
 - A pasta `landing-page/public/games/` estava ausente antes desta revisão. As exclusões preexistentes foram preservadas. A compilação ainda inclui a página antiga de jogo, fora do sitemap. A auditoria de compra e leitura não testa o funcionamento desse jogo.
+
+<a id="capa-dura"></a>
+## 9. Workshop de capa dura
+
+A primeira chamada da [home do blog](http://localhost:3001/blog/) leva ao [workshop de capa dura](http://localhost:3001/blog/workshop/capa-dura/). O workshop de PDF continua em `/blog/workshop/`, com o progresso anterior preservado. A trilha, os tutoriais e o rodapé oferecem os dois cursos. Cada um tem oito atividades, oito questões com explicações e um certificado de participação próprio.
+
+O [guia de manutenção](workshop.md) descreve o livro de receitas usado como exemplo, as duas fichas do simulador da aula 4 e os critérios de emissão. A nova página inclui a marcação `Course`, a capa social ilustrada, os links de cada aula, os dois sitemaps e o `llms.txt`.
+
+### Verificação após integrar o segundo workshop
+
+- Node 26.15.1 direto, sem executar npm. Compilação integrada, lint sem avisos, TypeScript e 84 testes locais passaram.
+- Export com 469 arquivos de texto, 78 páginas no sitemap, 379 destinos internos, 42 artigos, 20 tutoriais, dois workshops e 87 imagens sociais. Os 42 Stories passaram no validador AMP.
+- Chrome em 390 e 1440 px. O teste percorreu as 16 aulas nas duas ordens, recuperou o progresso separado, conferiu o título e gerou cada certificado em uma página de PDF em memória. A auditoria de 28 combinações de rota e largura terminou sem alertas. A home do blog usou 167,2 KiB de scripts comprimidos e o workshop de capa dura, 173,4 KiB, dentro do limite de 180 KiB de cada página.
+- A chamada, o acesso direto à aula 4 e a ficha B também foram conferidos em 320 px. Os fluxos de leitura, compra simulada e aplicativos passaram. As verificações usaram larguras simuladas, sem pedidos reais, impressão física ou publicação.

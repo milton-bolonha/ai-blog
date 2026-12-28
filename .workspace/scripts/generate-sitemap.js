@@ -16,10 +16,11 @@ function publishedBlogPaths(output) {
     for (const [, loc] of fs.readFileSync(sitemap, "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)) {
       const url = URL.parse(loc.trim());
       if (url?.origin !== origin || url.search || url.hash) continue;
-      // The blog exports its public posts and pages under one slug segment.
+      // Preserve a lista de páginas públicas sem abrir outras subrotas do blog.
       const match = /^\/blog\/([^/]+)\/?$/.exec(url.pathname);
-      if (!match || ["404", "500", "draft", "admin"].includes(match[1])) continue;
-      const route = "/blog/" + match[1];
+      const workshop = file === "page-sitemap.xml" && url.pathname === "/blog/workshop/capa-dura/";
+      if (!workshop && (!match || ["404", "500", "draft", "admin"].includes(match[1]))) continue;
+      const route = url.pathname.replace(/\/$/, "");
       if (fs.existsSync(path.join(output, route, "index.html"))) paths.add(route);
     }
   }

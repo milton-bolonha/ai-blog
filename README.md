@@ -26,7 +26,7 @@ npm run dev
 | --- | --- |
 | Escola e catálogo | [Início](http://localhost:3000/) · [Catálogo](http://localhost:3000/catalogo/) |
 | Blog | [Artigos](http://localhost:3001/blog/) · [Trilha](http://localhost:3001/blog/trilha/) · [Tutoriais](http://localhost:3001/blog/tutoriais/) |
-| Workshop | [Fechamento de PDF para impressão](http://localhost:3001/blog/workshop/) · [Guia de edição e testes](docs/workshop.md) |
+| Workshops | [Capa dura](http://localhost:3001/blog/workshop/capa-dura/) · [Fechamento de PDF para impressão](http://localhost:3001/blog/workshop/) · [Guia de edição e testes](docs/workshop.md) |
 | Apps | [OP](http://localhost:3000/apps/op/) · [Modelagem](http://localhost:3000/apps/modelagem/) · [Livro](http://localhost:3000/apps/livro/) · [Imposição](http://localhost:3000/apps/imposicao/) · [Preflight](http://localhost:3000/apps/preflight/) |
 
 O comando sobe as duas aplicações. A preparação das imagens vem antes dos servidores. Encerre a sessão com Ctrl+C. As rotas cruzadas usam redirecionamentos em desenvolvimento. A prévia dos rascunhos é separada e exige senha. Não há dependência de CRM ou banco de dados para ver a loja.

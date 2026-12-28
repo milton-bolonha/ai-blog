@@ -1,0 +1,246 @@
+[
+  {
+    "slug": "projeto-e-ordem-de-producao",
+    "title": "Desmonte o livro no papel antes de desenhar a capa",
+    "summary": "Uma editora encomendou 200 exemplares de Caderno de família, um livro de receitas em capa dura. Sua primeira entrega é uma ordem de produção que a gráfica e a encadernadora consigam conferir juntas.",
+    "steps": [
+      {
+        "title": "Reconheça as peças",
+        "text": "Abra um livro de capa dura. Localize o miolo, o bloco de páginas que você folheia. Procure a folha de guarda que liga esse bloco à parte interna da capa. Por fora, o revestimento impresso envolve as placas rígidas. Passe o dedo pelas duas articulações ao lado da lombada."
+      },
+      {
+        "title": "Abra a ordem de produção",
+        "text": "Registre na ordem de produção (OP) os 200 livros acabados, o miolo costurado de 160 × 230 mm com 192 páginas, a lombada reta, as guardas lisas e o revestimento impresso só por fora, em quatro cores, com laminação fosca. Neste pedido, a contagem do miolo inclui as páginas em branco e exclui as guardas."
+      },
+      {
+        "title": "Leia a ficha da encadernadora",
+        "text": "Chame o gabarito deste exercício de ficha A. Cada painel de papelão mede 160 × 236 mm. A lombada confirmada mede 20 mm. Há duas charneiras de 11 mm e uma virada de 18 mm em cada uma das quatro bordas, sem sangria adicional. Guarde a ficha com a versão do miolo que serviu de amostra."
+      }
+    ],
+    "exercise": "Faça uma OP de uma página com o pedido e a ficha A. Ao lado, desenhe o livro aberto, identifique as peças e use setas para indicar a altura do miolo e a altura de cada placa.",
+    "question": "O diagramador fez as placas com 230 mm de altura porque essa é a medida da página. Qual anotação você devolve à equipe?",
+    "answers": [
+      "Mantenha o miolo com 230 mm e use 236 mm para a altura das placas, conforme a ficha A.",
+      "Aumente todas as páginas do miolo para 236 mm para igualar as alturas.",
+      "Mantenha as placas com 230 mm e acrescente a diferença à virada."
+    ],
+    "correctIndex": 0,
+    "explanation": "A placa e a página são peças diferentes. Com o miolo centralizado na altura, os 6 mm de diferença deixam 3 mm acima e 3 mm abaixo do bloco. A virada envolve a placa e tem medida própria.",
+    "postSlug": "paginas-ou-laminas-na-grafica"
+  },
+  {
+    "slug": "medir-o-miolo",
+    "title": "Confira a lombada com o miolo em mãos",
+    "summary": "O título precisa caber nos 20 mm aprovados. Descubra o que medir antes de manter essa largura em uma reimpressão.",
+    "steps": [
+      {
+        "title": "Conte folhas e identifique o papel",
+        "text": "As 192 páginas do miolo correspondem a 96 folhas no livro acabado. Se a ficha do papel informar a espessura por folha, use 96 na estimativa. A gramatura informa a massa por área. Papéis de mesma gramatura podem formar blocos de espessuras diferentes."
+      },
+      {
+        "title": "Compare a estimativa com uma amostra",
+        "text": "Peça um bloco de teste com a paginação, o papel e a costura previstos. Com o bloco fechado e sem comprimi-lo, meça a espessura junto à lombada e na borda de abertura. Repita perto do topo e da base. Registre onde mediu para que outra pessoa possa repetir a leitura."
+      },
+      {
+        "title": "Valide a peça central",
+        "text": "A costura, os reforços e o formato do dorso podem mudar o encaixe. A encadernadora já considerou a construção deste exemplar e confirmou 20 mm para a placa da lombada. Se o papel ou a paginação mudar, peça a revisão do gabarito antes de alterar a arte."
+      }
+    ],
+    "exercise": "Prepare uma ficha com versão do miolo, contagem de folhas, material, pontos de medição e largura de lombada aprovada. Pratique em um livro disponível e mantenha suas medidas em uma coluna separada dos dados de Caderno de família.",
+    "question": "Na reimpressão, o fornecedor oferece outro papel com a mesma gramatura. A editora quer reutilizar a capa. Como decidir?",
+    "answers": [
+      "Repetir os 20 mm porque a gramatura e a quantidade de páginas continuam iguais.",
+      "Acrescentar 2 mm à lombada para compensar a costura em qualquer papel.",
+      "Medir uma amostra com o novo papel e confirmar com a encadernadora se a ficha A continua válida."
+    ],
+    "correctIndex": 2,
+    "explanation": "A troca de papel pode mudar a espessura do bloco. A amostra permite avaliar o encaixe e decidir se a placa da lombada e as guias precisam de revisão.",
+    "postSlug": "calcular-lombada-de-livro"
+  },
+  {
+    "slug": "guarda-e-reserva-de-cola",
+    "title": "Escolha onde imprimir e onde reservar a cola",
+    "summary": "A editora quer uma dedicatória assim que o leitor abrir o livro. Localize a superfície que ficará visível depois da encadernação.",
+    "steps": [
+      {
+        "title": "Oriente o lado de fora",
+        "text": "Imagine o revestimento aberto sobre a mesa, com a face impressa para cima e o topo do livro voltado para longe de você. Da esquerda para a direita aparecem a contracapa (capa 4), a articulação, a lombada, a outra articulação e a frente (capa 1). O verso desse revestimento recebe as placas."
+      },
+      {
+        "title": "Abra a guarda",
+        "text": "Neste projeto, uma folha da guarda fica colada à face interna da placa e cobre as bordas viradas do revestimento. A outra pode ser folheada. As guardas contratadas são lisas. Para incluir a dedicatória sem mudar a OP, use uma página já reservada no miolo. Para imprimi-la na guarda, aprove a mudança e faça uma arte separada, indicando a face de leitura."
+      },
+      {
+        "title": "Compare com uma brochura colada",
+        "text": "Uma brochura pode ter impressão nas faces internas, as capas 2 e 3. Se o fornecedor pedir no verso uma reserva sem tinta na lombada e mais 5 mm de cada lado para a cola lateral, marque essa faixa na arte interna. O título externo continua na lombada. Essa medida de colagem pertence à brochura do exemplo."
+      }
+    ],
+    "exercise": "Dobre uma folha para representar a guarda. Escreva “placa”, “face colada” e “face de leitura” nas posições correspondentes. Fotografe o conjunto aberto e desenhe à parte o verso da brochura com a reserva de cola.",
+    "question": "Uma dedicatória foi colocada no verso do revestimento, na região que receberá a placa frontal. O que acontece depois da montagem da capa dura?",
+    "answers": [
+      "Ela aparece atrás da primeira página porque o revestimento funciona como guarda.",
+      "Ela fica escondida. É preciso transferi-la para uma página visível do miolo ou aprovar uma guarda impressa.",
+      "Ela fica visível se a faixa central de colagem for reduzida para 5 mm."
+    ],
+    "correctIndex": 1,
+    "explanation": "A placa cobre essa parte do verso do revestimento. O boneco de papel mostra qual face da guarda o leitor vê e evita mandar imprimir uma mensagem que ficará encoberta.",
+    "postSlug": "medidas-da-capa-aberta-de-livro"
+  },
+  {
+    "slug": "gabarito-e-viradas",
+    "title": "Calcule o revestimento e posicione as guias",
+    "summary": "Monte o gabarito da ficha A em milímetros e encontre o centro da frente, da lombada e da contracapa.",
+    "steps": [
+      {
+        "title": "Some as placas e as articulações",
+        "text": "Cada charneira é o intervalo entre uma placa lateral e a lombada que permite abrir o livro. Sem as viradas, a largura é 160 + 11 + 20 + 11 + 160 = 362 mm. A altura acompanha as placas. O conjunto aberto mede 362 × 236 mm."
+      },
+      {
+        "title": "Inclua a virada uma vez",
+        "text": "A faixa de 18 mm envolve a borda do papelão e dobra para dentro. Some 18 mm à esquerda e à direita, depois no topo e na base. Crie uma página de 398 × 272 mm com as viradas já incluídas. A ficha A termina nessa borda, sem sangria adicional."
+      },
+      {
+        "title": "Use a borda externa como zero",
+        "text": "Meça da esquerda do arquivo. Marque guias verticais em 18, 178, 189, 209, 220 e 380 mm. A contracapa vai de 18 a 178 mm, a lombada de 189 a 209 mm e a frente de 220 a 380 mm. Os centros ficam em 98, 199 e 300 mm, respectivamente. Medindo a partir do topo, coloque guias horizontais em 18 e 254 mm."
+      },
+      {
+        "title": "Compare com outro fornecedor",
+        "text": "Em um desenho separado, a ficha B mantém as placas e a lombada, mas pede charneiras de 5 mm, viradas de 20 mm e sangria externa de 3 mm por lado, além das viradas. São 350 × 236 mm sem viradas, 390 × 276 mm com viradas e 396 × 282 mm com sangria. Volte à ficha A para fechar o livro deste workshop."
+      }
+    ],
+    "exercise": "Desenhe a ficha A com as sete faixas verticais identificadas, das quais duas são viradas. Centralize “Caderno de família” na frente e na lombada. Estenda o fundo até a borda externa e mantenha o texto e o motivo principal da foto longe das articulações e viradas. Guarde uma cópia com as cotas.",
+    "question": "A página já mede 398 × 272 mm. Ao exportar, o editor somou mais 18 mm de cada lado e gerou 434 × 308 mm. Como atender à ficha A?",
+    "answers": [
+      "Manter a página de 398 × 272 mm e retirar o acréscimo de 18 mm da exportação.",
+      "Reduzir o PDF inteiro proporcionalmente até a largura voltar a 398 mm.",
+      "Trocar os 18 mm adicionais por 3 mm de sangria da ficha B."
+    ],
+    "correctIndex": 0,
+    "explanation": "As viradas já fazem parte da página. Somá-las outra vez aumenta o arquivo em 36 mm nos dois eixos. Redimensionar o conjunto também mudaria as placas e a lombada.",
+    "postSlug": "capa-dura-virada-e-canaleta"
+  },
+  {
+    "slug": "fio-e-plano-de-corte",
+    "title": "Acompanhe o fio do papel até a lombada",
+    "summary": "A gráfica sugere girar as guardas na folha para aproveitar melhor o papel. Confira o que essa mudança faz com o sentido da fibra.",
+    "steps": [
+      {
+        "title": "Marque o sentido do fio",
+        "text": "O fio é a direção predominante das fibras do papel. Para este livro, o plano prevê o fio do miolo, das guardas e do revestimento paralelo à lombada, do topo à base. Peça ao fornecedor a indicação na folha de origem e registre também a orientação das placas indicada pela encadernadora."
+      },
+      {
+        "title": "Teste duas amostras",
+        "text": "Marque uma seta na mesma direção em duas amostras quadradas da mesma folha. Faça uma dobra paralela à seta em uma e perpendicular na outra. Compare resistência e regularidade. A dobra mais fácil costuma acompanhar o fio. Confira a conclusão com a ficha do papel."
+      },
+      {
+        "title": "Confira o giro da peça",
+        "text": "Desenhe a folha de impressão com a seta do fio. Sobre ela, posicione o revestimento e marque a lombada no sentido da altura de 272 mm. Ao girar o desenho em 90°, a seta da folha fica onde estava. Faça a mesma conferência com a dobra da guarda e com a última dobra de cada caderno do miolo."
+      }
+    ],
+    "exercise": "Entregue dois esquemas de aproveitamento da folha, um com a guarda na posição prevista e outro com ela girada. Desenhe em ambos as setas do fio e a linha da lombada e circule a alternativa compatível com a OP.",
+    "question": "A guarda girada rende mais peças por folha, mas o fio passa a cruzar a lombada. Como avaliar a alternativa?",
+    "answers": [
+      "Aceitar o giro porque a guarda ficará escondida pela capa.",
+      "Pedir outro plano de corte ou outra orientação de fibra na folha e conferir a dobra com uma amostra.",
+      "Girar também o texto da guarda para restabelecer o sentido da fibra."
+    ],
+    "correctIndex": 1,
+    "explanation": "O fio acompanha o material. A rotação pode mudar a resistência à dobra e o comportamento da guarda ao abrir o livro. Um plano de corte útil precisa preservar a orientação combinada.",
+    "postSlug": "fibra-do-papel-na-encadernacao"
+  },
+  {
+    "slug": "pdf-do-revestimento",
+    "title": "Feche o PDF e confira o que vai imprimir",
+    "summary": "Prepare os arquivos de Caderno de família e use o preflight para localizar problemas antes de pedir a prova física.",
+    "steps": [
+      {
+        "title": "Separe arte e instruções",
+        "text": "Exporte o revestimento externo em uma página contínua de 398 × 272 mm. Retire cotas, setas e contornos técnicos da arte de impressão. Guarde o gabarito identificado para consulta. Entregue o miolo paginado em outro PDF e registre as guardas lisas na OP."
+      },
+      {
+        "title": "Reabra a versão exportada",
+        "text": "No leitor de produção, confira as caixas de página com a ficha da gráfica. A TrimBox indica o corte e a BleedBox delimita a sangria, quando definida. Neste exemplo, a peça cortada ainda precisa conter as viradas. Se o corte estiver em 362 × 236 mm, peça a correção antes que o revestimento perca as quatro faixas."
+      },
+      {
+        "title": "Faça a verificação técnica",
+        "text": "O preflight analisa o arquivo segundo critérios escolhidos. Use o perfil de verificação da gráfica. Confira a resolução efetiva da foto, fontes incorporadas, separações de tinta e condição de saída. Examine as quatro bordas e leia o título entre as guias da lombada em uma cópia de conferência."
+      },
+      {
+        "title": "Confira o acabamento na prova",
+        "text": "A laminação fosca pode alterar a percepção do preto e o contraste da foto. Peça uma amostra com a combinação prevista de papel, impressão e película antes de ajustar as tintas. Associe o relatório técnico ao nome e à revisão do PDF examinado."
+      }
+    ],
+    "exercise": "Organize uma pasta com o PDF do revestimento e, em uma subpasta de conferência, o desenho cotado e uma lista de verificações. Registre o que mediu no PDF e o que ainda depende da gráfica. Se não tiver uma ferramenta de preflight, deixe a análise técnica como pendência.",
+    "question": "O PDF mostra o fundo até 398 × 272 mm, mas a caixa de corte foi configurada para 362 × 236 mm. A gráfica seguirá essa caixa. O que fazer?",
+    "answers": [
+      "Aprovar o PDF porque o fundo completo aparece na tela.",
+      "Mover o título para o centro da página para protegê-lo no corte.",
+      "Corrigir o limite de corte para preservar as viradas da ficha A, reexportar e repetir a conferência."
+    ],
+    "correctIndex": 2,
+    "explanation": "O leitor pode exibir uma área maior que a peça que será cortada. Neste pedido, refilar em 362 × 236 mm retiraria o material que deve envolver o papelão.",
+    "postSlug": "conferir-caixas-do-pdf"
+  },
+  {
+    "slug": "montagem-e-cantos",
+    "title": "Simule a montagem e examine as quatro quinas",
+    "summary": "Descubra por que uma arte com as medidas certas ainda pode deixar papelão à mostra ou formar um volume no canto.",
+    "steps": [
+      {
+        "title": "Monte uma prova em tamanho real",
+        "text": "Imprima uma cópia de estudo a 100%, sem ajuste à folha. Se precisar emendar folhas, confira com uma régua os 20 mm da lombada e os 160 mm de um painel. Use três placas de teste nas dimensões da ficha A e marque o topo e a frente em cada peça antes de virar a prova."
+      },
+      {
+        "title": "Posicione as placas no verso",
+        "text": "Com a impressão voltada para baixo, alinhe as placas pelas marcações transferidas para o verso. Deixe livres os dois intervalos de 11 mm. Use tiras removíveis para simular a posição. Vire o conjunto e confira se a frente e a contracapa continuam do lado esperado."
+      },
+      {
+        "title": "Teste o encontro das viradas",
+        "text": "Em uma amostra de canto, observe o recorte diagonal em meia-esquadria indicado pela encadernadora. A sobra junto à quina precisa cobrir a espessura da placa. Uma sobra curta pode expor o papelão, e o excesso pode formar um calombo. Simule a dobra do topo e da base antes das laterais e compare com a amostra aprovada."
+      },
+      {
+        "title": "Observe o acabamento",
+        "text": "Na amostra da produção, procure bolhas, bordas levantadas e marcas na laminação. Abra as duas articulações e observe se os frisos acompanham as charneiras. A espessura das placas e o material do revestimento orientam o acabamento dos cantos e dos vincos."
+      }
+    ],
+    "exercise": "Fotografe ou desenhe o verso com as três placas e as duas folgas. Registre em detalhe duas quinas de teste, uma com cobertura completa e outra com excesso ou falta de material. Indique qual ajuste pediria à encadernadora.",
+    "question": "O fundo chega à borda dos 18 mm em toda a volta. Depois de dobrar a prova, aparece um ponto de papelão em uma única quina. O que conferir primeiro?",
+    "answers": [
+      "O alinhamento da placa e a sobra deixada pelo recorte diagonal naquele canto.",
+      "A largura do texto na lombada e a família tipográfica.",
+      "A necessidade de acrescentar a sangria da ficha B ao arquivo inteiro."
+    ],
+    "correctIndex": 0,
+    "explanation": "Uma falha localizada merece uma inspeção do canto. Compare a posição da placa e a sobra de revestimento com uma quina bem coberta antes de alterar o arquivo todo.",
+    "postSlug": "acabamentos-corte-vinco-dobra-laminacao"
+  },
+  {
+    "slug": "boneco-e-aprovacao",
+    "title": "Abra o boneco e decida se a tiragem pode seguir",
+    "summary": "Faça a revisão final de Caderno de família. A decisão precisa indicar qual versão foi examinada, o que funcionou e o que ainda deve voltar à encadernadora.",
+    "steps": [
+      {
+        "title": "Confira o encaixe",
+        "text": "Peça um boneco, um exemplar de teste com os materiais previstos. Observe as guardas na união do bloco com a capa e confira os reforços combinados na OP. Se houver cabeceado nas extremidades da lombada ou fitilho marcador, confira sua posição. Feche o livro e compare o alinhamento das placas com o miolo."
+      },
+      {
+        "title": "Folheie como quem vai cozinhar",
+        "text": "Abra uma receita no início, outra no meio e outra no fim. Observe se a guarda repuxa, se o bloco se desloca ou se a laminação apresenta trincas nas articulações. Com o livro fechado, confira o título na lombada. Abra a frente devagar e veja se alguma letra ou detalhe da foto entra na canaleta."
+      },
+      {
+        "title": "Registre a decisão",
+        "text": "Identifique a ficha A, a revisão do miolo, o PDF da capa e a amostra observada. Separe a aprovação do texto, da cor e da montagem. Fotografe os defeitos, indique a posição e peça outra prova do que mudou. Antes da entrega, confirme também a proteção das quinas na embalagem."
+      }
+    ],
+    "exercise": "Redija um parecer para a editora com três itens conferidos, uma pendência e uma decisão justificada sobre a tiragem. Se usou apenas um modelo de papel, declare os limites da simulação e liste os pontos que exigem um boneco com os materiais definitivos.",
+    "question": "A editora aprovou o texto e a cor. No boneco, a guarda da frente repuxa e a capa não fecha alinhada. Que decisão registrar?",
+    "answers": [
+      "Liberar os 200 exemplares porque o PDF foi aprovado.",
+      "Manter os registros de texto e cor, suspender a liberação da montagem e pedir nova prova do encaixe.",
+      "Diminuir a lombada no PDF por conta própria e enviar direto para impressão."
+    ],
+    "correctIndex": 1,
+    "explanation": "A prova física revelou um problema de montagem. A encadernadora precisa examinar o encaixe, as articulações e a guarda antes de definir a correção. Uma nova amostra permite conferir o resultado e registrar a liberação da versão certa.",
+    "postSlug": "prova-de-cor-ou-prova-de-conteudo"
+  }
+]

@@ -6,15 +6,19 @@ const {createExportServer}=require('./serve-export.cjs');
 const dir=path.resolve(__dirname,'../../.build/cmyk/landing-page/out');
 const before=process.argv.includes('--antes');
 const folder=path.resolve(__dirname,'../../.build/evidencias-cmyk',before?'antes':'depois');
-const pages=['/','/catalogo/','/catalogo/kit-premium/','/contato/','/servicos/','/apps/livro/','/blog/','/blog/fundamentos/','/blog/trilha/','/blog/tutoriais/','/blog/workshop/','/blog/calcular-lombada-de-livro/','/blog/boneco-de-papel-ordem-das-paginas/'];
 // KiB gzip dos scripts declarados pelo export padrão, sem integrações opcionais.
 const budgets = {
   '/': 270, '/catalogo/': 225, '/catalogo/kit-premium/': 220,
   '/contato/': 230, '/servicos/': 225, '/apps/livro/': 215,
   '/blog/': 180, '/blog/fundamentos/': 180, '/blog/trilha/': 180, '/blog/tutoriais/': 180,
-  '/blog/workshop/': 180,
+  '/blog/workshop/': 180, '/blog/workshop/capa-dura/': 180,
   '/blog/calcular-lombada-de-livro/': 205, '/blog/boneco-de-papel-ordem-das-paginas/': 205,
 };
+const pages = Object.keys(budgets);
+const captures = new Set([
+  '/', '/blog/', '/catalogo/', '/blog/fundamentos/', '/blog/workshop/',
+  '/blog/workshop/capa-dura/', '/blog/calcular-lombada-de-livro/',
+]);
 const sizes=new Map();
 function jsSize(route) {
   const html=fs.readFileSync(path.join(dir,route,'index.html'),'utf8');
@@ -60,7 +64,7 @@ async function main(){
         data[active]={...state,status:res.status(),jsKiB:jsSize(route)};
         if(!res.ok()||state.overflow>1||state.h1!==1||state.main!==1||!state.canonical)errors.push([active,state]);
         if(!before && data[active].jsKiB>budgets[route])errors.push([active,'KiB gzip',data[active].jsKiB,budgets[route]]);
-        if(['/', '/blog/', '/catalogo/','/blog/fundamentos/','/blog/workshop/','/blog/calcular-lombada-de-livro/'].includes(route))
+        if(captures.has(route))
           await page.screenshot({path:path.join(folder,active+'.png')});
         await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
         const issues=await page.evaluate(async()=> (await window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>[v.id,v.nodes.length,v.nodes.slice(0,3).map(n=>[n.target[0],n.failureSummary?.slice(0,190)])]));

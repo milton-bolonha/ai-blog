@@ -31,6 +31,7 @@ const Footer = ({ topCategories }) => {
             <Link href="/trilha/" prefetch={false}>Trilha de leitura</Link>
             <Link href="/tutoriais/" prefetch={false}>Tutoriais</Link>
             <Link href="/workshop/" prefetch={false}>Workshop de PDF</Link>
+            <Link href="/workshop/capa-dura/" prefetch={false}>Workshop de capa dura</Link>
           </nav>
           {social.linkTree.length > 0 && (
             <nav className="footer-social" aria-labelledby="footer-social-heading">

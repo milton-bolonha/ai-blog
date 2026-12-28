@@ -54,7 +54,9 @@ Edite artigos em `content/posts/`, as páginas em `content/pages/` e a sequênci
 
 Nas categorias, confira os artigos pelos títulos dos destaques e dos cartões **sem JavaScript**. O conjunto das três categorias do menu deve cobrir todo o acervo, mesmo com uma faixa de Stories limitada a 20. Não some os Stories aos cartões para calcular a quantidade de artigos ou o `ItemList`. Consulte [Stories e categorias](stories.md).
 
-O [workshop de fechamento de PDF](workshop.md) tem acesso pela home, pela trilha, pelos tutoriais e pelo rodapé. O programa e a marcação `Course` usam as mesmas aulas. Mantenha o progresso separado da trilha e o nome do participante fora de URL, métricas e armazenamento persistente. Confira o PDF em A4 horizontal.
+Os [workshops de capa dura e fechamento de PDF](workshop.md) têm acesso pela home, pela trilha, pelos tutoriais e pelo rodapé. O programa e a marcação `Course` usam as mesmas aulas de cada curso. Mantenha rotas e progresso independentes entre os dois cursos e a trilha. Confira o título de cada certificado em A4 horizontal. O nome do participante fica fora de URLs, métricas e armazenamento persistente.
+
+Em exercícios de encadernação, separe as medidas do miolo das medidas das placas. Mantenha as fichas da encadernadora como exemplos. Confira as guias do simulador com e sem sangria adicional e evite somar a virada duas vezes.
 
 Adicione perguntas respondidas no próprio conteúdo. Cada par abaixo também alimenta os dados estruturados. As perguntas da loja e da home do blog ficam em `landing-page/content/home/faq.json` e `content/settings/blog-faq.json`.
 

@@ -33,6 +33,7 @@ function overview(posts) {
     "## Guias de estudo", "",
     link("Blog de arte-final", "/blog/"), link("Trilha de leitura", "/blog/trilha/"), link("Tutoriais", "/blog/tutoriais/"),
     link("Workshop de fechamento de PDF para impressão", "/blog/workshop/", "Pratique com exercícios. Conclua as atividades e as questões para gerar o certificado de participação no navegador."),
+    link("Capa dura, do gabarito ao livro pronto", "/blog/workshop/capa-dura/", "Em oito aulas, calcule as viradas, confira as charneiras, prepare o PDF e monte o boneco do livro. Complete os exercícios e as questões para gerar o certificado de participação."),
     ...LEVELS.flatMap(level => ["", "## " + level.title, "", ...trail.filter(item => item.level === level.slug)
       .map(item => link(item.title, "/blog/" + item.slug + "/", item.tutorial ? "Tutorial" : ""))]),
     "", "## Escola e atendimento", "",

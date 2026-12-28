@@ -1,4 +1,7 @@
 import Link from "next/link";
+import Image from "next/image";
+import book from "@/content/public/brandimages/caderno-de-familia.svg";
+import cover from "../workshop/cover.json";
 import { categorySlug, getCategoryLinks } from "../lib/category-groups.cjs";
 import postsData from "@/content/cache/postsDatas.json";
 import business from "@/content/settings/business.json";
@@ -49,6 +52,15 @@ export default function Home({ featured, popular, selected, mostPopularCategory,
       <HeaderContainer pathname="home" gtagCounter={trackBlogClick} />
       <main id="conteudo" tabIndex={-1} className={styles.page} aria-label="Blog">
         <h1 className="blog-visually-hidden">{infos.headline}</h1>
+        <Link href={`/${cover.slug}/`} prefetch={false} className={styles.highlight}>
+          <Image src={book} alt="" unoptimized loading="eager" />
+          <div>
+            <span className={styles.label}>Workshop · 8 aulas com certificado de participação</span>
+            <h2>{cover.title}</h2>
+            <p>Calcule as viradas no simulador e monte a capa de um livro de receitas.</p>
+          </div>
+          <span className={styles.begin}>Começar workshop <span aria-hidden="true">→</span></span>
+        </Link>
         {featured.length > 0 && <BlogList posts={featured} variant="features" />}
         <StoryShelf stories={stories} />
         <nav className={styles.guides} aria-label="Guias de leitura">

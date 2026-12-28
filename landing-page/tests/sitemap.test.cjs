@@ -29,3 +29,24 @@ test('includes the mounted blog sitemap on a standalone landing export', t => {
   fs.writeFileSync(path.join(dir, 'blog/post-sitemap.xml'), `<urlset>${urls.map(url => `<url><loc>${url}</loc></url>`).join('')}</urlset>`);
   assert.deepEqual(getPublishedPaths({'/blog/': 1, '/blog/404': 1}, dir), ['/blog', '/blog/impresso']);
 });
+
+test('o mapa integrado preserva os dois workshops e ignora subrotas não autorizadas', t => {
+  const { generatePagesSitemap } = require('../../blog/src/lib/prompt-digestion/lib/sitemaps');
+  const { siteUrl } = require('../../content/settings/business.json');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sitemap-workshops-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const blog = path.join(dir, 'blog');
+  const nested = ['workshop/interno', 'workshop/capa-dura-extra', 'workshop/capa-dura/rascunho'];
+  for (const slug of ['', 'workshop', ...nested]) {
+    fs.mkdirSync(path.join(blog, slug), { recursive: true });
+    fs.writeFileSync(path.join(blog, slug, 'index.html'), '');
+  }
+  generatePagesSitemap(nested.map(slug => ({ slug })), siteUrl, 'blog', blog);
+  const xml = fs.readFileSync(path.join(blog, 'page-sitemap.xml'), 'utf8');
+  for (const slug of ['workshop', 'workshop/capa-dura']) {
+    assert.ok(xml.includes(`<loc>${siteUrl}/blog/${slug}/</loc>`));
+  }
+  assert.deepEqual(getPublishedPaths({}, dir), ['/blog', '/blog/workshop']);
+  fs.writeFileSync(path.join(blog, 'workshop/capa-dura/index.html'), '');
+  assert.deepEqual(getPublishedPaths({}, dir), ['/blog', '/blog/workshop', '/blog/workshop/capa-dura']);
+});

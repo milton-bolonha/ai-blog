@@ -64,6 +64,7 @@ export default function ReadingDirectory({ entries, levels, tutorials = false })
                   {tutorials ? "Ver trilha completa" : "Explorar tutoriais"}
                 </Link>
                 <Link href="/workshop/" prefetch={false} className="blog-reading-cta blog-reading-cta--secondary">Workshop de PDF</Link>
+                <Link href="/workshop/capa-dura/" prefetch={false} className="blog-reading-cta blog-reading-cta--secondary">Workshop de capa dura</Link>
               </div>
             </div>
             <Image className={styles.cover} src={workbench} loading="eager" fetchPriority="high" alt="" sizes="(min-width: 721px) 440px, 0px" />

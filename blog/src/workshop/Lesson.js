@@ -2,7 +2,7 @@ import { useState } from "react";
 import Link from "next/link";
 import styles from "./Workshop.module.scss";
 
-export default function Lesson({ lesson, number, done, onFinish, onNext }) {
+export default function Lesson({ lesson, number, done, onFinish, onNext, children }) {
   const [retry, setRetry] = useState(false);
   function checkAnswer(event) {
     event.preventDefault();
@@ -24,6 +24,7 @@ export default function Lesson({ lesson, number, done, onFinish, onNext }) {
         <Link href={`/${lesson.postSlug}/`} prefetch={false}>Leitura complementar da aula {number} →</Link>
         <h3>Agora é sua vez</h3>
         <p>{lesson.exercise}</p>
+        {children}
         {!done && (
           <form onSubmit={checkAnswer}>
             <label><input type="checkbox" required />Fiz o exercício e conferi o resultado.</label>

@@ -81,7 +81,12 @@ function sitemap(name, expected, exact = true) {
   if (exact) check(paths.size === expected.length, "URLs extras em " + name);
   return paths;
 }
-const pages = ["/blog/", "/blog/trilha/", "/blog/tutoriais/", "/blog/workshop/", ...allPages.map(article),
+const coverWorkshop = "/blog/workshop/capa-dura/";
+const workshops = new Map([
+  ["/blog/workshop/", fromBuild("blog/src/workshop/lessons.json")],
+  [coverWorkshop, fromBuild("blog/src/workshop/capa-dura.json")],
+]);
+const pages = ["/blog/", "/blog/trilha/", "/blog/tutoriais/", ...workshops.keys(), ...allPages.map(article),
   ...categories.map(category => article({ slug: category.href }))];
 sitemap("blog/sitemaps.xml", ["/blog/page-sitemap.xml", "/blog/post-sitemap.xml", "/blog/stories-sitemap.xml"]);
 sitemap("blog/post-sitemap.xml", [...articles.keys()]);
@@ -96,6 +101,9 @@ for (const route of ["/sitemap.xml", "/blog/sitemaps.xml"]) {
 const llms = read("llms.txt");
 check(llms.startsWith("# " + brandName + "\n") && !files.has("blog/llms.txt") && llms === overview(posts),
   "llms.txt ausente, duplicado ou divergente do catálogo e da trilha.");
+for (const route of workshops.keys()) {
+  check(llms.includes("](" + siteUrl + route + ")"), "Workshop ausente de llms.txt " + route);
+}
 for (const [, link] of llms.matchAll(/\]\(([^)\s]+)\)/g)) {
   check(index.has(new URL(link).pathname), "Link de llms.txt fora do índice " + link);
   checkLink(link, "/llms.txt");
@@ -112,7 +120,9 @@ function checkPng(href, width, height) {
   check(pngs.get(file) === width + "x" + height, "Imagem ausente ou dimensão incorreta " + file);
 }
 // Evite que uma publicação removida sobreviva em imagens ou na versão JSON.
-const social = new Set();
+const coverCard = "blog/social/workshop-capa-dura.png";
+const social = new Set([coverCard]);
+checkPng(siteUrl + "/" + coverCard, 1200, 630);
 for (const slug of ["manual-impresso", ...posts.map(post => post.slug)]) {
   for (const [suffix, width, height] of [["", 1200, 630], ["-vertical", 720, 1280]]) {
     const file = "blog/social/" + slug + suffix + ".png";
@@ -169,12 +179,19 @@ function checkSeo(doc, route) {
     }
   });
   const entity = type => schema.find(entry => [entry["@type"]].flat().includes(type));
-  if (route === "/blog/workshop/") {
+  if (route === coverWorkshop) {
+    check(card === siteUrl + "/" + coverCard, "Capa do workshop de capa dura incorreta em " + route);
+  }
+  if (workshops.has(route)) {
     const course = entity("Course");
-    const lessons = fromBuild("blog/src/workshop/lessons.json");
+    const lessons = workshops.get(route);
     check(course?.url === canonical && course.provider?.name === brandName &&
-      course.hasPart?.length === lessons.length && lessons.every(({ slug, title }, i) =>
-        course.hasPart[i].url === canonical + "#" + slug &&
+      course.name === doc.querySelector("main h1")?.text.trim() &&
+      course.educationalCredentialAwarded === "Certificado de participação" &&
+      course.hasPart?.length === lessons.length && lessons.every(({ slug, title, summary }, i) =>
+        course.hasPart[i]?.url === canonical + "#" + slug &&
+        course.hasPart[i].name === title && course.hasPart[i].position === i + 1 &&
+        course.hasPart[i].description === summary &&
         doc.querySelector("main details#" + slug + " summary")?.text.includes(title)), "Programa divergente em " + route);
   }
   if (route === "/" || route === manual) check(entity("Book")?.name, "Falta o livro em " + route);
@@ -247,5 +264,5 @@ if (issues.size) {
   throw Error(issues.size + " falha(s) no export CMYK.");
 }
 console.log(count + " arquivos de texto, " + index.size + " páginas no sitemap, " + articles.size + " artigos, " +
-  tutorials.length + " tutoriais, " + stories.size + " Stories, " + apps.length + " apps, " + products.size +
+  tutorials.length + " tutoriais, " + workshops.size + " workshops, " + stories.size + " Stories, " + apps.length + " apps, " + products.size +
   " kits, " + pngs.size + " imagens sociais e " + targets.size + " destinos internos verificados.");

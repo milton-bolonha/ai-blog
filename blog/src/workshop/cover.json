@@ -1,0 +1,8 @@
+{
+  "title": "Capa dura, do gabarito ao livro pronto",
+  "summary": "Monte a capa dura de um livro de receitas. Calcule a lombada, as charneiras e as viradas, confira o PDF e teste o encaixe do miolo no boneco.",
+  "materials": "Separe régua, papel, papelão e um editor que exporte PDF. Na aula 4, use o simulador para conferir as medidas.",
+  "slug": "workshop/capa-dura",
+  "storageKey": "escola:workshop:capa-dura:v1",
+  "socialImage": "workshop-capa-dura"
+}

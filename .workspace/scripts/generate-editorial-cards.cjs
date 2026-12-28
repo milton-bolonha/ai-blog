@@ -7,6 +7,7 @@ const { ImageResponse } = require("next/og");
 const sharp = require("sharp");
 const { socialCardFile, storyPosterFile } = require("../../blog/src/lib/post-image.cjs");
 const { brandName } = require("../../content/settings/business.json");
+const cover = require("../../blog/src/workshop/cover.json");
 const base = path.resolve(__dirname, "../..");
 const fonts = [
   { name: "Poppins", weight: 800, data: fs.readFileSync(require.resolve("@fontsource/poppins/files/poppins-latin-800-normal.woff")) },
@@ -14,6 +15,7 @@ const fonts = [
 ];
 const panels = new Map();
 function artwork(image) {
+  if (image === "caderno-de-familia.svg") return path.join(base, "content/public/brandimages", image);
   const match = /^\/(?:box-[1-5]\.jpg|3d-mark[\w-]*\.png|bg-fundo-white\.jpg|img\/foto-perfil-png\.png)$/.exec(image);
   return path.join(base, "landing-page/public", match?.[0] || "/img/foto-perfil-png.png");
 }
@@ -68,6 +70,7 @@ async function main() {
   const posts = require("../../content/cache/postsDatas.json");
   const cards = posts.map(({ slug, frontmatter }) => ({ slug, title: frontmatter.title, image: frontmatter.image, label: frontmatter.categories?.[0] || "Arte-final" }));
   cards.push({ slug: "manual-impresso", title: "Arte-Final para Designers", label: "Manual de impressão digital e offset" });
+  cards.push({ slug: cover.socialImage, title: cover.title, image: "caderno-de-familia.svg", label: "Workshop de encadernação", horizontalOnly: true });
   const record = path.join(base, "content/cache/social-cards.json");
   const old = fs.existsSync(record) ? JSON.parse(fs.readFileSync(record, "utf8")) : {};
   const hashes = {};
@@ -75,7 +78,7 @@ async function main() {
     .update(fs.readFileSync(path.join(base, "content/public/brandimages/escola-marca.png")));
   for (const card of cards) {
     const hash = seed.copy().update(JSON.stringify(card)).update(fs.readFileSync(artwork(card.image))).digest("hex");
-    for (const vertical of [false, true]) {
+    for (const vertical of card.horizontalOnly ? [false] : [false, true]) {
       const name = vertical ? storyPosterFile(card.slug) : socialCardFile(card.slug);
       const file = path.join(output, name);
       hashes[name] = hash;
@@ -86,6 +89,6 @@ async function main() {
     if (name.endsWith(".png") && !Object.hasOwn(hashes, name)) fs.unlinkSync(path.join(output, name));
   }
   fs.writeFileSync(record, JSON.stringify(hashes));
-  console.log("[editorial] " + posts.length + " artigos e manual com capa e pôster.");
+  console.log("[editorial] " + posts.length + " artigos e manual com capa e pôster, mais capa do workshop.");
 }
 if (require.main === module) main().catch(error => { console.error(error.message); process.exitCode = 1; });

@@ -30,8 +30,9 @@ function getBlogSeo(data) {
   const canonical = new URL(path ? path + "/" : "", blogUrl).href;
   const isPost = data.topology === "post";
   const headline = data.headline || data.title;
-  const image = !data.noindex && path && isPost
-    ? socialCard(path, headline, blogUrl)
+  const cardSlug = isPost ? path : data.lessons?.length && data.socialImage;
+  const image = !data.noindex && cardSlug
+    ? socialCard(cardSlug, headline, blogUrl)
     : socialCard("manual-impresso", business.brandName, blogUrl);
   const article = isPost && {
     ...schema("BlogPosting"),

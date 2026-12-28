@@ -13,9 +13,9 @@
 | Alterar uma oferta, página, imagem ou artigo | [I/O Guidance](guidance.md) |
 | Localizar a sequência de leitura e os tutoriais | [Plano editorial](../content/plano-editorial-arte-final.md) e [ordem dos artigos](../content/trilha-arte-final.json) |
 | Conferir a geração do AMP | [Stories e categorias](stories.md) |
-| Editar as aulas, os exercícios ou o certificado | [Workshop de PDF](workshop.md) |
+| Editar os workshops, o simulador ou os certificados | [Capa dura e fechamento de PDF](workshop.md) |
 
-Estas instruções são internas. A página pública do [workshop local](http://localhost:3001/blog/workshop/) fica no blog, ao lado da trilha e dos tutoriais. A pasta `docs/` não entra no diretório de publicação.
+Estas instruções são internas. O [blog local](http://localhost:3001/blog/) destaca o workshop de capa dura e mantém o de PDF ao lado da trilha e dos tutoriais. A pasta `docs/` não entra no diretório de publicação.
 
 ## Histórico da integração
 
