@@ -14,6 +14,10 @@ function postImageAlt(src, description) {
   return postImagePath(src) && typeof description === "string" ? description.trim() : "";
 }
 
+function adsCoverFile(src) {
+  return /^\/blog\/posts\/capas\/([a-z0-9]+(?:-[a-z0-9]+)*\.jpg)$/.exec(postImagePath(src))?.[1];
+}
+
 function editorialImages(value, siteUrl, fallback) {
   const image = postImagePath(value);
   const card = new URL(image || fallback, siteUrl).href;
@@ -48,6 +52,6 @@ function socialCard(slug, title, siteUrl) {
 }
 
 module.exports = {
-  postImagePath, postImageAlt, editorialImages, socialCardFile, socialCardUrl, socialCard,
+  postImagePath, postImageAlt, adsCoverFile, editorialImages, socialCardFile, socialCardUrl, socialCard,
   storyPosterFile, storyPosterUrl,
 };

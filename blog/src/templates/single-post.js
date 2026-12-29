@@ -3,6 +3,7 @@ import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { CampaignProvider, useCampaignContext } from "@/services/context";
 import { postImagePath } from "../lib/post-image.cjs";
+import { validRegion, faqHeading } from "../lib/post-region.cjs";
 import { getArchiveLabels } from "../lib/category-groups.cjs";
 
 import business from "@/content/settings/business.json";
@@ -46,6 +47,8 @@ const Article = ({ post, killSEO = false, draftMode = false }) => {
   const rawTags = post.frontmatter.tags ?? post.frontmatter.tag ?? [];
   const tags = Array.isArray(rawTags) ? rawTags : [rawTags];
   const image = postImagePath(post.frontmatter.image);
+  const { adsLanguage, adsMarket } = post.frontmatter;
+  const language = validRegion(adsLanguage, adsMarket) ? adsLanguage : undefined;
 
   const infos = {
     slug: "/" + post?.slug,
@@ -60,6 +63,7 @@ const Article = ({ post, killSEO = false, draftMode = false }) => {
     dateModified: post.frontmatter.dateModified,
     keywords: tags.length ? tags : business.brandKeywords,
     topology: "post",
+    adsLanguage, adsMarket,
     faq: campaignMode ? [] : post.faq,
   };
 
@@ -80,9 +84,9 @@ const Article = ({ post, killSEO = false, draftMode = false }) => {
         pathname={pathname}
       />
 
-      <main id="conteudo" tabIndex={-1}>
+      <main id="conteudo" tabIndex={-1} lang={language}>
         <PendingArticle.Provider value={post}>
-          <PostContainer post={post} category={infos.category} author={infos.author}
+          <PostContainer post={post} category={infos.category} author={infos.author} faqTitle={faqHeading(language)}
             highlightImage={image} campaignMode={campaignMode} killSEO={killSEO} />
         </PendingArticle.Provider>
       </main>

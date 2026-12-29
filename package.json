@@ -34,6 +34,8 @@
     "atom": "npm run atom -w blog",
     "chatgpt": "npm run chatgpt -w blog",
     "autogpt": "npm run autogpt -w blog",
+    "ads": "node blog/src/lib/ads-post/cli.cjs",
+    "ads:titulos": "node blog/src/lib/ads-post/cli.cjs --titles",
     "content": "npm run content -w blog",
     "decap": "npm run decap -w blog",
     "schedule": "npm run schedule -w blog",

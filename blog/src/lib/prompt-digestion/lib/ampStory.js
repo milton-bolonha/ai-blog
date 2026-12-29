@@ -5,6 +5,7 @@ const { postImageAlt, socialCard, storyPosterUrl } = require("../../post-image.c
 const { storyHtml } = require("../bin/ampStories");
 const { storyContent, fit } = require("./storySections");
 const { latestStories, storyPosts } = require("../../story-sequence.cjs");
+const { postRegion } = require("../../post-region.cjs");
 
 function picture(source, base) {
   if (!source || typeof source !== "string" || /^(?:\/\/|\\)/.test(source.trim())) return "";
@@ -22,6 +23,12 @@ async function generateAmpStories(_pages, posts, siteUrl, postAuthorLogo, brandN
   const following = new Map(queue.map(({ slug }, i) => [slug, queue[i + 1]]));
   return publicPosts.map(item => {
     const { frontmatter: meta, slug } = item;
+    const region = postRegion(meta);
+    const labels = {
+      pt: ["Na prática", "Guia completo"],
+      es: ["En la práctica", "Guía completa"],
+      en: ["In practice", "Complete guide"],
+    }[region.language.slice(0, 2)];
     const title = fit((meta.storyTitle || meta.title || "").trim(), 80);
     if (!title) throw new Error("Falta o título do Web Story.");
     const canonical = webUrl("amp/" + encodeURIComponent(slug) + ".stories.amp.html", siteUrl + "/");
@@ -51,7 +58,7 @@ async function generateAmpStories(_pages, posts, siteUrl, postAuthorLogo, brandN
     }
     pages.push({
       image, alt: "",
-      title: conclusion ? "Na prática" : "Guia completo",
+      title: labels[conclusion ? 0 : 1],
       text: conclusion || (intro !== description ? description : title),
     });
     const next = following.get(slug);
@@ -60,7 +67,7 @@ async function generateAmpStories(_pages, posts, siteUrl, postAuthorLogo, brandN
       href: webUrl("amp/" + encodeURIComponent(next.slug) + ".stories.amp.html", siteUrl + "/"),
     };
     const ampAssembleContent = storyHtml({
-      title, description, canonical, articleUrl, brandName, logo, pages,
+      title, description, canonical, articleUrl, brandName, logo, pages, region,
       cover: { poster: storyPosterUrl(slug, siteUrl), ...socialCard(slug, meta.title || title, siteUrl) },
       dateModified: meta.dateModified,
       author, date: item.date || meta.date, category: meta.categories?.[0], nextStory, blogUrl: siteUrl + "/",

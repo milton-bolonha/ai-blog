@@ -3,7 +3,6 @@ const DigestPipeline = require("..");
 // Execute the main function to start the build process
 const pipeline = new DigestPipeline(
   {
-    initialPipe: { deleteOldCrons: true },
     promptDigestion: false,
     staticFiles: {
       indexSitemap: true,
@@ -15,7 +14,7 @@ const pipeline = new DigestPipeline(
       ampStories: true,
     },
     essentialFiles: { decapCMS: true, scss: true },
-    finalPipe: { schedulingPosts: true, syncPublicFolder: true },
+    finalPipe: { syncPublicFolder: true },
   },
   {},
   null,

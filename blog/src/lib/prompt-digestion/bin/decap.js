@@ -1,3 +1,15 @@
+const { markets, marketName } = require("../../ads-post/settings.cjs");
+const countryOptions = markets.map(value => ({ value, label: marketName(value) + " (" + value + ")" }))
+  .sort((a, b) => a.label.localeCompare(b.label, "pt-BR"));
+
+const { sourceLabels: adsSources } = require("../../ads-post/source-catalog.cjs");
+
+const adsFields = (indent) => [
+  '{ label: "Modo", name: mode, widget: select, default: auto, options: [{ label: "Automático sem título", value: auto }, { label: "Tema", value: theme }, { label: "Título fixo", value: fixedTitle }, { label: "Apenas sugestões", value: suggestOnly }] }',
+  '{ label: "Título fixo", name: title, widget: string, required: false, hint: "No modo Título fixo, informe de 5 a 140 caracteres." }',
+  '{ label: "Tema", name: theme, widget: string, required: false, hint: "No modo Tema, informe de 3 a 100 caracteres." }',
+].map(field => " ".repeat(indent) + "- " + field).join("\n");
+
 const decapConfig = (
   gitRepo,
   siteUrl,
@@ -55,23 +67,29 @@ collections:
           label: "Publish Date",
           name: "date",
           widget: "datetime",
-          format: "YYYY-MM-DD HH:mm:ss",
+          format: "YYYY-MM-DDTHH:mm:ssZ",
+          hint: "O horário local do navegador será salvo com o fuso.",
           required: true,
         }
       - { label: "Author", name: "author", widget: "string", default: "Redação Arte-Final" }
+      - { label: "Tipo de autor", name: "authorType", widget: "select", options: ["Organization", "Person"], default: "Organization" }
       - {
           label: "Categories",
           name: "categories",
-          widget: "list",
+          widget: "select",
+          multiple: true,
+          min: 1,
+          options: ["Fundamentos", "Pré-impressão", "Produção gráfica", "Acabamento", "Imposição"],
           required: true,
         }
-      - { label: "Tags", name: "tag", widget: "list" }
-      - { label: "Descrição para busca", name: "description", widget: "text", required: false }
+      - { label: "Tags", name: "tags", widget: "list" }
+      - { label: "Descrição para busca", name: "description", widget: "text" }
       - { label: "Texto alternativo da imagem", name: "imageAlt", widget: "string", required: false }
       - label: "Perguntas frequentes"
         name: "faq"
         widget: "list"
-        required: false
+        required: true
+        min: 1
         fields:
           - { label: "Pergunta", name: "question", widget: "string" }
           - { label: "Resposta", name: "answer", widget: "text" }
@@ -91,10 +109,13 @@ collections:
           label: "Draft Mode",
           name: "draft",
           widget: "boolean",
-          default: false,
+          default: true,
         }
       - { label: "Body", name: "body", widget: "markdown", required: true }
       - { label: "Type", name: "layout", widget: "hidden", default: "post" }
+      - { label: "Solicitação Ads Post", name: "adsRequest", widget: "hidden", required: false }
+      - { label: "País da pesquisa", name: "adsMarket", widget: "hidden", required: false }
+      - { label: "Idioma do artigo", name: "adsLanguage", widget: "hidden", required: false }
   - name: pages
     label: Pages
     label_singular: "Page"
@@ -110,7 +131,7 @@ collections:
           label: "Publish Date",
           name: "date",
           widget: "datetime",
-          format: "YYYY-MM-DD HH:mm:ss",
+          format: "YYYY-MM-DDTHH:mm:ssZ",
           required: true,
         }
       - { label: "Description", name: pageDescription, widget: "string" }
@@ -141,12 +162,75 @@ collections:
     fields:
       - { label: "Name", name: "title", widget: "string" }
       - { label: "Author's Prompt", name: "body", widget: "markdown", required: true }
+  - name: adsPautas
+    label: "Pautas por anúncios"
+    label_singular: "Pauta por anúncios"
+    folder: content/ads-pautas
+    create: true
+    extension: json
+    format: json
+    identifier_field: requestId
+    slug: "{{slug}}"
+    summary: "{{generateAt}} · {{mode}} · {{title}} {{theme}}"
+    editor: { preview: false }
+    fields:
+      - { label: "Identificador", name: requestId, widget: adsRequestId }
+${adsFields(6)}
+      - { label: "Gerar em (hora local)", name: generateAt, widget: datetime, format: "YYYY-MM-DDTHH:mm:ssZ" }
+      - { label: "Publicação prevista após aprovação", name: publishAt, widget: datetime, format: "YYYY-MM-DDTHH:mm:ssZ", default: "", required: false }
+      - { label: "Estado", name: state, widget: select, default: paused, options: [{ label: "Pausada", value: paused }, { label: "Pronta", value: ready }] }
+      - { label: "Termos obrigatórios", name: requiredTerms, widget: list, required: false, max: 20, hint: "Até 70 caracteres por termo." }
+      - { label: "Termos excluídos", name: excludedTerms, widget: list, required: false, max: 20, hint: "Até 70 caracteres por termo." }
+      - label: "Desligar fontes nesta pauta"
+        name: sourcesDisabled
+        widget: select
+        required: false
+        multiple: true
+        options: ${JSON.stringify(Object.entries(adsSources).map(([value, label]) => ({ value, label })))}
   - name: settings
     label: "Settings"
     delete: false # Prevent users from deleting documents in this collection
     editor:
       preview: false
     files:
+      - name: adsPost
+        label: "Ads Post"
+        file: "content/settings/adsPost.json"
+        description: "Gere um rascunho agora ou ajuste a pesquisa e a agenda. Salvar preferências não dispara a geração manual."
+        fields:
+          - { label: "Gerar agora", name: adsButton, widget: adsPost, required: false, hint: "Gera um rascunho com as últimas preferências salvas." }
+          - { label: "Habilitar Ads Post", name: enabled, widget: boolean }
+          - { label: "Permitir geração manual", name: manualEnabled, widget: boolean }
+          - label: "País da pesquisa e do SEO"
+            name: market
+            widget: select
+            default: "BR"
+            options: ${JSON.stringify(countryOptions)}
+            hint: "Ao mudar o país, ajuste também o código do idioma abaixo. A disponibilidade de anúncios depende da fonte."
+          - { label: "Idioma regional do artigo e do SEO", name: language, widget: string, default: "pt-BR", pattern: ['^(pt|es|en)-[A-Z]{2}$', "Use pt, es ou en seguidos de hífen e do código do país."], hint: "Combine português (pt), espanhol (es) ou inglês (en) com o país acima. Exemplos: pt-BR, pt-PT, es-MX, en-US." }
+          - { label: "Ativar agenda", name: scheduleEnabled, widget: boolean }
+          - { label: "Publicar automaticamente na agenda", name: autoPublish, widget: boolean, default: false, hint: "Só vale para gerações recorrentes com CMYK_ADS_AUTO_PUBLISH=true no GitHub. Pedidos manuais e pautas avulsas continuam como rascunhos." }
+          - { label: "Verificar publicação de artigos aprovados", name: publishEnabled, widget: boolean, hint: "Verifica separadamente os artigos já aprovados com publicação marcada." }
+          - { label: "Frequência", name: frequency, widget: select, options: [{ label: "Diária", value: daily }, { label: "Semanal", value: weekly }, { label: "A cada X dias", value: interval }] }
+          - { label: "Dia da semana (agenda semanal)", name: weekday, widget: select, options: [{ label: "Segunda-feira", value: monday }, { label: "Terça-feira", value: tuesday }, { label: "Quarta-feira", value: wednesday }, { label: "Quinta-feira", value: thursday }, { label: "Sexta-feira", value: friday }, { label: "Sábado", value: saturday }, { label: "Domingo", value: sunday }] }
+          - { label: "Intervalo em dias", name: intervalDays, widget: number, value_type: int, default: 3, min: 1, max: 365, hint: "Usado apenas em A cada X dias." }
+          - { label: "Primeiro dia do intervalo", name: intervalStart, widget: datetime, date_format: "DD/MM/YYYY", time_format: false, format: "YYYY-MM-DD", default: "", required: false, hint: "Obrigatório para A cada X dias. A contagem começa nesta data de São Paulo e continua ao virar o mês." }
+          - { label: "Hora de São Paulo", name: time, widget: string, pattern: ['^([01][0-9]|2[0-3]):[0-5][0-9]$', "Use HH:mm no formato de 24 horas."] }
+          - { name: timezone, widget: hidden, default: "America/Sao_Paulo" }
+          - { name: output, widget: hidden, default: "draft" }
+          - { name: maxDraftsPerRun, widget: hidden, default: 1 }
+          - { label: "Limite diário de gerações", name: maxDaily, widget: number, value_type: int, min: 0, max: 20 }
+          - { label: "Limite mensal de gerações", name: maxMonthly, widget: number, value_type: int, min: 0, max: 200, hint: "Para uma geração diária durante o mês inteiro, reserve 31 rodadas e considere também os pedidos manuais. Consultas e IA podem gerar custos." }
+          - { label: "Temas por rodada", name: maxThemes, widget: number, value_type: int, min: 1, max: 4 }
+          - { label: "Títulos por rodada", name: maxCandidates, widget: number, value_type: int, min: 1, max: 3 }
+${adsFields(10)}
+          - { label: "Termos de pesquisa", name: themes, widget: list, min: 1, max: 50, hint: "Até 100 caracteres por tema." }
+          - label: "Fontes"
+            name: sources
+            widget: object
+            hint: "Escolha quais fontes aceitar na pesquisa de anúncios. É preciso ter dados do país selecionado ou uma integração configurada. O YouTube é complementar."
+            fields:
+${Object.entries(adsSources).map(([name, label]) => `              - { label: "${label}", name: ${name}, widget: boolean, default: true }`).join("\n")}
       - name: "autoPost"
         label: "Auto Post"
         file: "content/settings/autoPost.json"
@@ -163,6 +247,7 @@ collections:
             min: 1
             widget: "list"
             fields:
+              - { label: "Nome", name: label, widget: "string", required: false }
               - { label: "Href", name: href, widget: "string" }
           - label: "Auto Posts - Frequency"
             name: aiUrlFrequency
@@ -267,8 +352,8 @@ collections:
               - "gpt-4-turbo"
               - "gpt-4"
               - "gpt-3.5-turbo"
-            default: "Off"
-            hint: "Turn off or choose how often to generate auto posts."
+            default: "gpt-4o"
+            hint: "Escolha um modelo disponível para sua conta."
             required: false
           - label: "Universal Prompt"
             name: body
@@ -735,7 +820,7 @@ collections:
             required: false
       - name: "version"
         label: "Version"
-        file: "content/settings/json"
+        file: "content/settings/version.json"
         description: "Version update"
         fields:
           - label: "Check to Update"

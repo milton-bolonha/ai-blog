@@ -12,6 +12,7 @@
 | Preparar um ambiente e testar a loja | [README do projeto](../README.md) |
 | Alterar uma oferta, página, imagem ou artigo | [I/O Guidance](guidance.md) |
 | Localizar a sequência de leitura e os tutoriais | [Plano editorial](../content/plano-editorial-arte-final.md) e [ordem dos artigos](../content/trilha-arte-final.json) |
+| Gerar um artigo com `npm run ads`, escolher o país e configurar a publicação automática | [Ads Post e diagnóstico das Actions](ads-post.md) |
 | Conferir a geração do AMP | [Stories e categorias](stories.md) |
 | Editar os workshops, o simulador ou os certificados | [Capa dura e fechamento de PDF](workshop.md) |
 

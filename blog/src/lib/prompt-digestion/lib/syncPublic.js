@@ -1,10 +1,13 @@
 const fs = require("fs-extra");
 const path = require("node:path");
+const { adsCoverFile } = require("../../post-image.cjs");
 
 const root = path.resolve(__dirname, "../../../../..");
+const adsFolder = path.join("posts", "capas");
 const generated = [
   ["amp", /\.stories\.(?:amp\.html|json)$/],
   ["social", /^[\p{L}\p{N}_-]+\.png$/u],
+  [adsFolder, /^[a-z0-9]+(?:-[a-z0-9]+)*\.jpg$/],
 ];
 
 async function generatedFiles(dir, pattern) {
@@ -18,18 +21,24 @@ async function generatedFiles(dir, pattern) {
   }
 }
 
-async function syncPublicFiles(source = path.join(root, "content/public"), destination = path.join(root, "blog/public")) {
+async function syncPublicFiles(source = path.join(root, "content/public"), destination = path.join(root, "blog/public"), published = []) {
+  // O cache postsDatas já exclui rascunhos e artigos futuros. Os JPEGs ficam
+  // versionados com o Markdown e só podem aparecer junto de um artigo público.
+  const covers = new Set(published.map(post => adsCoverFile(post.frontmatter?.image)).filter(Boolean));
+  const ads = path.join(source, adsFolder);
   // Uma cópia incremental sozinha mantém histórias e capas de posts retirados.
   // Restrinja a limpeza aos artefatos gerados, sem seguir links ou subpastas.
   const obsolete = [];
   for (const [folder, pattern] of generated) {
     const target = path.join(destination, folder);
-    const current = new Set(await generatedFiles(path.join(source, folder), pattern));
+    const current = folder === adsFolder ? covers : new Set(await generatedFiles(path.join(source, folder), pattern));
     for (const name of await generatedFiles(target, pattern)) {
       if (!current.has(name)) obsolete.push(path.join(target, name));
     }
   }
-  await fs.copy(source, destination);
+  await fs.copy(source, destination, {
+    filter: file => path.dirname(file) !== ads || covers.has(path.basename(file)),
+  });
   for (const file of obsolete) await fs.unlink(file);
 }
 

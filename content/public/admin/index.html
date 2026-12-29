@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Admin</title>
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Administração editorial</title>
     <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
     <style>
       #nc-root > div > section > span {
@@ -16,7 +17,9 @@
     </style>
   </head>
   <body>
-    <!-- Include the script that builds the page and powers Decap CMS -->
+    <script>window.CMS_MANUAL_INIT = true;</script>
     <script src="https://unpkg.com/decap-cms@3.1.3/dist/decap-cms.js"></script>
+    <script src="./ads-post.js"></script>
+    <script>window.initCMS();</script>
   </body>
 </html>

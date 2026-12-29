@@ -23,6 +23,7 @@ const SinglePostWrapper = ({
   timeToRead,
   articleParts,
   faq,
+  faqTitle,
   relatedPosts,
   readingPath,
   killSEO,
@@ -63,6 +64,7 @@ const SinglePostWrapper = ({
             highlightAlt={highlightAlt}
             articleParts={articleParts}
             faq={faq}
+            faqTitle={faqTitle}
           />
           {theme.postsSettings.rightColumn && !promoNOread && (allowAds || relatedPosts.length > 0) && (
             <PostRightColumn

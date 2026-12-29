@@ -1,23 +1,6 @@
-const DigestPipeline = require("..");
+const path = require("node:path");
+const { futurePosts } = require("../lib/schedule-post");
 
-// Execute the main function to start the build process
-const pipeline = new DigestPipeline(
-  {
-    initialPipe: { deleteOldCrons: true },
-    staticFiles: {
-      indexSitemap: true,
-      postSitemap: true,
-      pageSitemap: true,
-      feedsSitemaps: true,
-      atom: true,
-      rss: true,
-      ampStories: true,
-    },
-    finalPipe: { schedulingPosts: true, syncPublicFolder: true },
-  },
-  {},
-  {},
-  false,
-  false
-);
-pipeline.run();
+const dates = futurePosts(path.resolve(__dirname, "../../../../../content"));
+console.log("Artigos futuros (UTC) · " + dates.length);
+for (const date of dates) console.log(date);

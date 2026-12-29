@@ -1,52 +1,50 @@
-name: "[🤰 DIGEST IT]: Prompt to Post System - The baby is yours!"
-
+name: Gerar rascunho por prompt · CMYK
 on:
-  label:
-    types:
-      - created
-      - edited
-  push:
-    paths:
-      - "content/ai_drafts/**" # Monitorar mudanças na pasta de drafts
+  workflow_dispatch:
+    inputs:
+      prompt:
+        description: Arquivo Markdown em content/ai_drafts (ex. prova.md)
+        type: string
+        required: true
 
 permissions:
   contents: read
 
+concurrency:
+  group: cmyk-legacy-ai
+  cancel-in-progress: false
+
 jobs:
   convert:
-    if: github.ref_name == github.event.repository.default_branch
+    if: github.repository == 'milton-bolonha/ai-blog' && github.ref == 'refs/heads/cmyk' && vars.CMYK_LEGACY_AI == 'true'
     runs-on: ubuntu-latest
-
+    timeout-minutes: 12
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-
-      - name: Setup Abort Update
+      - id: request
+        name: Conferir o arquivo indicado
+        env:
+          PROMPT: ${{ inputs.prompt }}
         run: |
-          SETABORTUPDATE=$(jq -r '.abortUpdate' content/settings/helper.json)
-          if [ "$SETABORTUPDATE" != "false" ]; then
-            jq '.abortUpdate = true' content/settings/helper.json > temp-helper.json
-            mv temp-helper.json content/settings/helper.json
-          fi
-
-      - name: Set up Node.js
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+          set -euo pipefail
+          [[ "$PROMPT" =~ ^[a-zA-Z0-9_-]+\.md$ ]]
+          [[ -f "content/ai_drafts/$PROMPT" && ! -L "content/ai_drafts/$PROMPT" ]]
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        if: steps.request.outputs.ready == 'true'
         with:
-          node-version-file: ".nvmrc"
-
-      - name: Install dependencies
+          node-version-file: .nvmrc
+      - if: steps.request.outputs.ready == 'true'
         run: npm ci
-
-      - name: "[🤰 DIGEST IT]: run() - The baby is yours!"
+      - if: steps.request.outputs.ready == 'true'
         env:
           CHATGPT_API_KEY: ${{ secrets.CHATGPT_API_KEY }}
-          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+          EDITORIAL_PROMPT: ${{ inputs.prompt }}
         run: npm run chatgpt
-
-      - name: Publish editorial changes
-        if: github.ref_name == github.event.repository.default_branch
+      - name: Gravar exclusivamente o novo rascunho
+        if: github.repository == 'milton-bolonha/ai-blog' && github.ref == 'refs/heads/cmyk' && steps.request.outputs.ready == 'true'
         env:
-          PUBLISH_TOKEN: ${{ secrets.PAT }}
-        run: bash .github/scripts/publish-editorial.sh content .github/workflows
+          PUBLISH_TOKEN: ${{ secrets.CMYK_WRITE_TOKEN }}
+        run: bash .github/scripts/publish-editorial.sh prompt

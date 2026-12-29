@@ -1,0 +1,140 @@
+name: Ads Post CMYK
+run-name: Ads Post · ${{ inputs.request_id || github.run_id }}
+on:
+  workflow_dispatch:
+    inputs:
+      request_id:
+        type: string
+        required: false
+        description: Identificador do Decap (deixe em branco ao iniciar no GitHub)
+  schedule:
+    - cron: "17,47 * * * *"
+
+permissions:
+  contents: read
+concurrency:
+  group: cmyk-ads-post
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    if: >-
+      github.repository == 'milton-bolonha/ai-blog' &&
+      github.ref == 'refs/heads/master' &&
+      github.ref_name == github.event.repository.default_branch &&
+      vars.CMYK_ADS_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    outputs:
+      head: ${{ steps.checkout.outputs.commit }}
+      slug: ${{ steps.live.outputs.slug }}
+      publish: ${{ steps.live.outputs.publish }}
+      artifact: ${{ steps.transfer.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        id: checkout
+        with:
+          ref: cmyk
+          persist-credentials: false
+      - name: Restaurar recibos de uso
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: .build/ads/usage
+          key: cmyk-ads-usage-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: cmyk-ads-usage-v1-
+      - name: Conferir agenda antes de instalar dependências
+        id: gate
+        env:
+          ADS_REQUEST_ID: ${{ inputs.request_id }}
+        run: node .github/scripts/ads-ready.cjs
+      - if: steps.gate.outputs.ready == 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - if: steps.gate.outputs.ready == 'true'
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Analisar e redigir uma única pauta
+        if: steps.gate.outputs.ready == 'true'
+        id: live
+        env:
+          ADS_DELIVER: 'true'
+          ADS_REQUEST_ID: ${{ inputs.request_id }}
+          CMYK_ADS_AUTO_PUBLISH: ${{ vars.CMYK_ADS_AUTO_PUBLISH }}
+          META_AD_LIBRARY_TOKEN: ${{ secrets.META_AD_LIBRARY_TOKEN }}
+          ADS_RADAR_JSON: ${{ secrets.ADS_RADAR_JSON }}
+          ADS_PROVIDER_URL: ${{ secrets.ADS_PROVIDER_URL }}
+          ADS_PROVIDER_METHOD: ${{ vars.ADS_PROVIDER_METHOD }}
+          ADS_PROVIDER_TOKEN: ${{ secrets.ADS_PROVIDER_TOKEN }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          CHATGPT_API_KEY: ${{ secrets.CHATGPT_API_KEY }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            npm run ads -- --scheduled
+          else
+            npm run ads
+          fi
+      - name: Guardar somente os recibos de novas rodadas
+        if: always() && steps.live.outputs.reserved == 'true'
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: .build/ads/usage
+          key: cmyk-ads-usage-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Conferir o export antes de publicar
+        if: steps.live.outputs.publish == 'true'
+        env:
+          SLUG: ${{ steps.live.outputs.slug }}
+          FOLDER: ${{ steps.live.outputs.folder }}
+          NEXT_TELEMETRY_DISABLED: '1'
+        run: |
+          test ! -e "content/posts/$SLUG.md"
+          test ! -e "content/public/posts/capas/$SLUG.jpg"
+          mkdir -p content/public/posts/capas
+          cp ".build/ads/$FOLDER/$SLUG.jpg" "content/public/posts/capas/$SLUG.jpg"
+          cp ".build/ads/$FOLDER/$SLUG.md" "content/posts/$SLUG.md"
+          npm run build
+          node .workspace/scripts/verify-cmyk.cjs
+          test -s ".build/cmyk/landing-page/out/blog/$SLUG/index.html"
+          test -s ".build/cmyk/landing-page/out/blog/posts/capas/$SLUG.jpg"
+          test -s ".build/cmyk/landing-page/out/blog/amp/$SLUG.stories.amp.html"
+      - name: Transferir somente o artigo e a imagem
+        if: steps.live.outputs.slug != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        id: transfer
+        with:
+          name: ads-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .build/ads/${{ steps.live.outputs.folder }}/${{ steps.live.outputs.slug }}.md
+            .build/ads/${{ steps.live.outputs.folder }}/${{ steps.live.outputs.slug }}.jpg
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+
+  deliver:
+    needs: generate
+    if: needs.generate.outputs.slug != '' && needs.generate.outputs.artifact != ''
+    name: ${{ needs.generate.outputs.publish == 'true' && 'Publicação' || 'Rascunho' }} · ${{ needs.generate.outputs.slug }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ needs.generate.outputs.head }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.generate.outputs.artifact }}
+          path: ${{ runner.temp }}/ads
+          merge-multiple: true
+      - name: Gravar artigo e capa juntos na cmyk
+        env:
+          ADS_HEAD: ${{ needs.generate.outputs.head }}
+          ADS_SLUG: ${{ needs.generate.outputs.slug }}
+          ADS_FILES: ${{ runner.temp }}/ads
+          CMYK_ADS_AUTO_PUBLISH: ${{ vars.CMYK_ADS_AUTO_PUBLISH }}
+          CMYK_WRITE_TOKEN: ${{ secrets.CMYK_WRITE_TOKEN }}
+        run: node .github/scripts/deliver-ads.cjs

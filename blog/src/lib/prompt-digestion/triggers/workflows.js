@@ -1,17 +1,5 @@
-const DigestPipeline = require("..");
+const { describeAgenda } = require("../lib/schedule-gpt");
+const settings = require("../../../../../content/settings/autoPost.json");
 
-// Execute the main function to start the build process
-const pipeline = new DigestPipeline(
-  {
-    initialPipe: { deleteOldCrons: true, deleteGPTWorkflows: true },
-    finalPipe: {
-      schedulingPosts: true,
-      generateGPTWorkFlow: true,
-    },
-  },
-  {},
-  null,
-  false,
-  true
-);
-pipeline.run();
+console.log(describeAgenda(settings));
+require("./post-schedule");

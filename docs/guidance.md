@@ -50,6 +50,10 @@ A seleção vem de `landing-page/src/lib/contacts.ts`. Um slug desconhecido não
 <a id="blog"></a>
 ## Blog, trilha e Stories
 
+O [Ads Post](ads-post.md#terminal) faz consultas externas com `npm run ads` e `npm run ads:titulos`. A primeira opção gera Markdown e capa, e a segunda compara títulos. Use `--search` para direcionar a pauta. As chaves ficam fora do CMS. Testes automatizados usam respostas controladas, sem consumir créditos.
+
+No Decap, [país, idioma e termos](ads-post.md#mercado) definem o mercado de pesquisa. Preserve `adsMarket`, `adsLanguage` e `adsRequest` ao editar. Use o [cadastro de fontes](../blog/src/lib/ads-post/source-catalog.cjs) para manter o CMS e o gerador alinhados. A consulta direta à Meta exige autorização. O JSON é interno, sem parâmetro no terminal. Compare apenas contagens da mesma fonte, país, período e tipo. Nunca estime cliques pela posição da peça ou pelo alcance. Confira as afirmações técnicas. O terminal, o botão manual e as pautas avulsas preservam o rascunho. A [publicação recorrente](ads-post.md#ativar) requer autorização no GitHub e no Decap, uma pesquisa atual, evidências comparáveis e um export válido. Em qualquer migração, revise o destino do workflow e mantenha a agenda desativada até validar o novo site.
+
 Edite artigos em `content/posts/`, as páginas em `content/pages/` e a sequência em `content/trilha-arte-final.json`. Marque tutoriais somente quando houver atividade prática. Confira o primeiro e o último artigo de cada nível. Acabamento e Imposição também aparecem em Fundamentos. Preserve os endereços das categorias. As recomendações devem complementar a trilha e evitar repetição da mesma leitura.
 
 Nas categorias, confira os artigos pelos títulos dos destaques e dos cartões **sem JavaScript**. O conjunto das três categorias do menu deve cobrir todo o acervo, mesmo com uma faixa de Stories limitada a 20. Não some os Stories aos cartões para calcular a quantidade de artigos ou o `ItemList`. Consulte [Stories e categorias](stories.md).

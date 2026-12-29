@@ -21,7 +21,7 @@ const sources = [
   "package.json", ".workspace/scripts",
   "content/posts", "content/pages", "content/settings", "content/styles", "content/ai_authors",
   "content/trilha-arte-final.json", "content/public/brandimages", "content/public/posts",
-  "content/public/admin/index.html", "content/public/template.xsl",
+  "content/public/admin/index.html", "content/public/admin/ads-post.js", "content/public/template.xsl",
   ...["src", "package.json", "jsconfig.json", "next.config.js", "sync.js"].map(file => "blog/" + file),
   "landing-page/assets/type", "landing-page/src", "landing-page/package.json", "landing-page/content",
   "landing-page/next.config.js", "landing-page/tsconfig.json", "landing-page/postcss.config.js", "landing-page/tailwind.config.js",

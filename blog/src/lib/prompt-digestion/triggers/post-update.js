@@ -1,23 +1,16 @@
-const DigestPipeline = require("..");
+const { createJsonAllMDFiles } = require("../../sync-lib");
 
-// Execute the main function to start the build process
-const pipeline = new DigestPipeline(
-  {
-    initialPipe: { deleteOldCrons: true },
+async function update() {
+  await createJsonAllMDFiles();
+  // Ler o cache somente depois de sincronizar as fontes.
+  const DigestPipeline = require("..");
+  await new DigestPipeline({
     staticFiles: {
-      indexSitemap: true,
-      postSitemap: true,
-      pageSitemap: true,
-      feedsSitemaps: true,
-      atom: true,
-      rss: true,
-      ampStories: true,
+      indexSitemap: true, postSitemap: true, pageSitemap: true, feedsSitemaps: true,
+      atom: true, rss: true, ampStories: true,
     },
-    finalPipe: { schedulingPosts: true, syncPublicFolder: true },
-  },
-  {},
-  null,
-  false,
-  true
-);
-pipeline.run();
+    finalPipe: { syncPublicFolder: true },
+  }).run();
+}
+
+update();

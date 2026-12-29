@@ -1,26 +1,10 @@
-const path = require("path");
-const env = path.join(__dirname, "../../../../.env");
 const DigestPipeline = require("..");
-require("dotenv").config({
-  path: env,
-});
 
-// Execute the main function to start the build process
+// Apenas pedido explícito. A agenda e o build do site não passam por este comando.
 const pipeline = new DigestPipeline(
-  {
-    initialPipe: { deleteGPTWorkflows: true },
-    promptDigestion: true,
-    finalPipe: {
-      generateGPTWorkFlow: true,
-      syncPublicFolder: true,
-    },
-  },
+  { promptDigestion: true },
   { draftsPath: null },
-  {
-    chatGPT: process.env.CHATGPT_API_KEY,
-    cloudinary: process.env.CLOUDINARY_API_SECRET,
-  },
-  true, // Automatic Post
-  true // Debug
+  {},
+  true
 );
 pipeline.run();

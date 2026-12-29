@@ -3,7 +3,7 @@ import theme from "@/content/settings/theme.json";
 
 import SinglePostWrapper from "@/components/SinglePostWrapper";
 
-const PostContainer = ({ post, highlightImage, author, category, campaignMode, killSEO }) => {
+const PostContainer = ({ post, highlightImage, author, category, campaignMode, killSEO, faqTitle }) => {
   const { frontmatter, articleParts } = post;
   const includeAds = Boolean(adUnitSettings) && !killSEO && !campaignMode && theme.postsSettings.adsInsidePost;
 
@@ -24,6 +24,7 @@ const PostContainer = ({ post, highlightImage, author, category, campaignMode, k
       articleParts={includeAds || articleParts.length < 2 ? articleParts : [articleParts.join("")]}
       relatedPosts={post.relatedPosts}
       faq={post.faq}
+      faqTitle={faqTitle}
       readingPath={post.readingPath}
       killSEO={killSEO}
     />

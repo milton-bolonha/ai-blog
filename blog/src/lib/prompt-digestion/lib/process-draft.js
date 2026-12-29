@@ -1,83 +1,10 @@
-const fs = require("fs");
+const fs = require("node:fs");
 const parseFrontmatter = require("../../parse-frontmatter.mjs").default;
-const generatePostContent = require("./generate-content");
-const debugMe = require("../utils/debug-me");
+const generate = require("./generate-content");
 
-/**
- * Processes a draft file, scrapes web content, and generates a blog post using AI tools.
- *
- * @param {string} filePath - Path to the draft markdown file.
- * @param {object} aiSettings - AI configuration settings.
- * @param {object} authorsData - Data related to post authors.
- * @param {object} i18n - Internationalization settings.
- * @param {boolean} debug - Enables debug mode for logging additional information.
- */
-async function processDraftFromFile(
-  contentFolderPath,
-  filePath,
-  aiSettings,
-  autoPostData,
-  authorsData,
-  i18n,
-  gptKey,
-  folderName,
-  cloudName,
-  cloudApiKey,
-  cloudinaryApiSecret,
-  debug
-) {
-  debugMe(debug, "Process Draft");
-
-  try {
-    // Step 1: Extract frontmatter and content from the draft file
-    const draftFrontmatter = await readDraftFrontmatter(filePath, false, debug);
-    if (!draftFrontmatter) return null;
-
-    // Generate the post content
-    await generatePostContent(
-      contentFolderPath,
-      draftFrontmatter,
-      aiSettings,
-      autoPostData,
-      authorsData,
-      i18n,
-      gptKey,
-      folderName,
-      cloudName,
-      cloudApiKey,
-      cloudinaryApiSecret,
-      false,
-      debug
-    );
-  } catch (err) {
-    throw new Error("Falha ao processar rascunho.");
-  }
+async function processDraft(folder, filePath, settings, autoSettings, authors, apiKey, debug) {
+  const { data, content } = parseFrontmatter(fs.readFileSync(filePath, "utf8"));
+  return generate(folder, { frontmatter: data, content }, settings, autoSettings, authors, apiKey, false, debug);
 }
 
-/**
- * Reads the frontmatter and content from a draft markdown file.
- * If 'autoPost' is true, it returns an empty structure.
- *
- * @param {string} filePath - Path to the draft markdown file.
- * @param {boolean} autoPost - Indicates if the post is being processed automatically without a specific draft.
- * @param {boolean} debug - Enables debug mode for logging additional information.
- * @returns {object|null} An object containing the frontmatter, content, and draft file path, or null if an error occurs.
- */
-async function readDraftFrontmatter(filePath, autoPost, debug) {
-  debugMe(debug, "Read Draft");
-  if (autoPost) {
-    return { frontmatter: {}, content: "", draftFilePath: null };
-  }
-  try {
-    // Read the content of the draft file
-    const fileContent = fs.readFileSync(filePath, "utf8");
-    const { data, content } = parseFrontmatter(fileContent);
-    const draftData = { frontmatter: data, content, draftFilePath: filePath };
-    debugMe(debug, "Assemble Draft"); // Log the extracted data if debugging
-    return draftData;
-  } catch (error) {
-    throw new Error("Falha ao ler o rascunho.");
-  }
-}
-
-module.exports = processDraftFromFile;
+module.exports = processDraft;

@@ -5,7 +5,7 @@ const { createHash } = require("node:crypto");
 const { createElement: h } = require("react");
 const { ImageResponse } = require("next/og");
 const sharp = require("sharp");
-const { socialCardFile, storyPosterFile } = require("../../blog/src/lib/post-image.cjs");
+const { adsCoverFile, socialCardFile, storyPosterFile } = require("../../blog/src/lib/post-image.cjs");
 const { brandName } = require("../../content/settings/business.json");
 const cover = require("../../blog/src/workshop/cover.json");
 const base = path.resolve(__dirname, "../..");
@@ -15,6 +15,8 @@ const fonts = [
 ];
 const panels = new Map();
 function artwork(image) {
+  const coverName = adsCoverFile(image);
+  if (coverName) return path.join(base, "content/public/posts/capas", coverName);
   if (image === "caderno-de-familia.svg") return path.join(base, "content/public/brandimages", image);
   const match = /^\/(?:box-[1-5]\.jpg|3d-mark[\w-]*\.png|bg-fundo-white\.jpg|img\/foto-perfil-png\.png)$/.exec(image);
   return path.join(base, "landing-page/public", match?.[0] || "/img/foto-perfil-png.png");

@@ -27,6 +27,7 @@ const PostMainColumn = ({
   highlightAlt,
   articleParts,
   faq,
+  faqTitle,
   promoNOread,
   title,
   slug,
@@ -100,7 +101,7 @@ const PostMainColumn = ({
               <div className="post-article-content" dangerouslySetInnerHTML={{ __html: html }} />
             </React.Fragment>
           ))}
-          <EditorialFaq key={slug} items={faq} />
+          <EditorialFaq key={slug} items={faq} title={faqTitle} />
           {readingPath && <PostReadingPath path={readingPath} tutorialMode={tutorialMode} />}
         </>
       )}

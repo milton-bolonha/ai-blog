@@ -1,51 +1,21 @@
-name: "[🤰 DIGEST IT]: Ai Settings Trigger - Prompt to Post."
-
+name: Conferir configuração editorial · CMYK
 on:
-  label:
-    types:
-      - created
-      - edited
   push:
-    paths:
-      - "content/settings/autoPost.json"
+    branches: [cmyk]
+    paths: [content/settings/autoPost.json]
 
 permissions:
   contents: read
 
 jobs:
-  convert:
-    if: github.ref_name == github.event.repository.default_branch
+  validate:
+    if: github.repository == 'milton-bolonha/ai-blog' && github.ref == 'refs/heads/cmyk'
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-
-      - name: Set up Node.js
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version-file: ".nvmrc"
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: "[🤰 DIGEST IT]: run(if:autogpt)"
-        env:
-          CHATGPT_API_KEY: ${{ secrets.CHATGPT_API_KEY }}
-          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+      - name: Validar as fontes sem gerar conteúdo
         run: |
-          # Desativa newPost para evitar re-disparos
-          jq '.newPost = false' content/settings/autoPost.json > temp.json
-          mv temp.json content/settings/autoPost.json
-          npm run autogpt
-
-      - name: "[🤰 DIGEST IT]: run(workflows)"
-        run: npm run workflows
-
-      - name: Publish editorial changes
-        if: github.ref_name == github.event.repository.default_branch
-        env:
-          PUBLISH_TOKEN: ${{ secrets.PAT }}
-        run: bash .github/scripts/publish-editorial.sh content .github/workflows
+          jq -e '.aiUrlSource | type == "array" and all(.[]; .href | startswith("https://"))' content/settings/autoPost.json >/dev/null
+          echo "A agenda de geração agora é configurada em Ads Post. Nenhum post foi solicitado."

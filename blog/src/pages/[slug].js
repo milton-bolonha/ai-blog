@@ -23,6 +23,7 @@ export default function Post(props) {
 
 const publishedFields = new Set([
   "title", "date", "dateModified", "description", "pageDescription", "author", "authorType", "categories", "tags", "tag", "image", "imageAlt",
+  "adsLanguage", "adsMarket",
 ]);
 
 export const getStaticProps = async ({ params: { slug } }) => {

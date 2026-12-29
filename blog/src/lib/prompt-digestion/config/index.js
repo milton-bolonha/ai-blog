@@ -23,8 +23,6 @@ require("dotenv").config({
 
 /**
  * @typedef {Object} Switchers
- * @property {Object} initialPipe - Ignite[`true`]: initial pipeline processing.
- * @property {boolean} initialPipe.deleteOldCrons - Toggle[`true`]: delete old cron jobs.
  * @property {boolean} promptDigestion - Toggle[`true`]: process prompt digestion.
  * @property {Object} staticFiles - Ignite[`true`]: handling static files.
  * @property {boolean} staticFiles.indexSitemap - Toggle[`true`]: generate an index sitemap.
@@ -38,7 +36,6 @@ require("dotenv").config({
  * @property {boolean} essentialFiles.decapCMS - Toggle[`true`]: include DecapCMS.
  * @property {boolean} essentialFiles.scss - Toggle[`true`]: include SCSS files.
  * @property {Object} finalPipe - Ignite[`true`]: final pipeline processing.
- * @property {boolean} finalPipe.schedulingPosts - Toggle[`true`]: schedule posts.
  * @property {boolean} finalPipe.syncPublicFolder - Toggle[`true`]: sync the public folder.
  */
 
@@ -47,8 +44,6 @@ require("dotenv").config({
  * @property {string} allPagesDataFile - Path[`file`]: containing all pages data.
  * @property {string} postsDatasFile - Path[`file`]: containing posts data.
  * @property {string} categories - Path[`file`]: containing categories data.
- * @property {string} scheduledPostsFile - Path[`file`]: containing scheduled posts.
- * @property {string} authorsDataFile - Path[`file`]: containing authors data.
  * @property {string} aiFile - Path[`file`]: AI settings file.
  * @property {string} generalFile - Path[`file`]: general settings file.
  * @property {string} integrationsFile - Path[`file`]: integrations settings file.
@@ -60,17 +55,14 @@ require("dotenv").config({
  * @property {string} draftsPath - Path[`directory`]: drafts directory.
  * @property {string} publicSourcePath - Path[`directory`]: public source directory.
  * @property {string} destinationSourcePath - Path[`directory`]: destination source directory.
- * @property {string} workflowsDir - Path[`directory`]: GitHub workflows directory.
  */
 
 /**
  * @typedef {Object} ApiKeys
  * @property {string} chatGPT - API key for accessing ChatGPT.
- * @property {string} cloudinary - API key for accessing Cloudinary.
  */
 const mainProps = {
   configs: {
-    initialPipe: { deleteOldCrons: false, deleteGPTWorkflows: false },
     promptDigestion: false,
     staticFiles: {
       indexSitemap: false,
@@ -83,9 +75,7 @@ const mainProps = {
     },
     essentialFiles: { decapCMS: false, scss: false },
     finalPipe: {
-      schedulingPosts: false,
       syncPublicFolder: false,
-      generateGPTWorkFlow: false,
     },
   },
   paths: {
@@ -95,13 +85,8 @@ const mainProps = {
     ),
     postsDatasFile: path.join(`${appRoot}`, `/content/cache/postsDatas.json`),
     categories: path.join(`${appRoot}`, `/content/cache/allPostsData.json`),
-    scheduledPostsFile: path.join(
-      `${appRoot}`,
-      `/content/cache/scheduledPosts.json`
-    ),
     draftsPath: path.join(`${appRoot}`, `/content/ai_drafts`),
     contentPath: path.join(`${appRoot}`, `/content`),
-    authorsDataFile: path.join(`${appRoot}`, `/content/cache/authorsData.json`),
     aiFile: path.join(`${appRoot}`, `/content/settings/ai.json`),
     autoPostFile: path.join(`${appRoot}`, `/content/settings/autoPost.json`),
     generalFile: path.join(`${appRoot}`, `/content/settings/general.json`),
@@ -116,11 +101,9 @@ const mainProps = {
     stylesPath: path.join(`${appRoot}`, `/content/styles`),
     publicSourcePath: path.join(`${appRoot}`, `/content/public`),
     destinationSourcePath: path.join(`${appRoot}`, `/blog/public`),
-    workflowsDir: path.join(`${appRoot}`, `/.github/workflows`),
   },
   apiKeys: {
     chatGPT: process.env.CHATGPT_API_KEY,
-    cloudinary: process.env.CLOUDINARY_API_SECRET,
   },
   autoPost: false,
   debug: true,

@@ -1,5 +1,6 @@
 const { categorySlug } = require("./category-groups.cjs");
 const { socialCard } = require("./post-image.cjs");
+const { postRegion, faqHeading } = require("./post-region.cjs");
 const general = require("./blog-settings.cjs");
 const business = require("../../../content/settings/business.json");
 const logos = require("../../../content/settings/logos.json");
@@ -29,6 +30,7 @@ function getBlogSeo(data) {
   const path = (data.slug || "").replace(/^\/+|\/+$/g, "");
   const canonical = new URL(path ? path + "/" : "", blogUrl).href;
   const isPost = data.topology === "post";
+  const region = postRegion(isPost ? data : {}, language);
   const headline = data.headline || data.title;
   const cardSlug = isPost ? path : (data.lessons?.length || data.parentCourse) && data.socialImage;
   const image = !data.noindex && cardSlug
@@ -42,7 +44,8 @@ function getBlogSeo(data) {
     headline,
     description: data.description,
     articleSection: data.category,
-    inLanguage: language,
+    inLanguage: region.language,
+    ...(region.audience && { audience: region.audience }),
     datePublished: data.datePublished,
     ...(data.dateModified && { dateModified: data.dateModified }),
     author: {
@@ -105,8 +108,8 @@ function getBlogSeo(data) {
     ...schema("FAQPage"),
     "@id": canonical + "#duvidas",
     url: canonical + "#duvidas",
-    name: "Perguntas frequentes",
-    inLanguage: language,
+    name: faqHeading(region.language),
+    inLanguage: region.language,
     isPartOf: { "@id": (article || webpage)["@id"] },
     mainEntity: data.faq.map(({ question, answer }) => ({
       "@type": "Question",
@@ -122,7 +125,7 @@ function getBlogSeo(data) {
   return {
     ...data,
     canonical, blogUrl, organization, website, article, webpage, breadcrumb, image, faqPage, course, lesson,
-    locale: language.replace("-", "_"),
+    locale: region.locale,
   };
 }
 

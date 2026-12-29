@@ -3,21 +3,27 @@ const { fit } = require("../lib/storySections");
 const { storyDurationMs } = require("../../story-duration.cjs");
 const serializeJsonLd = require("../../serialize-json-ld.cjs");
 
-function storyActions(articleUrl, nextStory, blogUrl) {
-  const article = { className: "article-link", href: articleUrl, label: "Ler o artigo completo" };
+function storyActions(articleUrl, nextStory, blogUrl, language) {
+  const [read, back, next, previewLabel] = {
+    pt: ["Ler o artigo completo", "Voltar ao blog", "Próximo story", "A seguir"],
+    es: ["Leer el artículo completo", "Volver al blog", "Siguiente historia", "A continuación"],
+    en: ["Read the full article", "Back to the blog", "Next story", "Up next"],
+  }[language.slice(0, 2)];
+  const article = { className: "article-link", href: articleUrl, label: read };
   if (!nextStory) {
-    return { primary: article, secondary: { className: "continue", href: blogUrl, label: "Voltar ao blog" } };
+    return { primary: article, secondary: { className: "continue", href: blogUrl, label: back } };
   }
   return {
-    primary: { className: "continue", href: nextStory.href, label: "Próximo story" },
+    primary: { className: "continue", href: nextStory.href, label: next },
     secondary: article,
+    previewLabel,
     preview: fit(nextStory.title.trim(), 80),
   };
 }
 
-function storyHtml({ title, canonical, description, category, author, date, dateModified, brandName, logo, cover, articleUrl, pages, nextStory, blogUrl }) {
+function storyHtml({ title, canonical, description, category, author, date, dateModified, brandName, logo, cover, articleUrl, pages, nextStory, blogUrl, region }) {
   const { card, poster, alt, width, height } = cover;
-  const actions = storyActions(articleUrl, nextStory, blogUrl);
+  const actions = storyActions(articleUrl, nextStory, blogUrl, region.language);
   const publisher = { "@type": "Organization", name: brandName, logo: { "@type": "ImageObject", url: logo } };
   const schema = {
     "@context": "https://schema.org",
@@ -33,10 +39,11 @@ function storyHtml({ title, canonical, description, category, author, date, date
     articleSection: category,
     author: author || { "@type": "Organization", name: brandName },
     publisher,
-    inLanguage: "pt-BR",
+    inLanguage: region.language,
+    ...(region.audience && { audience: region.audience }),
   };
   return `<!doctype html>
-<html amp lang="pt-BR">
+<html amp lang="${esc(region.language)}">
   <head>
     <meta charset="utf-8">
     <script async src="https://cdn.ampproject.org/v0.js"></script>
@@ -47,7 +54,7 @@ function storyHtml({ title, canonical, description, category, author, date, date
     <meta name="description" content="${esc(description)}">
     <meta name="robots" content="max-image-preview:large">
     <meta property="og:site_name" content="${esc(brandName)}">
-    <meta property="og:locale" content="pt_BR">
+    <meta property="og:locale" content="${esc(region.locale)}">
     <meta property="og:type" content="article">
     <meta property="og:title" content="${esc(title)}">
     <meta property="og:description" content="${esc(description)}">
@@ -194,7 +201,7 @@ function storyPage(page, index, { logo, category, brandName, author, count, acti
             ${text ? `<p class="detail">${esc(text)}</p>` : ""}
             ${last ? `<p class="credit">${esc(author?.name || brandName)}</p>
             <a class="secondary ${secondary.className}" href="${esc(secondary.href)}" data-tooltip-text="${secondary.label}">${secondary.label} →</a>${preview ? `
-            <p class="up-next"><span>A seguir</span> ${esc(preview)}</p>` : ""}` : ""}
+            <p class="up-next"><span>${actions.previewLabel}</span> ${esc(preview)}</p>` : ""}` : ""}
           </div>
         </amp-story-grid-layer>${last ? `
         <amp-story-page-outlink layout="nodisplay" theme="dark">

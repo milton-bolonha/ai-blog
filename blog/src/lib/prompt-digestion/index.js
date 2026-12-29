@@ -3,8 +3,9 @@
 // Description: Build init digest core
 // Author: Milton Bolonha
 const debugMe = require("./utils/debug-me");
+const path = require("node:path");
+const { readMDFiles } = require("../read-editorial-files.mjs");
 const {
-  initialPipe,
   promptDigestion,
   staticPostFilesGenerate,
   essentialFiles,
@@ -33,7 +34,6 @@ class DigestPipeline {
     // Initialize paths from merged configurations
     this.publicSourceFolder = this.paths.publicSourcePath;
     this.destinationSourceFolder = this.paths.destinationSourcePath;
-    this.workflowsDir = this.paths.workflowsDir;
     this.draftsFolder = this.paths.draftsPath;
     this.stylesFolder = this.paths.stylesPath;
     this.contentPath = this.paths.contentPath;
@@ -47,8 +47,10 @@ class DigestPipeline {
     this.theme = this.safeRequire(this.paths.themeFile);
     this.pagesDatas = this.safeRequire(this.paths.allPagesDataFile);
     this.postsDatas = this.safeRequire(this.paths.postsDatasFile);
-    this.authorsData = this.safeRequire(this.paths.authorsDataFile);
-    this.scheduledPosts = this.safeRequire(this.paths.scheduledPostsFile);
+    // O Decap pode ter alterado um perfil desde a última geração do cache.
+    this.authorsData = this.configs.promptDigestion
+      ? Array.from(readMDFiles(path.join(this.contentPath, "ai_authors"), "author"))
+      : [];
     this.version = this.safeRequire(this.paths.versionFile);
     this.ai = this.safeRequire(this.paths.aiFile);
     this.autoPostData = this.safeRequire(this.paths.autoPostFile);
@@ -82,19 +84,6 @@ class DigestPipeline {
     return merged;
   }
 
-  /**
-   * Executes the initial step of the pipeline.
-   */
-  async initialStep() {
-    debugMe(this.debug, "GO: initialStep()");
-    Object.keys(this.configs?.initialPipe).length >= 1
-      ? await initialPipe(this.configs.initialPipe, this.workflowsDir)
-      : null;
-  }
-
-  /**
-   * Processes prompts and generates posts, images, and uploads images to Cloudinary.
-   */
   async processPrompts() {
     debugMe(this.debug, "GO: processPrompts()");
 
@@ -106,12 +95,7 @@ class DigestPipeline {
           this.ai,
           this.autoPostData,
           this.authorsData,
-          this.general,
           this.apiKeys.chatGPT,
-          this.integrations.cloudinaryIntegration?.folderName,
-          this.integrations.cloudinaryIntegration?.cloudName,
-          this.integrations.cloudinaryIntegration?.cloudApiKey,
-          this.apiKeys.cloudinary,
           this.autoPost,
           this.debug
         )
@@ -169,7 +153,7 @@ class DigestPipeline {
 
   /**
    * Final step of the build process.
-   * Synchronizes the public folder and schedules posts.
+   * Synchronizes the public folder.
    *
    * @async
    * @returns {Promise<void>}
@@ -178,22 +162,19 @@ class DigestPipeline {
     debugMe(this.debug, "GO: finalStep()");
     return await finalPipe(
       this.configs.finalPipe,
-      this.scheduledPosts,
       this.publicSourceFolder,
       this.destinationSourceFolder,
-      this.workflowsDir,
-      this.autoPostData
+      this.postsDatas
     );
   }
 
   /**
-   * Main build process that updates sitemaps, posts, feeds, and schedules tasks.
+   * Main build process that updates sitemaps, posts and feeds.
    *
    * @async
    * @returns {Promise<void>} Returns the final step Copy: Public Folder.
    */
   async run() {
-    await this.initialStep();
     await this.processPrompts();
     await this.generateStaticFiles();
     await this.setupEssentialFiles();

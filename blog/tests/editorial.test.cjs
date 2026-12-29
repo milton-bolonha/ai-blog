@@ -56,19 +56,22 @@ test("a failed mandatory copy stops subsequent publication", async (t) => {
   assert.equal(published, false);
 });
 
-test("scheduled workflows replace old permissions and keep their files inside the workflow directory", async t => {
+test("the editorial calendar keeps distinct UTC instants and does not generate recurring YAML", t => {
   const dir = fixture(t);
-  const { createNetlifyBuildYML } = require("../src/lib/prompt-digestion/lib/schedule-post");
-  const { generateGPTWorkFlow } = require("../src/lib/prompt-digestion/lib/schedule-gpt");
-  const target = path.join(dir, "netlify-build-2100-01-01.yml");
-  fs.writeFileSync(target, "permissions: write-all");
-  await createNetlifyBuildYML("2100-01-01T10:30:00Z", dir);
-  assert.equal(yaml.load(fs.readFileSync(target, "utf8")).permissions.contents, "read");
-  const settings = { aiUrlFrequency: "Weekly", weeklyPostDay: "Sunday", autoPostHourTime: 0 };
-  await generateGPTWorkFlow(dir, settings);
-  const gpt = yaml.load(fs.readFileSync(path.join(dir, "gpt-schedule-weekly-sunday.yml"), "utf8"));
-  assert.match(gpt.on.schedule[0].cron, / \* \* 0$/);
-  await assert.rejects(generateGPTWorkFlow(dir, { ...settings, weeklyPostDay: "bad/path" }), /weekday/);
+  fs.mkdirSync(path.join(dir, "posts"));
+  const { futurePosts } = require("../src/lib/prompt-digestion/lib/schedule-post");
+  for (const [slug, date, draft] of [
+    ["one", "2030-01-07T22:17:00-03:00", false],
+    ["two", "2030-01-08T03:17:00-03:00", false],
+    ["hidden", "2030-01-07T19:00:00-03:00", true],
+  ]) {
+    fs.writeFileSync(path.join(dir, "posts", slug + ".md"),
+      "---\ndate: '" + date + "'\ndraft: " + draft + "\n---\nArtigo");
+  }
+  assert.deepEqual(futurePosts(dir, 0), ["2030-01-08T01:17:00.000Z", "2030-01-08T06:17:00.000Z"]);
+  assert.deepEqual(futurePosts(dir, Date.parse("2030-01-08T01:17:00Z")), ["2030-01-08T06:17:00.000Z"]);
+  assert.throws(() => cron("0 5 * * 1", "gptSchedule"), /aposentada/);
+  assert.deepEqual(fs.readdirSync(dir), ["posts"]);
 });
 
 test("AMP stories and syndication feeds display editorial content safely", async t => {
@@ -123,18 +126,24 @@ test("article markup preserves the captions and headers that identify teaching m
   assert.deepEqual(article.querySelectorAll("table th").map(th => th.getAttribute("scope")), ["col", "row"]);
 });
 
-test("checked-in and generated editorial workflows scope credentials to individual steps", () => {
+test("CMYK legacy workflows require explicit intent and scope credentials to individual steps", () => {
   const workflows = path.join(root, ".github/workflows");
   const sources = fs.readdirSync(workflows).filter(n => n.startsWith("watch-")).map(n =>
     fs.readFileSync(path.join(workflows, n), "utf8")
   );
-  sources.push(cron("0 5 * * 1", "gptSchedule"), cron("0 5 31 12 *"));
+  assert.equal(sources.length, 4);
   for (const text of sources) {
     const workflow = yaml.load(text);
     assert.deepEqual(workflow.permissions, { contents: "read" });
     assert.doesNotMatch(text, /core\/\.env|write-all|npm install|git push https:\/\/\$/);
     const job = Object.values(workflow.jobs)[0];
-    assert.match(job.if, /default_branch/);
+    assert.match(job.if, /github\.repository == 'milton-bolonha\/ai-blog'/);
+    assert.match(job.if, /github\.ref == 'refs\/heads\/cmyk'/);
+    assert.equal(workflow.on.label, undefined);
+    if (workflow.on.push) assert.deepEqual(workflow.on.push.branches, ["cmyk"]);
+    if (workflow.on.push?.paths.includes("content/settings/autoPost.json")) {
+      assert.doesNotMatch(text, /autogpt|chatgpt|secrets\./);
+    }
     const steps = job.steps;
     for (const step of steps) {
       if (step.uses) assert.match(step.uses, /@[a-f0-9]{40}$/);
@@ -144,10 +153,22 @@ test("checked-in and generated editorial workflows scope credentials to individu
       }
       const names = Object.keys(step.env || {});
       if (step.run?.includes("npm run autogpt") || step.run?.includes("npm run chatgpt")) {
-        assert.deepEqual(names.sort(), ["CHATGPT_API_KEY", "CLOUDINARY_API_SECRET"]);
+        assert.match(job.if, /vars\.CMYK_LEGACY_AI == 'true'/);
+        assert.match(step.if, /request\.outputs\.ready == 'true'/);
+        if (step.run.includes("autogpt")) {
+          assert.match(text, /\.newPost == true/);
+          assert.match(text, /\.newPost == false/);
+          assert.deepEqual(names, ["CHATGPT_API_KEY"]);
+        } else {
+          assert.ok(workflow.on.workflow_dispatch.inputs.prompt.required);
+          assert.deepEqual(names.sort(), ["CHATGPT_API_KEY", "EDITORIAL_PROMPT"]);
+        }
       } else if (names.includes("PUBLISH_TOKEN")) {
         assert.match(step.run, /^bash \.github\/scripts\/publish-editorial\.sh /);
-        assert.match(step.if, /default_branch/);
+        assert.match(step.if, /refs\/heads\/cmyk/);
+        assert.deepEqual(step.env, { PUBLISH_TOKEN: "${{ secrets.CMYK_WRITE_TOKEN }}" });
+      } else if (step.id === "request" && workflow.on.workflow_dispatch) {
+        assert.deepEqual(names, ["PROMPT"]);
       } else {
         assert.deepEqual(names, []);
       }

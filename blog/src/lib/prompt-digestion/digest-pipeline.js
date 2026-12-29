@@ -1,15 +1,6 @@
 const executeStep = require("./utils/execute-step");
 const debugMe = require("./utils/debug-me");
 const { syncPublicFiles } = require("./lib/syncPublic");
-const {
-  // createNetlifyBuildYML,
-  cleanOldBuildYMLFiles,
-  schedulingPosts,
-} = require("./lib/schedule-post");
-const {
-  generateGPTWorkFlow,
-  deleteGPTWorkflows,
-} = require("./lib/schedule-gpt");
 const writeAdminConfigs = require("./lib/decap");
 const writeAdsTxt = require("./lib/adsTxt");
 const writeStylesScss = require("./lib/sass");
@@ -23,45 +14,8 @@ const {
   generateIndexSitemap,
   generateFeedsSitemap,
 } = require("./lib/sitemaps");
-// const {
-//   generateUpdateYML,
-//   generateMonthlyUpdateYML,
-//   generateTriggerUpdateYML,
-// } = require("./lib/update");
 const promptsToPostProcessor = require("./prompts-to-post");
-// const {
-//   generateGPTWorkFlow,
-//   deleteGPTWorkflows,
-// } = require("../gptSchedule");
-// const { gptTrainingModel } = require("./gptFineTuning");
 
-async function initialPipe(
-  config = { deleteOldCrons: true, deleteGPTWorkflows: false },
-  workflowDir
-) {
-  if (!config) return null;
-
-  // # GitHub Actions Workflows Generation Step
-  // Cleaning and Maintenance
-  config?.deleteOldCrons
-    ? await executeStep("🗑️ - Delete: Old Crons", cleanOldBuildYMLFiles, [
-        workflowDir,
-      ])
-    : null;
-
-  // Post Scheduling
-  config?.deleteGPTWorkflows
-    ? await executeStep(
-        "📝 - Write: Delete GPT Schedule Files",
-        deleteGPTWorkflows,
-        [workflowDir]
-      )
-    : null;
-  // Update Triggers:
-  // await executeStep("🔄 - Generate: Update System", generateUpdateYML);
-  // await executeStep("🔄 - Generate: Monthly Update", generateMonthlyUpdateYML);
-  // await executeStep("🔄 - Generate: User Update", generateTriggerUpdateYML);
-}
 async function promptDigestion(
   config,
   contentFolderPath,
@@ -69,12 +23,7 @@ async function promptDigestion(
   ai,
   autoPostData,
   authorsData,
-  general,
   gptKey,
-  folderName,
-  cloudName,
-  cloudApiKey,
-  cloudinaryApiSecret,
   autoPost,
   debug
 ) {
@@ -82,7 +31,6 @@ async function promptDigestion(
   debugMe(debug, "Prompt Digestion");
 
   // Content Generation Step
-  // A.I. Post Generator ChatGPT + Cloudinary
   // await executeStep("🔄 - Trainig A.I.", gptTrainingModel);
   await executeStep("📝 - Generate: A.I. Posts", promptsToPostProcessor, [
     contentFolderPath,
@@ -90,12 +38,7 @@ async function promptDigestion(
     ai,
     autoPostData,
     authorsData,
-    general,
     gptKey,
-    folderName,
-    cloudName,
-    cloudApiKey,
-    cloudinaryApiSecret,
     autoPost,
     debug,
   ]);
@@ -228,7 +171,6 @@ async function essentialFiles(
     scss: false,
     adsTxt: false,
     robotsTxt: false,
-    generateGPTWorkFlow: false,
   },
   postsDatas,
   pagesDatas,
@@ -278,45 +220,16 @@ async function essentialFiles(
       ])
     : null;
 }
-async function finalPipe(
-  config = {
-    schedulingPosts: false,
-    generateGPTWorkFlow: false,
-    deleteGPTWorkflows: false,
-    syncPublicFolder: true,
-  },
-  scheduledPosts,
-  publicSourceFolder,
-  destinationSourceFolder,
-  workflowsFolderPath,
-  autoPostData,
-  aiSettings
-) {
-  // Post Scheduling
-  config?.schedulingPosts
-    ? await executeStep("📝 - Write: Schedule Files", schedulingPosts, [
-        scheduledPosts,
-        workflowsFolderPath,
-      ])
-    : null;
-
-  // Post Scheduling
-  config?.generateGPTWorkFlow
-    ? await executeStep("📝 - Write: Schedule Files", generateGPTWorkFlow, [
-        workflowsFolderPath,
-        autoPostData,
-      ])
-    : null;
-
+async function finalPipe(config, publicSourceFolder, destinationSourceFolder, postsDatas) {
   config?.syncPublicFolder
     ? await executeStep("🔄 - Copy: Public Folder", syncPublicFiles, [
         publicSourceFolder,
         destinationSourceFolder,
+        postsDatas,
       ])
     : null;
 }
 module.exports = {
-  initialPipe,
   promptDigestion,
   staticPostFilesGenerate,
   essentialFiles,

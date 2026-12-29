@@ -1,83 +1,29 @@
-const fs = require("fs");
-const path = require("path");
-const processDraftFromFile = require("./lib/process-draft");
-const processPseudoDraft = require("./lib/process-pseudo-draft");
-const debugMe = require("./utils/debug-me");
+const fs = require("node:fs");
+const path = require("node:path");
+const processDraft = require("./lib/process-draft");
+const generate = require("./lib/generate-content");
 
-/**
- * Processes prompts and generates posts from draft files or pseudo drafts.
- *
- * @param {string|null} draftsFolder - The folder containing draft files. If null, pseudo drafts will be processed.
- * @param {Object} aiSettings - Settings for the AI used in processing drafts.
- * @param {Object} authorsData - Data about authors.
- * @param {Object} general - General settings, including i18n.
- * @param {string} gptKey - The API key used for accessing the AI service.
- * @param {boolean} autoPost - Flag to determine if the drafts should be auto-posted.
- * @param {boolean} debug - Flag to enable or disable debugging.
- * @returns {Promise<void>}
- */
-async function promptsToPostProcessor(
-  contentFolderPath,
-  draftsFolder,
-  aiSettings,
-  autoPostData,
-  authorsData,
-  general,
-  gptKey,
-  folderName,
-  cloudName,
-  cloudApiKey,
-  cloudinarySecret,
-  autoPost,
-  debug
-) {
-  debugMe(debug, "GPT Prompt");
-
-  const i18n = general.i18n;
-
-  if (autoPost && draftsFolder === null) {
-    await processPseudoDraft(
-      contentFolderPath,
-      null,
-      aiSettings,
-      autoPostData,
-      authorsData,
-      i18n,
-      gptKey,
-      folderName,
-      cloudName,
-      cloudApiKey,
-      cloudinarySecret,
-      debug
-    );
-  } else {
-    const files = fs.readdirSync(draftsFolder); // Reads all files in the drafts folder
-
-    for (const filename of files) {
-      const filePath = path.join(draftsFolder, filename);
-
-      // Check if the file has a .md extension
-      if (path.extname(filename) === ".md") {
-        await processDraftFromFile(
-          contentFolderPath,
-          filePath,
-          aiSettings,
-          autoPostData,
-          authorsData,
-          i18n,
-          gptKey,
-          folderName,
-          cloudName,
-          cloudApiKey,
-          cloudinarySecret,
-          debug
-        );
-      }
-    }
+async function processPrompts(folder, drafts, settings, autoSettings, authors, apiKey, automatic, debug) {
+  if (automatic && drafts === null) {
+    return generate(folder, { frontmatter: {}, content: "" }, settings, autoSettings, authors, apiKey, true, debug);
   }
+
+  const requested = process.env.EDITORIAL_PROMPT || process.argv[2];
+  if (!fs.existsSync(drafts)) {
+    if (requested) throw new Error("Pauta inexistente.");
+    console.log("Nenhuma pauta cadastrada.");
+    return;
+  }
+  const files = fs.readdirSync(drafts, { withFileTypes: true })
+    .filter(entry => entry.isFile() && entry.name.endsWith(".md"))
+    .map(entry => entry.name);
+  if (!requested && files.length > 1) {
+    throw new Error("Indique uma pauta por vez em EDITORIAL_PROMPT.");
+  }
+  const name = requested || files[0];
+  if (!name) return;
+  if (!files.includes(name)) throw new Error("Pauta inexistente.");
+  await processDraft(folder, path.join(drafts, name), settings, autoSettings, authors, apiKey, debug);
 }
 
-/**
- * Main export for the module.
- */
-module.exports = promptsToPostProcessor;
+module.exports = processPrompts;
