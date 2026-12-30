@@ -37,7 +37,7 @@ O comando sobe as duas aplicações. A preparação das imagens vem antes dos se
 
 Use `npm run ads` na raiz, sem informar título ou arquivo. Com uma [fonte de anúncios](docs/ads-post.md#fontes-reais) e a chave de IA em `blog/.env.local`, o gerador filtra as peças, compara títulos e cria um rascunho com capa JPEG e relatório em `.build/ads/BR/` para o Brasil. Para consultar a Biblioteca da Meta diretamente, use `META_AD_LIBRARY_TOKEN` com acesso autorizado e `CHATGPT_API_KEY` para a IA. A disponibilidade de anúncios brasileiros depende da Meta. O uso de IA pode gerar custos.
 
-Use `npm run ads -- --search "impressão offset"` para direcionar a busca ou `npm run ads:titulos` para avaliar somente os títulos. O [guia de Ads Post](docs/ads-post.md#ativar) explica como escolher o país no Decap, configurar a Action e liberar a publicação diária, semanal ou por intervalo. A agenda vem desligada.
+Use `npm run ads -- --search "impressão offset"` para direcionar a busca ou `npm run ads:titulos` para avaliar somente os títulos. Sem uma fonte de anúncios, `--search` pode mostrar [referências públicas brasileiras](docs/ads-post.md#pesquisa-publica) sem usar IA nem gerar artigo. O [guia de Ads Post](docs/ads-post.md#ativar) explica como escolher o país no Decap, configurar a Action e liberar a publicação diária, semanal ou por intervalo. A agenda vem desligada.
 
 <a id="mapa"></a>
 ## Mapa do projeto

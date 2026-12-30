@@ -176,4 +176,11 @@ async function collectSources({ config, input, radarFile, themes = [], env = {},
   return { records: unique, statuses, validForPublishing };
 }
 
-module.exports = { collectSources, SourceInputError, enabledSources, researchSource };
+async function searchPublications({ theme, enabled, target, fetchImpl }) {
+  const { publicResearch } = require("./public-research.cjs");
+  const { term, items, unavailable, consulted } = await publicResearch(theme, request.bind(null, fetchImpl));
+  const libraries = enabled.filter(isAdSource).map(fonte => ({ fonte, url: manual(fonte, theme, target) }));
+  return { term, items, unavailable, consulted, libraries };
+}
+
+module.exports = { collectSources, SourceInputError, enabledSources, researchSource, searchPublications };

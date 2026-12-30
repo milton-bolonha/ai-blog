@@ -1,5 +1,5 @@
 const { isAdSource } = require("./source-catalog.cjs");
-const { collectSources, enabledSources, researchSource } = require("./sources.cjs");
+const { collectSources, enabledSources, researchSource, searchPublications } = require("./sources.cjs");
 const { check, settings, validateSettings, brief } = require("./settings.cjs");
 const { filterRecords, topics, duplicate, independent, rank } = require("./selection.cjs");
 const { createCover } = require("./cover.cjs");
@@ -24,15 +24,31 @@ function checkSources(statuses, records, notify) {
   return false;
 }
 
-async function research({ config, env, radarFile, now, fetchImpl, notify, beforeSearch, report, source }) {
+async function publicResults({ report, enabled, fetchImpl, notify }) {
+  const theme = report.request.theme;
+  notify("Consultando portais brasileiros de publicidade e produção gráfica");
+  const research = await searchPublications({ theme, enabled, target: report, fetchImpl });
+  const message = research.unavailable.length === research.consulted
+    ? "Os portais não responderam. A pesquisa ficou inconclusiva."
+    : "Pesquisa de referências concluída. Nenhuma chamada de IA ou publicação.";
+  return { report: { ...report, source: "portais", mode: "pesquisa", research, message,
+    note: "Matérias de imprensa não comprovam anúncios ativos nem desempenho." } };
+}
+
+async function research({ config, enabled, env, radarFile, now, fetchImpl, notify, beforeSearch, report, source }) {
   const { market, language, request, themes } = report;
   await beforeSearch?.();
   const label = { api: "Consultando a integração", meta: "Consultando a Biblioteca da Meta" };
   notify((label[source] || "Lendo pesquisa salva") + " em " + market + " (" + language + ")");
   const { records, statuses, validForPublishing } = await collectSources({
-    config, themes, env, radarFile, fetchImpl, now, source,
+    config, enabled, themes, env, radarFile, fetchImpl, now, source,
   });
   const complete = checkSources(statuses, records, notify);
+  if (request.theme && env.GITHUB_ACTIONS !== "true") {
+    const found = records.filter(row => row.tipo === "anuncio" && row.campo !== "metadados");
+    report.matches = found.slice(0, 10).map(({ fonte, titulo, texto, url }) =>
+      ({ fonte, title: (titulo || texto).replace(/\p{Cc}/gu, " ").slice(0, 135), url }));
+  }
   const { ads, context, skipped } = filterRecords(records, request, themes);
   Object.assign(report, { source, sources: statuses, total: records.length, eligible: ads.length, skipped,
     topAds: topAds(ads),
@@ -77,20 +93,27 @@ async function generate({
   const stop = (message, completed = false) => ({ report: { ...report, message, completed } });
   if (!config.enabled || !(scheduled ? config.scheduleEnabled : config.manualEnabled)) return stop("Geração desligada.");
   if (request.title && duplicate(request.title, inventory)) return stop("Título já coberto. Revise o artigo existente.", true);
-  const sourceConfig = { ...config, sourcesDisabled: request.sourcesDisabled };
-  const enabled = enabledSources(sourceConfig);
-  check(enabled.some(isAdSource), "Habilite uma fonte de anúncios em Settings → Ads Post.");
+  const enabled = enabledSources({ ...config, sourcesDisabled: request.sourcesDisabled });
   const source = researchSource(env, radarFile, enabled);
+  // Só um termo digitado no terminal pode iniciar a pesquisa pública complementar.
+  const manualSearch = !scheduled && env.GITHUB_ACTIONS !== "true" && overrides.mode === "theme" && !!overrides.theme;
+  if (!source && manualSearch && market === "BR" && language === "pt-BR" && enabled.includes("portais")) {
+    return publicResults({ report, enabled, fetchImpl, notify });
+  }
+  check(enabled.some(isAdSource), "Habilite uma fonte de anúncios em Settings → Ads Post.");
   const saved = radarFile ? ".build/ads/pesquisa_" + market + ".json" : "ADS_RADAR_JSON";
   const direct = enabled.includes("meta") ? "a Biblioteca da Meta (META_AD_LIBRARY_TOKEN), " : "";
   check(source, "Sem pesquisa de anúncios para " + market + ". Configure " + direct + "uma fonte em ADS_PROVIDER_URL " +
     "ou use dados já coletados em " + saved + ". Nenhuma chamada de IA foi feita.");
   check(beforeAI, "Configure uma reserva de uso antes de gerar.");
-  const engine = online(env, fetchImpl, ai, config);
-  const result = await research({ config: sourceConfig, env, radarFile, now, fetchImpl, notify, beforeSearch, report, source });
+  const canPreview = manualSearch && !env.CHATGPT_API_KEY?.trim() && !env.OPENAI_API_KEY?.trim();
+  const engine = canPreview ? null : online(env, fetchImpl, ai, config);
+  if (manualSearch && engine) notify("Com anúncios elegíveis, o gerador poderá usar créditos de IA");
+  const result = await research({ config, enabled, env, radarFile, now, fetchImpl, notify, beforeSearch, report, source });
   const { ads, context, complete } = result;
   if (!ads.length) return stop("Sem anúncios válidos para esta rodada.", complete);
   if (!independent(ads, context).valid) return stop("Faltam anunciantes independentes ou uma consulta pertinente.", complete);
+  if (!engine) return stop("Pesquisa concluída. Configure CHATGPT_API_KEY para comparar títulos e redigir.");
   await beforeAI();
   notify("Comparando títulos");
   const business = { market, language, brandName, brandDescription, brandKeywords };

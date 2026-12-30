@@ -3,6 +3,7 @@ const path = require("node:path");
 const { randomUUID } = require("node:crypto");
 const { parseArgs, parseEnv } = require("node:util");
 const { settings, marketName, validateSettings, check, EditorialError, scheduled, queueFiles, root } = require("./settings.cjs");
+const { sourceLabels } = require("./source-catalog.cjs");
 const { indicators } = require("./metrics.cjs");
 const { generate } = require("./index.cjs");
 const { SourceInputError } = require("./sources.cjs");
@@ -15,6 +16,7 @@ const help = [
   "",
   'Para direcionar a busca, use npm run ads -- --search "impressão offset"',
   'Para manter seu título, use npm run ads -- --title "Como conferir a prova de cor?"',
+  "Sem biblioteca configurada, --search consulta referências públicas no Brasil, sem IA.",
   "Os comandos com IA usam as fontes configuradas e podem gerar custos.",
   "O terminal salva em .build/ads/ sem publicar. Mais opções em docs/ads-post.md.",
 ].join("\n");
@@ -38,7 +40,36 @@ function options(args) {
   return { ...values, overrides };
 }
 
+function publicSummary({ research, message, request, note }, log) {
+  const { term, items, libraries, unavailable, consulted } = research;
+  log("Referências públicas para “" + request.theme + "” · Brasil");
+  if (term !== request.theme) log("Termo usado nos portais · " + term);
+  log((consulted - unavailable.length) + "/" + consulted + " portais responderam · " + items.length + " referências exibidas");
+  if (unavailable.length) log("Indisponíveis · " + unavailable.join(", "));
+  for (const item of items) {
+    log("  " + [item.date, item.publisher, item.title].filter(Boolean).join(" · "));
+    log("  " + item.url);
+  }
+  log(note);
+  if (libraries.length) log("Bibliotecas disponíveis para consulta manual");
+  for (const { fonte, url } of libraries) log("  " + sourceLabels[fonte] + " · " + url);
+  if (libraries.some(item => item.fonte === "meta")) {
+    log("Para consultar peças diretamente na Meta, configure META_AD_LIBRARY_TOKEN em blog/.env.local.");
+  }
+  log(message);
+}
+
 function summary(report, log) {
+  if (report.research) return publicSummary(report, log);
+  if (report.matches?.length) {
+    log("Anúncios recebidos antes do filtro editorial · até 10");
+    for (const { fonte, title, url } of report.matches) {
+      log("  " + sourceLabels[fonte] + " · " + title);
+      if (url) log("  " + url);
+    }
+  }
+  if (report.skipped?.foraDaEscola) log("Fora da área gráfica · " + report.skipped.foraDaEscola);
+  if (report.skipped?.foraDaPauta) log("Fora do tema solicitado · " + report.skipped.foraDaPauta);
   log((report.total ?? 0) + " registros · anúncios selecionados " + (report.eligible ?? 0));
   if (report.topAds?.length) {
     log("Métricas dos anúncios selecionados · pesquisa em " + marketName(report.market));
@@ -102,7 +133,8 @@ async function run(args, { env = process.env, now = new Date(), log = console.lo
   const parsed = options(args);
   if (parsed.help) return log(help);
   const ci = env.GITHUB_ACTIONS === "true" && env.ADS_DELIVER === "true";
-  log("Ads Post · " + (parsed.titles ? "Títulos com IA" : "Geração com IA") + ". A pesquisa e a IA podem gerar custos.");
+  const action = parsed.titles ? "Títulos com IA" : "Geração com IA";
+  log(parsed.search ? "Ads Post · Pesquisa de anúncios" : "Ads Post · " + action + ". A pesquisa e a IA podem gerar custos.");
   validateSettings(config);
   const inventory = catalog(now);
   const usage = ledger(base);
@@ -124,7 +156,12 @@ async function run(args, { env = process.env, now = new Date(), log = console.lo
   });
   // Pautas repetidas e pesquisas concluídas sem candidatos também liberam a fila.
   if (parsed.scheduled && result.report.completed && !result.report.calls.analysis) reserve(false);
-  return saveResult(result, { base, id, now, log, ci, env });
+  const saved = saveResult(result, { base, id, now, log, ci, env });
+  const { research } = result.report;
+  if (research && research.unavailable.length === research.consulted) {
+    throw new SourceInputError("Confira a conexão e tente novamente.");
+  }
+  return saved;
 }
 
 // Configuração privada do terminal. A Action usa apenas os segredos do job.

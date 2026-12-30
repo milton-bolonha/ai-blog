@@ -5,6 +5,7 @@
 ## Sumário
 
 - [Preparar a geração](#terminal)
+- [Pesquisar no terminal sem chave da biblioteca](#pesquisa-publica)
 - [Escolher país, idioma e termos no Decap](#mercado)
 - [Configurar as fontes e o método de consulta](#fontes-reais)
 - [Entender a seleção, as métricas e a capa](#metricas)
@@ -22,7 +23,7 @@ META_AD_LIBRARY_TOKEN=
 CHATGPT_API_KEY=
 ```
 
-A chamada de IA pode gerar cobrança. O terminal aceita também `OPENAI_API_KEY` e dá preferência à variável do processo para cada chave. A Action usa os segredos do GitHub. **Sem uma pesquisa disponível, a rodada para antes de chamar a IA.** O botão do CMS e a agenda usam o mesmo gerador.
+A chamada de IA pode gerar cobrança. O terminal aceita também `OPENAI_API_KEY` e dá preferência à variável do processo para cada chave. A Action usa os segredos do GitHub. **Sem uma fonte de anúncios, a geração para antes de chamar a IA.** O terminal também permite pesquisar referências com `--search`. O botão do CMS e a agenda usam o mesmo gerador.
 
 | Objetivo | Comando na raiz |
 | --- | --- |
@@ -34,6 +35,18 @@ A chamada de IA pode gerar cobrança. O terminal aceita também `OPENAI_API_KEY`
 | Ver ajuda sem consultar serviços | `npm run ads -- --help` |
 
 O resultado fica em `.build/ads/BR/<rodada>/` para o Brasil. O `relatorio.json` explica as exclusões, a origem das referências, as métricas e as notas de cada título. Quando há um vencedor e a redação está ativa, o Markdown e o JPEG têm o mesmo nome-base. O terminal conserva `draft: true` e não edita o blog. Para ver o artigo no Decap, use o botão após configurar a [integração](#ativar). Os exemplos de texto e anúncios servem exclusivamente aos testes automatizados.
+
+<a id="pesquisa-publica"></a>
+## Pesquisar no terminal sem chave da biblioteca
+
+Use `npm run ads -- --search "palmeiras fc"` na raiz. O comportamento depende do que está configurado.
+
+- **Sem biblioteca, integração ou lote.** Para o mercado BR com idioma pt-BR, o terminal mostra até dez matérias de publicidade, marcas e produção gráfica. O relatório traz título, data quando disponível, fonte, URL e links manuais das bibliotecas habilitadas. O campo `research` separa as matérias dos anúncios. Essa consulta não usa IA, não cria artigo e não consome a cota editorial.
+- **Com uma fonte de anúncios.** A integração tem prioridade. O terminal mostra até dez peças recebidas antes da triagem. O gerador só prossegue com anúncios pertinentes à escola e evidências independentes. Quando a chave de IA está configurada, essa etapa pode consumir créditos. Sem a chave, uma pesquisa manual pode mostrar os resultados da fonte. Uma recusa de acesso não é mascarada por resultados de outro serviço.
+
+A [pesquisa pública](../blog/src/lib/ads-post/public-research.cjs) envia o termo digitado aos canais públicos de Grandes Nomes da Propaganda, Promoview, Clube de Criação, Abigraf e EmbalagemMarca. Evite dados pessoais e pautas confidenciais. Para desligar, desmarque **Portais e entidades gráficas** no Decap ou use `--disable portais`. A pesquisa complementar só recebe buscas explícitas no terminal, sem título fixo. A agenda, a Action e o botão do Decap continuam exigindo uma fonte de anúncios.
+
+O programa omite o sufixo FC ou Futebol Clube na consulta aos portais e mostra a expressão usada. Busca até 20 itens em cada portal, confere a relação com o assunto, remove títulos e links repetidos e prioriza correspondências no título e a data mais recente. Matérias sobre campanhas históricas não demonstram veiculação atual nem desempenho. Se algum portal falhar, os demais resultados continuam disponíveis. Se todos falharem, a rodada registra a indisponibilidade e retorna erro.
 
 <a id="mercado"></a>
 ## Escolher país, idioma e termos no Decap
@@ -173,9 +186,11 @@ O relatório permanece no diretório de geração. A transferência entre jobs l
 
 **Validação local**. Com respostas controladas da coleta e da IA, o build isolado passou de 42 para 43 artigos e gerou o JPEG, o cartão social, o Story e o SEO para Portugal. A verificação encontrou 95 páginas no sitemap e todos os 43 Stories passaram na validação AMP. A entrega ao GitHub foi testada com respostas controladas. A validação com credenciais, Identity, execução remota e deploy fica para a ativação da escola.
 
-No acervo original, o build final verificou 507 arquivos de texto, 94 páginas no sitemap, 42 artigos, 20 tutoriais, dois workshops e 42 Stories AMP válidos. Passaram o lint sem avisos, TypeScript, 151 testes locais e os testes de navegação no Chrome com larguras de celular e desktop. A auditoria de 32 combinações de rota e largura terminou sem alertas. Foram usadas as entradas dos scripts diretamente pelo Node 26.15.1. O Webpack manteve avisos de importação de JSON nas duas páginas de workshop.
+No acervo original, o build final verificou 507 arquivos de texto, 94 páginas no sitemap, 42 artigos, 20 tutoriais, dois workshops e 42 Stories AMP válidos. Passaram o lint sem avisos, TypeScript, 156 testes locais e os testes de navegação no Chrome com larguras de celular e desktop. A auditoria de 32 combinações de rota e largura terminou sem alertas. Foram usadas as entradas dos scripts diretamente pelo Node 26.15.1. O Webpack manteve avisos de importação de JSON nas duas páginas de workshop.
 
 Na revisão do Ads Post, o JSON original produziu 39 descartes de amostras e nenhum anúncio real. A consulta direta à Meta, os erros de acesso e cota, a redação, a capa e a entrega foram exercitados com respostas controladas. A cobertura comercial no Brasil e o formato retornado pelo acesso autorizado ainda precisam de confirmação real. A agenda e a publicação continuam desligadas.
+
+As consultas públicas reais por “palmeiras fc” e “impressão offset” tiveram resposta dos cinco portais e exibiram dez e seis referências, respectivamente. O repertório muda conforme as publicações. Os testes automatizados usam respostas controladas para conferir filtros, indisponibilidade parcial, deduplicação, origem de links, sigilo das chaves e ausência de consumo de IA na consulta pública.
 
 <a id="plano"></a>
 ## Diagnóstico original e plano de evolução
