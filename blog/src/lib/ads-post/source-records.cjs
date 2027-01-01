@@ -7,7 +7,7 @@ const { sourceType, isVideoSource } = require("./source-catalog.cjs");
 function clean(value, size = 900) {
   if (value == null) return "";
   if (typeof value !== "string" || value.length > 12000) throw new SourceInputError();
-  const plain = value.normalize("NFKC").replace(/\p{Cf}/gu, "");
+  const plain = value.normalize("NFKC").replace(/\p{Cf}/gu, "").replace(/\p{Cc}/gu, " ");
   if (/<\s*\/?\s*[a-z!]/i.test(plain)) {
     throw new SourceInputError("A entrada deve conter texto simples, sem HTML ou campos extensos.");
   }

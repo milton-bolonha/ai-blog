@@ -11,8 +11,11 @@
 | --- | --- |
 | Preparar um ambiente e testar a loja | [README do projeto](../README.md) |
 | Alterar uma oferta, página, imagem ou artigo | [I/O Guidance](guidance.md) |
+| Conhecer o blog, editar um artigo e conferir o rascunho | [README do blog](../blog/README.md) |
+| Estudar um negócio e seus concorrentes antes de criar a oferta | [Roteiro de pesquisa](guidance.md#concorrencia) e [modelo de relatório](modelo-concorrencia.md) |
 | Localizar a sequência de leitura e os tutoriais | [Plano editorial](../content/plano-editorial-arte-final.md) e [ordem dos artigos](../content/trilha-arte-final.json) |
 | Gerar um artigo com `npm run ads`, escolher o país e configurar a publicação automática | [Ads Post e diagnóstico das Actions](ads-post.md) |
+| Levar o Ads Post para outra branch ou negócio | [Plano de transferência de 30/12](update-30-12.md) |
 | Conferir a geração do AMP | [Stories e categorias](stories.md) |
 | Editar os workshops, o simulador ou os certificados | [Capa dura e fechamento de PDF](workshop.md) |
 

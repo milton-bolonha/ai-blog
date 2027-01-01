@@ -4,7 +4,7 @@ const {
   settings, markets, marketName, validateSettings, scheduled, EditorialError,
 } = require("../src/lib/ads-post/settings.cjs");
 
-const agenda = { ...settings, scheduleEnabled: true, time: "08:17", weekday: "monday" };
+const agenda = { ...settings, enabled: true, scheduleEnabled: true, time: "08:17", weekday: "monday" };
 const interval = { ...agenda, frequency: "interval", intervalStart: "2027-12-30", intervalDays: 3 };
 const due = (config, now, done = [], queue = []) => scheduled(config, new Date(now), new Set(done), queue);
 

@@ -1,17 +1,21 @@
 const { withImpact } = require("./metrics.cjs");
 const { normalize } = require("./sources-import.cjs");
-const slugify = require("../prompt-digestion/utils/slugify");
+const { slugify } = require("./host.cjs");
+const { filters: { stop, inScope, unwanted, vague } } = require("./profile.cjs");
 const { check, line, EditorialError } = require("./settings.cjs");
 
 const key = text => slugify(normalize(text)).replaceAll("-", " ");
-const stop = new Set("as os ou no na nas nos um uma de da das do dos e em para antes que por como qual com ao se seu sua sem pelo pela el la las los una un en al para del por como que con and the on of in is for at to or how do you with".split(" "));
 const words = text => new Set(key(text).split(" ").filter(w => w.length > 1 && !stop.has(w)));
 const overlap = (a, b) => [...a].filter(w => b.has(w)).length;
-const multilingual = /\b(printing|print|printers?|offset|packaging|die cuts?|bleed|binding|book covers?|bookbinding|stickers?|decals?|labels?|lamination|vector|flyers?|business cards?|color proof|colour proof|posters?|brochures?|impresion|impresos?|imprentas?|sangrado|tarjetas?|pegatinas?|etiquetas?|encuadernacion|folletos?|troquel|artes graficas|acabados?|carteles?)\b/;
-const sector = /\b(arte final\w*|pre impressao|impressao|grafica[s]?|cmyk|offset|adesivos?|rotulos?|sangria|lombada|imposicao|laminacao|acabamento|encadernacao|verniz|papel|embalage\w*|preflight|pdf|capa dura|cartao de visita|vinco|folder|folhetos?|cartaz|banners?|panfletos?|brochura|tiragem|prova de cor|tipografia|fotolito)\b/;
-const school = value => sector.test(value) || multilingual.test(value);
-const unwanted = /\b(vagas?|contratando|curriculo|recrutamento|salario|oportunidade de emprego|cassino|apostas?|relogio de ponto|controle de ponto|ponto (no papel|eletronico|digital)|escala 5x2|jobs?|hiring|vacantes?|empleo|casino|betting|apuestas)\b/;
-const vague = /^(dicas|saiba mais|tudo sobre|guia completo)$/;
+
+// Uma busca explícita precisa coincidir com a peça, inclusive em lotes com vários temas.
+function searchMatcher(theme) {
+  const terms = [...words(theme)];
+  return text => {
+    const tokens = words(text);
+    return terms.length > 0 && terms.every(term => tokens.has(term));
+  };
+}
 
 function shareTopic(left, right) {
   const same = overlap(left, right);
@@ -30,12 +34,13 @@ function topics(config, request, now) {
 }
 
 function matchesBrief(request, themes) {
-  const explicit = request.theme || request.title;
-  const subjects = (explicit ? [explicit] : themes).map(words);
+  const search = request.theme ? searchMatcher(request.theme) : null;
+  const subjects = (request.title ? [request.title] : themes).map(words);
   const excluded = request.excludedTerms.map(key);
   const required = request.requiredTerms.map(key);
   return text => {
     if (excluded.some(t => text.includes(t)) || required.some(t => !text.includes(t))) return false;
+    if (search) return search(text);
     if (!subjects.length) return true;
     const tokens = words(text);
     return subjects.some(subject => shareTopic(subject, tokens));
@@ -64,7 +69,7 @@ function filterRecords(records, request, themes = []) {
     const text = key(row.titulo + " " + row.texto);
     if (!text) { count("semTexto"); continue; }
     if (unwanted.test(key(row.categoria) + " " + text)) { count("vagaOuOutroSetor"); continue; }
-    if (!school(text)) { count("foraDaEscola"); continue; }
+    if (!inScope(text)) { count("foraDaEscola"); continue; }
     if (!matches(text)) { count("foraDaPauta"); continue; }
     if (row.tipo !== "anuncio") { context.push(row); continue; }
     if (seen.has(text)) { count("criativoRepetido"); continue; }
@@ -100,7 +105,7 @@ function editorialReason(choice, { request, inventory, ads }, independentSignals
   const normalized = key(title);
   if (ads.some(row => key(row.titulo) === normalized)) return "Título igual ao anúncio";
   if (title.length < 12 || /[\[\]\x60]|^#|^---/.test(title) || vague.test(normalized) ||
-      !school(normalized) || unwanted.test(normalized) || !evidence.length ||
+      !inScope(normalized) || unwanted.test(normalized) || !evidence.length ||
       (request.theme && !related(request.theme, title))) return "Título fora da pauta";
   if (!independentSignals) return "Faltam sinais independentes";
   if (scores.fit < 20 || scores.match < 15 || relevance < 75) return relevance < 55 ? "Descartar" : "Revisar aderência";
@@ -163,4 +168,4 @@ function rank(raw, options) {
   return { choices, invalidChoices, winner: ranked[0] };
 }
 
-module.exports = { topics, filterRecords, independent, duplicate, rank, related, key };
+module.exports = { topics, filterRecords, independent, duplicate, rank, related, key, words, searchMatcher };

@@ -5,46 +5,57 @@
 ## Sumário
 
 - [Preparar a geração](#terminal)
-- [Pesquisar no terminal sem chave da biblioteca](#pesquisa-publica)
+- [Conferir anúncios e pesquisar notícias](#pesquisa-publica)
+- [Analisar concorrentes e preparar um relatório](guidance.md#concorrencia)
 - [Escolher país, idioma e termos no Decap](#mercado)
 - [Configurar as fontes e o método de consulta](#fontes-reais)
 - [Entender a seleção, as métricas e a capa](#metricas)
 - [Ativar o botão e publicar pela agenda](#ativar)
 - [Limites, diagnóstico e testes](#resultado)
+- [Copiar para outro projeto](update-30-12.md)
 - [Diagnóstico histórico e plano original](#plano)
 
 <a id="terminal"></a>
 ## Preparar a geração
 
-Use a [instalação da raiz](../README.md#inicio) com Node 26.15.1. Para buscar diretamente na [Biblioteca de Anúncios da Meta](https://www.facebook.com/ads/library/api/), configure o acesso autorizado à API da biblioteca e a chave de IA da escola no ambiente do terminal ou em `blog/.env.local`. Preserve os demais valores existentes. Para esse caminho bastam as duas chaves abaixo. Não envie tokens pelo chat nem os salve no CMS.
+Use a [instalação da raiz](../README.md#inicio) com Node 26.15.1. Experimente `npm run ads -- --search "impressão offset"` sem cadastrar token. A redação requer uma chave de IA. O acesso direto à [Biblioteca da Meta](https://www.facebook.com/ads/library/api/) é opcional. Se for utilizá-lo, guarde a chave autorizada no ambiente ou em `blog/.env.local`. Nunca salve segredos no Decap.
 
 ```dotenv
 META_AD_LIBRARY_TOKEN=
 CHATGPT_API_KEY=
 ```
 
-A chamada de IA pode gerar cobrança. O terminal aceita também `OPENAI_API_KEY` e dá preferência à variável do processo para cada chave. A Action usa os segredos do GitHub. **Sem uma fonte de anúncios, a geração para antes de chamar a IA.** O terminal também permite pesquisar referências com `--search`. O botão do CMS e a agenda usam o mesmo gerador.
+A chamada de IA pode gerar cobrança. O terminal aceita também `OPENAI_API_KEY` e dá preferência à variável do processo. O botão do CMS e a agenda usam o mesmo gerador com os segredos do GitHub. A consulta pública pode alimentar um rascunho. A publicação automática exige métricas verificáveis e as demais condições de publicação.
 
 | Objetivo | Comando na raiz |
 | --- | --- |
 | Pesquisar, escolher e escrever | `npm run ads` |
 | Comparar títulos sem redigir nem criar imagem | `npm run ads:titulos` |
-| Direcionar a pesquisa | `npm run ads -- --search "adesivo de vitrine"` |
+| Listar anúncios sem usar IA mesmo com a chave configurada | `npm run ads -- --search "impressão offset" --sem-ia` |
+| Consultar portais de notícias sem usar IA | `npm run ads:noticias -- "programação web"` |
+| Direcionar a pesquisa de anúncios | `npm run ads -- --search "adesivo de vitrine"` |
 | Conservar um título e sugerir uma data | `npm run ads -- --title "Como imprimir adesivo de vitrine com leitura pela rua?" --publish-at 2030-07-10T08:30:00-03:00` |
 | Ignorar determinadas fontes na rodada | `npm run ads -- --disable google,linkedin` |
 | Ver ajuda sem consultar serviços | `npm run ads -- --help` |
+| Conferir o cadastro, o perfil, os temas e as ilustrações sem rede | `npm run ads:check` |
+| Preparar uma cópia local sem a identidade da escola | `npm run ads:kit` |
 
 O resultado fica em `.build/ads/BR/<rodada>/` para o Brasil. O `relatorio.json` explica as exclusões, a origem das referências, as métricas e as notas de cada título. Quando há um vencedor e a redação está ativa, o Markdown e o JPEG têm o mesmo nome-base. O terminal conserva `draft: true` e não edita o blog. Para ver o artigo no Decap, use o botão após configurar a [integração](#ativar). Os exemplos de texto e anúncios servem exclusivamente aos testes automatizados.
 
 <a id="pesquisa-publica"></a>
-## Pesquisar no terminal sem chave da biblioteca
+## Conferir anúncios e pesquisar notícias
 
-Use `npm run ads -- --search "palmeiras fc"` na raiz. O comportamento depende do que está configurado.
+**Anúncios** — `npm run ads -- --search "programação web"` consulta uma origem por rodada, na [ordem configurada](#importacao). Sem integração nem lote, faz um GET no [Ad Repository](https://www.adsrepository.com/ads). Exibe as redes encontradas, trechos e links para os cartões. Um resultado pode ficar fora da pauta da escola mesmo quando contém os termos.
 
-- **Sem biblioteca, integração ou lote.** Para o mercado BR com idioma pt-BR, o terminal mostra até dez matérias de publicidade, marcas e produção gráfica. O relatório traz título, data quando disponível, fonte, URL e links manuais das bibliotecas habilitadas. O campo `research` separa as matérias dos anúncios. Essa consulta não usa IA, não cria artigo e não consome a cota editorial.
-- **Com uma fonte de anúncios.** A integração tem prioridade. O terminal mostra até dez peças recebidas antes da triagem. O gerador só prossegue com anúncios pertinentes à escola e evidências independentes. Quando a chave de IA está configurada, essa etapa pode consumir créditos. Sem a chave, uma pesquisa manual pode mostrar os resultados da fonte. Uma recusa de acesso não é mascarada por resultados de outro serviço.
+O terminal mostra até dez peças com todos os termos relevantes no título ou no texto, antes do filtro do setor. O arquivo local `resultados.txt` lista as demais peças com texto em grupo separado. O JSON identifica os dois conjuntos em `matches` e `other`. A busca explícita exige os termos completos para gerar. O gerador mantém a verificação de setor, anunciante, independência e duplicidade. Com IA configurada, uma pauta elegível pode consumir créditos. A busca de notícias nunca é acionada em caso de falha.
 
-A [pesquisa pública](../blog/src/lib/ads-post/public-research.cjs) envia o termo digitado aos canais públicos de Grandes Nomes da Propaganda, Promoview, Clube de Criação, Abigraf e EmbalagemMarca. Evite dados pessoais e pautas confidenciais. Para desligar, desmarque **Portais e entidades gráficas** no Decap ou use `--disable portais`. A pesquisa complementar só recebe buscas explícitas no terminal, sem título fixo. A agenda, a Action e o botão do Decap continuam exigindo uma fonte de anúncios.
+A pesquisa local aparece uma vez, antes de **Comparando títulos**. Se a comparação ou a redação falhar, o terminal indica os caminhos de `relatorio.json` e `resultados.txt` e encerra com erro. O relatório preserva a seleção, as tentativas e os títulos já avaliados. A rodada incompleta fica com `completed: false` e `publish: false`, sem artigo nem capa. A Action mantém o recibo sem expor os textos dos anúncios no log. Para conferir só os anúncios no terminal, use `--search "tema" --sem-ia`. Essa opção dispensa a IA e a reserva local, mas ainda consulta a fonte de anúncios configurada.
+
+**Notícias** — `npm run ads:noticias -- "programação web"` consulta só os portais. O terminal mostra até dez títulos, trechos e links. Quando nenhum título ou resumo reúne os termos, exibe uma amostra das respostas com a indicação do que coincidiu. `resultados.txt` traz todas as respostas válidas sem repetição. O JSON separa `research.items` de `research.unconfirmed`. Os trechos são normalizados e limitados, sem copiar a matéria completa.
+
+A [pesquisa pública](../blog/src/lib/ads-post/public-research.cjs) envia o termo digitado aos canais públicos de Grandes Nomes da Propaganda, Promoview, Clube de Criação, Abigraf e EmbalagemMarca. Evite dados pessoais e pautas confidenciais. Para desligar, desmarque **Portais de notícias (contexto editorial)** no Decap ou use `--disable portais`. A pesquisa de notícias funciona no terminal, sem título fixo, acesso às bibliotecas, IA ou publicação. A agenda, a Action e o botão do Decap continuam exigindo uma fonte de anúncios.
+
+**Zero notícias não informa quantos anúncios existem.** Em `research.diagnostics`, confira método, endereço, itens recebidos, examinados e retidos por portal. Os atalhos em `libraries` ficam no relatório de anúncios. Quando a pesquisa usa a API da Meta, `metaResults` separa o que chegou na primeira página do que passou pela validação da peça. `adsWithText` e `eligible` distinguem anúncios únicos com texto dos selecionados para a pauta. Veja a [análise da busca de 30/12](update-30-12.md#pesquisa).
 
 O programa omite o sufixo FC ou Futebol Clube na consulta aos portais e mostra a expressão usada. Busca até 20 itens em cada portal, confere a relação com o assunto, remove títulos e links repetidos e prioriza correspondências no título e a data mais recente. Matérias sobre campanhas históricas não demonstram veiculação atual nem desempenho. Se algum portal falhar, os demais resultados continuam disponíveis. Se todos falharem, a rodada registra a indisponibilidade e retorna erro.
 
@@ -55,13 +66,17 @@ Abra **Settings → Ads Post**. As preferências ficam em [content/settings/adsP
 
 1. Selecione o país pelo nome. Brasil corresponde a `BR`. Informe o idioma regional correspondente, como `pt-BR`, `pt-PT`, `es-MX` ou `en-US`. Há suporte editorial a português, espanhol e inglês. A cobertura geográfica varia por fonte.
 2. Revise **Termos de pesquisa** no idioma do leitor. Os termos salvos são enviados literalmente. Escolha o modo automático para variar as buscas. Use **Temas por rodada** para limitar o custo.
-3. Confira as fontes. Cada interruptor permite usar a fonte quando a integração e as credenciais estiverem disponíveis. Desligue as que não quiser consultar.
+3. Sem fontes marcadas, todas ficam habilitadas. Se houver marcações, só essas fontes entram. Aplique exclusões com `--disable meta,linkedin` ou por pauta. Para pausar tudo, desligue **Habilitar Ads Post**. O arquivo público consulta um índice único e filtra os cartões por rede localmente.
 4. Ao mudar o mercado, revise a primeira produção no Decap antes de ligar a publicação automática. O gerador filtra dados regionais divergentes e direciona vocabulário, exemplos e metadescrição para a audiência escolhida.
 
 Os campos `adsMarket` e `adsLanguage` acompanham o artigo e permanecem ao editar no CMS. A região é aplicada ao idioma do conteúdo e aos metadados Open Graph e JSON-LD do post e do Web Story, incluindo `inLanguage` e `audience.geographicArea`. Mudar a preferência afeta as próximas gerações. O domínio, o contato e a identidade da escola continuam em [business.json](../content/settings/business.json). Um país de audiência não comprova localização física. A navegação do site e as categorias continuam em português.
 
 <a id="fontes-reais"></a>
 ## Configurar as fontes e o método de consulta
+
+**Busca pública sem token** — O [leitor](../blog/src/lib/ads-post/public-ads.cjs) usa um GET de pesquisa no [Ad Repository](https://www.adsrepository.com/ads?country=BR&q=impress%C3%A3o%20offset), arquivo independente. Envia o país e o primeiro termo da rotação ou a pesquisa digitada. Não envie dados pessoais ou temas sigilosos. Consulta uma página, no máximo 20 cartões, sem paginação, cookies, scripts ou acesso aos destinos dos anúncios. Respeite os [termos de uso do arquivo](https://www.adsrepository.com/terms-of-service), que vedam coleta automatizada em massa sem autorização.
+
+O HTML precisa confirmar a consulta e o país. Bloqueio, formato inesperado ou país diferente interrompem a rodada. O relatório indica `source: "publico"`, `archive`, `method: "GET"` e os cartões aceitos. Facebook e Instagram seguem o interruptor Meta. Google Search, LinkedIn e TikTok seguem suas chaves. YouTube aparece apenas como contexto. Notícias usam outro comando. As chaves de API externas não são enviadas ao arquivo. A contagem vale só para essa página. Datas são do arquivo. O país não comprova idioma, veiculação atual, alcance ou cliques. Sem evidências independentes, não há redação. Mesmo com a agenda ligada, essa origem só permite rascunhos.
 
 **Busca direta.** O [conector da Meta](../blog/src/lib/ads-post/meta-library.cjs) consulta a Biblioteca de Anúncios na versão v27.0, com `GET /ads_archive`, autorização no cabeçalho, termos da rodada, anúncios ativos, país e idioma. Pede a primeira página de até 20 anúncios por termo, no máximo quatro consultas por rodada, sem seguir links de paginação ou de peças. Desconsidera registros com declaração de financiamento em `bylines`. A seleção não exige conta em um intermediário de busca. O token precisa ter acesso à biblioteca e a utilização deve respeitar as condições da conta.
 
@@ -76,6 +91,7 @@ Os campos `adsMarket` e `adsLanguage` acompanham o artigo e permanecem ao editar
 2. Com Meta habilitada e `META_AD_LIBRARY_TOKEN` definido, o gerador faz a consulta direta. `ADS_PROVIDER_URL` deve ficar ausente nesse caso. Os demais interruptores permitem a entrada de dados quando a integração escolhida os fornece.
 3. Se já houver uma coleta privada, `ADS_RADAR_JSON` aceita o conteúdo em JSON v2 no ambiente ou nos segredos da Action. O nome foi mantido por compatibilidade. Esse valor é estático até ser atualizado pela origem dos dados.
 4. No terminal, uma exportação existente em `.build/ads/pesquisa_BR.json` é encontrada automaticamente para o Brasil. O sufixo segue o mercado, por exemplo `pesquisa_PT.json`. A Action nunca procura esse arquivo no repositório.
+5. Sem essas configurações, um GET público faz a pesquisa sem token. Uma falha ou recusa de uma fonte já escolhida nunca dispara troca de origem automática.
 
 Um lote salvo sem `validoAte` só permite revisão. Para permitir publicação recorrente, a coleta deve incluir uma validade futura com fuso, como `2030-06-05T21:00:00-03:00`. O gerador rejeita validade malformada ou vencida. Reutilizar uma pesquisa não atualiza os anúncios.
 
@@ -176,6 +192,7 @@ Os limites iniciais são duas rodadas de IA por dia e 12 por mês. A reserva ant
 | Situação | O que conferir |
 | --- | --- |
 | Falta de fonte ou acesso recusado | Confira o acesso do token da biblioteca no ambiente certo, o interruptor Meta e a ausência de `ADS_PROVIDER_URL` se quiser usar a Meta diretamente |
+| OpenAI (429) na comparação ou redação | A consulta de anúncios terminou. Verifique a [causa do 429](https://developers.openai.com/api/docs/guides/error-codes/). Para limite de frequência, respeite a espera indicada. Para saldo ou limite de gastos, consulte o projeto da API. Sem indicação específica, o número sozinho não identifica o motivo. A tentativa mantém a reserva local e o CLI não repete a chamada automaticamente |
 | Busca vazia | País, idioma e termos. Em `sources`, veja `foraDoMercado`, `amostrasIgnoradas` e o estado por fonte |
 | Nenhum título aprovado | Consulte `skipped`, `invalidChoices` e `choices[].reason` no relatório local. Verifique temas, duplicatas e evidências independentes |
 | Rascunho em vez de publicação | Tipo do pedido, recorrência, dois controles de publicação, métricas comparáveis e revisão editorial |
@@ -184,9 +201,11 @@ Os limites iniciais são duas rodadas de IA por dia e 12 por mês. A reserva ant
 
 O relatório permanece no diretório de geração. A transferência entre jobs leva somente artigo e capa, com retenção de um dia. Uma falha de entrega não deve provocar nova cobrança automática em sequência. Confira o recibo e a branch antes de fazer outro pedido. O gerador antigo por prompt continua separado e depende de `CMYK_LEGACY_AI=true`.
 
+**Validação do GET** — No Brasil, “programação web” trouxe 20 cartões, três anúncios utilizáveis e dois vídeos de contexto. Uma peça continha os dois termos e nenhuma passou no filtro da CMYK. “Impressão offset” trouxe quatro peças elegíveis. Consultas pontuais sem IA. O acervo muda ao longo do tempo.
+
 **Validação local**. Com respostas controladas da coleta e da IA, o build isolado passou de 42 para 43 artigos e gerou o JPEG, o cartão social, o Story e o SEO para Portugal. A verificação encontrou 95 páginas no sitemap e todos os 43 Stories passaram na validação AMP. A entrega ao GitHub foi testada com respostas controladas. A validação com credenciais, Identity, execução remota e deploy fica para a ativação da escola.
 
-No acervo original, o build final verificou 507 arquivos de texto, 94 páginas no sitemap, 42 artigos, 20 tutoriais, dois workshops e 42 Stories AMP válidos. Passaram o lint sem avisos, TypeScript, 156 testes locais e os testes de navegação no Chrome com larguras de celular e desktop. A auditoria de 32 combinações de rota e largura terminou sem alertas. Foram usadas as entradas dos scripts diretamente pelo Node 26.15.1. O Webpack manteve avisos de importação de JSON nas duas páginas de workshop.
+No acervo original, o build final verificou 507 arquivos de texto, 94 páginas no sitemap, 42 artigos, 20 tutoriais, dois workshops e 42 Stories AMP válidos. Passaram o lint sem avisos, TypeScript, 160 testes locais e os testes de navegação no Chrome com larguras de celular e desktop. A auditoria de 32 combinações de rota e largura terminou sem alertas. Foram usadas as entradas dos scripts diretamente pelo Node 26.15.1. O Webpack manteve avisos de importação de JSON nas duas páginas de workshop.
 
 Na revisão do Ads Post, o JSON original produziu 39 descartes de amostras e nenhum anúncio real. A consulta direta à Meta, os erros de acesso e cota, a redação, a capa e a entrega foram exercitados com respostas controladas. A cobertura comercial no Brasil e o formato retornado pelo acesso autorizado ainda precisam de confirmação real. A agenda e a publicação continuam desligadas.
 

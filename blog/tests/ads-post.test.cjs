@@ -128,7 +128,7 @@ test("ads · pré-checagem não consulta redes sem fonte, chave ou saldo", async
   let requests = 0;
   const opts = { ...fake, base, fetchImpl() { requests++; throw new Error(); } };
   const env = { ADS_PROVIDER_URL: "https://exemplo.test/lotes", CHATGPT_API_KEY: "teste", YOUTUBE_API_KEY: "teste" };
-  await assert.rejects(run([], { ...opts, env: { YOUTUBE_API_KEY: "teste" } }), /ADS_PROVIDER_URL/);
+  await assert.rejects(run(["--titles"], { ...opts, env: { YOUTUBE_API_KEY: "teste" } }), /CHATGPT_API_KEY/);
   await assert.rejects(run([], { ...opts, env: { ...env, CHATGPT_API_KEY: "" } }), /CHATGPT_API_KEY/);
   await assert.rejects(run(["--disable", "meta,google,tiktok,linkedin"], { ...opts, env }), /Habilite/);
   await assert.rejects(run([], { ...opts, env, config: { ...settings, maxDaily: 0 } }), /Limite/);
@@ -255,6 +255,7 @@ test("ads · Radar via GET ou POST pesquisa por país e confirma as métricas pa
       return Response.json({ pais: "PT", idioma: "pt-PT", lotes: [{ fonte: "meta", registros }] });
     } });
     assert.equal(result.report.publish, true);
+    assert.equal(result.report.method, method);
     assert.equal(result.report.winner.measured, 2);
     assert.deepEqual(result.report.references.map(ad => ad.metricas.visitas), [13, 12]);
     assert.equal(result.report.topAds[0].metrica, "visitas");
@@ -331,7 +332,12 @@ test("ads · npm run ads encontra o export original do país sem parâmetro nem 
   };
   const opts = { ...fake, base, env, fetchImpl };
   fs.writeFileSync(path.join(base, "pesquisa_PT.json"), "x");
-  await assert.rejects(run([], opts), /pesquisa_BR/);
+  const emptyArchive = async url => {
+    assert.equal(url.hostname, "www.adsrepository.com");
+    assert.equal(url.searchParams.get("country"), "BR");
+    return new Response("indisponível", { status: 503 });
+  };
+  await assert.rejects(run([], { ...opts, fetchImpl: emptyArchive }), /HTTP 503/);
   const data = { versao: 2, pais: "BR", coletadoEm: "2030-06-02", lotes: [
     { fonte: "meta", tema: "Adesivo de vitrine", origem: "arquivo", estado: "ok", registros: items },
     { fonte: "google", origem: "amostra", registros: items },
@@ -343,7 +349,7 @@ test("ads · npm run ads encontra o export original do país sem parâmetro nem 
   assert.equal(result.report.eligible, 2);
   assert.equal(matter(result.markdown).data.draft, true);
   assert.equal(result.cover.buffer[0], 0xff);
-  await assert.rejects(run([], { ...opts, env: { ...env, GITHUB_ACTIONS: "true" } }), /ADS_RADAR_JSON/);
+  await assert.rejects(run([], { ...opts, fetchImpl: emptyArchive, env: { ...env, GITHUB_ACTIONS: "true" } }), /HTTP 503/);
 });
 
 test("ads · a Action lê o lote privado, bloqueia vencimento e exige validade para publicar", async t => {
@@ -435,6 +441,125 @@ test("ads · uma pesquisa só com amostras para antes de qualquer chamada e expl
   assert.deepEqual(ledger(base).receipts(), []);
 });
 
+function publicPage() {
+  const cards = items.map((ad, i) =>
+    '<article><a href="/ads/00000000-0000-0000-0000-00000000000' + i + '"></a>' +
+    '<a href="/advertisers/facebook/' + i + '">' + ad.autor + '</a><p>' + ad.titulo + '</p><p>' + ad.texto + '</p></article>');
+  return new Response('<input name="q" value="Adesivo de vitrine"><select id="country-filter">' +
+    '<option value="BR" selected>Brasil</option></select>' + cards.join(""));
+}
+
+const searchArgs = ["--search", "Adesivo de vitrine"];
+
+test("ads · --sem-ia consulta anúncios mesmo com chave e limite esgotado, sem criar reserva", async t => {
+  const base = temp(t), lines = [];
+  let calls = 0;
+  const result = await run([...searchArgs, "--sem-ia"], {
+    ...fake, base, config: { ...settings, maxDaily: 0 }, env: { CHATGPT_API_KEY: "privado" },
+    log: line => lines.push(line),
+    fetchImpl: async (url, options) => {
+      calls++;
+      assert.equal(options.method, "GET");
+      assert.equal(url.hostname, "www.adsrepository.com");
+      return publicPage();
+    },
+  });
+  assert.equal(calls, 1);
+  assert.equal(result.report.eligible, 2);
+  assert.deepEqual(result.report.calls, { analysis: 0, writing: 0 });
+  assert.deepEqual(ledger(base).receipts(), []);
+  assert.deepEqual(fs.readdirSync(result.folder), ["relatorio.json", "resultados.txt"]);
+  assert.match(lines.join("\n"), /Nenhuma chamada de IA/);
+  assert.doesNotMatch(lines.join("\n"), /privado|Comparando títulos|créditos de IA/);
+  for (const extra of [["--scheduled"], ["--titles"], ["--news"], ["--title", title]]) {
+    assert.throws(() => options([...searchArgs, "--sem-ia", ...extra]), /sem-ia/);
+  }
+  await assert.rejects(run([...searchArgs, "--sem-ia"], { ...fake, base, env: { GITHUB_ACTIONS: "true" } }), /local/);
+});
+
+test("ads · terminal lista as peças uma única vez antes da IA e mantém a pesquisa se a geração falha", async t => {
+  for (const failure of ["selecao", "redacao", null]) {
+    const base = temp(t), lines = [], calls = [];
+    const opts = { ...fake, base, env: { CHATGPT_API_KEY: "privado" }, log: line => lines.push(line),
+      fetchImpl: async (url, options) => {
+        if (options.method === "GET") return publicPage();
+        const body = JSON.parse(options.body);
+        const stage = body.response_format.json_schema.name;
+        calls.push(stage);
+        assert.match(lines.join("\n"), /Adesivo de vitrine transparente/);
+        assert.match(lines.join("\n"), /2 selecionados para o projeto/);
+        if (stage !== failure) return response(body);
+        const code = stage === "selecao" ? "insufficient_quota" : "rate_limit_exceeded";
+        return Response.json({ error: { code, message: "privado" } }, { status: 429, headers: { "retry-after": "18" } });
+      } };
+    const result = run(searchArgs, opts);
+    if (failure) {
+      const reason = failure === "selecao" ? /429.*comparação.*Cota insuficiente/ : /429.*redação.*18 s/;
+      await assert.rejects(result, reason);
+      const parent = path.join(base, "BR");
+      const folder = path.join(parent, fs.readdirSync(parent)[0]);
+      assert.deepEqual(fs.readdirSync(folder), ["relatorio.json", "resultados.txt"]);
+      const report = JSON.parse(fs.readFileSync(path.join(folder, "relatorio.json"), "utf8"));
+      assert.equal(report.publish, false);
+      assert.equal(report.completed, false);
+      assert.equal(report.matches.length, 2);
+      assert.equal(report.winner?.title, failure === "redacao" ? title : undefined);
+      const saved = fs.readFileSync(path.join(folder, "resultados.txt"), "utf8");
+      assert.match(saved, reason);
+      assert.match(saved, /Adesivo de vitrine transparente/);
+      assert.doesNotMatch(JSON.stringify(report) + saved + lines.join("\n"), /privado/);
+    } else {
+      assert.ok((await result).markdown);
+    }
+    assert.deepEqual(calls, failure === "selecao" ? ["selecao"] : ["selecao", "redacao"]);
+    assert.equal(ledger(base).receipts().length, 1);
+    assert.equal(lines.filter(line => line.includes("Adesivo de vitrine transparente")).length, 1);
+    assert.ok(lines.findIndex(line => line.includes("2 selecionados")) < lines.indexOf("Comparando títulos…"));
+  }
+});
+
+test("ads · Action com 429 só registra a reserva, sem peças nos logs ou entrega", async t => {
+  const base = temp(t), lines = [];
+  const env = { CHATGPT_API_KEY: "privado", GITHUB_ACTIONS: "true", GITHUB_RUN_ID: "125",
+    ADS_DELIVER: "true", GITHUB_OUTPUT: path.join(base, "out") };
+  await assert.rejects(run(searchArgs, { ...fake, env, base, log: line => lines.push(line),
+    fetchImpl: async (_, options) => options.method === "GET" ? publicPage() : new Response("privado", { status: 429 }),
+  }), /429.*Motivo não informado/);
+  assert.equal(fs.readFileSync(env.GITHUB_OUTPUT, "utf8"), "reserved=true\n");
+  assert.doesNotMatch(lines.join("\n"), /transparente|privado|adsrepository\.com|resultados\.txt/);
+  assert.equal(fs.existsSync(path.join(base, "BR")), false);
+});
+
+test("ads · um GET público alimenta o rascunho e a capa, sem transferir credenciais nem liberar publicação", async t => {
+  const base = temp(t);
+  const calls = [];
+  const env = { CHATGPT_API_KEY: "teste-ia", GITHUB_ACTIONS: "true", GITHUB_EVENT_NAME: "schedule",
+    ADS_DELIVER: "true", CMYK_ADS_AUTO_PUBLISH: "true", GITHUB_OUTPUT: path.join(base, "out") };
+  const config = { ...settings, scheduleEnabled: true, autoPublish: true, sources: {}, weekday: "monday", time: "08:17" };
+  const fetchImpl = async (url, opts) => {
+    if (url === "https://api.openai.com/v1/chat/completions") {
+      const body = JSON.parse(opts.body);
+      calls.push(body.response_format.json_schema.name);
+      assert.doesNotMatch(opts.body, /adsrepository|Oficina [AB]|teste-ia/);
+      return response(body);
+    }
+    calls.push(opts.method);
+    assert.equal(url.hostname, "www.adsrepository.com");
+    assert.equal(url.searchParams.get("q"), "Adesivo de vitrine");
+    assert.deepEqual(opts.headers, { Accept: "text/html" });
+    return publicPage();
+  };
+  const result = await run(["--scheduled"], { ...fake, config, env, base, queue: () => [], fetchImpl });
+  assert.deepEqual(calls, ["GET", "selecao", "redacao"]);
+  assert.equal(result.report.source, "publico");
+  assert.equal(result.report.eligible, 2);
+  assert.equal(result.report.matches, undefined);
+  assert.equal(result.report.publish, false);
+  assert.equal(matter(result.markdown).data.draft, true);
+  assert.equal(result.cover.buffer[0], 0xff);
+  assert.match(fs.readFileSync(env.GITHUB_OUTPUT, "utf8"), /publish=false/);
+});
+
 test("ads · consulta direta à Biblioteca da Meta sem JSON, título ou intermediário", async t => {
   const base = temp(t);
   const env = { META_AD_LIBRARY_TOKEN: "teste-meta", CHATGPT_API_KEY: "teste-ia" };
@@ -447,6 +572,7 @@ test("ads · consulta direta à Biblioteca da Meta sem JSON, título ou intermed
     }
     calls.push(url);
     assert.equal(opts.headers.Authorization, "Bearer teste-meta");
+    assert.equal(opts.method, "GET");
     assert.equal(opts.redirect, "error");
     return Response.json({ data: items.map((item, i) => ({
       id: String(123 + i), page_name: item.autor, ad_creative_link_titles: [item.titulo], ad_creative_bodies: [item.texto],

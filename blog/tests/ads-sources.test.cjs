@@ -197,12 +197,12 @@ test("falhas, amostras e resultados vazios são distinguíveis, sem custo comple
   }
 });
 
-test("sem credenciais não há fallback para amostra e o fornecedor só pode usar HTTPS externo", async () => {
+test("o fornecedor só pode usar HTTPS externo e falhas não acionam outra origem", async () => {
   let calls = 0;
-  for (const endpoint of ["", "http://ads.example/", "https://127.0.0.1/", "https://user:pass@ads.example/"]) {
+  for (const endpoint of ["http://ads.example/", "https://127.0.0.1/", "https://user:pass@ads.example/"]) {
     const result = await collectSources({ config, env: { ADS_PROVIDER_URL: endpoint }, themes, fetchImpl: () => { calls++; } });
     assert.deepEqual(result.records, []);
-    assert.equal(result.statuses.find(s => s.fonte === "meta").estado, endpoint ? "erro" : "manual");
+    assert.equal(result.statuses.find(s => s.fonte === "meta").estado, "erro");
   }
   const result = await collectSources({ config, env: { ...env, ADS_PROVIDER_METHOD: "PUT" }, themes, fetchImpl: () => { calls++; } });
   assert.equal(result.statuses.find(s => s.fonte === "meta").estado, "erro");
@@ -228,7 +228,7 @@ test("Meta respeita o interruptor, os temas e a região, sem confundir alcance e
   assert.deepEqual(result.records[0].temas, calls);
   assert.equal(result.records[0].metricas, undefined);
   assert.equal(result.statuses.find(s => s.fonte === "google").estado, "manual");
-  const off = await collectSources({ ...args, config: { ...config, sourcesDisabled: ["meta"] } });
+  const off = await collectSources({ ...args, config: { ...config, sourcesDisabled: ["meta", "google"] } });
   assert.equal(off.records.length, 0);
   assert.equal(calls.length, 2);
 });

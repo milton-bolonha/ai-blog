@@ -36,7 +36,7 @@ function toRecord(ad, market, today) {
   };
 }
 
-async function metaLibrary({ get, token, terms, target, limit, now }) {
+async function metaLibrary({ get, token, terms, target, limit, now, diagnostics }) {
   const { market, language } = target;
   const today = now.toISOString().slice(0, 10);
   const lotes = [];
@@ -47,10 +47,11 @@ async function metaLibrary({ get, token, terms, target, limit, now }) {
       languages: JSON.stringify([language.split("-")[0]]), search_terms: tema, fields: fields.join(","),
       limit: String(limit),
     });
-    const response = JSON.parse(await get(url, { headers: { Authorization: "Bearer " + token } }));
+    const response = JSON.parse(await get(url, { method: "GET", headers: { Authorization: "Bearer " + token } }));
     if (response.error || !Array.isArray(response.data)) throw new SourceInputError();
     // Não seguir paginação/snapshots nem persistir URLs que possam conter o token.
     const registros = response.data.slice(0, limit).map(ad => toRecord(ad, market, today)).filter(Boolean);
+    diagnostics?.push({ term: tema, received: response.data.length, retained: registros.length });
     lotes.push({ fonte: "meta", tema, registros });
   }
   return { pais: market, idioma: language, lotes };

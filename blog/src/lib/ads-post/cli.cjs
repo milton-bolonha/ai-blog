@@ -2,31 +2,43 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { randomUUID } = require("node:crypto");
 const { parseArgs, parseEnv } = require("node:util");
+const { envFile } = require("./host.cjs");
+const { autoPublishFlag } = require("./profile.cjs");
 const { settings, marketName, validateSettings, check, EditorialError, scheduled, queueFiles, root } = require("./settings.cjs");
-const { sourceLabels } = require("./source-catalog.cjs");
-const { indicators } = require("./metrics.cjs");
-const { generate } = require("./index.cjs");
-const { SourceInputError } = require("./sources.cjs");
-const { outputs, ledger } = require("./usage.cjs");
-const { catalog } = require("./article.cjs");
+const { showResults } = require("./results.cjs");
+const { SourceInputError } = require("./sources-import.cjs");
 
 const help = [
   "npm run ads             Buscar anúncios, escolher o título e gerar o post com IA",
   "npm run ads:titulos     Buscar anúncios e pedir à IA somente os títulos",
   "",
-  'Para direcionar a busca, use npm run ads -- --search "impressão offset"',
-  'Para manter seu título, use npm run ads -- --title "Como conferir a prova de cor?"',
-  "Sem biblioteca configurada, --search consulta referências públicas no Brasil, sem IA.",
+  'Para direcionar a busca, use npm run ads -- --search "tema do projeto"',
+  'Para ver apenas anúncios, use npm run ads -- --search "tema do projeto" --sem-ia',
+  'Para manter seu título, use npm run ads -- --title "Título do seu artigo"',
+  'npm run ads:noticias -- "tema" pesquisa só notícias, sem IA.',
+  "Sem integração, a busca faz um GET público no Ad Repository. Sem seleção, todas as fontes são aceitas.",
   "Os comandos com IA usam as fontes configuradas e podem gerar custos.",
-  "O terminal salva em .build/ads/ sem publicar. Mais opções em docs/ads-post.md.",
+  "O terminal salva em .build/ads/ sem publicar. Confira a instalação com npm run ads:check.",
 ].join("\n");
 
 function options(args) {
   const string = { type: "string" }, flag = { type: "boolean" };
-  const { values } = parseArgs({ args, options: {
-    help: { ...flag, short: "h" }, search: string, title: string, titles: flag,
+  const { values, positionals } = parseArgs({ args, allowPositionals: args.includes("--news"), options: {
+    help: { ...flag, short: "h" }, search: string, title: string, titles: flag, news: flag, "sem-ia": flag,
     "publish-at": string, disable: string, scheduled: flag,
   } });
+  if (values["sem-ia"] && !values.help) {
+    check(values.search && !values.titles && !values.scheduled && !values.news &&
+      values.title === undefined && values["publish-at"] === undefined,
+      'Use --sem-ia apenas com --search "tema" e exclusões opcionais.');
+  }
+  if (values.news && !values.help) {
+    check(!values.titles && !values.scheduled && values.title === undefined && values["publish-at"] === undefined,
+      "A pesquisa de notícias é manual e não gera posts.");
+    check(positionals.length === (values.search === undefined ? 1 : 0),
+      'Use npm run ads:noticias -- "tema da pesquisa".');
+    values.search ??= positionals[0];
+  }
   const overrides = {};
   const search = values.search;
   if (search !== undefined) {
@@ -40,38 +52,10 @@ function options(args) {
   return { ...values, overrides };
 }
 
-function publicSummary({ research, message, request, note }, log) {
-  const { term, items, libraries, unavailable, consulted } = research;
-  log("Referências públicas para “" + request.theme + "” · Brasil");
-  if (term !== request.theme) log("Termo usado nos portais · " + term);
-  log((consulted - unavailable.length) + "/" + consulted + " portais responderam · " + items.length + " referências exibidas");
-  if (unavailable.length) log("Indisponíveis · " + unavailable.join(", "));
-  for (const item of items) {
-    log("  " + [item.date, item.publisher, item.title].filter(Boolean).join(" · "));
-    log("  " + item.url);
-  }
-  log(note);
-  if (libraries.length) log("Bibliotecas disponíveis para consulta manual");
-  for (const { fonte, url } of libraries) log("  " + sourceLabels[fonte] + " · " + url);
-  if (libraries.some(item => item.fonte === "meta")) {
-    log("Para consultar peças diretamente na Meta, configure META_AD_LIBRARY_TOKEN em blog/.env.local.");
-  }
-  log(message);
-}
-
-function summary(report, log) {
-  if (report.research) return publicSummary(report, log);
-  if (report.matches?.length) {
-    log("Anúncios recebidos antes do filtro editorial · até 10");
-    for (const { fonte, title, url } of report.matches) {
-      log("  " + sourceLabels[fonte] + " · " + title);
-      if (url) log("  " + url);
-    }
-  }
-  if (report.skipped?.foraDaEscola) log("Fora da área gráfica · " + report.skipped.foraDaEscola);
-  if (report.skipped?.foraDaPauta) log("Fora do tema solicitado · " + report.skipped.foraDaPauta);
-  log((report.total ?? 0) + " registros · anúncios selecionados " + (report.eligible ?? 0));
+function showResearch(report, log) {
+  showResults(report, log);
   if (report.topAds?.length) {
+    const { indicators } = require("./metrics.cjs");
     log("Métricas dos anúncios selecionados · pesquisa em " + marketName(report.market));
     for (const group of report.topAds) {
       const top = group.anuncios[0].valor;
@@ -80,6 +64,9 @@ function summary(report, log) {
         indicators[group.metrica].label + " · máximo " + top + " · " + ids.join(", "));
     }
   } else if (report.eligible) log("Sem métricas comparáveis de anúncios nesta rodada.");
+}
+
+function showEditorial(report, log, message = report.message) {
   if (report.invalidChoices?.length) log("Sugestões inválidas descartadas · " + report.invalidChoices.length);
   if (report.choices.length) log("Notas editoriais dos títulos · relevância e atratividade estimadas");
   for (const choice of report.choices) {
@@ -88,7 +75,7 @@ function summary(report, log) {
       " · nota final " + choice.score + " · " + choice.title);
   }
   if (report.winner) log(report.winner.explanation);
-  log(report.message);
+  log(message);
 }
 
 function planRun({ parsed, ci, env, config, now, done, queue }) {
@@ -96,7 +83,7 @@ function planRun({ parsed, ci, env, config, now, done, queue }) {
     const next = scheduled(config, now, done, queue());
     if (!next) return;
     const publish = ci && env.GITHUB_EVENT_NAME === "schedule" && next.recurring === true &&
-      config.autoPublish === true && env.CMYK_ADS_AUTO_PUBLISH === "true";
+      config.autoPublish === true && Boolean(autoPublishFlag) && env[autoPublishFlag] === "true";
     return { id: next.id, overrides: next.item, publish };
   }
   const id = ci ? env.ADS_REQUEST_ID || "run-" + env.GITHUB_RUN_ID : randomUUID();
@@ -113,8 +100,12 @@ function saveResult({ report, markdown, cover }, { base, id, now, log, ci, env }
     fs.writeFileSync(target, data, { flag: "wx", mode: 0o600 });
     log(path.relative(root, target));
   };
-  summary(report, log);
   save("relatorio.json", JSON.stringify({ ...report, requestId: id }, null, 2) + "\n");
+  if (!ci && (report.research || report.matches || report.libraries)) {
+    const lines = [];
+    showResults(report, line => lines.push(line), true);
+    save("resultados.txt", [...lines, report.message, ""].join("\n"));
+  }
   if (markdown) {
     const slug = report.winner.slug;
     save(slug + ".jpg", cover.buffer);
@@ -128,17 +119,26 @@ function saveResult({ report, markdown, cover }, { base, id, now, log, ci, env }
   return { folder, report, markdown, cover };
 }
 
-async function run(args, { env = process.env, now = new Date(), log = console.log, base = outputs,
+async function run(args, { env = process.env, now = new Date(), log = console.log, base,
   config = settings, queue = queueFiles, fetchImpl = fetch } = {}) {
   const parsed = options(args);
   if (parsed.help) return log(help);
+  const { generate } = require("./index.cjs");
+  const { outputs, ledger } = require("./usage.cjs");
+  const { catalog } = require("./article.cjs");
+  base ??= outputs;
   const ci = env.GITHUB_ACTIONS === "true" && env.ADS_DELIVER === "true";
   const action = parsed.titles ? "Títulos com IA" : "Geração com IA";
-  log(parsed.search ? "Ads Post · Pesquisa de anúncios" : "Ads Post · " + action + ". A pesquisa e a IA podem gerar custos.");
+  if (parsed.news) {
+    check(env.GITHUB_ACTIONS !== "true", "Use a pesquisa de notícias apenas no terminal.");
+    log("Pesquisa de notícias · Sem IA");
+  } else {
+    log(parsed.search ? "Ads Post · Pesquisa de anúncios" : "Ads Post · " + action + ". A pesquisa e a IA podem gerar custos.");
+  }
   validateSettings(config);
-  const inventory = catalog(now);
+  const inventory = parsed.news ? [] : catalog(now);
   const usage = ledger(base);
-  const done = new Set([...inventory.map(p => p.adsRequest), ...usage.receipts().map(r => r.id)]);
+  const done = parsed.news ? new Set() : new Set([...inventory.map(p => p.adsRequest), ...usage.receipts().map(r => r.id)]);
   const plan = planRun({ parsed, ci, env, config, now, done, queue });
   if (!plan) return log("Agenda desligada ou sem pauta vencida.");
   const { id, publish, overrides } = plan;
@@ -147,25 +147,44 @@ async function run(args, { env = process.env, now = new Date(), log = console.lo
     usage.reserve(id, config, now, charged);
     if (ci) fs.appendFileSync(env.GITHUB_OUTPUT, "reserved=true\n");
   }
+  const output = { base, id, now, log, ci, env };
+  let localReport;
   const result = await generate({
     config, now, publish, env, fetchImpl, requestId: id, inventory, overrides,
     radarFile: env.GITHUB_ACTIONS === "true" ? undefined : path.join(base, "pesquisa_" + config.market + ".json"),
-    scheduled: parsed.scheduled, suggestOnly: parsed.titles, notify: step => log(step + "…"),
-    beforeSearch() { usage.checkAvailable(id, config, now); },
+    news: parsed.news, searchOnly: parsed["sem-ia"], scheduled: parsed.scheduled,
+    suggestOnly: parsed.titles, notify: step => log(step + "…"),
+    onResearch(report) {
+      if (env.GITHUB_ACTIONS === "true") return;
+      showResearch(report, log);
+      localReport = report;
+    },
+    beforeSearch(charged) { usage.checkAvailable(id, config, now, charged); },
     beforeAI() { reserve(true); },
+  }).catch(error => {
+    if (localReport) {
+      const message = error instanceof EditorialError ? error.message : "Falha após a pesquisa de anúncios.";
+      const report = { ...localReport, completed: false, publish: false, message };
+      showEditorial(report, log, "Geração interrompida. Nenhum artigo gerado.");
+      saveResult({ report }, output);
+      if (parsed.search) log("Para consultar só os anúncios, acrescente --sem-ia ao comando.");
+    }
+    throw error;
   });
   // Pautas repetidas e pesquisas concluídas sem candidatos também liberam a fila.
   if (parsed.scheduled && result.report.completed && !result.report.calls.analysis) reserve(false);
-  const saved = saveResult(result, { base, id, now, log, ci, env });
-  const { research } = result.report;
-  if (research && research.unavailable.length === research.consulted) {
+  if (!localReport) showResearch(result.report, log);
+  showEditorial(result.report, log);
+  const saved = saveResult(result, output);
+  const news = result.report.research;
+  if (news && news.unavailable.length === news.consulted) {
     throw new SourceInputError("Confira a conexão e tente novamente.");
   }
   return saved;
 }
 
 // Configuração privada do terminal. A Action usa apenas os segredos do job.
-function localEnvironment(env = process.env, file = path.join(root, "blog", ".env.local")) {
+function localEnvironment(env = process.env, file = envFile) {
   if (env.GITHUB_ACTIONS === "true" || !fs.existsSync(file)) return env;
   const values = parseEnv(fs.readFileSync(file, "utf8"));
   const result = { ...env };
@@ -179,7 +198,7 @@ function localEnvironment(env = process.env, file = path.join(root, "blog", ".en
 if (require.main === module) {
   const args = process.argv.slice(2);
   Promise.resolve().then(() => run(args, {
-    env: args.includes("--help") || args.includes("-h") ? {} : localEnvironment(),
+    env: args.includes("--help") || args.includes("-h") || args.includes("--news") ? process.env : localEnvironment(),
   })).catch(error => {
     if (error instanceof EditorialError || error instanceof SourceInputError) console.error(error.message);
     else if (error.code?.startsWith("ERR_PARSE_ARGS")) console.error("Parâmetros inválidos. Use npm run ads -- --help.");

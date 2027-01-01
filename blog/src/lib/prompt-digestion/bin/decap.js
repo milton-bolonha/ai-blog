@@ -228,7 +228,7 @@ ${adsFields(10)}
           - label: "Fontes"
             name: sources
             widget: object
-            hint: "Escolha quais fontes aceitar na pesquisa de anúncios. É preciso ter dados do país selecionado ou uma integração configurada. O YouTube é complementar."
+            hint: "Sem seleção, todas as fontes ficam habilitadas. Marque apenas as desejadas para limitar. Para pausar, desligue Ads Post. Sem integração, a busca usa o arquivo público Ad Repository. Notícias ficam separadas."
             fields:
 ${Object.entries(adsSources).map(([name, label]) => `              - { label: "${label}", name: ${name}, widget: boolean, default: true }`).join("\n")}
       - name: "autoPost"

@@ -1,11 +1,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { sources } = require("./source-catalog.cjs");
-const { markets, validRegion } = require("../post-region.cjs");
-
-const root = path.resolve(__dirname, "../../../..");
-const content = path.join(root, "content");
-const settings = require("../../../../content/settings/adsPost.json");
+const { root, content, settings, region: { markets, validRegion } } = require("./host.cjs");
 const weekdays = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
 const regions = new Intl.DisplayNames("pt-BR", { type: "region" });
 
@@ -50,7 +46,7 @@ function validateSettings(config) {
   check(validRegion(language, config.market),
     "Use pt, es ou en com o código de " + country + " (-" + config.market + ").");
   check(config.output === "draft" &&
-    config.maxDraftsPerRun === 1 && config.timezone === "America/Sao_Paulo", "Confira os padrões da edição CMYK.");
+    config.maxDraftsPerRun === 1 && config.timezone === "America/Sao_Paulo", "Confira a saída em rascunho, o limite por rodada e o fuso.");
   for (const key of ["enabled", "manualEnabled", "publishEnabled", "scheduleEnabled"]) {
     check(typeof config[key] === "boolean", "Interruptor editorial inválido.");
   }
@@ -59,8 +55,11 @@ function validateSettings(config) {
     check(Number.isInteger(config[key]) && config[key] >= min && config[key] <= max, "Limite inválido em " + key + ".");
   }
   check(Array.isArray(config.themes) && config.themes.length && config.themes.length <= 50 &&
-    config.themes.every(t => line(t, 100)), "Informe os temas da escola.");
-  check(sources.every(key => typeof config.sources?.[key] === "boolean"), "Revise os interruptores das fontes.");
+    config.themes.every(t => line(t, 100)), "Informe os temas do projeto.");
+  const flags = config.sources;
+  check(flags === undefined || (flags && typeof flags === "object" && !Array.isArray(flags) &&
+    Object.entries(flags).every(([key, active]) => sources.includes(key) && typeof active === "boolean")),
+    "Revise os interruptores das fontes.");
   check(weekdays.includes(config.weekday) && ["daily", "weekly", "interval"].includes(config.frequency) &&
     typeof config.time === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(config.time), "Agenda inválida. Confira dia, frequência e hora.");
   if (config.frequency === "interval") intervalStart(config);

@@ -7,7 +7,7 @@ const catalog = {
   tiktokTop: ["TikTok Top Ads", "inspiracao"],
   youtube: ["YouTube com promoção declarada", "promocao"],
   youtubeGeral: ["YouTube geral", "video"],
-  portais: ["Portais e entidades gráficas", "conteudo"],
+  portais: ["Portais de notícias (contexto editorial)", "conteudo"],
   searchConsole: ["Search Console", "consulta"],
   keywordPlanner: ["Planejador de palavras-chave", "palavra-chave"],
 };
@@ -18,4 +18,11 @@ const sourceType = name => catalog[name]?.[1];
 const isAdSource = name => sourceType(name) === "anuncio";
 const isVideoSource = name => ["promocao", "video"].includes(sourceType(name));
 
-module.exports = { sources, sourceLabels, sourceType, isAdSource, isVideoSource };
+function enabledSources({ enabled, sources: flags, sourcesDisabled = [] }) {
+  if (enabled === false) return [];
+  const selected = sources.filter(name => flags?.[name] === true);
+  // Uma seleção vazia significa todas. Exclusões da rodada sempre prevalecem.
+  return (selected.length ? selected : sources).filter(name => !sourcesDisabled.includes(name));
+}
+
+module.exports = { sources, sourceLabels, sourceType, isAdSource, isVideoSource, enabledSources };
