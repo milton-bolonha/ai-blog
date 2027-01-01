@@ -910,7 +910,7 @@ sub {
   margin-bottom: 1.25rem;
   font-size: .875rem;
   a { font-weight: 650; text-decoration: underline; }
-  a.story-link {
+  a.story-link, button.share-art {
     display: inline-flex;
     align-items: center;
     gap: .35rem;
@@ -922,6 +922,15 @@ sub {
     white-space: nowrap;
     &:hover { text-decoration: underline; }
     &:focus-visible { outline-color: var(--reading-accent); }
+  }
+  button.share-art {
+    color: inherit;
+    font: inherit;
+    font-weight: 650;
+    border: 1px solid currentColor;
+    background: transparent;
+    cursor: pointer;
+    &:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   }
   span + span::before { content: "·"; margin-right: .65rem; }
 }

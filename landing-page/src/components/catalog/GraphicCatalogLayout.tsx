@@ -14,10 +14,11 @@ interface CatalogLayoutProps {
   path: string;
   image?: GraphicCatalogItem["image"];
   bookTitle?: string;
+  noindex?: boolean;
   children: ReactNode;
 }
 
-export function GraphicCatalogLayout({ title, description, path, image, bookTitle, children }: CatalogLayoutProps) {
+export function GraphicCatalogLayout({ title, description, path, image, bookTitle, noindex, children }: CatalogLayoutProps) {
   return (
     <>
       <Seo data={{
@@ -29,6 +30,7 @@ export function GraphicCatalogLayout({ title, description, path, image, bookTitl
         featuredImage: image?.src,
         imageAlt: image?.alt,
         bookTitle,
+        noindex,
       }} />
       <div className={styles.page}>
         <Header />

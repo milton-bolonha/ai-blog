@@ -19,7 +19,7 @@ Você precisa de 200 cardápios para sexta-feira. Daqui a um mês, metade dos pr
 
 A preparação da offset envolve chapas e acerto de máquina. A impressão digital recebe uma imagem digital e facilita alternar conteúdos entre exemplares. O papel disponível, a capacidade do equipamento e o acabamento pesam junto com a tiragem. Cada gráfica tem sua estrutura de custos. [Como a Heidelberg avalia trabalhos para offset e digital](https://www.heidelberg.com/global/en/print_and_packaging/products/digital_printing/special_content/the_business_model_is_key.jsp)
 
-## Coloque as duas propostas na mesma conta
+## Quanto custa cada tiragem de cardápios?
 
 Suponha duas cotações fictícias para o mesmo cardápio, mesmo papel, mesmo corte e uma única versão. A proposta A cobra R$ 180 de preparação e R$ 2,10 por exemplar. A proposta B cobra R$ 780 de preparação e R$ 0,90 por exemplar. Os valores servem apenas para o exercício.
 
@@ -39,4 +39,8 @@ Para 200 cardápios, divida cada total por 200. Uma peça sai por R$ 3,00 em A e
 
 Escreva “200 unidades, sendo 50 de cada um de quatro restaurantes”. Peça que o fornecedor discrimine a preparação das versões e informe se consegue agrupá-las. Se cada cardápio levar um código individual, inclua a conferência dos dados e a ordem de entrega no pedido. [Como conferir um lote com dados variáveis](/blog/dados-variaveis-conferir-lote/)
 
+Compare agora 200 cardápios iguais com 200 cardápios numerados, cada um com um código próprio. O papel e o corte continuam iguais. Na segunda cotação, peça o custo de preparar os dados e conferir os códigos. Com o total revisado, divida novamente por 200. A tabela cobre apenas a versão com a arte repetida.
+
 Antes de fechar, peça a cada gráfica que confirme disponibilidade do mesmo papel, prova incluída, prazo do acabamento e custo de uma reposição de 50 peças. Se os cardápios restantes perderem a validade no mês seguinte, compare quanto custa ter **200 peças úteis na sexta-feira**. Essa é a quantidade que resolve o pedido.
+
+Registre a combinação escolhida na [ordem de produção gráfica](/blog/ordem-de-producao-grafica/) e use o [app de OP](/apps/op/) para ensaiar a passagem do pedido do atendimento para a produção.

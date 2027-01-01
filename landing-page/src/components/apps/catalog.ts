@@ -8,6 +8,22 @@ export const graphicApps = [
 
 export type GraphicAppSlug = typeof graphicApps[number]['slug'];
 
+type Reading = { section: string; title: string };
+
+export const appReadings = {
+  imposicao: [{ section: "imposicao-quantas-pecas-cabem-na-folha", title: "Calcular o aproveitamento da folha" }],
+  op: [{ section: "ordem-de-producao-grafica", title: "Como preencher a OP" }],
+  modelagem: [{ section: "sangria-corte-margem-de-seguranca", title: "Entender corte e sangria" }],
+  preflight: [
+    { section: "preflight-pdf-antes-da-grafica", title: "Conferir o PDF" },
+    { section: "workshop", title: "Workshop de PDF" },
+  ],
+  livro: [
+    { section: "calcular-lombada-de-livro", title: "Entender a lombada" },
+    { section: "workshop/capa-dura", title: "Workshop de capa dura" },
+  ],
+} satisfies Record<GraphicAppSlug, Reading[]>;
+
 export const appIllustrations = {
   op: { src: "/box-1.jpg", alt: "Prancha de ordem de produção para impressão" },
   modelagem: { src: "/box-2.jpg", alt: "Prancha de modelagem da peça para impressão" },

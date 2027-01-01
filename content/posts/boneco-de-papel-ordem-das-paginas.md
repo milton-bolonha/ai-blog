@@ -31,4 +31,6 @@ Faça um PDF simples, com oito páginas individuais, cada uma com seu número e 
 
 Folheie a prova em ordem. Se os números vierem na sequência correta, mas metade das setas apontar para baixo, concentre a revisão na virada da folha. Se as setas estiverem alinhadas e faltar o par central, confira as folhas escolhidas para a impressão e a ordem de encaixe.
 
+Ao repetir o teste com mais folhas encaixadas, olhe o lado oposto ao grampo. Se as folhas do centro avançarem para fora, [meça o deslocamento das páginas antes do refile](/blog/compensacao-de-creep-grampo-canoa/).
+
 Antes de entregar o miolo, pergunte quem fará a imposição. Quando essa etapa fica com a gráfica, envie o PDF em páginas individuais na ordem de leitura solicitada. Guarde o boneco numerado como referência de montagem e use uma foto do centro aberto para comunicar uma dúvida específica.

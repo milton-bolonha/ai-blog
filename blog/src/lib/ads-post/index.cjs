@@ -43,8 +43,8 @@ function adPreview(found, theme, selected) {
   const matchesTheme = searchMatcher(theme);
   const choices = new Set(selected.map(ad => ad.fonte + "/" + ad.id));
   const matches = [], other = [];
-  for (const { fonte, id, titulo, texto, url, data, network } of found) {
-    const item = { fonte, network, title: titulo || texto, text: titulo && texto !== titulo ? texto : "", url, date: data,
+  for (const { fonte, id, autor, titulo, texto, url, data, network } of found) {
+    const item = { fonte, id, advertiser: autor, network, title: titulo || texto, text: titulo && texto !== titulo ? texto : "", url, date: data,
       selected: choices.has(fonte + "/" + id) };
     (matchesTheme(titulo + " " + texto) ? matches : other).push(item);
   }
@@ -168,4 +168,4 @@ async function generate({
   return writeArticle({ report, engine, business, inventory, requestId, now, notify, publish });
 }
 
-module.exports = { generate };
+module.exports = { generate, writeArticle };

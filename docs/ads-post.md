@@ -1,6 +1,6 @@
 # Ads Post · Da pesquisa de anúncios à publicação
 
-**Comando único na raiz** — `npm run ads`. A partir de anúncios reais, o gerador seleciona uma pauta, compara títulos e cria um rascunho com capa. O comando não recebe caminho de arquivo e o título é opcional. Só a agenda autorizada pode publicar automaticamente.
+**Comando único na raiz** — `npm run ads:post`. A partir de anúncios reais, o gerador seleciona uma pauta, compara títulos e inclui o artigo validado com capa no acervo local. Para gerar apenas a versão privada use `npm run ads:post -- --rascunho`. O terminal não faz Git, publicação externa nem disparo de mensagens.
 
 ## Sumário
 
@@ -18,7 +18,7 @@
 <a id="terminal"></a>
 ## Preparar a geração
 
-Use a [instalação da raiz](../README.md#inicio) com Node 26.15.1. Experimente `npm run ads -- --search "impressão offset"` sem cadastrar token. A redação requer uma chave de IA. O acesso direto à [Biblioteca da Meta](https://www.facebook.com/ads/library/api/) é opcional. Se for utilizá-lo, guarde a chave autorizada no ambiente ou em `blog/.env.local`. Nunca salve segredos no Decap.
+Use a [instalação da raiz](../README.md#inicio) com Node 26.15.1. Experimente `npm run ads:post -- --search "impressão offset"` sem cadastrar token. A redação requer uma chave de IA. O acesso direto à [Biblioteca da Meta](https://www.facebook.com/ads/library/api/) é opcional. Se for utilizá-lo, guarde a chave autorizada no ambiente ou em `blog/.env.local`. Nunca salve segredos no Decap.
 
 ```dotenv
 META_AD_LIBRARY_TOKEN=
@@ -29,23 +29,27 @@ A chamada de IA pode gerar cobrança. O terminal aceita também `OPENAI_API_KEY`
 
 | Objetivo | Comando na raiz |
 | --- | --- |
-| Pesquisar, escolher e escrever | `npm run ads` |
+| Pesquisar, escolher e escrever | `npm run ads:post` |
 | Comparar títulos sem redigir nem criar imagem | `npm run ads:titulos` |
-| Listar anúncios sem usar IA mesmo com a chave configurada | `npm run ads -- --search "impressão offset" --sem-ia` |
+| Listar anúncios sem usar IA mesmo com a chave configurada | `npm run ads:post -- --search "impressão offset" --sem-ia` |
 | Consultar portais de notícias sem usar IA | `npm run ads:noticias -- "programação web"` |
-| Direcionar a pesquisa de anúncios | `npm run ads -- --search "adesivo de vitrine"` |
-| Conservar um título e sugerir uma data | `npm run ads -- --title "Como imprimir adesivo de vitrine com leitura pela rua?" --publish-at 2030-07-10T08:30:00-03:00` |
-| Ignorar determinadas fontes na rodada | `npm run ads -- --disable google,linkedin` |
-| Ver ajuda sem consultar serviços | `npm run ads -- --help` |
+| Direcionar a pesquisa de anúncios | `npm run ads:post -- --search "adesivo de vitrine"` |
+| Conservar um título e sugerir uma data | `npm run ads:post -- --title "Como imprimir adesivo de vitrine com leitura pela rua?" --publish-at 2030-07-10T08:30:00-03:00` |
+| Ignorar determinadas fontes na rodada | `npm run ads:post -- --disable google,linkedin` |
+| Ver ajuda sem consultar serviços | `npm run ads:post -- --help` |
 | Conferir o cadastro, o perfil, os temas e as ilustrações sem rede | `npm run ads:check` |
 | Preparar uma cópia local sem a identidade da escola | `npm run ads:kit` |
 
-O resultado fica em `.build/ads/BR/<rodada>/` para o Brasil. O `relatorio.json` explica as exclusões, a origem das referências, as métricas e as notas de cada título. Quando há um vencedor e a redação está ativa, o Markdown e o JPEG têm o mesmo nome-base. O terminal conserva `draft: true` e não edita o blog. Para ver o artigo no Decap, use o botão após configurar a [integração](#ativar). Os exemplos de texto e anúncios servem exclusivamente aos testes automatizados.
+O registro privado fica em `.build/ads/BR/<rodada>/` para o Brasil. O `relatorio.json` explica as exclusões, a origem das referências, as métricas e as notas de cada título. Quando há redação, essa pasta conserva a capa e uma cópia com `draft: true`.
+
+Na geração explícita pelo terminal local, o [módulo de entrada](../blog/src/lib/ads-post/local-entry.cjs) usa o resultado validado em memória para gravar `content/posts/<slug>.md` e `content/public/posts/capas/<slug>.jpg`. A versão do acervo vem com `draft: false` e `reviewed: false`. A data continua valendo. O próximo build inclui o texto quando chegar a data de publicação. A marca de revisão é informativa. Nenhum arquivo existente é substituído e identificadores internos e relatórios ficam fora do acervo.
+
+Use `--rascunho` para manter apenas a saída privada. Consultas com `--sem-ia`, notícias e sugestões de títulos não criam artigos. Chamadas programáticas, testes, CI, agendamento e botão do painel preservam seus próprios fluxos. As regras de aprovação da agenda abaixo valem para publicação externa.
 
 <a id="pesquisa-publica"></a>
 ## Conferir anúncios e pesquisar notícias
 
-**Anúncios** — `npm run ads -- --search "programação web"` consulta uma origem por rodada, na [ordem configurada](#importacao). Sem integração nem lote, faz um GET no [Ad Repository](https://www.adsrepository.com/ads). Exibe as redes encontradas, trechos e links para os cartões. Um resultado pode ficar fora da pauta da escola mesmo quando contém os termos.
+**Anúncios** — `npm run ads:post -- --search "programação web"` consulta uma origem por rodada, na [ordem configurada](#importacao). Sem integração nem lote, faz um GET no [Ad Repository](https://www.adsrepository.com/ads). Exibe as redes encontradas, trechos e links para os cartões. Um resultado pode ficar fora da pauta da escola mesmo quando contém os termos.
 
 O terminal mostra até dez peças com todos os termos relevantes no título ou no texto, antes do filtro do setor. O arquivo local `resultados.txt` lista as demais peças com texto em grupo separado. O JSON identifica os dois conjuntos em `matches` e `other`. A busca explícita exige os termos completos para gerar. O gerador mantém a verificação de setor, anunciante, independência e duplicidade. Com IA configurada, uma pauta elegível pode consumir créditos. A busca de notícias nunca é acionada em caso de falha.
 
@@ -93,7 +97,7 @@ O HTML precisa confirmar a consulta e o país. Bloqueio, formato inesperado ou p
 4. No terminal, uma exportação existente em `.build/ads/pesquisa_BR.json` é encontrada automaticamente para o Brasil. O sufixo segue o mercado, por exemplo `pesquisa_PT.json`. A Action nunca procura esse arquivo no repositório.
 5. Sem essas configurações, um GET público faz a pesquisa sem token. Uma falha ou recusa de uma fonte já escolhida nunca dispara troca de origem automática.
 
-Um lote salvo sem `validoAte` só permite revisão. Para permitir publicação recorrente, a coleta deve incluir uma validade futura com fuso, como `2030-06-05T21:00:00-03:00`. O gerador rejeita validade malformada ou vencida. Reutilizar uma pesquisa não atualiza os anúncios.
+Na agenda, um lote salvo sem `validoAte` só permite revisão. Para permitir publicação recorrente, a coleta deve incluir uma validade futura com fuso, como `2030-06-05T21:00:00-03:00`. O gerador rejeita validade malformada ou vencida. Reutilizar uma pesquisa não atualiza os anúncios.
 
 Só na integração própria, o [leitor de fontes](../blog/src/lib/ads-post/sources.cjs) solicita dados via POST JSON por padrão. Envia `pais`, `idioma`, `temas`, `fontes` e `limitePorFonte`. Com `ADS_PROVIDER_METHOD=GET`, repete `temas` e `fontes` na consulta. Os dois métodos exigem autorização da origem. Uma resposta HTTP pode omitir `versao` quando já vier com `lotes`. O formato de arquivo requer `versao: 2`.
 
@@ -161,7 +165,9 @@ A IA estima intenção e qualidade. Para conferir se a pauta ajudou o leitor, ac
 
 ### 2. Botão no Decap
 
-Configure o Netlify Identity da escola por convite e o Git Gateway para o repositório correto. Dê ao usuário editorial o papel `editor` ou `admin` em `app_metadata.roles`. A Function valida o domínio de origem, a sessão e o papel antes de consultar ou disparar a Action. Credenciais de coleta e redação ficam fora do navegador.
+O botão do Gateway requer Netlify Identity por convite e o papel `editor` ou `admin` em `app_metadata.roles`. A Function valida a origem, a sessão e o papel antes de consultar ou disparar a Action. Credenciais de coleta e redação ficam fora do navegador. Em instalações novas, veja a [opção de login pelo GitHub](marketing.md#cidades-e-decap). Esse modo oculta o botão e preserva o fluxo pelo terminal e Actions.
+
+Use o [radar](radar.md) para comparar anunciantes do histórico e [Search Console](marketing.md) para revisar uma página existente ou produzir um rascunho independente por busca. São leituras separadas do gerador de anúncios.
 
 Entre em **/blog/admin/ → Settings → Ads Post** e salve as preferências. Clique em **Gerar post por anúncios agora**. A [tela](../content/public/admin/ads-post.js) acompanha o pedido por ID e mostra **Abrir rascunho** quando confirma a gravação. Se perder a conexão, confira a execução antes de repetir. A agenda do GitHub funciona independentemente de uma sessão do Identity.
 

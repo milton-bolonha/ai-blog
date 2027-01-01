@@ -26,6 +26,6 @@ Pergunte à gráfica como ela recebe essa informação. No fluxo documentado pel
 ## Faça duas conferências no PDF de entrega
 
 1. **Confira o conteúdo da máscara isolada.** Amplie a borda interna do anel e procure letras, fundos ou pequenos objetos que tenham sobrado. Se o trabalho usar uma cor especial, isole a separação de verniz na prévia de saída para ver o que ela contém.
-2. **Confira a posição sobre a impressão.** Em uma cópia de conferência, sobreponha a máscara à arte numa cor de contraste e com transparência. Alinhe as páginas pela mesma origem, em escala de 100%, e observe as bordas externa e interna. Se a borda direita coincidir e a esquerda escapar, confira a escala. Se as duas escaparem para o mesmo lado, confira a posição.
+2. **Confira a posição sobre a impressão.** Em uma cópia de conferência, sobreponha a máscara à arte numa cor de contraste e com transparência. Confira as [caixas de página dos dois PDFs](/blog/conferir-caixas-do-pdf/) e alinhe as páginas pela mesma origem em escala de 100%. Observe as bordas externa e interna. Se a borda direita coincidir e a esquerda escapar, confira a escala. Se as duas escaparem para o mesmo lado, confira a posição.
 
 Essa sobreposição colorida serve para inspeção. Na entrega, use os PDFs com as cores e a estrutura pedidas no orçamento. Se houver um filete muito fino acompanhando o anel, peça à produção a espessura mínima e a tolerância de registro para o papel e o acabamento escolhidos. A decisão pode ser engrossar o anel de verniz ou simplificar seu desenho antes da aprovação.

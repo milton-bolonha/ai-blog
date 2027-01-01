@@ -3,6 +3,13 @@ const countryOptions = markets.map(value => ({ value, label: marketName(value) +
   .sort((a, b) => a.label.localeCompare(b.label, "pt-BR"));
 
 const { sourceLabels: adsSources } = require("../../ads-post/source-catalog.cjs");
+const { services: cityServices } = require("../../../../../landing-page/content/cities.json");
+const { pricingSection } = require("../../../../../landing-page/content/home/pricing.json");
+const selectOptions = items => JSON.stringify(items.map(({ id, name }) => ({ label: name, value: id })));
+const cityProducts = [
+  { id: "arte-final-para-designers", name: "Arte-Final para Designers" },
+  ...pricingSection.plans.map(({ slug, name }) => ({ id: slug, name })),
+];
 
 const adsFields = (indent) => [
   '{ label: "Modo", name: mode, widget: select, default: auto, options: [{ label: "Automático sem título", value: auto }, { label: "Tema", value: theme }, { label: "Título fixo", value: fixedTitle }, { label: "Apenas sugestões", value: suggestOnly }] }',
@@ -10,31 +17,44 @@ const adsFields = (indent) => [
   '{ label: "Tema", name: theme, widget: string, required: false, hint: "No modo Tema, informe de 3 a 100 caracteres." }',
 ].map(field => " ".repeat(indent) + "- " + field).join("\n");
 
+// O Gateway resolve o repositório no projeto da Netlify. Nunca deduzir outro destino
+// a partir do nome histórico usado pelo atualizador do blog.
+function editorialBackend(siteUrl, repo) {
+  const backend = { name: "git-gateway", branch: "cmyk" };
+  if (repo) {
+    if (!/^[a-z0-9][a-z0-9-]{0,38}\/[a-z0-9_][a-z0-9_.-]{0,99}$/i.test(repo) || /\.git$/i.test(repo)) {
+      throw new Error("DECAP_GITHUB_REPO deve conter proprietário/repositório da escola.");
+    }
+    Object.assign(backend, { name: "github", repo, site_domain: new URL(siteUrl).hostname });
+  }
+  return JSON.stringify(backend);
+}
+
+function mediaLibrary(name, key) {
+  const cloud_name = String(name ?? "").trim();
+  const api_key = String(key ?? "").trim();
+  if (!cloud_name || !api_key) return "";
+  return "media_library: " + JSON.stringify({ name: "cloudinary", config: { cloud_name, api_key } });
+}
+
 const decapConfig = (
-  gitRepo,
+  _gitRepo,
   siteUrl,
   cloudName,
   cloudApiKey,
   markLogo,
   nextVersion,
-  version
-) => `backend:
-  name: git-gateway
-  repo: ${gitRepo}
-  branch: cmyk
-  site_domain: ${siteUrl}
+  version,
+  githubRepo = process.env.DECAP_GITHUB_REPO
+) => `backend: ${editorialBackend(siteUrl, githubRepo)}
 
 media_folder: "content/public/posts"
 public_folder: "/blog/posts"
-media_library:
-  name: cloudinary
-  config:
-    cloud_name: ${cloudName}
-    api_key: ${cloudApiKey}
+${mediaLibrary(cloudName, cloudApiKey)}
 
 publish_mode: simple
 
-logo_url: ${markLogo}
+logo_url: ${JSON.stringify(markLogo ?? "")}
 
 slug:
   encoding: "ascii"
@@ -193,12 +213,36 @@ ${adsFields(6)}
     editor:
       preview: false
     files:
+      - name: competitors
+        label: "Radar de concorrentes"
+        file: "content/settings/competitors.json"
+        description: "Compare marcas públicas com os anúncios coletados. O cadastro não dispara consultas nem visita sites."
+        fields:
+          - label: "Empresas acompanhadas"
+            name: competitors
+            widget: list
+            required: false
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "Monitorar", name: enabled, widget: boolean, default: true }
+              - { label: "Nome público", name: name, widget: string }
+              - { label: "Site oficial", name: website, widget: string, required: false, hint: "Use o endereço HTTPS público, sem parâmetros." }
+              - { label: "Outros nomes do anunciante", name: aliases, widget: list, required: false }
+              - label: "Relação com a escola"
+                name: relationship
+                widget: select
+                default: verificar
+                options:
+                  - { label: "A verificar", value: verificar }
+                  - { label: "Concorrente direto", value: direto }
+                  - { label: "Alternativa", value: alternativa }
       - name: adsPost
         label: "Ads Post"
         file: "content/settings/adsPost.json"
         description: "Gere um rascunho agora ou ajuste a pesquisa e a agenda. Salvar preferências não dispara a geração manual."
         fields:
-          - { label: "Gerar agora", name: adsButton, widget: adsPost, required: false, hint: "Gera um rascunho com as últimas preferências salvas." }
+${githubRepo ? '          - { label: "Geração por anúncios", name: adsButton, widget: hidden, required: false }' :
+  '          - { label: "Gerar agora", name: adsButton, widget: adsPost, required: false, hint: "Gera um rascunho com as últimas preferências salvas." }'}
           - { label: "Habilitar Ads Post", name: enabled, widget: boolean }
           - { label: "Permitir geração manual", name: manualEnabled, widget: boolean }
           - label: "País da pesquisa e do SEO"
@@ -371,6 +415,45 @@ ${Object.entries(adsSources).map(([name, label]) => `              - { label: "$
             hint: "{}"
             default: "{}"
             required: false
+      - name: cities
+        label: "Cidades e serviços da escola"
+        file: "landing-page/content/cities.json"
+        description: "O diretório oferece consultas por destino. Confirme a disponibilidade com a escola antes de anunciar prazos ou condições locais."
+        fields:
+          - label: "Serviços para consulta"
+            name: services
+            widget: list
+            min: 1
+            collapsed: true
+            summary: "{{fields.name}}"
+            hint: "Preserve identificadores já publicados. Depois de salvar um novo serviço, aguarde o build e recarregue o editor para vê-lo nas opções por cidade."
+            fields:
+              - { label: "Identificador", name: id, widget: string, pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', "Use minúsculas, números e hífens."] }
+              - { label: "Serviço", name: name, widget: string }
+              - { label: "O que consultar", name: description, widget: text }
+              - label: "Assunto no formulário"
+                name: product
+                widget: select
+                options: ${selectOptions(cityProducts)}
+          - label: "Cidades e regiões"
+            name: cities
+            widget: list
+            min: 1
+            collapsed: true
+            summary: "{{fields.name}} · {{fields.id}}"
+            hint: "Mantenha os destinos publicados e seus identificadores para preservar os links."
+            fields:
+              - { label: "Identificador da URL", name: id, widget: string, pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', "Use minúsculas, números e hífens."] }
+              - { label: "Cidade ou região", name: name, widget: string }
+              - label: "Restringir serviços nesta cidade"
+                name: serviceIds
+                widget: select
+                multiple: true
+                required: false
+                options: ${selectOptions(cityServices)}
+                hint: "Deixe sem seleção para oferecer todos os serviços para consulta."
+              - { label: "Informação local verificada", name: localDetails, widget: text, required: false, hint: "Inclua condições reais que sejam úteis para este destino. Não anuncie filiais, fretes ou prazos sem confirmação." }
+              - { label: "Incluir página da cidade no sitemap e permitir indexação", name: indexable, widget: boolean, default: false, required: false, hint: "Ative somente após revisão. Requer texto local próprio, diferente das demais cidades." }
       - name: "integrations"
         label: "Third-Party Integrations"
         file: "content/settings/integrations.json"
@@ -384,14 +467,14 @@ ${Object.entries(adsSources).map(([name, label]) => `              - { label: "$
                   label: "Cloud Name (id)",
                   name: "cloudName",
                   widget: string,
-                  hint: "xxxxxxxxx",
+                  hint: "Para usar a biblioteca local, deixe Cloud Name e API Key em branco.",
                   required: false,
                 }
               - {
                   label: "Api Key",
                   name: "cloudApiKey",
                   widget: string,
-                  hint: "xxxxxxxxx",
+                  hint: "Somente a API Key pública do Cloudinary. Nunca informe o API Secret.",
                   required: false,
                 }
               - {
@@ -429,9 +512,11 @@ ${Object.entries(adsSources).map(([name, label]) => `              - { label: "$
                   label: "Analytics ID",
                   name: "gaID",
                   widget: string,
-                  hint: "G-",
+                  pattern: ['^$|^G-(?!X+$)[A-Z0-9]{6,16}$', "Use o ID de medição G- do fluxo da Web."],
+                  hint: "ID de medição do Google Analytics 4 (G-…). Deixe em branco se configurar o GA4 pelo Tag Manager.",
                   required: false,
-                }              
+                }
+              - { label: "Google Tag Manager", name: "gtmID", widget: string, required: false, pattern: ['^$|^GTM-(?!X+$)[A-Z0-9]{4,16}$', "Use o identificador GTM- do contêiner."], hint: "Opcional. O contêiner tem prioridade sobre o ID do GA4. Configure as tags no Tag Manager." }
       - name: "business"
         label: "Business Settings"
         file: "content/settings/business.json"
@@ -831,12 +916,12 @@ ${Object.entries(adsSources).map(([name, label]) => `              - { label: "$
           - label: "GitHub Repository"
             name: gitRepo
             widget: string
-            hint: "usuário/repositório"
+            hint: "Repositório do atualizador. O destino de edição do Decap é definido no build."
             required: true
           - label: "GitHub Username"
             name: gitUser
             widget: string
-            hint: "usuário/repositório"
+            hint: "Usuário do atualizador. Este campo não concede acesso ao editor."
             required: true
           - label: "GitHub E-mail"
             name: gitEmail
@@ -860,7 +945,7 @@ ${Object.entries(adsSources).map(([name, label]) => `              - { label: "$
             name: message
             widget: hidden
             required: false
-            hint: "Check to update. New version available: ${nextVersion}."
+            hint: ${JSON.stringify("Check to update. New version available: " + (nextVersion || "") + ".")}
           - label: "Custom NextJS Source"
             name: customNextSource
             widget: string
@@ -871,7 +956,7 @@ ${Object.entries(adsSources).map(([name, label]) => `              - { label: "$
             widget: boolean
             required: true
             default: false
-            hint: "Receive updates for the next version: ${version}."
+            hint: ${JSON.stringify("Receive updates for the next version: " + (version || "") + ".")}
 `;
 
 module.exports = decapConfig;

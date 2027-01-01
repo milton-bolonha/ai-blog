@@ -1,7 +1,11 @@
 const { PHASE_DEVELOPMENT_SERVER } = require("next/constants");
+const { googleIntegration } = require("../content/settings/integrations.json");
+const { measurementSettings } = require("../content/measurement/settings.cjs");
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  experimental: { externalDir: true },
+  env: measurementSettings(googleIntegration, process.env),
   reactStrictMode: true,
   trailingSlash: true,
   images: {

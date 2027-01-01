@@ -70,9 +70,9 @@ jobs:
           CHATGPT_API_KEY: ${{ secrets.CHATGPT_API_KEY }}
         run: |
           if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
-            npm run ads -- --scheduled
+            npm run ads:post -- --scheduled
           else
-            npm run ads
+            npm run ads:post
           fi
       - name: Guardar somente os recibos de novas rodadas
         if: always() && steps.live.outputs.reserved == 'true'

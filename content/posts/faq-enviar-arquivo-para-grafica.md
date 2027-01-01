@@ -23,7 +23,7 @@ Sim. Informe quantidade, versões, tamanho fechado e aberto quando houver dobra,
 
 ## Mando uma foto da tela, o PDF ou o arquivo aberto?
 
-Para produção, entregue o formato que a gráfica pediu. Para um fluxo em PDF, uma foto da tela serve como referência visual. Se o fornecedor também vai editar a arte, combine a entrega do documento aberto e dos vínculos de que ele precisa. Guarde o original com texto editável para poder corrigir nomes depois.
+Para produção, entregue o formato que a gráfica pediu. Se a gráfica quer um [PDF para impressão](/blog/o-que-e-um-pdf-para-impressao/), uma foto da tela serve como referência visual. Se o fornecedor também vai editar a arte, combine a entrega do documento aberto e dos vínculos de que ele precisa. Guarde o original com texto editável para poder corrigir nomes depois.
 
 ## Preciso colocar as peças lado a lado na folha?
 
@@ -40,3 +40,5 @@ Use a revisão no celular para tarefas que consegue conferir ali, como grafia e 
 ## O que escrevo junto com o arquivo final?
 
 Uma mensagem possível é: “Segue `convite_r04.pdf`, duas páginas, frente e verso. O nome e a data desta revisão estão aprovados. Favor confirmar formato final, orientação do verso e recebimento da versão 04 antes de produzir as 300 unidades”. Se houver mudança, envie uma nova revisão e diga expressamente qual ela substitui. Assim todos conseguem apontar para o mesmo arquivo.
+
+Para praticar o primeiro envio, siga o [workshop de fechamento de PDF](/blog/workshop/). Você recebe um pedido de exemplo e confere as duas faces da peça antes de liberar o arquivo.

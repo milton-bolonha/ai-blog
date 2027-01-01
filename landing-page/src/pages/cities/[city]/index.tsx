@@ -1,9 +1,9 @@
 import type { GetStaticPaths, GetStaticProps } from "next";
-import StaticRedirect from "@/components/commons/StaticRedirect";
-import cities from "../../../../content/cities.json";
+import CityServices from "@/components/catalog/CityServices";
+import { cities } from "@/lib/city-services";
 
-export default function FormerCityPage({ name }: { name: string }) {
-  return <StaticRedirect href={`/cities/?cidade=${encodeURIComponent(name)}`} label={`Consultar a escola sobre ${name}`} />;
+export default function CityPage({ id }: { id: string }) {
+  return <CityServices destination={cities.find(city => city.id === id)} />;
 }
 
 export const getStaticPaths: GetStaticPaths = () => ({
@@ -13,5 +13,5 @@ export const getStaticPaths: GetStaticPaths = () => ({
 
 export const getStaticProps: GetStaticProps = ({ params }) => {
   const city = cities.find(item => item.id === params?.city);
-  return city ? { props: { name: city.name } } : { notFound: true };
+  return city ? { props: { id: city.id } } : { notFound: true };
 };

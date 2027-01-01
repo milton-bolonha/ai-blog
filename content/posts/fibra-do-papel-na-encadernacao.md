@@ -31,4 +31,6 @@ Imagine um livro de 140 × 210 mm com lombada de 210 mm. Desenhe uma página na 
 
 O papel reage às mudanças de umidade de maneiras diferentes nos dois sentidos. Em brochuras de lombada colada, a montagem com fibra transversal pode contribuir para ondulações junto à área presa. Há outras causas possíveis, como condições de armazenamento e características do adesivo. [Nota técnica da Sappi sobre ondulação na lombada](https://cdn-s3.sappi.com/s3fs-public/sappietc/Sappi-Printer-Tech-Tips-Buckling-At-The-Spine.pdf)
 
-Ao aprovar a montagem, registre “fibra paralela à lombada de 210 mm” junto do desenho de corte. Uma indicação física desse tipo continua legível para a equipe mesmo se alguém girar a folha na tela.
+Ao aprovar a montagem, registre “fibra paralela à lombada de 210 mm” junto do [plano de corte da folha bruta](/blog/formato-a4-e-fracao-f4/). Uma indicação física desse tipo continua legível para a equipe mesmo se alguém girar a folha na tela.
+
+Na capa dura, a orientação da fibra também entra na escolha do corte. Faça o [exercício de fio e plano de corte](/blog/workshop/capa-dura/fio-e-plano-de-corte/) com as duas amostras à mão.

@@ -29,4 +29,4 @@ Num desenho **vetorial**, a forma pode ser descrita por pontos, segmentos e curv
 2. Exporte uma cópia em PNG com apenas 24 pixels de largura. Insira essa cópia ao lado do círculo original.
 3. Amplie os dois até o tamanho de uma moeda grande. Observe a borda curva de cada um. No PNG ela pode ficar em degraus ou suavemente borrada, conforme o programa.
 
-O zoom ajuda a enxergar a diferença. Para escolher o material da caixa, peça o logo original e uma foto adequada ao tamanho de uso. Salvar a captura de tela dentro de um PDF mantém os pixels da captura.
+O zoom ajuda a enxergar a diferença. Para escolher o material da caixa, peça o logo original e uma foto adequada ao tamanho de uso. Na [preparação da arte-final](/blog/o-que-e-arte-final/), amplie cada arquivo até a medida que vai ocupar na caixa. Salvar a captura de tela dentro de um PDF mantém os pixels da captura.

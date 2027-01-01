@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { track } from "../../../content/measurement/events.cjs";
 import { createReadingProgress } from "../lib/reading-progress.cjs";
 import styles from "./Workshop.module.scss";
 
@@ -17,7 +18,11 @@ export function useWorkshopProgress(course, lessons) {
   const pending = lessons.find(item => !read.has(item.slug));
   const completed = lessons.filter(item => read.has(item.slug)).length;
   function finish(slug) {
-    if (!store.snapshot().read.has(slug)) store.toggle(slug);
+    if (store.snapshot().read.has(slug)) return;
+    const course_id = course.slug === "workshop" ? "pdf" : "capa-dura";
+    if (!completed) track("workshop_start", { course_id });
+    store.toggle(slug);
+    if (lessons.every(item => store.snapshot().read.has(item.slug))) track("workshop_complete", { course_id });
   }
   return { read, temporary, pending, completed, total: lessons.length, finish };
 }

@@ -45,7 +45,7 @@ function temp(t) {
 }
 
 test("ads · script raiz, geração padrão com IA, rascunho do blog e relatório", async t => {
-  assert.equal(require("../../package.json").scripts.ads, "node blog/src/lib/ads-post/cli.cjs");
+  assert.equal(require("../../package.json").scripts["ads:post"], "node blog/src/lib/ads-post/cli.cjs");
   const base = temp(t);
   const first = await run([], { ...fake, base });
   const second = await run([], { ...fake, base });
@@ -114,11 +114,13 @@ test("ads · filtra falsos positivos do papel e do ponto e não ignora o acervo"
 
 test("ads · a raiz gera diretamente e dispensa modos e arquivos manuais", async () => {
   const { scripts } = require("../../package.json");
+  assert.equal(scripts.ads, undefined);
+  assert.equal(scripts["ads:ads"], "node .workspace/scripts/ads-criativos.cjs");
   assert.equal(scripts["ads:gerar"], undefined);
-  assert.equal(scripts["ads:titulos"], scripts.ads + " --titles");
+  assert.equal(scripts["ads:titulos"], scripts["ads:post"] + " --titles");
   const lines = [];
   await run(["--help"], { ...fake, log: line => lines.push(line) });
-  assert.match(lines.join("\n"), /npm run ads +Buscar anúncios/);
+  assert.match(lines.join("\n"), /npm run ads:post +Buscar anúncios/);
   assert.doesNotMatch(lines.join("\n"), /offline|ads:gerar|--input|--theme|--real|--suggest-only/);
   for (const old of ["--ai", "--real", "--input", "--theme", "--suggest-only"]) assert.throws(() => options([old]));
 });
@@ -196,7 +198,9 @@ test("ads · integração simulada do provedor até o contrato de entrega da Act
   assert.equal(calls.length, 3);
   const workflow = yaml.load(fs.readFileSync(path.join(root, ".github/workflows/ads-post.yml"), "utf8"));
   assert.match(workflow["run-name"], /Ads Post · .*inputs.request_id/);
-  assert.match(workflow.jobs.generate.steps.find(s => s.id === "live").run, /npm run ads -- --scheduled/);
+  const command = workflow.jobs.generate.steps.find(s => s.id === "live").run;
+  assert.match(command, /npm run ads:post -- --scheduled/);
+  assert.match(command, /^\s*npm run ads:post\s*$/m);
   assert.match(workflow.jobs.deliver.name, /Rascunho.*needs.generate.outputs.slug/);
   assert.ok(!JSON.stringify(workflow.jobs.generate).includes("CMYK_WRITE_TOKEN"));
 });
@@ -320,7 +324,7 @@ test("ads · a publicação exige evidências comparáveis entre as peças que s
   assert.deepEqual(comparable([m, n]), [[n, m]]);
 });
 
-test("ads · npm run ads encontra o export original do país sem parâmetro nem serviço de busca", async t => {
+test("ads · npm run ads:post encontra o export original do país sem parâmetro nem serviço de busca", async t => {
   const base = temp(t);
   const env = { CHATGPT_API_KEY: "teste" };
   const calls = [];

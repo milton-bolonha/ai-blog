@@ -47,7 +47,7 @@
         {
           "slug": "como-funcionam-offset-e-digital",
           "resources": ["manual"],
-          "related": ["offset-ou-digital-tiragem", "dados-variaveis-conferir-lote", "ctp-chapas-e-revisao-na-offset"]
+          "related": ["offset-ou-digital-tiragem", "dados-variaveis-conferir-lote", "ctp-chapas-e-revisao-na-offset", "primeira-folha-offset-aprovacao", "ordem-de-producao-grafica"]
         },
         {
           "slug": "o-que-e-rgb-e-cmyk",
@@ -56,7 +56,7 @@
         {
           "slug": "papel-couche-offset-e-gramatura",
           "tutorial": true,
-          "related": ["fibra-do-papel-na-encadernacao", "calcular-papel-tiragem-acerto-perdas", "calcular-lombada-de-livro"]
+          "related": ["fibra-do-papel-na-encadernacao", "calcular-papel-tiragem-acerto-perdas", "calcular-lombada-de-livro", "formato-a4-e-fracao-f4", "offset-ou-digital-tiragem"]
         },
         {
           "slug": "vetor-e-pixel-na-impressao",
@@ -84,7 +84,7 @@
         },
         {
           "slug": "acabamentos-corte-vinco-dobra-laminacao",
-          "related": ["faca-de-corte-e-vinco-embalagem", "folder-tres-dobras-ou-tres-paineis", "mascara-de-verniz-localizado"]
+          "related": ["faca-de-corte-e-vinco-embalagem", "folder-tres-dobras-ou-tres-paineis", "mascara-de-verniz-localizado", "rotulo-adesivo-faca-de-corte", "fibra-do-papel-na-encadernacao"]
         },
         {
           "slug": "paginas-ou-laminas-na-grafica",
@@ -108,7 +108,7 @@
         },
         {
           "slug": "faq-enviar-arquivo-para-grafica",
-          "related": ["o-que-e-um-pdf-para-impressao", "sangria-corte-margem-de-seguranca", "o-que-e-arte-final"]
+          "related": ["o-que-e-um-pdf-para-impressao", "sangria-corte-margem-de-seguranca", "o-que-e-arte-final", "conferir-caixas-do-pdf", "preflight-pdf-antes-da-grafica"]
         }
       ]
     },
@@ -134,7 +134,7 @@
         },
         {
           "slug": "rgb-cmyk-perfil-de-saida",
-          "related": ["o-que-e-rgb-e-cmyk", "prova-de-cor-ou-prova-de-conteudo", "pdf-x-para-impressao"]
+          "related": ["o-que-e-rgb-e-cmyk", "prova-de-cor-ou-prova-de-conteudo", "pdf-x-para-impressao", "cor-especial-ou-quadricromia", "primeira-folha-offset-aprovacao"]
         },
         {
           "slug": "preto-de-texto-e-preto-de-fundo",
@@ -200,10 +200,15 @@
           "related": ["paginas-ou-laminas-na-grafica", "sangria-corte-margem-de-seguranca", "capa-dura-virada-e-canaleta"]
         },
         {
+          "slug": "impressora-a3-epson-l8180-canon-ix6810",
+          "resources": ["livro"],
+          "related": ["formato-a4-e-fracao-f4", "prova-de-cor-ou-prova-de-conteudo", "calcular-lombada-de-livro"]
+        },
+        {
           "slug": "primeira-folha-offset-aprovacao",
           "tutorial": true,
           "resources": ["op"],
-          "related": ["prova-de-cor-ou-prova-de-conteudo", "ordem-de-producao-grafica", "ctp-chapas-e-revisao-na-offset"]
+          "related": ["prova-de-cor-ou-prova-de-conteudo", "ordem-de-producao-grafica", "ctp-chapas-e-revisao-na-offset", "cor-especial-ou-quadricromia", "reticula-ppi-dpi-lpi"]
         }
       ]
     },
@@ -246,6 +251,12 @@
           "related": ["calcular-lombada-de-livro", "medidas-da-capa-aberta-de-livro", "fibra-do-papel-na-encadernacao"]
         },
         {
+          "slug": "rotulo-adesivo-faca-de-corte",
+          "tutorial": true,
+          "resources": ["modelagem", "op"],
+          "related": ["sangria-corte-margem-de-seguranca", "faca-de-corte-e-vinco-embalagem", "vetor-e-pixel-na-impressao", "acabamentos-corte-vinco-dobra-laminacao", "dados-variaveis-conferir-lote"]
+        },
+        {
           "slug": "mascara-de-verniz-localizado",
           "tutorial": true,
           "related": ["sobreimpressao-e-reserva", "cor-especial-ou-quadricromia", "acabamentos-corte-vinco-dobra-laminacao"]
@@ -253,7 +264,7 @@
         {
           "slug": "faca-de-corte-e-vinco-embalagem",
           "tutorial": true,
-          "related": ["acabamentos-corte-vinco-dobra-laminacao", "prova-em-video-para-aprovacao", "sangria-corte-margem-de-seguranca"]
+          "related": ["acabamentos-corte-vinco-dobra-laminacao", "prova-em-video-para-aprovacao", "sangria-corte-margem-de-seguranca", "vetor-e-pixel-na-impressao", "cor-especial-ou-quadricromia"]
         }
       ]
     }

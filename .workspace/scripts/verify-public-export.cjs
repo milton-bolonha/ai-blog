@@ -51,6 +51,15 @@ function loadPolicy(root = repository, now = Date.now()) {
   const blogSlugs = new Set();
   const landingSlugs = new Set();
   const fragments = new Set();
+  const research = path.join(root, "content/settings/marketResearch.json");
+  if (fs.existsSync(research)) {
+    for (const item of JSON.parse(fs.readFileSync(research, "utf8")).segments ?? []) {
+      const copy = (item.creative?.variants ?? []).flatMap(v => [v.headline, v.body]);
+      for (const value of [item.question, item.offer, ...copy]) {
+        if (typeof value === "string" && value.length >= 32) fragments.add(value);
+      }
+    }
+  }
   const publicBodies = documents.filter(d => !d.restricted).map(d => d.content);
   for (const doc of documents.filter(d => d.restricted)) {
     (doc.isLanding ? landingSlugs : blogSlugs).add(doc.slug);
@@ -98,6 +107,11 @@ function verifyPublicExport(directory, policy, blogExport = false) {
     const relative = path.relative(absolute, file).split(path.sep).join("/");
     const parts = relative.split("/");
     const leaf = path.basename(file);
+    if (/^(?:marketResearch|competitors|campanha|imagens|rodada|relatorio|sinais)\.json$/i.test(leaf) ||
+        /^(?:blog\/)?(?:multicanal|inteligencia|radar|crm\/inteligencia)(?:\/|$)/i.test(relative) ||
+        /-(?:feed|square|story|summary)\.zip$/i.test(leaf)) {
+      throw new Error("Export contém material de campanha ou pesquisa comercial privada.");
+    }
     if (isModuleNote(relative) ||
         parts.some(part => [".agents", ".workspace", ".build"].includes(part.toLowerCase())) ||
         /^(?:blog\/)?(?:docs|planejamento|core)(?:\/|$)/i.test(relative) ||

@@ -27,8 +27,8 @@ A Gráfica Cores explicita em sua ficha que o verso do produto 4×1 deve usar ap
 
 ## O verso parece cinza. Ele cabe no 4×1?
 
-Imagine que o postal foi vendido com verso em preto. A legenda, feita com K a 70%, cabe nessa condição. Uma miniatura da escultura também parece cinza, mas pode ter sido exportada com informação nos quatro canais. Só olhar a página composta esconde essa diferença.
+Imagine que o postal foi vendido com verso em preto. A legenda, feita com K a 70%, cabe nessa condição. Uma miniatura da escultura também parece cinza, mas pode ter sido exportada com informação nos quatro canais. Só olhar a página composta esconde essa diferença. Se a legenda estiver em várias separações, confira a [composição do preto do texto](/blog/preto-de-texto-e-preto-de-fundo/) antes de refazer o verso.
 
 Abra **a página do verso** na visualização de separações do PDF. Oculte K e mantenha os outros canais visíveis. Se a miniatura continuar aparecendo dentro da área da peça, localize o objeto, prepare uma versão que use somente K e exporte outra prova. Se a intenção for preservar as nuances em cores, leve essa decisão de volta ao orçamento. [Visualização de separações no Acrobat Pro](https://helpx.adobe.com/br/acrobat/using/previewing-output-acrobat-pro.html)
 
-Na ordem de produção, deixe a instrução legível para a próxima pessoa: “frente com fotografia em CMYK, verso com legenda e miniatura apenas em K”. Anexe a prova das duas faces na orientação de leitura. Quem recebe consegue conferir o PDF sem precisar decifrar a conversa que originou o pedido.
+No [app de Ordem de Produção](/apps/op/), pratique a descrição das duas faces. Uma instrução possível é “frente com fotografia em CMYK, verso com legenda e miniatura apenas em K”. Anexe a prova das duas faces na orientação de leitura. Quem recebe consegue conferir o PDF sem precisar decifrar a conversa que originou o pedido.

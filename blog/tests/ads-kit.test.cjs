@@ -18,6 +18,8 @@ test("o kit isolado rejeita perfil incompleto e gera um rascunho de outro negóc
   const manifest = require(local("package.json"));
   assert.equal(manifest.private, true);
   assert.match(manifest.scripts["ads:noticias"], /cli\.cjs --news$/);
+  assert.equal(manifest.scripts["ads:post"], "node blog/src/lib/ads-post/cli.cjs");
+  assert.equal(manifest.scripts.ads, undefined);
   assert.ok(files.includes("blog/src/lib/ads-post/results.cjs"));
   assert.ok(!manifest.scripts.build && !manifest.scripts.deploy);
   const read = name => fs.readFileSync(local(name), "utf8");

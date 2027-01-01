@@ -26,7 +26,11 @@ Proteja a escala e a posição do desenho técnico em uma camada própria. Crie 
 ## O teste de montagem que a tela não faz
 
 1. Marque nas faces externas provisórias o nome do painel e uma seta apontando para o topo. Imprima a prova em escala real e confira com a régua uma dimensão conhecida antes de montar.
-2. Monte o boneco seguindo os cortes e vincos do gabarito. Feche a tampa e observe a caixa de frente, pelo verso e por cima. Confirme que as inscrições ficaram em pé e que as abas cobrem apenas as áreas previstas.
+2. Monte o boneco seguindo os [cortes e vincos](/blog/acabamentos-corte-vinco-dobra-laminacao/) do gabarito. Feche a tampa e observe a caixa de frente, pelo verso e por cima. Confirme que as inscrições ficaram em pé e que as abas cobrem apenas as áreas previstas.
 3. Para aprovar estrutura e encaixe, peça uma amostra no cartão da produção e coloque dentro o produto real. Abra e feche a caixa. Observe se a trava alcança a fenda, se há pressão contra a tampa e se a emenda permanece fechada.
 
 Se houver interferência, marque-a na amostra e devolva o desenho à equipe estrutural para revisão. Mover um vinco no arquivo da arte pode esconder a colisão na tela enquanto a faca permanece igual. Na aprovação, associe o PDF final ao número da revisão da faca e à foto da amostra fechada. Isso permite rastrear exatamente qual versão a gráfica deve produzir.
+
+Se uma aba cobrir parte do texto apenas ao fechar, [grave a abertura da peça em uma única tomada](/blog/prova-em-video-para-aprovacao/). Assim a equipe vê em que momento a informação desaparece.
+
+Um rótulo adesivo pede outro teste. Antes de enviar a faca, veja [como conferir o contorno e a sangria de um rótulo](/blog/rotulo-adesivo-faca-de-corte/).

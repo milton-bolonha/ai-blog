@@ -14,6 +14,8 @@ Integração local de 27 de dezembro de 2026. A escola continua vendendo **Arte-
 8. [Comparativo e revisão da CMYK](#comparativo)
 9. [Workshop de capa dura](#capa-dura)
 10. [Aulas em páginas próprias e revisão do blog](#paginas-aulas)
+11. [Cidades, conversões e marketing](#marketing)
+12. [Conferência de janeiro](#janeiro-2027) e [roteiro de transferência](update-01-2027.md)
 
 <a id="base"></a>
 ## 1. Base e recuperação
@@ -129,7 +131,7 @@ Em um dispositivo confiável, revise sessões e credenciais que estavam acessív
 1. Revise a integração local e confirme a branch de entrega da escola. A referência original e seu backup continuam separados. Nenhum push ou deploy foi realizado.
 2. Confira o projeto e o domínio na Netlify. O [arquivo de configuração](../netlify.toml) usa a raiz, `npm run build` e **`.build/cmyk/landing-page/out`**. O diretório antigo era `landing-page/out`. Evite sobrepor essa configuração no painel.
 3. Valide os textos de privacidade, publicidade e termos com o responsável. Confira também o cadastro, preços, materiais e canais da escola. Os textos descrevem o funcionamento observado, sem validação jurídica.
-4. Caso use Decap, confira a identificação do repositório em `content/settings/version.json`, a branch `cmyk` e o Git Gateway antes de editar. As automações editoriais herdadas têm condições de branch padrão. Não foram disparadas nem redirecionadas para outra edição.
+4. Caso use Decap, confira o repositório ligado à Netlify, a branch `cmyk` e a [forma de autenticação](marketing.md#cidades-e-decap) antes de editar. O antigo campo de versão não escolhe o destino. As automações editoriais herdadas têm condições de branch padrão. Não foram disparadas nem redirecionadas para outra edição.
 5. Se usar a prévia externa, defina a senha da função exclusivamente no ambiente da escola. Para o canal do site, confirme a detecção de `contato` e destinatários das notificações no projeto publicado. Um teste real de recebimento depende dessa publicação e não fez parte dos testes locais.
 6. Depois da publicação, confira as canônicas, sitemaps e URLs AMP no domínio final. A validação local não garante indexação nem a exibição de resultados enriquecidos.
 
@@ -183,3 +185,29 @@ O [guia de manutenção](workshop.md) descreve o livro de receitas usado como ex
 - No Chrome a 1366 px, as três trocas de categoria que acumulavam duas, três e quatro fileiras passaram a exibir uma por vez. A auditoria automatizada de 32 combinações de rota e largura terminou sem alertas. Também passaram os testes dos aplicativos e da compra simulada.
 - Em 390 e 1440 px, os testes percorreram as 16 aulas e verificaram os favoritos antigos, o simulador, a leitura sem JavaScript e a emissão dos dois certificados em PDF de uma página. Em 320 px, o teste com armazenamento bloqueado confirmou que o progresso dura até recarregar. As verificações foram locais, com larguras simuladas e sem publicação.
 - O [teste de carregamento](../blog/tests/cmyk-article-loading.cjs) agora aguarda a mensagem “Carregando artigo” durante a troca de página. Isso evita confundi-la com o contador de tutoriais que ainda pode estar na tela. Os cenários de espera e recuperação após falha passaram nas duas larguras.
+
+<a id="marketing"></a>
+## 11. Cidades, conversões e marketing
+
+### P0 · Oferta e medição
+
+- [Cidades](cities.md) passou a usar um único cadastro para os 28 destinos, os sete serviços, o contato e o sitemap. A edição no Decap permite limitar a oferta por local. O conteúdo regional genérico permanece navegável e fora do índice até receber informação própria e aprovação. Os links antigos continuam disponíveis.
+- [Decap](marketing.md#cidades-e-decap) mantém o Git Gateway como padrão. Um destino GitHub opcional e explícito habilita o modo OAuth. O botão protegido de Ads Post continua reservado ao modo com Identity. O verificador lê o YAML de administração do export e confere os campos essenciais.
+- [Medição](mensuracao.md) centralizada nos dois frontends, com escolha do visitante e uma única tag opcional. Artigos, Stories no visualizador, workshops, apps, produtos, cidades, e-mail, WhatsApp e formulário têm eventos específicos. O envio confirmado recebe um identificador privado. As páginas AMP independentes continuam sem a tag.
+
+### P1 · Revisão e distribuição
+
+- [Marketing](marketing.md) reúne oportunidades do Search Console e o [funil](funil.md) por URL. O relatório distingue interesse, atendimento e venda confirmada. As listas de contatos e transações permanecem fora da publicação. A geração por busca exige escolha da pauta e produz rascunho com capa.
+- [Radar](radar.md) reconhece o anunciante das novas buscas e compara o histórico local com as empresas cadastradas no Decap. A amostra existente trouxe cinco peças distintas com todos os termos e duas parciais. Nenhuma conclusão de liderança ou resultado comercial foi inferida.
+- [Multicanal](multicanal.md) preparou 42 newsletters e seis adaptações por artigo. Os resultados ficam em `.build/`. O [I/O Guidance](guidance.md#marketing) reúne os procedimentos para a próxima edição.
+
+### Validação local
+
+Node 26.15.1 executado diretamente. Lint sem avisos, TypeScript, 200 testes locais, compilação integrada e validação de 42 Web Stories sem erros AMP. O export contém 508 arquivos de texto verificados, 94 URLs no sitemap e 401 destinos internos conferidos. Foram verificadas as 196 combinações de cidade e serviço e 32 combinações de rota e largura na auditoria, sem alertas.
+
+O Chrome em 390 e 1440 px passou pelos fluxos de contato, navegação, artigos, aulas, certificados e preferências de medição. Houve ainda verificações em 320 px para workshops e newsletter. O teste de medição usou uma tag simulada, sem requisições ao Google. As leituras de API, a geração com IA e os pedidos foram testados com respostas controladas. As credenciais reais, os acessos, a gravação pelo Decap, o envio de mensagens e a publicação ficam para o responsável pela escola.
+
+<a id="janeiro-2027"></a>
+## 12. Conferência de janeiro
+
+A [atualização de janeiro](update-01-2027.md) registra 209 testes locais, a geração de 42 campanhas e o diretório público com 73 links conferidos. A [proposta para o manual e os kits](concorrencia/escola-arte-final-br-2027-01-01.md) reúne os resultados das sete pesquisas em português do Brasil. Configure [GA4 e Search Console](google.md) para comparar as hipóteses com os dados da escola. O [login do Decap](decap.md) pode usar o GitHub por OAuth.

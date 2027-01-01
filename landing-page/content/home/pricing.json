@@ -7,12 +7,12 @@
       {
         "slug": "kit-premium",
         "name": "Kit Premium",
-        "tagline": "Tudo o que você precisa para ser um arte-finalista completo.",
+        "tagline": "Para montar a folha de impressão e acompanhar a produção na gráfica.",
         "priceLabel": "Completo",
         "highlight": true,
         "items": [
           "Manual impresso (cópia física)",
-          "Moldes digitais: cartão de visitas, flyer, imposições e muito mais",
+          "Moldes digitais de cartão de visita, flyer e imposição",
           "Protocolos de produção em gráfica",
           "Acesso on-line gratuito aos apps pedagógicos"
         ],
@@ -21,13 +21,13 @@
       {
         "slug": "kit-completo",
         "name": "Kit Completo",
-        "tagline": "Conteúdo em mãos, com suporte aos apps.",
+        "tagline": "Para preparar cartões de visita e flyers com o manual e os moldes.",
         "priceLabel": "Essencial",
         "highlight": false,
         "items": [
           "Manual impresso (cópia física)",
           "Acesso on-line gratuito aos apps pedagógicos",
-          "Moldes digitais: Cartão de visitas e flyer."
+          "Moldes digitais de cartão de visita e flyer"
         ],
         "ctaLabel": "R$129,90"
       },

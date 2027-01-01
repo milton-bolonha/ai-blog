@@ -9,6 +9,31 @@ O blog ensina arte-final e produção gráfica. O leitor pode começar por um ar
 3. [Transformar uma pesquisa em pauta](#pauta)
 4. [Editar e revisar o conteúdo](#edicao)
 5. [Validar e publicar](#validacao)
+6. [Medir, revisar e distribuir](#marketing)
+7. [Do diagnóstico à campanha](#campanha)
+
+<a id="marketing"></a>
+## Medir, revisar e distribuir
+
+1. Leia [marketing da escola](../docs/marketing.md) para configurar a leitura do Google. `npm run seo -- --sync` traz as buscas. `npm run seo` reabre o estudo do período sem nova consulta. Priorize páginas já impressas e preserve seus caminhos.
+2. Compare as perguntas com o [radar](../docs/radar.md) e o [funil de atendimento](../docs/funil.md). Só a ação **criar** tem ID para `npm run seo -- --gerar ID`. A redação consome a cota de IA e inclui o texto validado e a capa no acervo local. Acrescente `--rascunho` para manter apenas a cópia privada.
+3. Abra **Imagens para redes** no artigo ou leitor de Stories para baixar a arte no próprio navegador. Para preparar [campanhas locais](../docs/multicanal.md) a partir do export integrado, rode `npm run multicanal:imagens -- calcular-lombada-de-livro` na raiz, substituindo o slug. O build local, a Netlify e a CI mantêm o site independente desse lote. Compare o resultado com `npm run marketing` e consulte as sugestões do [Centro de Inteligência](../docs/radar.md#centro-de-inteligência).
+
+Para uma campanha comercial direta, use [Ads → Ads](../docs/ads-ads.md). O comando `npm run ads:ads` e a rota privada `/dashboard/ads` criam material de mídia a partir do radar e das ofertas da marca, sem gerar um artigo.
+4. Em **Settings** no Decap, confira **Cidades e serviços da escola**, **Radar de concorrentes** e as integrações. Consulte [as duas opções de login](../docs/decap.md) antes de mudar o backend. No GitHub OAuth a pessoa edita com a própria permissão de escrita. A geração por terminal e Actions continua independente do login.
+
+<a id="campanha"></a>
+## Do diagnóstico à campanha
+
+Execute na raiz. Comece com `npm run radar` para reunir as buscas já feitas e depois `npm run seo`. Sem uma conta Google conectada, o diagnóstico já encontra textos sem referências no corpo de outros artigos, sugestões de links, metadados incompletos e possíveis lacunas por tema. A trilha e as recomendações automáticas ficam fora dessa contagem. Confira a [análise da escola](../docs/concorrencia/escola-arte-final-br-2027-01-01.md).
+
+Para ler dados reais, use o [guia do Google](../docs/google.md). Coloque o `G-…` em **Settings → Third-Party Integrations → Google → Analytics ID**. A leitura pela API usa o número da propriedade e a dimensão de evento `source_path`. `npm run marketing -- --sync` atualiza busca e eventos. Sem `--sync`, consulte os relatórios locais. Compare leitura, clique, pedido confirmado e venda separadamente.
+
+Ao preparar a divulgação de um artigo publicado, confira em `.build/multicanal/<slug>/` a newsletter HTML e de texto, além das versões para LinkedIn, Instagram, WhatsApp, Facebook, Shorts e Pinterest. `npm run multicanal` processa o acervo elegível. A distribuição depende de revisão e autorização.
+
+Para gerar as artes de todos os artigos, confirme que `npm run build` já exportou a versão atual do site. Rode `npm run multicanal:imagens` e depois `npm run test:campanhas`. A verificação compara o manifesto `.build/multicanal/imagens.json` aos Stories do export e confere cada ZIP, PNG e legenda. Abra os quatro formatos em `.build/multicanal/<slug>/imagens/`. O comando por slug conserva o manifesto do último lote completo.
+
+O `/llms.txt` orienta a leitura pública. No repositório, consulte [AGENTS.md](AGENTS.md) e `npm run guidance -- ler agentes`. Um pedido útil ao assistente é “Revise o artigo de lombada com os dados disponíveis, sugira dois links contextualizados e prepare uma newsletter e um roteiro de Shorts sem enviar nada”. Mantenha tokens e relatórios fora do conteúdo e do WebMCP.
 
 <a id="inicio"></a>
 ## Abrir o blog
@@ -38,19 +63,20 @@ Para estudar um novo negócio, comece pela pergunta que o cliente faria antes de
 ```sh
 npm run guidance -- ler concorrencia
 npm run ads:check
-npm run ads -- --search "impressão offset" --sem-ia
+npm run ads:post -- --search "impressão offset" --sem-ia
 ```
 
 Os dois primeiros comandos são locais. O terceiro faz a pesquisa de anúncios sem chamar a IA, mesmo com a chave configurada. O termo pode sair do computador. Use palavras públicas, sem dados de clientes ou informações confidenciais.
 
 | Objetivo | Comando | Uso de IA |
 | --- | --- | --- |
-| Conferir fontes e anúncios para uma expressão | `npm run ads -- --search "capa dura" --sem-ia` | Nenhum |
+| Conferir fontes e anúncios para uma expressão | `npm run ads:post -- --search "capa dura" --sem-ia` | Nenhum |
 | Investigar contexto na imprensa | `npm run ads:noticias -- "embalagem"` | Nenhum |
 | Comparar títulos para uma pauta | `npm run ads:titulos -- --search "capa dura"` | Pode consumir créditos |
-| Escolher a pauta e gerar rascunho e capa | `npm run ads` | Pode consumir créditos |
-| Direcionar a geração pelo assunto | `npm run ads -- --search "impressão offset"` | Pode consumir créditos |
-| Manter um título definido pela redação | `npm run ads -- --title "Como conferir a dobra antes de imprimir?"` | Pode consumir créditos |
+| Escolher a pauta e incluir artigo e capa no acervo local | `npm run ads:post` | Pode consumir créditos |
+| Guardar apenas o rascunho privado e a capa | `npm run ads:post -- --rascunho` | Pode consumir créditos |
+| Direcionar a geração pelo assunto | `npm run ads:post -- --search "impressão offset"` | Pode consumir créditos |
+| Manter um título definido pela redação | `npm run ads:post -- --title "Como conferir a dobra antes de imprimir?"` | Pode consumir créditos |
 
 **Confira a origem.** Em [adsPost.json](../content/settings/adsPost.json) ou no Decap em **Settings → Ads Post**, revise país, idioma, temas e fontes. Nenhuma fonte marcada habilita todas as redes compatíveis antes das exclusões. Cada rodada usa uma [origem de pesquisa](../docs/ads-post.md#importacao). Uma integração ou lote configurado tem precedência sobre o GET público. `--sem-ia` dispensa a IA, mas o provedor escolhido pode ter custos próprios.
 
@@ -81,7 +107,7 @@ Em outra edição, adapte público, produtos, filtros e links com o [plano de tr
 2. **Prepare o artigo.** Siga um [exemplo do acervo](../content/posts/calcular-lombada-de-livro.md). Revise título, descrição, data com fuso, autoria, categoria, tags, imagem e texto alternativo. Responda à pergunta no início, demonstre a solução e cite a fonte técnica. Inclua perguntas frequentes apenas quando forem úteis e respondidas na página.
 3. **Confira a navegação.** Na [trilha](../content/trilha-arte-final.json), revise nível, sequência, `related` e `resources` quando o artigo fizer parte do percurso. Use `tutorial: true` para uma atividade reproduzível. Verifique se o artigo publicado aparece em uma categoria do menu, inclusive sem JavaScript. Acabamento e Imposição também entram em Fundamentos.
 4. **Revise a mídia e o SEO.** Use imagens próprias ou autorizadas. Confira o recorte da capa, a canônica, o cartão social, os dados estruturados e os links internos. Revise a sequência de [Stories](../docs/stories.md) e o acesso aos [workshops](../docs/workshop.md). Corrija as fontes e regenere a saída.
-5. **Confira o rascunho.** A geração local salva o Markdown e o JPEG em `.build/ads/` quando a pauta passa na revisão. Para incorporar um rascunho aprovado para edição, copie o Markdown para `content/posts/` e a capa para `content/public/posts/capas/`, respeitando os nomes e a referência da imagem. Preserve `adsMarket`, `adsLanguage` e `adsRequest` quando presentes. Use `npm run preview:drafts` com a [senha de prévia configurada](../README.md#build).
+5. **Confira o destino.** O gerador local preserva o material de pesquisa em `.build/ads/`. O artigo validado entra em `content/posts/` e o JPEG em `content/public/posts/capas/`. A sinalização `reviewed: false` é informativa. `draft: false` e a data de publicação definem quando o artigo fica elegível. Para guardar só a geração privada, use `--rascunho`. A [prévia protegida](../README.md#build) atende os rascunhos presentes em `content/posts/`.
 
 <a id="validacao"></a>
 ## Validar e publicar

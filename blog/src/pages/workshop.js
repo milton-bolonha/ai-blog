@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { resources } from "@/content/trilha-arte-final.json";
+import trail from "@/content/trilha-arte-final.json";
 import Workshop from "../workshop/Workshop";
 import lessons from "../workshop/lessons.json";
 import course from "../workshop/pdf.json";
@@ -19,7 +19,7 @@ export default function PdfWorkshop({ program }) {
     </div>
   );
   return (
-    <Workshop course={course} lessons={program} artwork={proof} resource={resources.preflight}>
+    <Workshop course={course} lessons={program} artwork={proof} resource={trail.resources.preflight}>
       <Link href="/workshop/capa-dura/" prefetch={false}>Workshop de capa dura</Link>
     </Workshop>
   );

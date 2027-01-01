@@ -36,6 +36,21 @@ const count = verifyPublicExport(out, loadPolicy(build));
 const files = new Set(fs.readdirSync(out, { recursive: true, withFileTypes: true }).filter(entry => entry.isFile())
   .map(entry => path.relative(out, path.join(entry.parentPath, entry.name)).split(path.sep).join("/")));
 const read = file => fs.readFileSync(path.join(out, file), "utf8");
+function checkAdmin() {
+  const config = require("js-yaml").load(read("blog/admin/config.yml"));
+  const backend = config.backend;
+  check(backend.branch === "cmyk" && ["git-gateway", "github"].includes(backend.name),
+    "Confira branch e backend do Decap.");
+  const settings = config.collections.find(collection => collection.name === "settings").files;
+  const file = name => settings.find(entry => entry.name === name);
+  check(file("cities")?.file === "landing-page/content/cities.json", "Decap sem cadastro de cidades.");
+  check(file("competitors")?.file === "content/settings/competitors.json", "Decap sem cadastro do radar.");
+  const fields = file("integrations")?.fields.find(entry => entry.name === "googleIntegration")?.fields;
+  check(["gaID", "gtmID"].every(key => fields?.some(field => field.name === key)), "Decap sem as opções de medição.");
+  const button = file("adsPost")?.fields.find(field => field.name === "adsButton");
+  check(button?.widget === (backend.name === "github" ? "hidden" : "adsPost"), "Botão de IA incompatível com o login.");
+}
+checkAdmin();
 const attribute = (doc, selector, name) => doc.querySelector(selector)?.getAttribute(name);
 const missing = new Map();
 const targets = new Set();
@@ -94,8 +109,18 @@ sitemap("blog/sitemaps.xml", ["/blog/page-sitemap.xml", "/blog/post-sitemap.xml"
 sitemap("blog/post-sitemap.xml", [...articles.keys()]);
 sitemap("blog/page-sitemap.xml", pages);
 sitemap("blog/stories-sitemap.xml", [...stories.keys()]);
-const index = sitemap("sitemap.xml", ["/", "/sobre/", "/catalogo/", "/servicos/", "/contato/", manual,
+const { directory, indexableCityIds } = fromBuild("landing-page/src/lib/city-directory.cjs");
+const cityRoutes = new Map(directory.cities.map(city => ["/cities/" + city.id + "/", city]));
+const indexedCities = indexableCityIds(directory.cities);
+const index = sitemap("sitemap.xml", ["/", "/sobre/", "/catalogo/", "/servicos/", "/contato/", "/cities/", manual,
   ...apps, ...products.keys(), ...pages, ...articles.keys()], false);
+for (const [route, city] of cityRoutes) {
+  const prefix = route.slice(1);
+  check(files.has(prefix + "index.html"), "Falta destino " + route);
+  check(files.has(prefix + "design-arte-finalista/index.html") === files.has("posts/design-arte-finalista/index.html"),
+    "Link antigo divergente do estado de publicação em " + route);
+  check(index.has(route) === indexedCities.has(city.id), "Indexação divergente em " + route);
+}
 check(posts.length === articles.size && posts.length > 0 && apps.length && products.size, "Verifique artigos, apps e kits.");
 for (const route of ["/sitemap.xml", "/blog/sitemaps.xml"]) {
   check(read("robots.txt").includes("Sitemap: " + siteUrl + route), "Sitemap ausente no robots.txt " + route);
@@ -261,6 +286,17 @@ for (const file of files) {
   if (!file.endsWith(".html") || file === "blog/admin/index.html") continue;
   const route = ("/" + file.split("/").map(encodeURIComponent).join("/")).replace(/\/index\.html$/, "/");
   const doc = parse(read(file));
+  const city = cityRoutes.get(route);
+  if (city) {
+    check(attribute(doc, 'link[rel="canonical"]', "href") === siteUrl + route, "Canônica incorreta em " + route);
+    const controls = doc.querySelectorAll('section[aria-labelledby="servicos-cidade"] a[data-placement="city_service"]');
+    const services = directory.services.filter(item => !city.serviceIds?.length || city.serviceIds.includes(item.id));
+    check(controls.length === services.length && services.every((item, i) => {
+      const link = URL.parse(controls[i].getAttribute("href"), siteUrl);
+      return link?.pathname === "/contato/" && link.searchParams.get("cidade") === city.id &&
+        link.searchParams.get("servico") === item.id && link.searchParams.get("produto") === item.product;
+    }), "Serviços ou formulários incorretos em " + route);
+  }
   ids.set(file, new Set(doc.querySelectorAll("[id]").map(node => node.getAttribute("id"))));
   for (const node of doc.querySelectorAll("a[href], link[href]")) {
     checkLink(node.getAttribute("href"), route);

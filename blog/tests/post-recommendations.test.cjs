@@ -13,6 +13,8 @@ test("a coluna respeita a categoria pública, o texto, os dois modos de leitura 
   const posts = [...readMDFiles(path.resolve(__dirname, "../../content/posts"), "post")]
     .filter(post => !post.draftMode && new Date(post.date) <= new Date());
   const bySlug = new Map(posts.map(post => [post.slug, post]));
+  const destinations = new Set();
+  const inTrail = [];
   for (const post of posts) {
     const path = getPostReadingPath(posts, post.slug);
     const { relatedPosts, articleParts, readingPath } = prepareRecommendations(posts, post, renderEditorialHtml(post.content), path);
@@ -28,6 +30,9 @@ test("a coluna respeita a categoria pública, o texto, os dois modos de leitura 
     assert.equal(new Set(images).size, images.length);
     assert.ok(!images.includes(post.frontmatter.image));
     if (!path) continue;
+    inTrail.push(post.slug);
+    assert.ok(links.some(slug => slug !== post.slug), `Sem saída no texto de ${post.slug}`);
+    for (const slug of links) if (slug !== post.slug) destinations.add(slug);
     assert.deepEqual(readingPath.trail, path.trail);
     assert.deepEqual(readingPath.tutorials, path.tutorials);
     assert.deepEqual(readingPath.related, path.related);
@@ -38,6 +43,7 @@ test("a coluna respeita a categoria pública, o texto, os dois modos de leitura 
       assert.equal(new Set(targets).size, targets.length, post.slug);
     }
   }
+  assert.deepEqual(inTrail.filter(slug => !destinations.has(slug)), [], "Artigos sem link no texto de outra leitura");
 });
 
 test("um único destino elegível basta. Subcategorias, repetidos, artigos ocultos e links absolutos são tratados", () => {

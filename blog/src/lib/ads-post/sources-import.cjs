@@ -59,10 +59,9 @@ function radar(text, { fromApi = false } = {}) {
 }
 
 // Um campo entre aspas pode conter separadores, aspas duplicadas e quebras de linha.
-function table(text, tsv) {
+function tableRows(text, tsv = false, maxRows = MAX_ROWS) {
   const header = text.split(/\r?\n/, 1)[0];
   const sep = tsv ? "\t" : header.includes(";") ? ";" : ",";
-  const aliases = new Map([["title", "titulo"], ["text", "texto"], ["author", "autor"], ["source", "fonte"], ["topic", "tema"]]);
   const lots = [];
   let names;
   let row = [], field = "", quoted = false, closed = false;
@@ -76,19 +75,15 @@ function table(text, tsv) {
       row.push(field.trim());
       field = "";
       closed = false;
-      if (row.length > 64 || lots.length > MAX_ROWS) throw new SourceInputError();
+      if (row.length > 64 || lots.length > maxRows) throw new SourceInputError();
       if (c === sep) continue;
       if (row.some(Boolean)) {
         if (!names) {
-          names = row.map(normalize).map(name => aliases.get(name) || name);
-          if (!names.includes("fonte") || !names.some(k => k === "titulo" || k === "texto") ||
-              new Set(names).size !== names.length) throw new SourceInputError();
+          names = row.map(normalize);
+          if (new Set(names).size !== names.length) throw new SourceInputError();
         } else {
           if (row.length !== names.length) throw new SourceInputError();
-          const record = Object.fromEntries(names.map((name, j) => [name, row[j]]));
-          const fonte = sources.find(s => s.toLowerCase() === normalize(record.fonte));
-          if (!fonte) throw new SourceInputError("Fonte desconhecida na tabela de anúncios.");
-          lots.push({ fonte, tema: record.tema, registros: [record] });
+          lots.push(Object.fromEntries(names.map((name, j) => [name, row[j]])));
         }
       }
       row = [];
@@ -96,8 +91,23 @@ function table(text, tsv) {
     else if (c === '"') quoted = true;
     else field += c;
   }
-  if (quoted || !names || lots.length > MAX_ROWS) throw new SourceInputError();
-  return { lotes: lots };
+  if (quoted || !names || lots.length > maxRows) throw new SourceInputError();
+  return { names, rows: lots };
+}
+
+function table(text, tsv) {
+  const aliases = new Map([["title", "titulo"], ["text", "texto"], ["author", "autor"], ["source", "fonte"], ["topic", "tema"]]);
+  const parsed = tableRows(text, tsv);
+  const names = parsed.names.map(name => aliases.get(name) || name);
+  if (!names.includes("fonte") || !names.some(k => k === "titulo" || k === "texto") ||
+      new Set(names).size !== names.length) throw new SourceInputError();
+  const lotes = parsed.rows.map(row => {
+    const record = Object.fromEntries(parsed.names.map((name, j) => [names[j], row[name]]));
+    const fonte = sources.find(s => s.toLowerCase() === normalize(record.fonte));
+    if (!fonte) throw new SourceInputError("Fonte desconhecida na tabela de anúncios.");
+    return { fonte, tema: record.tema, registros: [record] };
+  });
+  return { lotes };
 }
 
 async function readInput(file) {
@@ -121,4 +131,4 @@ async function readInput(file) {
   }
 }
 
-module.exports = { MAX_BYTES, normalize, SourceInputError, radar, readInput, isSample, localeOf };
+module.exports = { MAX_BYTES, normalize, SourceInputError, radar, readInput, isSample, localeOf, tableRows };

@@ -1,0 +1,60 @@
+{
+  "competitors": [
+    {
+      "name": "Editora Senac São Paulo",
+      "website": "https://www.sp.senac.br/web/editora-senac/livro/producao-grafica-conceitos-basicos",
+      "aliases": ["Editora Senac SP"],
+      "relationship": "direto",
+      "enabled": true
+    },
+    {
+      "name": "O Impressor",
+      "website": "https://oimpressor.com.br/pre-impressao-fechamento-de-arquivos/",
+      "aliases": ["oimpressor.com.br"],
+      "relationship": "alternativa",
+      "enabled": true
+    },
+    {
+      "name": "NESPE",
+      "website": "https://nespe.com.br/produto/curso-de-producao-grafica/",
+      "aliases": ["nespe.com.br"],
+      "relationship": "alternativa",
+      "enabled": true
+    },
+    {
+      "name": "Printi",
+      "website": "https://www.printi.com.br/assets/final/pdf/Guia-de-impressao.pdf",
+      "aliases": ["printi.com.br"],
+      "relationship": "alternativa",
+      "enabled": true
+    },
+    {
+      "name": "Zap Gráfica",
+      "website": "https://www.zapgrafica.com.br/",
+      "aliases": ["zapgrafica.com.br"],
+      "relationship": "verificar",
+      "enabled": true
+    },
+    {
+      "name": "Ingral",
+      "website": "https://www.ingral.com.br/",
+      "aliases": ["ingral.com.br"],
+      "relationship": "verificar",
+      "enabled": true
+    },
+    {
+      "name": "Epson",
+      "website": "https://epson.com.br/Para-empresas/Impressoras/Impressoras-de-Fotos/Impressora-de-Fotos-Epson-EcoTank-L8180/p/C11CJ21302",
+      "aliases": ["epson.com.br"],
+      "relationship": "verificar",
+      "enabled": true
+    },
+    {
+      "name": "Canon",
+      "website": "https://www.canon.com.br/produtos/produtos-para-voce---impressoras---linha-pixma---serie-ix---impressoras-fotograficas/pixma-ix6810",
+      "aliases": ["canon.com.br"],
+      "relationship": "verificar",
+      "enabled": true
+    }
+  ]
+}

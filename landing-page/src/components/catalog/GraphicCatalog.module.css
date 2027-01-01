@@ -81,6 +81,22 @@
 .filter[aria-pressed="true"] small { color: #e6e5db; }
 .group { display: block; min-height: 0; padding: 0; }
 .group + .group { margin-top: clamp(30px, 4vw, 55px); }
+.template {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 58px);
+  margin: clamp(28px, 4vw, 54px) 0 0;
+  padding: clamp(18px, 3vw, 40px);
+  background: #f0eee8;
+  border-radius: 12px;
+}
+.templateArt { display: grid; place-items: center; }
+.templateDiagram { width: min(100%, 410px); height: auto; display: block; }
+.templateLabel { font-size: 13px; font-weight: 650; margin: 0 0 12px; }
+.template figcaption > p + p, .template figcaption > h2 + p { margin: 12px 0 0; line-height: 1.55; }
+.template .groupLink:hover { text-decoration-thickness: 2px; }
+.template .button { text-align: center; }
 .groupTitle { display: flex; align-items: center; gap: 10px; font: 600 clamp(23px, 2.5vw, 33px)/1.2 "Geologica Variable", sans-serif; letter-spacing: -.045em; padding: 0 0 12px; margin: 0; }
 .groupTitle svg { width: 24px; color: var(--ink); }
 .groupTitle::after { content: ""; flex: 1; height: 1px; background: #d5d4cb; margin-left: 6px; }
@@ -141,6 +157,7 @@
   outline-offset: 3px;
 }
 @media (max-width: 720px) {
+  .template { grid-template-columns: minmax(0, 1fr); }
   .illustration { min-height: 0; aspect-ratio: 1.9; }
   .shell { width: calc(100% - 36px); }
   .heroGrid { grid-template-columns: 1fr; }

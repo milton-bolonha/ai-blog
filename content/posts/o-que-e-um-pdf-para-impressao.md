@@ -28,3 +28,5 @@ PDF é a sigla de *Portable Document Format*, formato portátil de documento. Um
 - **PDF para impressão:** é o arquivo exportado para reproduzir as páginas de acordo com o pedido da gráfica. Abra a cópia que será enviada e confira a revisão.
 
 Faça um teste com a pasta do convite. Imagine que o número da rua mudou de 72 para 27. Corrija o projeto, exporte a nova revisão e abra o PDF recém-criado. Localize o 27, confira a segunda página e identifique qual arquivo corresponde à correção. Assim você distingue o documento atualizado de uma foto ou exportação antiga que ainda parece familiar.
+
+Ao revisar o convite, [verifique as fontes incorporadas no PDF](/blog/fontes-incorporadas-no-pdf/). Compare também a grafia dos nomes na tela com a lista que o cliente aprovou.

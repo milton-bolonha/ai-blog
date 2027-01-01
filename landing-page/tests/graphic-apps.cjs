@@ -28,6 +28,9 @@ const { createExportServer } = require('../../.workspace/scripts/serve-export.cj
       await expect(page.locator('h1.app-page-title')).toBeVisible();
       await expect(page.locator('h1')).toHaveCount(1);
       await expect(page.getByRole('link', { name: 'Voltar à escola' })).toBeVisible();
+      const help = page.getByRole('navigation', { name: 'Leituras para este exercício' });
+      await expect(help.locator('a[href^="/blog/"]').first()).toBeVisible();
+      if (slug === 'preflight') await expect(help.locator('a[href="/blog/workshop/"]')).toBeVisible();
       expect(await page.locator('a[href^="/apps/"]').count()).toBe(0);
       expect(await page.getByTitle('Início / Onboarding').count()).toBe(0);
       await page.screenshot({ path: path.join(os.tmpdir(), `graphic-${slug}-desktop.png`) });

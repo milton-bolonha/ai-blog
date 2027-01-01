@@ -34,6 +34,8 @@ Experimente esses valores no app e observe o que muda ao aumentar apenas a marge
 
 ## Confira o arquivo que vai sair da sua máquina
 
-Exporte o PDF incluindo a sangria do documento. Se a gráfica pediu marcas de corte, confirme também a distância das marcas à peça. A área total do PDF pode crescer ao incluir marcas. Consulte o formato de **corte** e a área de **sangria** separadamente antes de concluir que o tamanho ficou errado. [Marcas e sangria no InDesign](https://helpx.adobe.com/br/indesign/desktop/print/page-set-up-and-printer-marks/set-printer-marks.html)
+Exporte o PDF incluindo a sangria do documento. Se a gráfica pediu marcas de corte, confirme também a distância das marcas à peça. A área total do PDF pode crescer ao incluir marcas. Antes de concluir que o tamanho ficou errado, [confira as caixas de corte e sangria do PDF](/blog/conferir-caixas-do-pdf/) separadamente. [Marcas e sangria no InDesign](https://helpx.adobe.com/br/indesign/desktop/print/page-set-up-and-printer-marks/set-printer-marks.html)
 
 Faça uma prova a 100% em papel maior, risque o contorno de 90 × 50 mm e examine os quatro lados. O azul deve atravessar cada risco. Se o telefone entra na faixa de 4 mm, mova o bloco de texto. Se faltar azul só em um lado, corrija apenas aquela borda da foto. Assim você preserva o tamanho final e resolve o defeito na origem.
+
+O [Kit Completo](/catalogo/kit-completo/) inclui moldes de cartão de visita e flyer. Se usar o molde de cartão, compare as guias com o gabarito da gráfica antes de posicionar a foto.

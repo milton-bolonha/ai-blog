@@ -24,7 +24,7 @@ Imagine um cardápio com os preços em preto fino. Se os algarismos forem compos
 1. No PDF de produção, abra a visualização das separações e encontre um preço sobre a área branca. Deixe visível apenas o canal K. O desenho inteiro dos algarismos deve continuar ali.
 2. Inverta o teste. Mostre ciano, magenta e amarelo e desligue K. Se ainda houver traços dos números, a composição do texto inclui outras tintas. Localize a amostra usada no original e confira também a conversão aplicada ao exportar.
 
-Essa leitura funciona bem sobre papel branco. Se o preço estiver sobre uma fotografia, o ciano da própria foto pode continuar ali mesmo com o texto todo em K. Nesse caso, use o inspetor de objetos para identificar a cor do texto e verifique o encontro dos dois elementos na simulação de sobreimpressão. [Recursos de inspeção do Acrobat Pro](https://helpx.adobe.com/pt/acrobat/using/previewing-output-acrobat-pro.html)
+Essa leitura funciona bem sobre papel branco. Se o preço estiver sobre uma fotografia, o ciano da própria foto pode continuar ali mesmo com o texto todo em K. Nesse caso, use o inspetor de objetos para identificar a cor do texto e verifique o encontro dos dois elementos na [simulação de sobreimpressão](/blog/sobreimpressao-e-reserva/). [Recursos de inspeção do Acrobat Pro](https://helpx.adobe.com/pt/acrobat/using/previewing-output-acrobat-pro.html)
 
 ## Some as tintas do fundo antes de aprovar a capa
 

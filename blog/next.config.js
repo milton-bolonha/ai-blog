@@ -5,11 +5,13 @@ const { PHASE_DEVELOPMENT_SERVER } = require("next/constants");
 /** @type {import('next').NextConfig} */
 // Expose only the fields needed by public pages. The full settings document is editorial.
 const { googleIntegration = {} } = require("../content/settings/integrations.json");
+const { measurementSettings } = require("../content/measurement/settings.cjs");
 const nextConfig = {
+  experimental: { externalDir: true },
   env: {
     PUBLIC_GOOGLE_ADS_CLIENT: googleIntegration.adsClientID || "",
     PUBLIC_GOOGLE_ADS_SLOT: googleIntegration.adsSlot || "",
-    PUBLIC_GOOGLE_ANALYTICS_ID: googleIntegration.gaID || "",
+    ...measurementSettings(googleIntegration, process.env),
     PUBLIC_GOOGLE_ADS_ACCOUNT: googleIntegration.adsAccount || "",
   },
   reactStrictMode: false,

@@ -50,7 +50,7 @@ export default function Header({ pathname, gtagCounter, logoW, logoH, campaignMo
       <div className={`main-header blog-masthead__bar blog-masthead__bar--${menuPosition}`}>
         <Link href="/" prefetch={false} className="blog-masthead__brand" onClick={() => {
           setOpen(false);
-          gtagCounter?.(`${pathname}-logo-link`);
+          gtagCounter?.();
         }}>
           <Image src={mainLogo} alt="" width={logoW} height={logoH} />
           <span>{business.brandName}</span>

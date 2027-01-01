@@ -3,9 +3,8 @@ import Image from "next/image";
 import { OptimizedImage } from "@/components/commons/OptimizedImage";
 import Link from "next/link";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { trackEvent } from "@/lib/analytics";
 import MagneticButton from "@/components/ui/MagneticButton";
-import { ACQUISITION_URL } from "@/lib/contacts";
+import { ACQUISITION_URL, BOOK_SLUG } from "@/lib/contacts";
 import { SplitText } from "@/components/ui/SplitText";
 import { FaInfoCircle } from "react-icons/fa";
 import { motion, useMotionValue, useTransform, useSpring } from "framer-motion";
@@ -111,7 +110,7 @@ export const Inicio = ({
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-2">
               <MagneticButton
                 href={ACQUISITION_URL}
-                onClick={() => trackEvent("click", "CTA", "Enroll - Hero")}
+                productId={BOOK_SLUG}
                 className="group relative inline-flex items-center justify-center gap-3 bg-[#ffd400] text-black hover:bg-[#ffe566] font-bold py-4 px-8 rounded-full transition-all duration-300 shadow-lg hover:shadow-yellow-500/25 uppercase tracking-wider text-xs"
               >
                 <span className="relative z-10">{content.cta.primary}</span>
@@ -133,7 +132,6 @@ export const Inicio = ({
                 <Link
                   href="/#planos"
                   onClick={(e) => {
-                    trackEvent("click", "CTA", "View Syllabus - Hero");
                     if (onNavigate && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
                       e.preventDefault();
                       onNavigate("planos");

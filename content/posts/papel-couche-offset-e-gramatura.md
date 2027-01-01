@@ -23,7 +23,7 @@ O couché recebe uma camada de revestimento na superfície. Há versões brilhan
 
 ## O que significa 120 g/m²?
 
-Gramatura é a massa de um metro quadrado de papel. Num papel de 120 g/m², uma folha de 10 × 20 cm tem área de 0,02 m² e massa teórica de 2,4 g. O número da etiqueta ajuda a estimar o peso do lote. A espessura é outra medida: indica a distância entre as duas faces da folha. Dois papéis de mesma gramatura podem ter espessuras diferentes.
+Gramatura é a massa de um metro quadrado de papel. Num papel de 120 g/m², uma folha de 10 × 20 cm tem área de 0,02 m² e massa teórica de 2,4 g. O número da etiqueta ajuda a [estimar o peso do lote](/blog/calcular-papel-tiragem-acerto-perdas/). A espessura é outra medida: indica a distância entre as duas faces da folha. Dois papéis de mesma gramatura podem ter espessuras diferentes.
 
 ## Monte uma carteira de amostras
 

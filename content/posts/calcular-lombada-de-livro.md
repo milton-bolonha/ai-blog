@@ -10,12 +10,18 @@ tags: [lombada, papel, capa]
 layout: post
 featuredPost: true
 draft: false
+storyHighlights:
+  "Duas contas para conferir a unidade": "300 páginas equivalem a 150 folhas. Com 0,10 mm por folha, a pilha teórica mede 15 mm."
+  "O que muda quando entram oito páginas": "No exemplo com fator de 0,0572 mm por página, a largura passa de 17,16 para 17,62 mm."
+  "Quando fechar a arte da lombada": "Confirme com a gráfica o papel, a encadernação e a contagem final, inclusive as páginas em branco."
 faq:
   - question: "Uso 150 ou 300 na conta de um miolo de 300 páginas?"
     answer: "Use 150 quando a ficha informar a espessura de cada folha. Se a gráfica fornecer um fator por página, multiplique esse fator por 300."
 ---
 
 Para estimar a lombada, descubra primeiro se o fornecedor informou a espessura **por folha** ou um fator **por página**. Um miolo de 300 páginas tem 150 folhas no livro acabado. Aplicar um fator por folha às 300 páginas dobra a estimativa e desloca as duas dobras da capa.
+
+Se o acabamento mudar para capa dura, confira [quanto reservar para as viradas e a canaleta](/blog/capa-dura-virada-e-canaleta/) antes de reaproveitar a medida.
 
 ## Duas contas para conferir a unidade
 
@@ -31,4 +37,6 @@ Na calculadora da escola, selecione capa comum, miolo preto e branco, papel bran
 
 Feche o PDF do miolo, conte inclusive as páginas em branco e confirme papel, encadernação e largura final com a gráfica. Se o material é novo para a equipe, peça um boneco em branco no papel definitivo. Com a largura confirmada, coloque guias nas duas dobras e confira se título, nome e marca cabem dentro da área útil exigida. Um título comprido pode pedir uma versão abreviada ou uma lombada sem texto.
 
-Guarde a contagem de páginas junto com a versão do gabarito. Uma nova edição do miolo é o sinal para reabrir a conta antes de aprovar a capa. Com a lombada confirmada, use essa largura para posicionar as duas dobras no arquivo. [Como montar a capa aberta de um livro sem orelhas](/blog/medidas-da-capa-aberta-de-livro/)
+Guarde a contagem de páginas junto com a versão do gabarito. Se o miolo mudar, refaça a conta. Em uma brochura sem orelhas, use a largura confirmada para [posicionar as dobras da capa aberta](/blog/medidas-da-capa-aberta-de-livro/).
+
+Vai fazer uma capa dura? Peça à encadernadora a medida da placa da lombada. No [workshop de capa dura](/blog/workshop/capa-dura/), você pode conferir como essa placa se encaixa entre as duas canaletas.

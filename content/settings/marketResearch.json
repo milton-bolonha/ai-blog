@@ -1,0 +1,250 @@
+{
+  "site": "https://arte.instituto.app",
+  "market": "BR",
+  "language": "pt-BR",
+  "segments": [
+    {
+      "name": "Gráficas rápidas e de produção",
+      "buyer": "Responsável pela pré-impressão ou pelo treinamento",
+      "question": "Qual erro nos arquivos dos clientes mais atrasa a liberação da ordem de produção?",
+      "offer": "Apresentar o Kit Premium com um exercício de imposição e um protocolo de liberação para a equipe.",
+      "keyword": "ordem de produção gráfica",
+      "reading": "/blog/ordem-de-producao-grafica/",
+      "demo": { "label": "Simular a imposição", "path": "/apps/imposicao/" },
+      "creative": {
+        "terms": ["gráfica rápida", "pré-impressão", "imposição", "impressão offset", "produção gráfica", "impressão digital"],
+        "product": "Kit Premium",
+        "path": "/catalogo/kit-premium/",
+        "cta": "Conhecer o Kit Premium",
+        "artwork": "/box-3.jpg",
+        "variants": [
+          {
+            "angle": "rapidez",
+            "headline": "Quantas peças cabem na folha de hoje?",
+            "body": "Comece pelos moldes de imposição do Kit Premium e compare as montagens no app antes de rodar."
+          },
+          {
+            "angle": "qualidade",
+            "headline": "Sua equipe confere a folha antes de rodar?",
+            "body": "Treine a pré-impressão com os moldes de imposição e os protocolos de produção do Kit Premium."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Designers independentes",
+      "buyer": "Profissional que cria a peça e aprova a prova",
+      "question": "O que você confere antes de liberar o primeiro PDF para uma gráfica nova?",
+      "offer": "Combinar o workshop de PDF com o Kit Completo para praticar com os moldes.",
+      "keyword": "PDF para impressão",
+      "reading": "/blog/preflight-pdf-antes-da-grafica/",
+      "demo": { "label": "Praticar no workshop de PDF", "path": "/blog/workshop/" },
+      "creative": {
+        "terms": ["design gráfico", "designer gráfico", "arte-final", "PDF para impressão", "cartão de visita", "flyer"],
+        "product": "Kit Completo",
+        "path": "/catalogo/kit-completo/",
+        "cta": "Ver o Kit Completo",
+        "artwork": "/box-2.jpg",
+        "variants": [
+          {
+            "angle": "qualidade",
+            "headline": "Seu primeiro PDF para a gráfica?",
+            "body": "Use o molde de flyer do Kit Completo para conferir corte e sangria. Consulte o manual ao fechar o PDF."
+          },
+          {
+            "angle": "personalização",
+            "headline": "Uma identidade visual, duas peças impressas",
+            "body": "Leve a marca do seu cliente ao cartão e ao flyer com os dois moldes digitais do Kit Completo."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Agências web e de comunicação",
+      "buyer": "Direção de arte ou atendimento",
+      "question": "Como transformar uma campanha digital em um impresso sem perder a referência de cor?",
+      "offer": "Demonstrar uma prova de cor e apresentar o manual como referência para quem passa do digital ao papel.",
+      "keyword": "RGB e CMYK",
+      "reading": "/blog/o-que-e-rgb-e-cmyk/",
+      "demo": { "label": "Conferir o perfil de saída", "path": "/blog/rgb-cmyk-perfil-de-saida/" },
+      "creative": {
+        "terms": ["agência de design", "agência de publicidade", "identidade visual", "material gráfico", "prova de cor", "CMYK"],
+        "product": "Arte-Final para Designers",
+        "path": "/catalogo/arte-final-para-designers/",
+        "cta": "Conhecer o manual",
+        "artwork": "/box-4.jpg",
+        "variants": [
+          {
+            "angle": "qualidade",
+            "headline": "O azul da marca mudou no papel?",
+            "body": "Antes de aprovar a campanha impressa, consulte o manual e confira como preparar as cores em CMYK."
+          },
+          {
+            "angle": "experiência",
+            "headline": "A campanha saiu do feed e virou um flyer",
+            "body": "Leve o manual à mesa de criação. Pratique a passagem de RGB para CMYK e o fechamento em PDF/X."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Lojas de cartões e panfletos",
+      "buyer": "Dono da loja ou equipe de finalização",
+      "question": "Que informações precisam acompanhar cada lado do cartão para evitar uma reimpressão?",
+      "offer": "Usar o molde de cartão do Kit Completo para demonstrar sangria e frente e verso.",
+      "keyword": "cartão de visita",
+      "reading": "/blog/sangria-corte-margem-de-seguranca/",
+      "demo": { "label": "Mostrar o molde do kit", "path": "/catalogo/kit-completo/" },
+      "creative": {
+        "terms": ["cartão de visita", "cartões de visita", "panfleto", "flyer", "gráfica rápida", "impressos personalizados"],
+        "product": "Kit Completo",
+        "path": "/catalogo/kit-completo/",
+        "cta": "Conhecer o Kit Completo",
+        "artwork": "/box-2.jpg",
+        "variants": [
+          {
+            "angle": "rapidez",
+            "headline": "Chegou outro pedido de cartão no balcão?",
+            "body": "Abra o molde do Kit Completo e monte a arte do cliente sem redesenhar as guias a cada pedido."
+          },
+          {
+            "angle": "qualidade",
+            "headline": "O telefone do cliente ficou perto do corte?",
+            "body": "Confira a margem no molde de cartão do Kit Completo antes de liberar a frente e o verso para impressão."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Editoras e encadernadoras",
+      "buyer": "Produção editorial e arte-final",
+      "question": "O gabarito de capa é recalculado quando o miolo muda?",
+      "offer": "Mostrar o cálculo de lombada no app de livro, praticar no workshop de capa dura e apresentar o manual.",
+      "keyword": "calcular lombada",
+      "reading": "/blog/calcular-lombada-de-livro/",
+      "demo": { "label": "Calcular a lombada", "path": "/apps/livro/" },
+      "creative": {
+        "terms": ["impressão de livros", "encadernação", "capa dura", "lombada", "produção editorial", "diagramação de livros"],
+        "product": "Arte-Final para Designers",
+        "path": "/catalogo/arte-final-para-designers/",
+        "cta": "Ver o manual impresso",
+        "artwork": "/box-5.jpg",
+        "variants": [
+          {
+            "angle": "qualidade",
+            "headline": "O miolo ganhou oito páginas. E a lombada?",
+            "body": "Recalcule a capa no app Livro e use o manual para conferir o PDF antes de enviar à encadernadora."
+          },
+          {
+            "angle": "experiência",
+            "headline": "Da última prova ao livro encadernado",
+            "body": "Tenha o manual na bancada da editora para consultar cor e fechamento sempre que uma capa mudar."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Escolas e cursos de design",
+      "buyer": "Coordenação pedagógica",
+      "question": "Qual exercício o aluno entrega para mostrar que sabe conferir um arquivo?",
+      "offer": "Apresentar o workshop de PDF e avaliar o uso do kit como apoio à turma.",
+      "keyword": "pré-impressão",
+      "reading": "/blog/pdf-x-para-impressao/",
+      "demo": { "label": "Conhecer o exercício de capa dura", "path": "/blog/workshop/capa-dura/" },
+      "creative": {
+        "terms": ["curso de design", "curso de arte-final", "design gráfico", "artes gráficas", "curso de pré-impressão", "produção gráfica"],
+        "product": "Kit Premium",
+        "path": "/catalogo/kit-premium/",
+        "cta": "Ver o kit para a aula",
+        "artwork": "/box-1.jpg",
+        "variants": [
+          {
+            "angle": "experiência",
+            "headline": "Que tal montar uma gráfica em sala de aula?",
+            "body": "Uma dupla prepara a ordem de produção no app. Outra monta a folha com os moldes do Kit Premium."
+          },
+          {
+            "angle": "qualidade",
+            "headline": "O que sua turma confere antes de imprimir?",
+            "body": "Use os protocolos do Kit Premium em aula. Peça a cada dupla que justifique a aprovação do arquivo."
+          }
+        ]
+      }
+    }
+  ],
+  "criteria": ["Wi-Fi", "Ethernet", "Seis tintas"],
+  "profiles": [
+    {
+      "company": "Editora Senac São Paulo",
+      "roles": ["editora"],
+      "segments": ["Editoras e encadernadoras"],
+      "offer": "Produção gráfica",
+      "strength": "Livro de fundamentos do projeto visual e das etapas de trabalho.",
+      "checked": "2027-01-01"
+    },
+    {
+      "company": "O Impressor",
+      "roles": ["formação"],
+      "segments": ["Escolas e cursos de design"],
+      "offer": "Pré-impressão e fechamento de arquivos",
+      "strength": "Formação com fechamento em PDF para diferentes processos de impressão.",
+      "checked": "2027-01-01"
+    },
+    {
+      "company": "NESPE",
+      "roles": ["formação"],
+      "segments": ["Escolas e cursos de design"],
+      "offer": "Produção gráfica editorial",
+      "strength": "Aulas ao vivo para quem trabalha com livros.",
+      "checked": "2027-01-01"
+    },
+    {
+      "company": "Printi",
+      "roles": ["gráfica", "fornecedor"],
+      "segments": ["Gráficas rápidas e de produção"],
+      "offer": "Guia de impressão",
+      "strength": "Material de consulta sobre formatos, margens e conferência.",
+      "checked": "2027-01-01"
+    },
+    {
+      "company": "Zap Gráfica",
+      "roles": ["gráfica", "fornecedor"],
+      "segments": ["Gráficas rápidas e de produção"],
+      "checked": "2027-01-01"
+    },
+    {
+      "company": "Ingral",
+      "roles": ["gráfica", "fornecedor"],
+      "segments": ["Gráficas rápidas e de produção"],
+      "checked": "2027-01-01"
+    },
+    {
+      "company": "Epson",
+      "roles": ["fabricante", "marca"],
+      "model": "EcoTank L8180",
+      "seller": {
+        "name": "Loja Epson (catálogo)",
+        "source": "https://www.lojaepson.com.br/depto/impressoras-e-multifuncionais/ecotank-para-fotos",
+        "checked": "2027-01-01"
+      },
+      "keyword": "impressora A3 Epson L8180",
+      "strength": "Seis tintas, incluindo cinza.",
+      "features": { "Wi-Fi": true, "Ethernet": true, "Seis tintas": true },
+      "checked": "2027-01-01"
+    },
+    {
+      "company": "Canon",
+      "roles": ["fabricante", "marca"],
+      "model": "PIXMA iX6810",
+      "seller": {
+        "name": "Kalunga (catálogo)",
+        "source": "https://www.kalunga.com.br/prod/impressora-ink-jet-pixma-a3-ix-6810-canon-cx-1-un/225946",
+        "checked": "2027-01-01"
+      },
+      "keyword": "impressora A3 Canon iX6810",
+      "strength": "Cinco cartuchos individuais.",
+      "features": { "Wi-Fi": true, "Ethernet": true, "Seis tintas": false },
+      "checked": "2027-01-01"
+    }
+  ]
+}

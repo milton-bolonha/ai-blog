@@ -6,26 +6,27 @@ const { envFile } = require("./host.cjs");
 const { autoPublishFlag } = require("./profile.cjs");
 const { settings, marketName, validateSettings, check, EditorialError, scheduled, queueFiles, root } = require("./settings.cjs");
 const { showResults } = require("./results.cjs");
+const { allowsEntry, enterArticle } = require("./local-entry.cjs");
 const { SourceInputError } = require("./sources-import.cjs");
 
 const help = [
-  "npm run ads             Buscar anúncios, escolher o título e gerar o post com IA",
+  "npm run ads:post        Buscar anúncios, escolher o título e gerar o post com IA",
   "npm run ads:titulos     Buscar anúncios e pedir à IA somente os títulos",
   "",
-  'Para direcionar a busca, use npm run ads -- --search "tema do projeto"',
-  'Para ver apenas anúncios, use npm run ads -- --search "tema do projeto" --sem-ia',
-  'Para manter seu título, use npm run ads -- --title "Título do seu artigo"',
+  'Para direcionar a busca, use npm run ads:post -- --search "tema do projeto"',
+  'Para ver apenas anúncios, use npm run ads:post -- --search "tema do projeto" --sem-ia',
+  'Para manter seu título, use npm run ads:post -- --title "Título do seu artigo"',
   'npm run ads:noticias -- "tema" pesquisa só notícias, sem IA.',
   "Sem integração, a busca faz um GET público no Ad Repository. Sem seleção, todas as fontes são aceitas.",
   "Os comandos com IA usam as fontes configuradas e podem gerar custos.",
-  "O terminal salva em .build/ads/ sem publicar. Confira a instalação com npm run ads:check.",
+  "O terminal inclui o artigo no acervo local. Use --rascunho para salvar só em .build/ads/.",
 ].join("\n");
 
 function options(args) {
   const string = { type: "string" }, flag = { type: "boolean" };
   const { values, positionals } = parseArgs({ args, allowPositionals: args.includes("--news"), options: {
     help: { ...flag, short: "h" }, search: string, title: string, titles: flag, news: flag, "sem-ia": flag,
-    "publish-at": string, disable: string, scheduled: flag,
+    "publish-at": string, disable: string, scheduled: flag, rascunho: flag,
   } });
   if (values["sem-ia"] && !values.help) {
     check(values.search && !values.titles && !values.scheduled && !values.news &&
@@ -100,7 +101,8 @@ function saveResult({ report, markdown, cover }, { base, id, now, log, ci, env }
     fs.writeFileSync(target, data, { flag: "wx", mode: 0o600 });
     log(path.relative(root, target));
   };
-  save("relatorio.json", JSON.stringify({ ...report, requestId: id }, null, 2) + "\n");
+  const site = require("./host.cjs").business.siteUrl;
+  save("relatorio.json", JSON.stringify({ ...report, site, requestId: id }, null, 2) + "\n");
   if (!ci && (report.research || report.matches || report.libraries)) {
     const lines = [];
     showResults(report, line => lines.push(line), true);
@@ -120,7 +122,7 @@ function saveResult({ report, markdown, cover }, { base, id, now, log, ci, env }
 }
 
 async function run(args, { env = process.env, now = new Date(), log = console.log, base,
-  config = settings, queue = queueFiles, fetchImpl = fetch } = {}) {
+  config = settings, queue = queueFiles, fetchImpl = fetch, terminal = false } = {}) {
   const parsed = options(args);
   if (parsed.help) return log(help);
   const { generate } = require("./index.cjs");
@@ -176,6 +178,9 @@ async function run(args, { env = process.env, now = new Date(), log = console.lo
   if (!localReport) showResearch(result.report, log);
   showEditorial(result.report, log);
   const saved = saveResult(result, output);
+  if (terminal && saved.markdown && allowsEntry(parsed, env)) {
+    log("Artigo no acervo local, sem publicação externa · " + enterArticle(root, saved));
+  }
   const news = result.report.research;
   if (news && news.unavailable.length === news.consulted) {
     throw new SourceInputError("Confira a conexão e tente novamente.");
@@ -198,10 +203,11 @@ function localEnvironment(env = process.env, file = envFile) {
 if (require.main === module) {
   const args = process.argv.slice(2);
   Promise.resolve().then(() => run(args, {
+    terminal: true,
     env: args.includes("--help") || args.includes("-h") || args.includes("--news") ? process.env : localEnvironment(),
   })).catch(error => {
     if (error instanceof EditorialError || error instanceof SourceInputError) console.error(error.message);
-    else if (error.code?.startsWith("ERR_PARSE_ARGS")) console.error("Parâmetros inválidos. Use npm run ads -- --help.");
+    else if (error.code?.startsWith("ERR_PARSE_ARGS")) console.error("Parâmetros inválidos. Use npm run ads:post -- --help.");
     else console.error("A rodada falhou. Confira a pasta de saída, a configuração, a conexão e o formato das respostas.");
     process.exitCode = 1;
   });

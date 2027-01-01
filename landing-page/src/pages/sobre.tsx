@@ -1,4 +1,5 @@
 import { siteConfig as site } from "@/config/site";
+import { blogUrl } from "@/lib/blog-url";
 import Image from "next/image";
 import Link from "next/link";
 import { FaArrowRight, FaBookOpen, FaCogs, FaLayerGroup, FaPalette, FaPrint, FaRulerCombined } from "react-icons/fa";
@@ -69,6 +70,15 @@ export default function Sobre() {
           <div className="flex flex-wrap gap-x-6 gap-y-3 font-semibold">
             <Link href="/#apps" className="underline underline-offset-4">Explorar os apps pedagógicos</Link>
             <Link href="/catalogo/" className="underline underline-offset-4">Consultar os kits</Link>
+          </div>
+          <h2 className="mb-3 mt-12 text-3xl font-bold" style={{ fontFamily: "Federo, serif" }}>A Escola de Artes Gráficas e Design em sala de aula</h2>
+          <p className="mb-4 max-w-3xl leading-relaxed text-zinc-600">
+            Para quem dá aulas em cursos de design, uma sugestão de exercício é entregar o mesmo arquivo a duas duplas.
+            Uma prepara o PDF para a gráfica. A outra confere o corte, a sangria e a montagem da capa antes de aprovar a impressão.
+          </p>
+          <div className="flex flex-wrap gap-x-6 gap-y-3 font-semibold">
+            <a href={blogUrl("workshop")} className="underline underline-offset-4">Praticar o fechamento de PDF</a>
+            <a href={blogUrl("workshop/capa-dura")} className="underline underline-offset-4">Montar uma capa dura</a>
           </div>
         </section>
         <ProductionCTASection />

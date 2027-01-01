@@ -18,7 +18,7 @@ faq:
 A foto indica 300 ppi no layout, a gráfica especificou uma retícula de 150 lpi e a ficha da gravadora de chapas informa 2.400 dpi. Os três números podem descrever corretamente a mesma página. Antes de redimensionar a imagem, identifique o que cada medida está contando em uma polegada.
 
 - **PPI, pixels por polegada**, relaciona as amostras da imagem digital com o tamanho que ela ocupa no impresso. Mudar a escala da foto no layout altera esse valor efetivo. [Como conferir a resolução da imagem no tamanho final](/blog/resolucao-efetiva-da-imagem/)
-- **DPI, pontos por polegada**, descreve a resolução do dispositivo de saída. No exemplo da gravadora, indica a densidade das posições que o equipamento pode endereçar ao formar a imagem.
+- **DPI, pontos por polegada**, descreve a resolução do dispositivo de saída. No exemplo da [gravadora de chapas CTP](/blog/ctp-chapas-e-revisao-na-offset/), indica a densidade das posições que o equipamento pode endereçar ao formar a imagem.
 - **LPI, linhas por polegada**, descreve a frequência da trama de meio-tom. Na retícula periódica de uma separação, conta-se quantas linhas de células se repetem por polegada, na direção perpendicular a elas. [Resolução de saída e frequência de retícula na documentação da Adobe](https://helpx.adobe.com/br/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/printer-resolution.html)
 
 ## O que muda entre um cinza claro e outro mais escuro?

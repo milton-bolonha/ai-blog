@@ -152,6 +152,7 @@ export const FAQSection = () => {
             </p>
             <a
               href="https://wa.me/5512981062959"
+              data-placement="faq"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-white text-black hover:bg-white/90 font-medium py-3 px-8 rounded-full transition-all duration-300"

@@ -141,6 +141,7 @@ export const PricingSection = (_props: PricingSectionProps) => {
                   <div className="pt-2">
                     <MagneticButton
                       href={purchaseUrl(plan.slug)}
+                      productId={plan.slug}
                       className={`w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full font-bold uppercase tracking-widest text-[14px] transition-all duration-300 ${
                         plan.highlight
                           ? "bg-[#00ff15] text-black hover:bg-[#73ff66] shadow-lg hover:shadow-green-500/25"

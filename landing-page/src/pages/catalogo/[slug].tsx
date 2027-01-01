@@ -1,6 +1,7 @@
 import type { GetStaticPaths, GetStaticProps } from "next";
 import Link from "next/link";
 import { BookCover, CatalogIllustration, GraphicCatalogLayout } from "@/components/catalog/GraphicCatalogLayout";
+import { CardTemplateExample } from "@/components/catalog/CardTemplateExample";
 import { catalogCategories, getCatalogItem, graphicCatalog, type GraphicCatalogItem } from "@/lib/graphic-catalog";
 import styles from "@/components/catalog/GraphicCatalog.module.css";
 import { blogUrl } from "@/lib/blog-url";
@@ -28,7 +29,7 @@ export default function CatalogItem({ item, categoryLabel, related }: ItemProps)
             <p className={styles.lead}>{item.description}</p>
             {item.price && <p className={styles.price}>{item.price}</p>}
             <div className={styles.actions}>
-              <Link href={item.action.href} className={styles.button}>{item.action.label} <span aria-hidden="true">→</span></Link>
+              <Link href={item.action.href} data-product-id={item.slug} data-placement="product_detail" className={styles.button}>{item.action.label} <span aria-hidden="true">→</span></Link>
               <a href={blogUrl(tutorial ? "tutoriais" : "trilha")} className={styles.secondary}>
                 {tutorial ? "Ver tutoriais no blog" : "Ver a trilha de leitura"}
               </a>
@@ -52,6 +53,9 @@ export default function CatalogItem({ item, categoryLabel, related }: ItemProps)
             </aside>
           )}
         </div>
+        {(item.slug === "kit-completo" || item.slug === "kit-premium" || item.slug === "moldes-digitais") && (
+          <CardTemplateExample kit={item.slug === "kit-premium" ? item.slug : "kit-completo"} />
+        )}
       </div>
     </GraphicCatalogLayout>
   );

@@ -34,4 +34,6 @@ Registre em linhas separadas:
 3. **Entrada na máquina:** confirmar o lado de entrada e a área imprimível para o papel escolhido.
 4. **Arquivo:** página com o formato acabado e a sangria pedida pelo fornecedor. A montagem em folha de máquina fica com o responsável pela imposição.
 
-O teste mais simples é entregar a ficha a duas pessoas: uma separa o papel; a outra abre o PDF e mede a página de corte. Cada uma deve encontrar sua medida sem adivinhar a que etapa o “formato” se refere. Com as dimensões confirmadas, passe ao [exercício de aproveitamento no app de Imposição](/apps/imposicao/).
+O teste mais simples é entregar a ficha a duas pessoas: uma separa o papel e a outra abre o PDF e [confere a caixa de corte](/blog/conferir-caixas-do-pdf/). Cada uma deve encontrar sua medida sem adivinhar a que etapa o “formato” se refere. Com as dimensões confirmadas, passe ao [exercício de aproveitamento no app de Imposição](/apps/imposicao/).
+
+Vai imprimir os testes no estúdio? Antes de comprar uma impressora, confira o tamanho do papel aceito e a área de impressão. Veja a [comparação entre Epson L8180 e Canon iX6810 para trabalhos em A3](/blog/impressora-a3-epson-l8180-canon-ix6810/).

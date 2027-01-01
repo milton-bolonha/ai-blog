@@ -8,15 +8,15 @@ const postDirectory = path.resolve(__dirname, "../../content/posts");
 const publicPosts = [...readMDFiles(postDirectory, "post")].filter(post => !post.draftMode);
 const trail = buildReadingTrail(publicPosts);
 
-test("the approved reading path contains 42 distinct articles and 20 tutorials", () => {
-  assert.equal(trail.length, 42);
-  assert.equal(new Set(trail.map(post => post.slug)).size, 42);
-  assert.deepEqual(LEVELS.map(level => trail.filter(post => post.level === level.slug).length), [16, 17, 9]);
-  assert.equal(trail.filter(post => post.tutorial).length, 20);
-  assert.deepEqual(trail.map(post => post.position), Array.from({ length: 42 }, (_, index) => index + 1));
+test("the approved reading path contains 44 distinct articles and 21 tutorials", () => {
+  assert.equal(trail.length, 44);
+  assert.equal(new Set(trail.map(post => post.slug)).size, trail.length);
+  assert.deepEqual(LEVELS.map(level => trail.filter(post => post.level === level.slug).length), [16, 18, 10]);
+  assert.equal(trail.filter(post => post.tutorial).length, 21);
+  assert.deepEqual(trail.map(post => post.position), Array.from({ length: trail.length }, (_, index) => index + 1));
   assert.equal(trail[0].slug, "o-que-e-arte-final");
   assert.equal(trail[16].slug, "ordem-de-producao-grafica");
-  assert.equal(trail[33].slug, "sobreimpressao-e-reserva");
+  assert.equal(trail[34].slug, "sobreimpressao-e-reserva");
   assert.equal(trail.at(-1).slug, "faca-de-corte-e-vinco-embalagem");
   assert.ok(trail.every(post => post.title && post.description));
 });

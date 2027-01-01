@@ -30,3 +30,5 @@ Neste exemplo, a gráfica pediu sangria de **2 mm por lado**. Suponha que MediaB
 3. **Todas as páginas concordam?** Num arquivo frente e verso, repita a inspeção no verso. Confira também se as marcas, quando solicitadas, ficaram fora da peça.
 
 Se a caixa está errada ou ausente e o fluxo da gráfica precisa dela, retorne ao documento que gerou o PDF. Refaça a exportação com as dimensões acordadas e repita a leitura nas duas faces. Se as caixas estão corretas e só o fundo está curto, corrija o fundo na origem. Na nota de revisão, registre **página, caixa medida e defeito observado**. Assim o próximo operador sabe por que pediu outro arquivo. [Rever a diferença entre sangria, corte e margem de segurança](/blog/sangria-corte-margem-de-seguranca/)
+
+Para reproduzir a geometria do exemplo, informe 80 × 120 mm e 2 mm de sangria por lado no [app de Modelagem](/apps/modelagem/). A faixa de fundo precisa cobrir 84 × 124 mm. Use o desenho para comparar as medidas com as caixas do PDF.

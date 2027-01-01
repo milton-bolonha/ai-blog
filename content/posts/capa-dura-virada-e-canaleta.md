@@ -1,6 +1,6 @@
 ---
-title: "Como montar o gabarito de uma capa dura com virada e canaletas"
-description: "Calcule a área do revestimento, marque a posição das placas e confira o título com uma tira de papel em tamanho real."
+title: "Capa dura de livro: onde entram a virada e a canaleta?"
+description: "Monte o gabarito de uma capa dura, calcule o revestimento e confira a posição do título com uma tira de papel em tamanho real."
 date: '2026-12-17T00:00:00-03:00'
 author: Redação Arte-Final
 authorType: Organization
@@ -21,6 +21,8 @@ Na capa dura revestida, uma parte da arte dá a volta na borda do papelão e fic
 
 Imagine que a encadernadora enviou o gabarito de um caderno de receitas. Ele pede duas placas de **162 × 218 mm**, uma placa de lombada com **19 mm de largura**, duas canaletas de **7 mm** e viradas de **16 mm** nas quatro bordas. Neste pedido, a borda externa da virada já delimita o arquivo a entregar. Se o fornecedor indicar outra linha de corte ou pedir sangria além dessa borda, siga o desenho dele.
 
+A medida de 19 mm é a largura da placa indicada pela encadernadora. Se você ainda está [calculando a lombada pela espessura do miolo](/blog/calcular-lombada-de-livro/), use a estimativa para pedir o gabarito correspondente à sua edição. Espere a confirmação da placa antes de posicionar as canaletas.
+
 - **Largura do revestimento:** 16 + 162 + 7 + 19 + 7 + 162 + 16 = **389 mm**.
 - **Altura do revestimento:** 16 + 218 + 16 = **250 mm**.
 
@@ -31,3 +33,7 @@ Com a face impressa voltada para você e a contracapa à esquerda, adote a borda
 Leve a cor de fundo até as bordas das viradas. Posicione o lettering da capa, o código de barras e o texto da lombada dentro das respectivas áreas seguras do gabarito. Num trabalho para o KDP, por exemplo, o modelo identifica a faixa de articulação e a zona segura da lombada. Use o modelo gerado para a edição que será impressa. [Como o KDP identifica as partes da capa dura](https://kdp.amazon.com/pt_BR/help/topic/GDTKFJPNQCBTMRV6)
 
 Imprima a 100% uma tira horizontal que atravesse título e lombada. Se precisar emendar folhas, confira com uma régua uma distância conhecida depois da emenda. Envolva as placas de teste mantendo as canaletas do gabarito. Abra a frente e leia o nome do autor. Se uma letra entrar na articulação, reposicione o texto no painel. Antes de enviar o PDF, confira novamente os 389 × 250 mm e verifique se as linhas usadas só para montar a prova ficaram fora da arte que vai imprimir.
+
+Quer repetir o teste com outras medidas? Na quarta aula, use o simulador para conferir o gabarito do exercício. Depois compare as guias com o desenho da sua encadernadora.
+
+[Conferir meu gabarito no workshop de capa dura](/blog/workshop/capa-dura/)

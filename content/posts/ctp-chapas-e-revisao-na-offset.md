@@ -19,7 +19,7 @@ Uma data mudou de 14 para 17 depois da gravação das chapas. Antes de orçar o 
 
 ## O que já existe quando a gráfica diz que “gravou o CTP”?
 
-No fluxo *computer-to-plate* (CTP), o equipamento grava na chapa a imagem que veio do processamento digital. Numa folha impressa em quatro cores de um só lado, cada uma das quatro tintas tem sua separação. Depois da gravação, substituir o PDF no computador atualiza o arquivo disponível para a produção. A chapa física continua com a imagem anterior. [Equipamentos CTP da Heidelberg](https://www.heidelberg.com/us/en/products/computer_to_plate_1/prepress_overview.jsp) · [Como o InDesign gera separações para impressão](https://helpx.adobe.com/br/indesign/desktop/print/color-output-and-separations/save-and-print-color-separations.html)
+No fluxo *computer-to-plate* (CTP), o equipamento grava na chapa a imagem que veio do [processamento do PDF no RIP](/blog/o-que-e-rip-na-impressao/). Numa folha impressa em quatro cores de um só lado, cada uma das quatro tintas tem sua separação. Depois da gravação, substituir o PDF no computador atualiza o arquivo disponível para a produção. A chapa física continua com a imagem anterior. [Equipamentos CTP da Heidelberg](https://www.heidelberg.com/us/en/products/computer_to_plate_1/prepress_overview.jsp) · [Como o InDesign gera separações para impressão](https://helpx.adobe.com/br/indesign/desktop/print/color-output-and-separations/save-and-print-color-separations.html)
 
 ## Faça o teste com duas etiquetas
 
@@ -32,3 +32,5 @@ Na **etiqueta B**, os algarismos são vazados no fundo verde, composto por ciano
 Informe número da OP, face da folha, revisões comparadas, objeto corrigido e separações em que você viu diferença. Uma anotação para B seria “frente, r02 para r03, data do evento, alteração visível em C e Y em todas as posições”. Anexe a prova da r03 aprovada.
 
 A pré-impressão da gráfica ainda precisa comparar as separações finais processadas, inclusive marcas, posição na folha e ajustes de saída. Ela também confere a identificação e a condição das chapas existentes. Se a montagem inteira tiver sido deslocada durante a revisão, até uma cor distante da data pode precisar de nova gravação. Cabe à gráfica liberar quais chapas podem seguir na máquina.
+
+Depois da troca, leve a revisão aprovada à máquina e [confira a primeira folha impressa](/blog/primeira-folha-offset-aprovacao/) com atenção à data que mudou.

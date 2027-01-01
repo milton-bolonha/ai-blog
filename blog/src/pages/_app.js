@@ -7,7 +7,7 @@ import { ThemeProvider } from "next-themes";
 import "../styles/styles.scss";
 import { favicon } from "../lib/blog-brand";
 import general from "@/content/settings/general.json";
-import googleIntegration from "@/src/lib/public-google-settings";
+import Measurement from "../../../content/measurement/Measurement";
 
 function App({ Component, pageProps }) {
   const location = usePathname();
@@ -16,32 +16,8 @@ function App({ Component, pageProps }) {
       <Head>
         <link rel="icon" href={favicon} sizes="any" />
       </Head>
-      {googleIntegration.gaID ? (
-        <>
-          <Script
-            id="googletagmanager"
-            crossOrigin="anonymous"
-            strategy="afterInteractive"
-            src={`https://www.googletagmanager.com/gtag/js?id=${googleIntegration?.gaID}`}
-          />
-          <Script
-            id="gtag"
-            async
-            crossOrigin="anonymous"
-            dangerouslySetInnerHTML={{
-              __html: `
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
-
-                gtag('config', ${JSON.stringify(googleIntegration.gaID).replace(/</g, '\\u003c')}, {
-                  page_path: window.location.pathname,
-                });
-              `,
-            }}
-          />
-        </>
-      ) : null}
+      {process.env.PUBLIC_MEASUREMENT_ID && !/^\/(?:blog\/)?(?:admin|draft|404)(?:\/|$)/.test(location || "") &&
+        <Measurement article={pageProps.parentFolder?.includes("posts") ? pageProps.slug : ""} />}
 
       {location === "/admin/" ? (
         <>

@@ -37,7 +37,7 @@ export default function Servicos() {
             <ul className={styles.related}>
               <li><Link href="/apps/op/">Experimentar a ordem de produção →</Link></li>
               <li><Link href="/catalogo/arte-final-para-designers/">Consultar os assuntos do manual →</Link></li>
-              <li><Link href="/cities/">Perguntar sobre materiais na sua cidade →</Link></li>
+              <li><Link href="/cities/?servico=treinamento" data-placement="city_service">Consultar serviços na sua cidade →</Link></li>
             </ul>
           </aside>
         </div>

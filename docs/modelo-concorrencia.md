@@ -8,6 +8,8 @@
 
 1. [Escopo e cobertura](#escopo-e-cobertura)
 2. [Concorrentes e alternativas](#concorrentes-e-alternativas)
+   - [Compradores e oportunidades](#compradores-e-oportunidades)
+   - [Fabricantes e revendas](#fabricantes-e-revendas)
 3. [Oportunidades para o site](#oportunidades-para-o-site)
 4. [Pautas para o blog](#pautas-para-o-blog)
 5. [Primeiro teste e pendências](#primeiro-teste-e-pendências)
@@ -36,6 +38,22 @@ Use uma linha por empresa e oferta. Para considerar uma empresa concorrente dire
 - **Hipótese** — [Qual dúvida ou objeção pode explicar a comunicação observada? Qual explicação alternativa também é plausível?]
 - **Limitação** — [Quais conclusões sobre demanda, desempenho, preço ou cobertura continuam sem evidência?]
 
+### Compradores e oportunidades
+
+Uma mesma empresa pode ter vários papéis conforme a oferta. Diferencie atividades verificadas, parceria comprovada e possível compra. Uma gráfica que publica guias pode também precisar de treinamento. Não conclua que deseja uma proposta. Confira o [radar por segmento](radar.md#separar-empresas-e-possíveis-clientes).
+
+| Segmento e empresas | Atividade verificada e fonte | Decisor provável e hipótese | Pergunta | Oferta e teste | Palavra-chave e URL |
+| --- | --- | --- | --- | --- | --- |
+| [Segmento] | [Papel e fonte datada] | [Função e problema] | [Dúvida a validar] | [Prova e indicador] | [Página existente ou lacuna] |
+
+### Fabricantes e revendas
+
+Quando houver aparelhos relevantes, compare modelos equivalentes. Troque os critérios pelos que ajudam na escolha. Use Sim, Não ou A confirmar e registre a data. Ausência de informação não significa ausência do recurso. Se não fizer sentido, explique em uma frase e omita a tabela.
+
+| Marca e modelo | Critério 1 | Critério 2 | Ponto forte por uso | Fonte oficial datada | Revenda e condição comprovadas |
+| --- | --- | --- | --- | --- | --- |
+| [Fabricante e versão] | [Estado] | [Estado] | [Explicação e limite] | [Ficha e data] | [Fonte comercial e data ou a confirmar] |
+
 ## Oportunidades para o site
 
 | Prioridade e destino | Evidência | Proposta original | O que comprovar antes de publicar |
@@ -45,6 +63,8 @@ Use uma linha por empresa e oferta. Para considerar uma empresa concorrente dire
 | [Prioridade] · Contato | [ID ou barreira] | [Como reduzir esforço e explicar o retorno] | [Canal e prazo que a equipe consegue cumprir] |
 
 ## Pautas para o blog
+
+Cruze as palavras-chave do cadastro, da oferta e dos segmentos com o diagnóstico de `npm run seo`. Para cada intenção, indique qual URL preservar ou qual lacuna preencher. Inclua uma pauta introdutória de consulta e, quando aplicável, um comparativo ou guia de escolha. Diferencie evidência de busca real e mera presença textual no acervo.
 
 | Dúvida e intenção de busca | Evidência | Criar ou atualizar | Título e formato | Demonstração própria | Próximo passo |
 | --- | --- | --- | --- | --- | --- |

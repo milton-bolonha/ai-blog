@@ -100,6 +100,7 @@ const FloatingBadge = () => {
               <a
                 key={index}
                 href={item.href}
+                data-placement="floating_badge"
                 target={item.href.startsWith("http") ? "_blank" : "_self"}
                 rel={item.href.startsWith("http") ? "noopener noreferrer" : ""}
                 className={`flex items-center justify-end group transition-all duration-300 transform hover:scale-105 ${

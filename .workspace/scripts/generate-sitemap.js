@@ -2,6 +2,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { siteUrl } = require("../../content/settings/business.json");
 const workshopSlugs = require("../../blog/src/workshop/sitemap-slugs.cjs");
+const { directory, indexableCityIds } = require("../../landing-page/src/lib/city-directory.cjs");
 
 const landing = path.join(__dirname, "../../landing-page");
 const excluded = new Set(["/404", "/500", "/index-antiga", "/contatos", "/posts/design-arte-finalista"]);
@@ -37,8 +38,10 @@ function getPublishedPaths(manifest, output) {
     route.startsWith("/") && !route.startsWith("/_") && !route.includes("[") && !/^\/blog(?:\/|$)/.test(route)
   );
   const paths = new Set();
+  const indexedCities = new Set([...indexableCityIds(directory.cities)].map(id => "/cities/" + id));
   for (const route of routes) {
-    if (excluded.has(route) || route.startsWith("/games/") || route.startsWith("/cities/")) continue;
+    if (excluded.has(route) || route.startsWith("/games/")) continue;
+    if (route.startsWith("/cities/") && !indexedCities.has(route)) continue;
     const file = path.join(output, route, "index.html");
     if (fs.existsSync(file)) paths.add(route);
   }

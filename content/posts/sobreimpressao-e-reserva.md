@@ -30,6 +30,6 @@ Imagine um postal cujo verso tem uma faixa 100% magenta e a palavra “ENTRADA�
 
 ## E quando o serviço pede tinta branca?
 
-Uma palavra branca em adesivo transparente pode exigir uma tinta branca opaca. Nessa situação, a simples reserva deixaria o material transparente à vista. Pergunte ao fornecedor o nome da separação, a ordem de impressão e os atributos exigidos para a camada de branco. Só então confira se a palavra aparece na chapa correspondente.
+Uma palavra branca em adesivo transparente pode exigir uma tinta branca opaca. Nessa situação, a simples reserva deixaria o material transparente à vista. Pergunte ao fornecedor o [nome da separação da tinta especial](/blog/cor-especial-ou-quadricromia/), a ordem de impressão e os atributos exigidos para a camada de branco. Só então confira se a palavra aparece na chapa correspondente.
 
 O critério de aprovação cabe numa frase na ordem de produção: “branco do papel por reserva” ou “branco impresso conforme separação especificada”. A frase indica ao próximo revisor exatamente o que procurar.

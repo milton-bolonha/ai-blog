@@ -10,6 +10,7 @@ interface MagneticButtonProps {
   href?: string;
   target?: string;
   rel?: string;
+  productId?: string;
 }
 
 export default function MagneticButton({
@@ -19,6 +20,7 @@ export default function MagneticButton({
   href,
   target,
   rel,
+  productId,
 }: MagneticButtonProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState({ x: 0, y: 0 });
@@ -51,6 +53,7 @@ export default function MagneticButton({
       {href ? (
         <a
           href={href}
+          data-product-id={productId}
           target={target}
           rel={linkRel}
           className={className}

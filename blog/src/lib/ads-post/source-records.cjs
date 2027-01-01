@@ -122,4 +122,4 @@ function uniqueRecords(records) {
   return [...seen.values()];
 }
 
-module.exports = { clean, parseRecords, uniqueRecords };
+module.exports = { clean, parseRecords, reference, uniqueRecords };

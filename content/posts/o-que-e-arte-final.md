@@ -31,6 +31,6 @@ No documento de trabalho, confira se a página mede 100 × 150 mm. Estenda a fot
 
 ## Quem aprova qual decisão?
 
-O cliente confirma texto, data e nomes. O arte-finalista verifica se o arquivo representa o que foi aprovado. A gráfica confirma as condições que dependem do equipamento, do papel e do acabamento. Se o cliente mudar o endereço depois da aprovação, gere outra revisão e peça que aprove o endereço **no PDF novo**.
+O cliente confirma texto, data e nomes. Na [revisão antes do envio à gráfica](/blog/faq-enviar-arquivo-para-grafica/), o arte-finalista verifica se o arquivo representa o que foi aprovado. A gráfica confirma as condições que dependem do equipamento, do papel e do acabamento. Se o cliente mudar o endereço depois da aprovação, gere outra revisão e peça que aprove o endereço **no PDF novo**.
 
 Para praticar, pegue um convite seu e entregue a outra pessoa apenas a ficha e a prova. Ela consegue mostrar qual é o topo do verso e onde cai o corte? Esse é um bom primeiro exercício do percurso que liga ordem de produção, modelagem e fechamento. [Conheça o manual Arte-Final para Designers](/#inicio)

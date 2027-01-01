@@ -24,7 +24,7 @@ function ledger(base = outputs) {
     if (charged) {
       const month = previous.filter(r => r.charged && r.day.startsWith(day.slice(0, 7)));
       check(month.length < config.maxMonthly && month.filter(r => r.day === day).length < config.maxDaily,
-        'Limite de rodadas de IA atingido. Para consultar sem IA, use npm run ads -- --search "tema" --sem-ia.');
+        'Limite de rodadas de IA atingido. Para consultar sem IA, use npm run ads:post -- --search "tema" --sem-ia.');
     }
     return day;
   }

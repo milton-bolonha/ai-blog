@@ -4,10 +4,7 @@ import { Layout } from "@/components/commons/Layout";
 // import { SmoothScroll } from "@/components/commons/SmoothScroll";
 import { ThemeProvider } from "@/components/commons/ThemeProvider";
 import { LanguageProvider } from "@/contexts/LanguageContext";
-import { GoogleAnalytics } from "@/components/commons/GoogleAnalytics";
-import { useRouter } from "next/router";
-import { useEffect } from "react";
-import * as gtag from "@/lib/gtag";
+import Measurement from "../../../content/measurement/Measurement";
 import "@/styles/globals.css";
 import type { AppProps } from "next/app";
 import dynamic from "next/dynamic";
@@ -17,19 +14,9 @@ const ClerkProvider = dynamic(() => import("@clerk/nextjs").then(mod => mod.Cler
 
 function App({ Component, pageProps }: AppProps) {
   const PUBLISHABLE_KEY = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;
-  const router = useRouter();
-
-  useEffect(() => {
-    const handleRouteChange = (url: string) => {
-      gtag.pageview(url);
-    };
-    router.events.on("routeChangeComplete", handleRouteChange);
-    return () => {
-      router.events.off("routeChangeComplete", handleRouteChange);
-    };
-  }, [router.events]);
 
   const page = <>
+    {process.env.PUBLIC_MEASUREMENT_ID && <Measurement />}
     <Head>
       <meta key="og:locale" property="og:locale" content="pt_BR" />
       <meta key="og:type" property="og:type" content="website" />
@@ -53,7 +40,6 @@ function App({ Component, pageProps }: AppProps) {
   return (
     <LanguageProvider>
       <ThemeProvider attribute="class" defaultTheme="dark" forcedTheme="dark">
-        <GoogleAnalytics />
         <ClerkProvider
           publishableKey={PUBLISHABLE_KEY}
           initialState={pageProps.initialState}

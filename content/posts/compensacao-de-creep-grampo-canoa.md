@@ -19,7 +19,7 @@ Num livreto grampeado na dobra, a folha externa precisa contornar todas as outra
 
 ## Meça a borda antes e depois do refile
 
-Considere um programa de festival com **48 páginas**, incluindo a capa. Neste exercício cada folha dobrada ao meio dá quatro páginas, então o boneco leva doze folhas encaixadas. Use os papéis, a dobra e o grampeamento previstos na ordem de produção. Se a capa tiver outro papel, inclua uma folha dele na posição externa.
+Considere um programa de festival com **48 páginas**, incluindo a capa. Neste exercício [cada folha dobrada ao meio dá quatro páginas](/blog/paginas-ou-laminas-na-grafica/), então o boneco leva doze folhas encaixadas. Use os papéis, a dobra e o grampeamento previstos na ordem de produção. Se a capa tiver outro papel, inclua uma folha dele na posição externa.
 
 1. Imprima marcas de teste à mesma distância da borda externa em todas as páginas. Identifique a folha de fora, uma intermediária e a central. Monte o boneco, feche-o e apoie-o sem empurrar as folhas para dentro.
 2. Antes do refile, meça o quanto a borda da folha central ultrapassa a externa. Confira perto da cabeça e do pé. Uma diferença grande entre as duas medições pede conferir a posição da dobra antes de atribuir tudo ao creep.

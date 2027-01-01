@@ -13,6 +13,10 @@
 .graphic-app { height: 100dvh; min-height: 640px; display: flex; flex-direction: column; background: #f8fafc; color: #1e293b; font-family: 'Inter Variable', sans-serif; color-scheme: light; }
 .graphic-app :is(h1, h2, h3, h4) { font-family: inherit; letter-spacing: -0.025em; }
 .graphic-app .app-page-title { font-size: 1rem; font-weight: 800; line-height: 1.4; }
+.graphic-app .app-readings { display: flex; flex-wrap: wrap; justify-content: flex-end; column-gap: 1rem; }
+.graphic-app .app-readings a { padding-block: .375rem; font-size: .8125rem; font-weight: 600; color: #115e59; text-decoration: underline; text-underline-offset: 3px; }
+.graphic-app .app-readings a:hover { color: #134e4a; text-decoration-thickness: 2px; }
+.graphic-app header a:focus-visible { outline: 2px solid #115e59; outline-offset: 2px; }
 .graphic-app :where(h2:not(.text-4xl)) { font-size: 1.5rem; }
 .graphic-app .pattern-dots { background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 24px 24px; }
 .graphic-app .custom-scrollbar { scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }

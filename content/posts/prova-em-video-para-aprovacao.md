@@ -19,7 +19,7 @@ Uma loja encomendou um cartão-presente que desliza dentro de uma luva de papel.
 
 ## Prepare a amostra e combine a pergunta
 
-Monte uma unidade com a arte em revisão e identifique o papel usado. Se a luva for provisória, registre isso. Um papel mais fino pode alterar a resistência ao puxar o cartão. No exemplo, dá para avaliar a posição das frases. Para aprovar o esforço de abertura ou o toque do material, a cliente pode precisar manusear a amostra definitiva.
+Monte uma unidade com a arte em revisão e identifique o [tipo e a gramatura do papel usado](/blog/papel-couche-offset-e-gramatura/). Se a luva for provisória, registre isso. Um papel mais fino pode alterar a resistência ao puxar o cartão. No exemplo, dá para avaliar a posição das frases. Para aprovar o esforço de abertura ou o toque do material, a cliente pode precisar manusear a amostra definitiva.
 
 Antes de gravar, coloque sobre a mesa uma ficha com o nome do produto, a revisão da arte e a pergunta a responder. Use um cartão fictício, sem código de resgate válido. Ajuste a iluminação para que o reflexo da luva deixe as letras visíveis. Apoie o celular e teste se a frase fica legível ao reproduzir o vídeo no tamanho em que a cliente vai recebê-lo.
 

@@ -49,6 +49,9 @@
 .header, .actions, .topic { display: flex; align-items: center; gap: 10px; }
 .header { padding: 6px 3cqw 6px 5cqw; font-size: .9rem; font-weight: 600; }
 .header button:first-of-type { margin-left: auto; }
+@media (max-width: 370px) {
+  .header { gap: 4px; font-size: .78rem; padding-inline: 8px; }
+}
 .progress { display: flex; gap: 4px; padding: 0 4cqw 12px; }
 .progress > span { height: 3px; border-radius: 3px; flex: 1; background: #ffffff42; overflow: hidden; }
 .progress [data-complete="true"], .fill { background: var(--accent); }

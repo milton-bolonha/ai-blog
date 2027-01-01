@@ -5,7 +5,7 @@ const root = path.resolve(__dirname, "../..");
 const lib = "blog/src/lib/";
 const engine = lib + "ads-post/";
 const modules = [
-  "article", "check", "cli", "cover", "host", "index", "meta-library", "metrics",
+  "article", "check", "cli", "cover", "host", "index", "local-entry", "meta-library", "metrics",
   "public-ads", "public-research", "results", "selection", "settings", "source-catalog", "source-records",
   "sources-import", "sources", "usage", "writers",
 ];
@@ -29,7 +29,7 @@ function manifest() {
   const { scripts } = require("../../package.json");
   return {
     name: "ads-post", private: true, engines: { node: ">=26.15.1" },
-    scripts: { ads: scripts.ads, "ads:titulos": scripts["ads:titulos"], "ads:check": scripts["ads:check"],
+    scripts: { "ads:post": scripts["ads:post"], "ads:titulos": scripts["ads:titulos"], "ads:check": scripts["ads:check"],
       "ads:noticias": scripts["ads:noticias"],
       "test:ads": "node --test blog/tests/ads-*.test.cjs" },
     dependencies,
@@ -86,12 +86,12 @@ function makeKit() {
     "Rode npm run ads:check. Confirme que o acervo lido é o do destino.", "",
     "## Usar", "",
     "Para geração local, habilite enabled e manualEnabled em adsPost.json. Mantenha a agenda desligada.",
-    "Use npm run ads -- --search \"seu tema\". Sem integração, o GET do Ad Repository consulta uma página pública por rodada.",
+    "Use npm run ads:post -- --search \"seu tema\". Sem integração, o GET do Ad Repository consulta uma página pública por rodada.",
     "Acrescente --sem-ia para consultar sem chamar a IA, mesmo com chave configurada. A busca aparece antes da comparação.",
     "Se a IA falhar, confira relatorio.json e resultados.txt na pasta da rodada local. A reserva de IA é mantida.",
     "A seleção vazia habilita todas as fontes. As exclusões da rodada prevalecem. Notícias permanecem separadas.",
-    "META_AD_LIBRARY_TOKEN e ADS_PROVIDER_URL são opcionais para consultas autorizadas. O GET público só gera rascunhos.",
-    "Com CHATGPT_API_KEY, a IA pode gerar cobrança. npm run ads:titulos avalia títulos. npm run ads gera rascunho e capa em .build/ads/.",
+    "META_AD_LIBRARY_TOKEN e ADS_PROVIDER_URL são opcionais para consultas autorizadas. O GET público não habilita publicação remota.",
+    "Com CHATGPT_API_KEY, a IA pode gerar cobrança. npm run ads:titulos avalia títulos. npm run ads:post inclui o artigo no acervo local com capa. Para manter só a cópia em .build/ads/, use npm run ads:post -- --rascunho.",
     "O kit não instala automações, publicação, CMS ou portais de notícias.",
     "A consulta separada npm run ads:noticias exige configurar press no perfil e habilitar sources.portais.", "",
   ].join("\n"));

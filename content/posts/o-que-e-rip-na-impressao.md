@@ -15,7 +15,7 @@ faq:
     answer: "Confira qual arquivo entrou na fila e peça o processamento da revisão correta. Compare a nova saída com o PDF aprovado antes de liberar a impressão."
 ---
 
-Você enviou um PDF de duas páginas e a gráfica respondeu que ele “está no RIP”. O RIP, sigla de *Raster Image Processor*, interpreta os textos, vetores e imagens de cada página e calcula uma grade de pontos para o equipamento de saída. Um trabalho pode estar na fila, já ter sido processado ou até ter uma cópia impressa. Para saber o que falta aprovar, descubra em qual dessas etapas ele está.
+Você enviou um PDF de duas páginas e a gráfica respondeu que ele “está no RIP”. O RIP, sigla de *Raster Image Processor*, interpreta os textos, [imagens e desenhos vetoriais](/blog/vetor-e-pixel-na-impressao/) de cada página e calcula uma grade de pontos para o equipamento de saída. Um trabalho pode estar na fila, já ter sido processado ou até ter uma cópia impressa. Para saber o que falta aprovar, descubra em qual dessas etapas ele está.
 
 ## Acompanhe um marcador de livros
 

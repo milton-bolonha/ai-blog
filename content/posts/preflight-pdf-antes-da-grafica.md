@@ -25,10 +25,12 @@ Anote formato de corte, número de páginas, processo, cores contratadas e requi
 
 1. **“Vínculo modificado”, página 1.** Localize a foto e compare-a com a aprovada. Se a foto foi corrigida, atualize o vínculo e confira o enquadramento. Se a alteração veio de outro trabalho, restaure a versão certa antes de exportar.
 2. **“Resolução abaixo do perfil”, página 2.** O retrato ocupa meia página. Verifique os pixels disponíveis, a largura de uso e a exigência acordada. Troque o original ou reduza a imagem no layout se a resolução efetiva ficar abaixo do necessário. [Calcule a resolução da foto no tamanho de impressão](/blog/resolucao-efetiva-da-imagem/)
-3. **“Uma cor especial”, página 4.** O orçamento prevê quatro cores. Descubra em qual objeto está essa quinta separação. Um logotipo pode precisar de uma versão de processo aprovada. Um verniz pode exigir uma separação própria. A escolha depende do pedido e muda o arquivo a entregar.
+3. **“Uma cor especial”, página 4.** O orçamento prevê quatro cores. Descubra em qual objeto está essa quinta separação. Um logotipo pode ter [versões para tinta especial e para quadricromia](/blog/cor-especial-ou-quadricromia/). Um verniz pode exigir uma separação própria. A escolha depende do pedido e muda o arquivo a entregar.
 
 ## Como registrar a liberação
 
 Monte uma nota de quatro campos: **página, objeto, decisão, revisão**. Por exemplo, “p. 2, retrato da autora, vínculo substituído e reenquadrado, r04”. Exporte a revisão 04 e rode a verificação novamente nesse PDF. Arquive o relatório junto dela. Um relatório da revisão 03 não comprova a correção da 04.
 
 Para aprender a interpretar as categorias, use a demonstração da escola. O app exibe resultados simulados. A análise de um arquivo destinado à máquina deve acontecer no software de produção com o perfil correto. [Explorar o preflight pedagógico](/apps/preflight/)
+
+Para praticar a decisão de liberar ou devolver uma peça, faça a [aula de preflight e correção](/blog/workshop/preflight-e-correcao/) com o pedido ao lado do relatório.

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { MeasurementPreferences } from "../../../../content/measurement/Measurement";
 import Link from "next/link";
 import { blogUrl } from "@/lib/blog-url";
 import { CONTACT_EMAIL } from "@/lib/contacts";
@@ -116,6 +117,7 @@ export const Footer = ({ className = "" }: FooterProps) => {
               © {new Date().getFullYear()} Escola de Artes Gráficas e Design.
               Todos os direitos reservados.
             </p>
+            <MeasurementPreferences />
           </div>
         </div>
       </div>

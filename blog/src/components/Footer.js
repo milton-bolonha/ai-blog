@@ -1,4 +1,5 @@
 import React from "react";
+import { MeasurementPreferences } from "../../../content/measurement/Measurement";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -79,6 +80,7 @@ const Footer = ({ topCategories }) => {
         <p>
           <small>{general.footerText}</small>
         </p>
+        <MeasurementPreferences />
         <br />
         <p>
           © {new Date().getFullYear()} {business.brandName}. Todos os direitos reservados.

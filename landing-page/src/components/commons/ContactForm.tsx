@@ -131,6 +131,7 @@ export const ContactForm = () => {
       </h3>
       <form 
         name="contato"
+        data-lead-form=""
         method="POST"
         onSubmit={handleSubmit} 
         className="space-y-6"

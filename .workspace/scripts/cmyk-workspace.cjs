@@ -19,7 +19,7 @@ const publicInputs = fs.readdirSync(path.join(repo, landingPublic)).filter(name 
   ["images", "img", "games", "locales", "__forms.html", "modules", "home.json"].includes(name));
 const sources = [
   "package.json", ".workspace/scripts",
-  "content/posts", "content/pages", "content/settings", "content/styles", "content/ai_authors",
+  "content/posts", "content/pages", "content/settings", "content/styles", "content/ai_authors", "content/measurement",
   "content/trilha-arte-final.json", "content/public/brandimages", "content/public/posts",
   "content/public/admin/index.html", "content/public/admin/ads-post.js", "content/public/template.xsl",
   ...["src", "package.json", "jsconfig.json", "next.config.js", "sync.js"].map(file => "blog/" + file),

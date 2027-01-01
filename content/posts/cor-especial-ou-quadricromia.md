@@ -23,7 +23,9 @@ Em offset, a quadricromia combina ciano, magenta, amarelo e preto. Uma tinta esp
 
 Se a marca admite reprodução em CMYK, peça a referência aprovada para essa aplicação. Se pede tinta especial, identifique o nome da tinta, o suporte e a referência física de aprovação. Uma captura de tela enviada por mensagem ajuda a apontar qual área é laranja. Para avaliar o resultado da tinta no material, combine uma amostra pertinente com quem vai imprimir.
 
-No exemplo da pasta, a versão offset com fotos em CMYK e uma tinta laranja deve ter cinco separações de impressão na face que leva os dois elementos. Se o logotipo puder ser convertido para quadricromia, essa mesma face pode sair com quatro. O número muda porque o processo contratado mudou. Uma tonalidade mais clara da mesma tinta especial pode usar a mesma chapa.
+No exemplo da pasta, a versão offset com [fotos em CMYK](/blog/o-que-e-rgb-e-cmyk/) e uma tinta laranja deve ter cinco separações de impressão na face que leva os dois elementos. Se o logotipo puder ser convertido para quadricromia, essa mesma face pode sair com quatro. O número muda porque o processo contratado mudou. Uma tonalidade mais clara da mesma tinta especial pode usar a mesma chapa.
+
+Se o laranja encosta numa faixa impressa em outra tinta, marque a junção na prova. Um filete branco nesse ponto merece uma [conferência de registro e trapping](/blog/trapping-entre-duas-tintas/).
 
 ## Isole a tinta e procure objetos fora do lugar
 

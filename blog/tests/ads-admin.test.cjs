@@ -1,10 +1,12 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
+const os = require("node:os");
 const path = require("node:path");
 const vm = require("node:vm");
 const yaml = require("js-yaml");
 const decap = require("../src/lib/prompt-digestion/bin/decap");
+const { syncPublicFiles } = require("../src/lib/prompt-digestion/lib/syncPublic");
 const { siteUrl } = require("../../content/settings/business.json");
 
 const root = path.resolve(__dirname, "../..");
@@ -13,8 +15,55 @@ const auth = "Bearer " + "a".repeat(32);
 const url = siteUrl + "/.netlify/functions/ads-post?id=" + id;
 const headers = { authorization: auth, "x-ads-post": "1", origin: siteUrl };
 
+test("GitHub OAuth opcional exige destino explícito e separa o botão que depende do Identity", () => {
+  const render = repo => yaml.load(decap("legado", siteUrl + "/blog", "cloud", "key", "/logo.svg", "", "", repo));
+  const config = render("escola/edicao");
+  assert.deepEqual(config.backend, { name: "github", branch: "cmyk", repo: "escola/edicao",
+    site_domain: new URL(siteUrl).hostname });
+  const settings = config.collections.find(c => c.name === "settings");
+  assert.equal(settings.files.find(c => c.name === "adsPost").fields[0].widget, "hidden");
+  for (const bad of ["escola", "org/projeto.git", "org/projeto\n  branch: master", "https://github.com/org/repo"]) {
+    assert.throws(() => render(bad), /DECAP_GITHUB_REPO/);
+  }
+});
+
+test("a cópia pública do Decap inclui Identity apenas no Gateway e mantém o widget de pautas", async t => {
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), "cmyk-admin-"));
+  t.after(() => fs.rmSync(temp, { recursive: true, force: true }));
+  const source = path.join(temp, "source");
+  const target = path.join(temp, "public");
+  const admin = path.join(source, "admin");
+  fs.mkdirSync(admin, { recursive: true });
+  const original = fs.readFileSync(path.join(root, "content/public/admin/index.html"), "utf8");
+  fs.writeFileSync(path.join(admin, "index.html"), original);
+  async function exportPage(repo) {
+    fs.writeFileSync(path.join(admin, "config.yml"), decap("", siteUrl, "", "", "/logo.svg", "", "", repo));
+    await syncPublicFiles(source, target);
+    return fs.readFileSync(path.join(target, "admin/index.html"), "utf8");
+  }
+  const github = await exportPage("escola/edicao");
+  assert.doesNotMatch(github, /identity\.netlify\.com/);
+  assert.match(github, /ads-post\.js/);
+  assert.match(original, /identity\.netlify\.com/);
+  assert.equal(await exportPage(""), original);
+});
+
+test("Decap conserva os valores textuais no YAML e usa a biblioteca local sem credenciais públicas completas", () => {
+  const render = (cloud, key) => yaml.load(decap("", siteUrl, cloud, key, "/logo #1.svg", 'versão "A"', "", ""));
+  const config = render("cloud", "012345678901234");
+  assert.deepEqual(config.media_library, { name: "cloudinary", config: { cloud_name: "cloud", api_key: "012345678901234" } });
+  assert.equal(config.logo_url, "/logo #1.svg");
+  for (const [cloud, key] of [["", ""], ["", "key"], ["cloud", undefined]]) {
+    const local = render(cloud, key);
+    assert.equal(local.media_library, undefined);
+    assert.equal(local.media_folder, "content/public/posts");
+    assert.equal(local.public_folder, "/blog/posts");
+  }
+});
+
 test("Decap gera os campos editoriais e mantém os arquivos de configuração acessíveis", () => {
-  const config = yaml.load(decap("ai-blog", siteUrl, "cloud", "key", "/logo.svg"));
+  const config = yaml.load(decap("ai-blog", siteUrl, "cloud", "key", "/logo.svg", "", "", ""));
+  assert.deepEqual(config.backend, { name: "git-gateway", branch: "cmyk" });
   assert.equal(config.backend.branch, "cmyk");
   const collection = name => config.collections.find(c => c.name === name);
   const post = Object.fromEntries(collection("post").fields.map(field => [field.name, field]));
@@ -28,6 +77,14 @@ test("Decap gera os campos editoriais e mantém os arquivos de configuração ac
   assert.equal(post.faq.min, 1);
   assert.equal(post.date.format, "YYYY-MM-DDTHH:mm:ssZ");
   const settings = collection("settings").files;
+  const google = settings.find(file => file.name === "integrations").fields.find(field => field.name === "googleIntegration");
+  for (const [name, valid, invalid] of [["gaID", "G-A12B34C56D", "G-XXXXXXXXXX"], ["gtmID", "GTM-A12B34C", "GTM-X"]]) {
+    const pattern = new RegExp(google.fields.find(field => field.name === name).pattern[0]);
+    assert.ok(pattern.test(valid) && pattern.test("") && !pattern.test(invalid));
+  }
+  const companies = settings.find(file => file.name === "competitors");
+  assert.equal(companies.file, "content/settings/competitors.json");
+  assert.equal(companies.fields[0].widget, "list");
   for (const file of settings) assert.ok(fs.existsSync(path.join(root, file.file)), file.file);
   const ads = settings.find(s => s.name === "adsPost");
   assert.equal(ads.fields[0].widget, "adsPost");

@@ -4,8 +4,43 @@ const { once } = require("node:events");
 const { chromium, expect } = require("@playwright/test");
 const { createExportServer } = require("../../.workspace/scripts/serve-export.cjs");
 const { brandPhone, siteUrl } = require("../../content/settings/business.json");
+const { directory, indexableCityIds } = require("../src/lib/city-directory.cjs");
 
 const book = "arte-final-para-designers";
+
+async function checkCities(page, visit, checkPage) {
+  const { cities, services } = directory;
+  const city = cities.find(item => item.id === "ribeirao-preto") || cities[0];
+  const available = services.filter(item => !city.serviceIds?.length || city.serviceIds.includes(item.id));
+  const service = available.find(item => item.id === "consultoria") || available.at(-1);
+  const destination = "/cities/" + city.id + "/";
+  await visit("/cities/");
+  await checkPage();
+  await expect(page.locator('nav[aria-labelledby="destinos"] li a')).toHaveCount(cities.length);
+  await page.locator("#cidade").selectOption(city.id);
+  await page.waitForURL(url => url.pathname === destination);
+  await expect(page.locator("#cidade")).toHaveValue(city.id);
+  await expect(page.locator("h1")).toContainText(city.name);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", siteUrl + destination);
+  const robots = indexableCityIds(cities).has(city.id) ? /^index,/ : /^noindex,/;
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", robots);
+  await expect(page.locator("#assunto-consulta option")).toHaveCount(available.length);
+  await expect(page.locator('section[aria-labelledby="servicos-cidade"] h3')).toHaveText(available.map(item => item.name));
+  await page.locator("#assunto-consulta").selectOption(service.id);
+  await page.waitForURL(url => url.searchParams.get("servico") === service.id);
+  const subject = service.name + " · " + city.name;
+  await expect(page.locator('[role="status"] strong')).toHaveText(subject);
+  await checkPage();
+  const mail = new URL(await page.getByRole("link", { name: "Abrir consulta no e-mail" }).getAttribute("href"));
+  expect(mail.searchParams.get("subject")).toBe(subject);
+  await page.getByRole("link", { name: "Usar o formulário da escola" }).click();
+  await expect(page.locator("#produto")).toHaveValue(service.product);
+  await expect(page.locator("#message")).toHaveValue(mail.searchParams.get("body"));
+  expect(await page.locator("#message").inputValue()).toContain(city.name);
+  await checkPage();
+  await page.getByRole("button", { name: "Abrir e-mail" }).click();
+  await expect(page.locator('#contato a[href^="mailto:"]').first()).toHaveAttribute("href", mail.href);
+}
 
 async function checkWhatsAppHeading(page) {
   const heading = page.getByRole("heading", { name: "Atendimento pelo WhatsApp" });
@@ -64,8 +99,13 @@ async function shop(browser, base, width) {
       await expect(page.locator("h1")).toHaveCount(1);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     };
+    await checkCities(page, visit, checkPage);
     await visit("/#contato");
     await checkWhatsAppHeading(page);
+    const questions = page.locator("#duvidas");
+    await expect(questions).toContainText("moldes digitais de cartão de visita e flyer");
+    await expect(questions).toContainText("moldes de imposição e protocolos de produção");
+    await expect(questions).toContainText("frete e o prazo de entrega");
     if (mobile) {
       await page.setViewportSize({ width: 320, height: 640 });
       await checkWhatsAppHeading(page);
@@ -80,6 +120,9 @@ async function shop(browser, base, width) {
     else await visit(href.pathname);
     await expect(page).toHaveURL(base + "/apps/livro/");
     await checkPage();
+    const reading = page.getByRole("navigation", { name: "Leituras para este exercício" });
+    await expect(reading.locator('a[href="/blog/calcular-lombada-de-livro/"]')).toBeVisible();
+    await expect(reading.locator('a[href="/blog/workshop/capa-dura/"]')).toHaveAttribute("target", "_blank");
     await page.getByLabel("Tipo de encadernação").selectOption("capa-comum");
     await page.getByLabel("Número de páginas").fill("300");
     await page.getByRole("button", { name: "Calcular Medidas" }).click();
@@ -89,6 +132,9 @@ async function shop(browser, base, width) {
     await checkPage();
     await page.locator('a[href="/catalogo/kit-premium/"]').first().click();
     await expect(page).toHaveURL(base + "/catalogo/kit-premium/");
+    const example = page.locator("figure").filter({ hasText: "Onde termina o cartão?" });
+    await expect(example.getByRole("img", { name: /Exemplo de cartão/ })).toBeVisible();
+    await expect(example.getByRole("link", { name: /Quero o Kit Premium/ })).toHaveAttribute("href", "/contato/?produto=kit-premium");
     await page.locator('a[href="/contato/?produto=kit-premium"]').first().click();
 
     const subject = page.locator("#produto");
@@ -156,7 +202,8 @@ async function shop(browser, base, width) {
       await page.keyboard.press("Escape");
       await expect(trigger).toBeFocused();
     }
-    await page.locator('a[href="/contato/?produto=kit-completo"]').first().click();
+    await expect(example.getByRole("link", { name: "Entender as margens" })).toHaveAttribute("href", "/blog/sangria-corte-margem-de-seguranca/");
+    await example.getByRole("link", { name: /Quero o Kit Completo/ }).click();
     await checkProduct("kit-completo", "Kit Completo");
     await simulateWhatsApp();
     await visit("/catalogo/" + book + "/");
@@ -194,7 +241,7 @@ async function shop(browser, base, width) {
     await expect(page).toHaveURL(base + "/catalogo/kit-premium/");
     await page.waitForFunction(() => !window.catalogQuery || window.catalogQuery.signal.aborted);
     expect(errors).toEqual([]);
-    console.log(width + " px · lombada, manual, kits, WhatsApp e formulário simulados, teclado e WebMCP OK");
+    console.log(width + " px · cidades, serviços, lombada, manual, kits, WhatsApp e formulário simulados, teclado e WebMCP OK");
   } finally {
     await context.close();
   }

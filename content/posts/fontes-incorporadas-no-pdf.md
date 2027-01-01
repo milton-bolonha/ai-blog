@@ -33,6 +33,8 @@ Descubra onde ele está aplicado e confirme que a versão correta está disponí
 
 ## Quando faz sentido criar contornos?
 
-Um logotipo cujo desenho será manipulado como vetor é um caso típico. Guarde uma cópia editável e converta apenas o objeto necessário. O texto convertido passa a ser um conjunto de formas. Logo, uma revisão de grafia exige voltar à cópia editável. Para um livro, preservar o texto também permite ao leitor buscar uma palavra no PDF. [O que muda ao criar contornos no InDesign](https://helpx.adobe.com/pt/indesign/desktop/create-lines-and-shapes/combine-and-convert-paths/create-paths-from-text-outlines.html)
+Um logotipo cujo desenho será [editado como vetor](/blog/vetor-e-pixel-na-impressao/) é um caso típico. Guarde uma cópia editável e converta apenas o objeto necessário. O texto convertido passa a ser um conjunto de formas. Logo, uma revisão de grafia exige voltar à cópia editável. Para um livro, preservar o texto também permite ao leitor buscar uma palavra no PDF. [O que muda ao criar contornos no InDesign](https://helpx.adobe.com/pt/indesign/desktop/create-lines-and-shapes/combine-and-convert-paths/create-paths-from-text-outlines.html)
 
 Feche a revisão com dois registros: a versão do PDF conferida e uma página onde cada estilo importante aparece. Se a gráfica exigir uma variante específica, veja também [como conferir a entrega em PDF/X](/blog/pdf-x-para-impressao/).
+
+Na [aula de textos e fontes](/blog/workshop/textos-e-fontes/), repita a conferência com o exemplo do workshop.

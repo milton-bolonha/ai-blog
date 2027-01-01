@@ -1,30 +1,76 @@
-[
-  { "id": "ribeirao-preto", "name": "Ribeirão Preto" },
-  { "id": "cali", "name": "Califórnia, EUA" },
-  { "id": "calabasas", "name": "Calabasas, Califórnia, EUA" },
-  { "id": "saopaulo", "name": "São Paulo" },
-  { "id": "campinas", "name": "Campinas" },
-  { "id": "curitiba", "name": "Curitiba" },
-  { "id": "poa", "name": "Porto Alegre" },
-  { "id": "goiania", "name": "Goiânia" },
-  { "id": "brasilia", "name": "Brasília" },
-  { "id": "sertaozinho", "name": "Sertãozinho" },
-  { "id": "franca", "name": "Franca" },
-  { "id": "jaboticabal", "name": "Jaboticabal" },
-  { "id": "cravinhos", "name": "Cravinhos" },
-  { "id": "batatais", "name": "Batatais" },
-  { "id": "jardinopolis", "name": "Jardinópolis" },
-  { "id": "serrana", "name": "Serrana" },
-  { "id": "brodowski", "name": "Brodowski" },
-  { "id": "pontal", "name": "Pontal" },
-  { "id": "barrinha", "name": "Barrinha" },
-  { "id": "dumont", "name": "Dumont" },
-  { "id": "pradopolis", "name": "Pradópolis" },
-  { "id": "cajuru", "name": "Cajuru" },
-  { "id": "altinopolis", "name": "Altinópolis" },
-  { "id": "santo-antonio-da-alegria", "name": "Santo Antônio da Alegria" },
-  { "id": "araraquara", "name": "Araraquara" },
-  { "id": "sao-carlos", "name": "São Carlos" },
-  { "id": "bebedouro", "name": "Bebedouro" },
-  { "id": "barretos", "name": "Barretos" }
-]
+{
+  "services": [
+    {
+      "id": "livro",
+      "name": "Envio do livro impresso",
+      "product": "arte-final-para-designers",
+      "description": "Consulte o prazo e o custo de envio do manual Arte-Final para Designers. Tenha o CEP de destino à mão."
+    },
+    {
+      "id": "kit-completo",
+      "name": "Kit Completo",
+      "product": "kit-completo",
+      "description": "Peça as condições para receber o manual com os moldes de cartão de visitas e flyer."
+    },
+    {
+      "id": "kit-premium",
+      "name": "Kit Premium",
+      "product": "kit-premium",
+      "description": "Consulte o envio do manual com moldes de imposição e protocolos de produção gráfica."
+    },
+    {
+      "id": "kits-equipe",
+      "name": "Kits para equipes",
+      "product": "empresarial",
+      "description": "Indique quantas pessoas vão usar os materiais para solicitar uma proposta de fornecimento."
+    },
+    {
+      "id": "treinamento",
+      "name": "Treinamento de arte-final",
+      "product": "empresarial",
+      "description": "Conte qual etapa sua equipe quer praticar, quantas pessoas participarão e o formato desejado."
+    },
+    {
+      "id": "consultoria",
+      "name": "Consultoria de produção gráfica",
+      "product": "empresarial",
+      "description": "Explique como o trabalho passa do pedido ao arquivo final e onde aparecem erros ou retrabalho."
+    },
+    {
+      "id": "protocolos",
+      "name": "Protocolos técnicos para gráficas",
+      "product": "empresarial",
+      "description": "Descreva o produto impresso e as conferências que quer padronizar antes de enviar o arquivo à produção."
+    }
+  ],
+  "cities": [
+    { "id": "ribeirao-preto", "name": "Ribeirão Preto", "indexable": false },
+    { "id": "cali", "name": "Califórnia, EUA", "indexable": false },
+    { "id": "calabasas", "name": "Calabasas, Califórnia, EUA", "indexable": false },
+    { "id": "saopaulo", "name": "São Paulo", "indexable": false },
+    { "id": "campinas", "name": "Campinas", "indexable": false },
+    { "id": "curitiba", "name": "Curitiba", "indexable": false },
+    { "id": "poa", "name": "Porto Alegre", "indexable": false },
+    { "id": "goiania", "name": "Goiânia", "indexable": false },
+    { "id": "brasilia", "name": "Brasília", "indexable": false },
+    { "id": "sertaozinho", "name": "Sertãozinho", "indexable": false },
+    { "id": "franca", "name": "Franca", "indexable": false },
+    { "id": "jaboticabal", "name": "Jaboticabal", "indexable": false },
+    { "id": "cravinhos", "name": "Cravinhos", "indexable": false },
+    { "id": "batatais", "name": "Batatais", "indexable": false },
+    { "id": "jardinopolis", "name": "Jardinópolis", "indexable": false },
+    { "id": "serrana", "name": "Serrana", "indexable": false },
+    { "id": "brodowski", "name": "Brodowski", "indexable": false },
+    { "id": "pontal", "name": "Pontal", "indexable": false },
+    { "id": "barrinha", "name": "Barrinha", "indexable": false },
+    { "id": "dumont", "name": "Dumont", "indexable": false },
+    { "id": "pradopolis", "name": "Pradópolis", "indexable": false },
+    { "id": "cajuru", "name": "Cajuru", "indexable": false },
+    { "id": "altinopolis", "name": "Altinópolis", "indexable": false },
+    { "id": "santo-antonio-da-alegria", "name": "Santo Antônio da Alegria", "indexable": false },
+    { "id": "araraquara", "name": "Araraquara", "indexable": false },
+    { "id": "sao-carlos", "name": "São Carlos", "indexable": false },
+    { "id": "bebedouro", "name": "Bebedouro", "indexable": false },
+    { "id": "barretos", "name": "Barretos", "indexable": false }
+  ]
+}

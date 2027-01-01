@@ -12,11 +12,12 @@
 6. [Liberar, atualizar e reverter](#entrega)
 7. [Testes e limites desta entrega](#testes)
 8. [Passar da CMYK para a Ponto](#ponto)
+9. [Complemento de janeiro de 2027 · diagnóstico, mensuração e distribuição](update-01-2027.md)
 
 <a id="pesquisa"></a>
 ## 1. O que a pesquisa mediu
 
-Na rodada de 30/12 às 17h07 UTC, `npm run ads -- --search "programação web ia"` registrou `source: "portais"`, cinco respostas, nenhuma notícia exibida e zero chamadas à IA. As capturas mostram cerca de 87 anúncios na página da Meta e 59 no LinkedIn. O terminal apenas imprimiu os links dessas bibliotecas. O relatório antigo não guardou quantas matérias chegaram antes do filtro.
+Na rodada de 30/12 às 17h07 UTC, a pesquisa por “programação web ia” registrou `source: "portais"`, cinco respostas, nenhuma notícia exibida e zero chamadas à IA. As capturas mostram cerca de 87 anúncios na página da Meta e 59 no LinkedIn. O terminal apenas imprimiu os links dessas bibliotecas. O relatório antigo não guardou quantas matérias chegaram antes do filtro.
 
 | Fonte | Requisição feita pelo CLI naquela rodada | Como interpretar |
 | --- | --- | --- |
@@ -29,8 +30,8 @@ A rodada de 18h12 UTC de “programação web” recebeu 65 notícias. O relató
 
 | Comando atual | Resultado local |
 | --- | --- |
-| `npm run ads -- --search "programação web"` | Consulta direta por GET no Ad Repository quando não houver integração ou lote. Pesquisa um termo e país por rodada, até 20 cartões da primeira página. Os links de consulta manual são complementares |
-| `npm run ads -- --search "impressão offset" --sem-ia` | Só consultar anúncios, mesmo com chave configurada. O comando normal também imprime as peças antes de usar IA e conserva a pesquisa local se a IA falhar |
+| `npm run ads:post -- --search "programação web"` | Consulta direta por GET no Ad Repository quando não houver integração ou lote. Pesquisa um termo e país por rodada, até 20 cartões da primeira página. Os links de consulta manual são complementares |
+| `npm run ads:post -- --search "impressão offset" --sem-ia` | Só consultar anúncios, mesmo com chave configurada. O comando normal também imprime as peças antes de usar IA e conserva a pesquisa local se a IA falhar |
 | `npm run ads:noticias -- "programação web"` | Só notícias. Faz até cinco GETs na CMYK, examina até 20 itens por origem e registra o que cada portal entregou em `research.diagnostics`. Se todos falharem, retorna erro |
 
 Abra `resultados.txt` na pasta indicada pelo comando. O terminal exibe até dez correspondências e o arquivo guarda todas as peças com texto ou matérias válidas e distintas. Na pesquisa de anúncios, `matches` recebe as que contêm todos os termos relevantes, enquanto `other` separa as demais. Quando a página pública não tem correspondências completas, até cinco peças parciais aparecem no terminal em grupo próprio. Nenhuma pode justificar uma pauta por tema explícito. Vídeos ficam separados. O relatório identifica o arquivo em `source: "publico"` e `archive`. Não equivale a uma coleta em cada biblioteca oficial. Na pesquisa de notícias, `research.items` e `research.unconfirmed` separam as matérias confirmadas das demais. Quando não há correspondência completa, o terminal mostra uma amostra identificada das parciais e das respostas sem nenhum termo em título ou resumo. O relatório e o texto são locais. Não os envie ao Git.
@@ -86,8 +87,8 @@ Exemplos de configuração a validar separadamente com o catálogo e as categori
 1. Rode `npm run ads:check`. O diagnóstico verifica configurações, existência das ilustrações e textos alternativos, compatibilidade de ao menos um tema e leitura do acervo. Compare a contagem com o projeto real. Ele não autentica provedores.
 2. Habilite `enabled` e `manualEnabled`. Mantenha `scheduleEnabled`, `autoPublish` e `publishEnabled` desligados. Use `output: "draft"`.
 3. Comece sem tokens de plataformas de anúncios. Sem integração ou lote, o [leitor público](../blog/src/lib/ads-post/public-ads.cjs) faz um GET limitado no Ad Repository. Sem seleção, aceita todas as fontes compatíveis. As exclusões por pauta ou `--disable` são aplicadas depois. Para desligar tudo, use `enabled: false`. Preserve `node-html-parser` nas dependências. Mantenha o [contrato de coleta](ads-post.md#fontes-reais) para Meta, integração própria e lotes opcionais.
-4. Teste a busca com `npm run ads -- --search "relógio de ponto" --sem-ia`. Compare o termo, o país, a rede e os links com a página consultada. Não misture atalhos ou notícias com anúncios. As peças do GET público só permitem rascunho, inclusive nas Actions. Confira o [uso permitido do arquivo](https://www.adsrepository.com/terms-of-service). Não faça coleta em massa.
-5. Após validar o orçamento e configurar a IA privada do destino, `npm run ads:titulos` avalia os títulos. `npm run ads` escolhe e gera numa nova rodada. Cada comando pode consumir créditos. Não é necessário executar os dois. Para fixar o título, use `npm run ads -- --title "Como calcular as fatias do bolo de festa?"`.
+4. Teste a busca com `npm run ads:post -- --search "relógio de ponto" --sem-ia`. Compare o termo, o país, a rede e os links com a página consultada. Não misture atalhos ou notícias com anúncios. As peças do GET público só permitem rascunho, inclusive nas Actions. Confira o [uso permitido do arquivo](https://www.adsrepository.com/terms-of-service). Não faça coleta em massa.
+5. Após validar o orçamento e configurar a IA privada do destino, `npm run ads:titulos` avalia os títulos. `npm run ads:post` escolhe e gera numa nova rodada. Cada comando pode consumir créditos. Não é necessário executar os dois. Para fixar o título, use `npm run ads:post -- --title "Como calcular as fatias do bolo de festa?"`.
 6. Abra `.build/ads/<país>/<rodada>/`. Confira `relatorio.json`, `draft: true`, JPEG, categoria, autor, links, FAQ e originalidade. Ausência de fonte válida ou de evidências independentes deve interromper a geração. Verifique o acervo antes de promover o rascunho.
 
 <a id="automacao"></a>
@@ -159,5 +160,5 @@ A nova árvore compartilha a configuração de remotos do repositório. Para man
 
 1. Preserve o catálogo, o domínio, as credenciais, as categorias e os dados do destino. Preencha o perfil neutro com os termos de controle de ponto, jornada, registro eletrônico e escalas. Revise a ilustração e seus direitos de uso. Não reutilize a lista de exclusões da escola, que bloqueia esses assuntos.
 2. A amostra entregue pelo proprietário, de 28/12, tinha 28 registros de bibliotecas, 26 com texto. O filtro isolado encontrou cinco correspondências para “relógio de ponto”, nove para “escala 5x2” e nenhuma para “programação web”, antes da deduplicação. O gerador recusou a amostra. Mantenha essa proteção. Esses números servem para testar o filtro e não medem anúncios ativos ou desempenho.
-3. Execute `npm run ads:check`, os testes do destino e a [conferência da coleta](#rascunho). Valide anúncios e notícias em comandos distintos. Use `npm run ads -- --search "relógio de ponto"` com o GET público e sem credenciais de IA na primeira conferência. Uma consulta incompleta deve ficar identificada.
+3. Execute `npm run ads:check`, os testes do destino e a [conferência da coleta](#rascunho). Valide anúncios e notícias em comandos distintos. Use `npm run ads:post -- --search "relógio de ponto"` com o GET público e sem credenciais de IA na primeira conferência. Uma consulta incompleta deve ficar identificada.
 4. Antes de ativar o Decap ou as Actions, revise origens, escopos, autorizações, rotas, fuso, limites, cobertura comercial, SEO e exclusão de rascunhos. A geração, o agendamento e a publicação do kit começam desligados. Não houve operação Git, alteração da Ponto ou publicação nesta preparação.

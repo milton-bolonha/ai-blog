@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { FiArrowRight, FiArrowUpRight, FiBookOpen, FiGrid, FiLayers, FiMonitor, FiPackage } from "react-icons/fi";
 import { GraphicCatalogLayout } from "@/components/catalog/GraphicCatalogLayout";
+import { CardTemplateExample } from "@/components/catalog/CardTemplateExample";
 import { ACQUISITION_URL, purchaseUrl } from "@/lib/contacts";
 import { catalogCategories, graphicCatalog, type CatalogCategory, type GraphicCatalogItem } from "@/lib/graphic-catalog";
 import styles from "@/components/catalog/GraphicCatalog.module.css";
@@ -31,7 +32,7 @@ function CatalogCard({ item }: { item: GraphicCatalogItem }) {
   const isEnterprise = item.slug === "empresarial";
   const cover = item.image?.src === manual.image?.src;
   return (
-    <li className={styles.card} data-feature={isBook}>
+    <li className={styles.card} data-feature={isBook} data-product-id={item.slug}>
       {item.image && (
         <div className={styles.thumbnail} data-cover={cover}>
           <Image src={item.image.src} alt="" fill loading={isBook ? "eager" : "lazy"} fetchPriority={isBook ? "high" : undefined} sizes={isBook ? "(max-width: 600px) 105px, 250px" : "(max-width: 600px) 92vw, 380px"} />
@@ -101,6 +102,7 @@ export default function Catalogo() {
               <ul className={styles.items}>{items.map(item => <CatalogCard key={item.slug} item={item} />)}</ul>
             </section>
           ))}
+          {(!selected || selected.id === "kits" || selected.id === "materiais") && <CardTemplateExample />}
         </div>
       </div>
       <section className={styles.bookOffer} aria-labelledby="pedido-do-manual">

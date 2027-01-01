@@ -1,5 +1,6 @@
 const fs = require("fs-extra");
 const path = require("node:path");
+const yaml = require("js-yaml");
 const { adsCoverFile } = require("../../post-image.cjs");
 
 const root = path.resolve(__dirname, "../../../../..");
@@ -21,6 +22,18 @@ async function generatedFiles(dir, pattern) {
   }
 }
 
+async function prepareDecapAdmin(source, destination) {
+  const config = path.join(source, "admin/config.yml");
+  if (!(await fs.pathExists(config))) return;
+  const { backend } = yaml.load(await fs.readFile(config, "utf8"));
+  if (backend?.name !== "github") return;
+  // Apenas a cópia servida ao editor muda. O modelo continua disponível para o Gateway.
+  const page = path.join(destination, "admin/index.html");
+  const html = await fs.readFile(page, "utf8");
+  const widget = '<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>';
+  await fs.writeFile(page, html.replace(widget, ""));
+}
+
 async function syncPublicFiles(source = path.join(root, "content/public"), destination = path.join(root, "blog/public"), published = []) {
   // O cache postsDatas já exclui rascunhos e artigos futuros. Os JPEGs ficam
   // versionados com o Markdown e só podem aparecer junto de um artigo público.
@@ -39,6 +52,7 @@ async function syncPublicFiles(source = path.join(root, "content/public"), desti
   await fs.copy(source, destination, {
     filter: file => path.dirname(file) !== ads || covers.has(path.basename(file)),
   });
+  await prepareDecapAdmin(source, destination);
   for (const file of obsolete) await fs.unlink(file);
 }
 

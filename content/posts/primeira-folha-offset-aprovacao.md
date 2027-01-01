@@ -27,6 +27,8 @@ A gráfica colocou na mesa uma folha recém-impressa com quatro pastas iguais. Q
 
 Evite registrar apenas “mancha na arte”. Um apontamento útil seria: “OP 318, revisão 05, frente. Posição D, margem direita do logotipo. Mancha presente em duas amostras consecutivas. A, B e C sem o sinal nessas amostras”. Circule a área na cópia de controle e peça para a produção separar o material potencialmente atingido enquanto identifica a causa.
 
-Compare a mesma região no PDF aprovado, na saída processada e em outra folha. Se a marca integra o PDF, a correção volta à arte. Se o arquivo está limpo e a marca se repete na impressão, encaminhe as amostras ao responsável pela máquina. A recorrência é uma pista; a posição sozinha não determina a causa.
+Compare a mesma região no PDF aprovado, na saída processada e em outra folha. Se a marca integra o PDF, a correção volta à arte. Se o arquivo está limpo e a marca se repete na impressão, encaminhe as amostras ao responsável pela máquina. A recorrência é uma pista; a posição sozinha não determina a causa. Se a revisão exigir novas chapas, identifique primeiro [quais separações mudaram após o CTP](/blog/ctp-chapas-e-revisao-na-offset/).
 
 Depois da correção, identifique uma **nova** folha e confira a posição D e as outras três. Anote revisão, lado, quem liberou e qual amostra física ficou guardada. Ela passa a servir de comparação durante a tiragem. Uma primeira folha boa documenta o início do trabalho; as conferências seguintes mostram se o resultado se manteve. [Como registrar as decisões na OP](/blog/ordem-de-producao-grafica/)
+
+Quer treinar essa passagem de turno? Preencha uma ficha no [app de Ordem de Produção](/apps/op/) e entregue a um colega com a folha aprovada. Peça que ele identifique a revisão e a posição em que havia a mancha.

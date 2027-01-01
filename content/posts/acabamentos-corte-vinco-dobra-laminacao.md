@@ -15,7 +15,7 @@ faq:
     answer: "O próprio papel ou um verniz também podem refletir a luz. Confira a ficha de produção ou compare a capa com uma amostra identificada."
 ---
 
-Pegue uma pasta de apresentação com bolso. Aberta sobre a mesa, ela mostra onde termina o papel, onde a capa se articula e como a aba segura os documentos. Cada detalhe ajuda a entender o que pedir à gráfica quando você precisar produzir outra igual. Se você vai desenhar outra pasta com bolso, veja [como indicar corte e vinco no desenho da faca](/blog/faca-de-corte-e-vinco-embalagem/).
+Pegue uma pasta de apresentação com bolso. Aberta sobre a mesa, ela mostra onde termina o papel, onde a capa se articula e como a aba segura os documentos. Esses detalhes ajudam a especificar o acabamento gráfico. Se você for desenhar uma pasta com bolso, veja [como indicar corte e vinco no desenho da faca](/blog/faca-de-corte-e-vinco-embalagem/).
 
 ## Siga a borda e abra a pasta
 
@@ -26,6 +26,8 @@ Agora procure a linha no meio da pasta. Se o cartão foi comprimido ali para gui
 ## Examine o acabamento da capa
 
 A **laminação** aplica uma película sobre a superfície impressa. Ela pode ser fosca ou brilhante. Incline a capa sob a luz e compare o reflexo com o da parte interna. O brilho também pode vir do papel ou de verniz. Para identificar o acabamento, compare a capa com uma amostra identificada ou confira a ficha de produção. [Guia de acabamento da Gráfica Eskenazi](https://graficaeskenazi.com.br/acabamento-grafico.php)
+
+Se só o emblema deve brilhar, marque na prova exatamente até onde vai o brilho. Para pedir esse efeito, veja [como alinhar a máscara de verniz localizado à arte](/blog/mascara-de-verniz-localizado/).
 
 ## Faça um mapa da peça
 

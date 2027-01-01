@@ -24,6 +24,8 @@ Suponha que uma editora tenha recebido a mesma foto para duas aplicações. No m
 
 Ppi é a quantidade de pixels da imagem por polegada impressa. Se a resolução pedida para a foto da capa for 300 ppi, a largura necessária para aquelas 12 polegadas será 12 × 300 = **3.600 pixels**. Essa meta pertence ao exemplo. Para um trabalho real, confirme o valor com a produção considerando o processo e a distância de observação. [Relação entre pixels, tamanho e resolução impressa](https://helpx.adobe.com/br/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/printed-image-resolution.html)
 
+Se o orçamento também indicar a resolução da máquina e a lineatura da retícula, [distinga PPI, DPI e LPI](/blog/reticula-ppi-dpi-lpi/) antes de comparar o número da foto com o do equipamento.
+
 ## E se só parte da foto aparecer no quadro?
 
 Recortar as bordas de uma foto sem alterar a escala mantém a densidade dos pixels visíveis. O erro é dividir os pixels da foto inteira pela largura de um quadro que mostra apenas um pedaço dela. Se o recorte selecionado contém 900 pixels e precisa ocupar 6 polegadas, ele entrega 150 ppi. Usar os 1.800 pixels do original nessa conta dobraria o resultado no papel.
@@ -34,4 +36,4 @@ Quando a montagem estiver pronta, confira o vínculo na escala usada na página.
 
 Primeiro, procure o original da câmera ou do fotógrafo. Se a única versão disponível tiver 1.800 pixels, experimente uma composição que use a foto menor, ou negocie outra imagem para a capa. Digitar “300” no campo de resolução, com a reamostragem desligada, só altera a relação entre pixels e tamanho físico. Com a reamostragem ligada, o programa calcula novos pixels. Isso por si só não recupera o detalhe que o arquivo recebido perdeu. [Como funciona a reamostragem no Photoshop](https://helpx.adobe.com/br/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/image-size-resolution-and-resampling.html)
 
-Se a imagem ainda estiver no limite, faça uma prova de um trecho no tamanho final. Escolha a área que motivou o uso da foto: olhos em um retrato, costuras em uma peça de roupa ou letras no rótulo de um produto. É ali que fica claro se o leitor conseguirá enxergar o que importa.
+Se a imagem ainda estiver no limite, faça uma prova de um trecho no tamanho final. Escolha a área que motivou o uso da foto: olhos em um retrato, costuras em uma peça de roupa ou letras no rótulo de um produto. É ali que fica claro se o leitor conseguirá enxergar o que importa. Para treinar, refaça a [atividade de resolução da foto](/blog/workshop/resolucao-da-foto/) com a calculadora à mão.

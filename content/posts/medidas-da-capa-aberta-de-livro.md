@@ -31,6 +31,6 @@ Imprima uma faixa horizontal em tamanho real, retire a sangria dessa prova e dob
 
 ## O que pedir quando a encadernação muda
 
-Orelhas acrescentam painéis e dobras. A capa dura revestida pede um desenho próprio para placas, articulações e viradas do revestimento. Ao mudar de construção, obtenha um gabarito específico da encadernadora. Para um livro que será produzido no KDP, o gerador solicita dados da edição e fornece o respectivo arquivo-guia. [Calculadora e modelos de capa do KDP](https://kdp.amazon.com/pt_BR/cover-calculator)
+Orelhas acrescentam painéis e dobras. Se o livro vai ter capa dura, peça o desenho das placas à encadernadora e [confira onde entram a virada e a canaleta](/blog/capa-dura-virada-e-canaleta/) antes de fechar o tamanho da arte. Para um livro que será produzido no KDP, o gerador solicita dados da edição e fornece o respectivo arquivo-guia. [Calculadora e modelos de capa do KDP](https://kdp.amazon.com/pt_BR/cover-calculator)
 
-Caso ainda falte a largura do centro, comece pelo [cálculo da lombada a partir do miolo](/blog/calcular-lombada-de-livro/). Sem essa medida, as duas faces podem estar corretas isoladamente e ainda assim fechar fora de posição.
+Caso ainda falte a largura do centro, comece pelo [cálculo da lombada a partir do miolo](/blog/calcular-lombada-de-livro/). Sem essa medida, as duas faces podem estar corretas isoladamente e ainda assim fechar fora de posição. Para ensaiar a montagem, use a [calculadora de lombada e capa aberta](/apps/livro/).
