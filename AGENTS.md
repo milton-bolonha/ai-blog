@@ -8,6 +8,7 @@
 - [Conteúdo e campanhas](#conteúdo-e-campanhas)
 - [Informação para agentes públicos](#informação-para-agentes-públicos)
 - [Centro de Inteligência e transferência entre edições](#centro-de-inteligência-e-transferência-entre-edições)
+- [Registro de mudanças](#registro-de-mudanças)
 - [Validação](#validação)
 
 ## Contexto
@@ -62,6 +63,12 @@ Proteja as consultas e ações no servidor. Mantenha relatórios, estratégias e
 Para gerar peças comerciais sem artigo, consulte [Ads → Ads](docs/ads-ads.md). Use `npm run ads:ads` com histórico local ou o editor privado `/dashboard/ads`. Adapte termos, ofertas, artes e destino antes da geração. A frequência do argumento serve para ordenar variações. Não atribua vendas à pesquisa.
 
 Ao levar as melhorias para **Ponto e depois Boiler**, leia a [atualização de janeiro](docs/update-01-2027.md) e rode `npm run guidance -- ler transferencia`. Adapte o Ads Post, os termos de SEO, o radar, a distribuição e a inteligência comercial a cada destino. Confira as etapas e os testes na primeira edição antes de avançar. Preserve o fluxo de compra, os domínios, os artigos e as contas do destino. Não transfira dados da escola nem arquivos `.env`.
+
+## Registro de mudanças
+
+Antes de alterar a edição, consulte `npm run updates` e o [procedimento de registro](docs/update-02-01.md#registro). Ao concluir qualquer mudança de código, conteúdo, tema, configuração, automação ou documentação, crie um arquivo JSON em `.workspace/updates/<edicao>/AAAA-MM-DD-NN-assunto.log`. Agrupe alterações da mesma entrega. Registre escopo, arquivos relativos, testes executados, pendências e destinos. Use `destinos: []` para trabalho exclusivo da edição. Uma consulta sem alteração ou um build isolado dispensa registro.
+
+Ao transferir, preserve o registro original e acrescente um recibo no destino com `origem` e `estado`. Nunca declare aplicada uma mudança apenas por copiar o roteiro. Antes da entrega, rode `npm run updates` e `npm run test:guidance`. Não grave credenciais, contatos, estratégias privadas, dados de produção nem saídas brutas. Os registros são internos e ficam fora de `llms.txt`, WebMCP e do site.
 
 ## Validação
 

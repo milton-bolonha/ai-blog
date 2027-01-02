@@ -83,3 +83,6 @@ deno.lock
 /crm/dist/
 /landing-page/public/blog/
 /content/cache/categoryLinks.json
+
+# Histórico interno de transferências entre edições, inclusive com *.log global
+!/.workspace/updates/*/*.log

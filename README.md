@@ -99,6 +99,7 @@ Os comandos acima não enviam mensagens nem publicam conteúdo. As leituras do G
 | Encontrar compradores e comparar equipamentos | `npm run radar` cruza o [mapa de mercado](content/settings/marketResearch.json) com as fontes da edição. Confira quem fabrica, quem vende e quem pode usar o kit, além dos concorrentes. |
 | Orientar agentes | O `/llms.txt` aponta para conteúdo público e recursos de consulta. [AGENTS.md](AGENTS.md) e o [guia editorial](blog/AGENTS.md) orientam a pesquisa, a análise e a preparação de campanhas no repositório. |
 | Replicar em outro negócio | Siga o [roteiro de integração](docs/update-01-2027.md). Adapte os cadastros e preserve as credenciais e a marca da edição de destino. |
+| Conferir mudanças entre edições | `npm run updates` lista as entregas. `npm run updates -- ponto` ou `npm run updates -- boiler` filtra pelo destino e mostra a última confirmação local. Veja [como registrar o resultado](docs/update-02-01.md#registro). |
 
 <a id="mapa"></a>
 ## Mapa do projeto
@@ -156,6 +157,7 @@ npm run stories:check -- --build
 O [netlify.toml](netlify.toml) prevê a raiz do repositório, `npm run build` e o diretório **`.build/cmyk/landing-page/out`**. Antes de publicar, confira o projeto da escola, a branch, o domínio, os formulários, as chaves opcionais e a prévia protegida. A hospedagem precisa servir somente o diretório final. Os artigos em rascunho são insumos da função de prévia, fora do site estático.
 
 - [Entrega, testes e pendências da integração](docs/update.md)
+- [Diário de mudanças e proposta de arquitetura por temas](docs/update-02-01.md)
 - [Transferência para Ponto e Boiler](docs/update-01-2027.md#transferência-para-ponto-e-boiler)
 - [Índice da documentação e planos da escola](docs/README.md)
 - [I/O Guidance, MWG e referências da Vercel](docs/guidance.md)

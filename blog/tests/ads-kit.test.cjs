@@ -25,6 +25,8 @@ test("o kit isolado rejeita perfil incompleto e gera um rascunho de outro negóc
   const read = name => fs.readFileSync(local(name), "utf8");
   const profile = "blog/src/lib/ads-post/profile.cjs";
   const settings = require(local("content/settings/adsPost.json"));
+  assert.equal(JSON.parse(read("content/settings/business.json")).siteUrl, "");
+  assert.match(read("README.md"), /--search "seu tema" --sem-ia/);
   assert.ok(Object.values(settings.sources).every(Boolean));
   assert.ok(files.includes("blog/src/lib/ads-post/public-ads.cjs"));
   assert.ok(manifest.dependencies["node-html-parser"]);
@@ -33,7 +35,7 @@ test("o kit isolado rejeita perfil incompleto e gera um rascunho de outro negóc
   }
   assert.doesNotMatch(read(profile), /gráfica|cmyk|relogiodeponto|arte-final/i);
   const save = (name, value) => fs.writeFileSync(local("content/settings/" + name + ".json"), JSON.stringify(value));
-  save("business", { brandName: "Ateliê de bolos", brandDescription: "Bolos de festa", brandKeywords: ["bolo"] });
+  save("business", { siteUrl: "https://atelie.example", brandName: "Ateliê de bolos", brandDescription: "Bolos de festa", brandKeywords: ["bolo"] });
   save("ai", { gptModel: "teste", body: "Ajude quem organiza festas." });
   fs.writeFileSync(local(profile), read(profile)
     .replace("const terms = []", 'const terms = ["bolo"]')
@@ -86,5 +88,6 @@ test("o kit isolado rejeita perfil incompleto e gera um rascunho de outro negóc
   assert.deepEqual(data.categories, ["Festas"]);
   assert.doesNotMatch(result.markdown, /workshop|arte-final|escola|CMYK/i);
   assert.ok(result.folder.startsWith(local(".build/ads/")));
+  assert.equal(JSON.parse(fs.readFileSync(path.join(result.folder, "relatorio.json"), "utf8")).site, "https://atelie.example");
   assert.equal((await sharp(result.cover.buffer).metadata()).format, "jpeg");
 });

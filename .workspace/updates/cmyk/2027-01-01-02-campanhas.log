@@ -1,0 +1,9 @@
+{
+  "versao": 1,
+  "resumo": "A equipe cria artes dos artigos e campanhas Ads → Ads pelo CRM. O lote de imagens fica fora do build.",
+  "modulos": ["multicanal", "ads-ads", "crm", "stories"],
+  "arquivos": ["docs/multicanal.md", "docs/ads-ads.md", "crm/inteligencia/Redes.tsx", "crm/inteligencia/Studio.tsx", "blog/src/lib/social-cards.mjs", ".workspace/scripts/multicanal-imagens.cjs", ".workspace/scripts/ads-criativos.cjs"],
+  "testes": ["Registro histórico de janeiro. Edição e downloads nas larguras de 320, 390 e 1440 px. Conferência do lote privado registrada no roteiro de janeiro."],
+  "pendencias": ["Usar a identidade e os destinos de cada marca. Verificar downloads sem lote prévio, Stories públicos e ausência das artes de campanha no export."],
+  "destinos": ["ponto", "boiler"]
+}

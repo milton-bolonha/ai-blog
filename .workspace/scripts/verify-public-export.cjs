@@ -113,10 +113,10 @@ function verifyPublicExport(directory, policy, blogExport = false) {
         /-(?:feed|square|story|summary)\.zip$/i.test(leaf)) {
       throw new Error("Export contém material de campanha ou pesquisa comercial privada.");
     }
-    if (isModuleNote(relative) ||
+    if (isModuleNote(relative) || /\.log$/i.test(leaf) ||
         parts.some(part => [".agents", ".workspace", ".build"].includes(part.toLowerCase())) ||
         /^(?:blog\/)?(?:docs|planejamento|core)(?:\/|$)/i.test(relative) ||
-        /^(?:agents\.md|skill\.md|guidance\.md|io-super-prompt\.md|boiler\.md|update\.md|io-guidance\.cjs)$/i.test(leaf)) {
+        /^(?:agents\.md|skill\.md|guidance\.md|io-super-prompt\.md|boiler\.md|update(?:-[\w-]+)?\.md|io-guidance\.cjs)$/i.test(leaf)) {
       throw new Error("Export contém instruções internas do projeto.");
     }
     if (parts.includes("draft") || ["allPostsDraftMode.json", "scheduledPosts.json", "prompts.json", "postsDatas.json", "allPostsData.json"].includes(leaf)) {

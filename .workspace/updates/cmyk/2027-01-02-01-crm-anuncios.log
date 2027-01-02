@@ -1,0 +1,9 @@
+{
+  "versao": 1,
+  "resumo": "O painel pesquisa anúncios, explica falhas e recupera o histórico. O atalho local fica separado do acesso autenticado.",
+  "modulos": ["crm", "ads-ads", "autenticacao"],
+  "arquivos": ["crm/README.md", "crm/inteligencia", "crm/server/handler.ts", "crm/server/ads-history.ts", "crm/server/schema.ts", "netlify/functions/api.ts", "crm/netlify/functions/api.ts", ".workspace/scripts/cmyk-workspace.cjs", "netlify.toml"],
+  "testes": ["A CMYK baixou PNG e legenda após busca real pelo painel. A Function local recusou a chave da prévia e a ausência de sessão. Login e recuperação em navegador com Identity simulado."],
+  "pendencias": ["Mesclar as rotas no CRM existente. Verificar o histórico por edição e ativação da escola separadamente. Login real e recebimento em produção ainda não conferidos."],
+  "destinos": ["ponto", "boiler"]
+}

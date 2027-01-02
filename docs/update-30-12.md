@@ -1,5 +1,7 @@
 # Ads Post · Plano de transferência de 30 de dezembro
 
+Revisado em 02/01/2027. Este roteiro cobre o módulo Ads Post. Para o CRM, o radar e as artes, consulte o [inventário de janeiro](update-01-2027.md#inventário-técnico) e o [histórico entre edições](update-02-01.md).
+
 **Estado na CMYK** — Gerador modularizado, diagnóstico local e kit prontos. Os demais projetos continuam intactos. A primeira entrega em cada destino deve ser um rascunho local com capa. O botão do Decap, a agenda e a publicação entram em etapas separadas.
 
 ## Sumário
@@ -30,7 +32,7 @@ A rodada de 18h12 UTC de “programação web” recebeu 65 notícias. O relató
 
 | Comando atual | Resultado local |
 | --- | --- |
-| `npm run ads:post -- --search "programação web"` | Consulta direta por GET no Ad Repository quando não houver integração ou lote. Pesquisa um termo e país por rodada, até 20 cartões da primeira página. Os links de consulta manual são complementares |
+| `npm run ads:post -- --search "programação web" --sem-ia` | Consulta direta por GET no Ad Repository quando não houver integração ou lote. Pesquisa um termo e país por rodada, até 20 cartões da primeira página. Os links de consulta manual são complementares |
 | `npm run ads:post -- --search "impressão offset" --sem-ia` | Só consultar anúncios, mesmo com chave configurada. O comando normal também imprime as peças antes de usar IA e conserva a pesquisa local se a IA falhar |
 | `npm run ads:noticias -- "programação web"` | Só notícias. Faz até cinco GETs na CMYK, examina até 20 itens por origem e registra o que cada portal entregou em `research.diagnostics`. Se todos falharem, retorna erro |
 
@@ -52,7 +54,7 @@ O [exportador](../.workspace/scripts/ads-kit.cjs) cria uma pasta nova `.build/ad
 
 **Projeto novo** — Use a pasta como raiz. Rode `npm install`, revise o lockfile criado e rode `npm run test:ads`. A partir daí, use `npm ci` com esse lockfile.
 
-**Branch ou projeto existente** — Preserve o conteúdo atual. Copie `blog/src/lib/ads-post/` e compare os auxiliares de `blog/src/lib/` com os existentes. Mescle os scripts `ads`, `ads:titulos`, `ads:noticias`, `ads:check` e `test:ads` e as dependências no pacote apropriado. Não substitua o `package.json`, lockfile, `.gitignore`, cadastro comercial ou prompt de IA do destino. Confira que `.build/` e `.env*` ficam ignorados. Se o blog ainda se chamar `core`, adapte a pasta, os caminhos dos scripts, testes e `host.cjs` em conjunto.
+**Branch ou projeto existente** — Preserve o conteúdo atual. Copie `blog/src/lib/ads-post/` e compare os auxiliares de `blog/src/lib/` com os existentes. Mescle os scripts `ads:post`, `ads:titulos`, `ads:noticias`, `ads:check` e `test:ads` e as dependências no pacote apropriado. O gerador de campanhas `ads:ads` é [um módulo separado](ads-ads.md). Não substitua o `package.json`, lockfile, `.gitignore`, cadastro comercial ou prompt de IA do destino. Confira que `.build/` e `.env*` ficam ignorados. Se o blog ainda se chamar `core`, adapte a pasta, os caminhos dos scripts, testes e `host.cjs` em conjunto.
 
 O kit não leva contas, arquivos de ambiente, conteúdo de clientes, artigos, capas da escola, consultas anteriores, recibos, workflows ou chaves de publicação. `ads:kit` é o comando da edição que distribui o módulo. O projeto receptor usa os cinco scripts acima.
 
@@ -63,7 +65,7 @@ Para levar a pesquisa de concorrentes junto com a ferramenta, adapte as seções
 
 | Arquivo no destino | O que ajustar |
 | --- | --- |
-| `content/settings/business.json` | Preservar a marca local. Conferir `brandName`, `brandDescription` e o array `brandKeywords` |
+| `content/settings/business.json` | Preencher `siteUrl` com a origem HTTPS sem barra final para identificar o relatório da edição. Preservar `brandName`, `brandDescription` e o array `brandKeywords` do destino |
 | `content/settings/ai.json` | Informar `gptModel` compatível com a saída estruturada e `body` com as orientações editoriais do negócio. Nenhum segredo |
 | `content/settings/adsPost.json` | Substituir `themes`, escolher `market` e `language` coerentes, fontes, limites e frequência. O relógio da agenda usa `America/Sao_Paulo` |
 | [profile.cjs](../blog/src/lib/ads-post/profile.cjs) | Na cópia neutra, preencher `terms`, `categories`, `author` e `cover.general.pt`. Revisar palavras excluídas, prompts, idiomas, links, caminhos reservados e cores. Manter `autoPublishFlag: null` durante a implantação |
@@ -87,8 +89,8 @@ Exemplos de configuração a validar separadamente com o catálogo e as categori
 1. Rode `npm run ads:check`. O diagnóstico verifica configurações, existência das ilustrações e textos alternativos, compatibilidade de ao menos um tema e leitura do acervo. Compare a contagem com o projeto real. Ele não autentica provedores.
 2. Habilite `enabled` e `manualEnabled`. Mantenha `scheduleEnabled`, `autoPublish` e `publishEnabled` desligados. Use `output: "draft"`.
 3. Comece sem tokens de plataformas de anúncios. Sem integração ou lote, o [leitor público](../blog/src/lib/ads-post/public-ads.cjs) faz um GET limitado no Ad Repository. Sem seleção, aceita todas as fontes compatíveis. As exclusões por pauta ou `--disable` são aplicadas depois. Para desligar tudo, use `enabled: false`. Preserve `node-html-parser` nas dependências. Mantenha o [contrato de coleta](ads-post.md#fontes-reais) para Meta, integração própria e lotes opcionais.
-4. Teste a busca com `npm run ads:post -- --search "relógio de ponto" --sem-ia`. Compare o termo, o país, a rede e os links com a página consultada. Não misture atalhos ou notícias com anúncios. As peças do GET público só permitem rascunho, inclusive nas Actions. Confira o [uso permitido do arquivo](https://www.adsrepository.com/terms-of-service). Não faça coleta em massa.
-5. Após validar o orçamento e configurar a IA privada do destino, `npm run ads:titulos` avalia os títulos. `npm run ads:post` escolhe e gera numa nova rodada. Cada comando pode consumir créditos. Não é necessário executar os dois. Para fixar o título, use `npm run ads:post -- --title "Como calcular as fatias do bolo de festa?"`.
+4. Com autorização de consulta, teste a busca com `npm run ads:post -- --search "relógio de ponto" --sem-ia`. Compare termo, país, rede e links com a página consultada. Separe atalhos, notícias e anúncios. O GET público não habilita publicação remota. Confira o [uso permitido do arquivo](https://www.adsrepository.com/terms-of-service). Não faça coleta em massa.
+5. Após validar o orçamento e configurar a IA privada do destino, `npm run ads:titulos` avalia os títulos. `npm run ads:post -- --rascunho` escolhe e gera numa nova rodada. Cada comando pode consumir créditos. Não é necessário executar os dois. Para fixar o título, use `npm run ads:post -- --title "Como calcular as fatias do bolo de festa?" --rascunho`. Em uma geração local normal, omitir `--rascunho` permite inserir o artigo e a capa no acervo mesmo com a agenda desligada. Veja [a regra de entrada local](../blog/src/lib/ads-post/local-entry.cjs).
 6. Abra `.build/ads/<país>/<rodada>/`. Confira `relatorio.json`, `draft: true`, JPEG, categoria, autor, links, FAQ e originalidade. Ausência de fonte válida ou de evidências independentes deve interromper a geração. Verifique o acervo antes de promover o rascunho.
 
 <a id="automacao"></a>
@@ -131,7 +133,7 @@ Na consulta pública de 30/12, o CLI recebeu 20 cartões para “programação w
 <a id="ponto"></a>
 ## 8. Passar da CMYK para a Ponto
 
-**Preparado na CMYK** — O arquivo externo `transferencia-ponto-guias.zip` reúne a pasta neutra `kit/`, o plano, o guia do Ads Post, o I/O Guidance e o modelo de relatório. As instruções para agentes e o README do blog estão em `referencias/` com a extensão adicional `.txt`, para adaptar ao projeto de destino. O manifesto SHA-256 permite verificar os arquivos extraídos. Os exemplos de resultados ficam fora do pacote. Essa cópia preserva o Ads Post. Salve também os demais trabalhos locais da CMYK antes de mudar de projeto.
+**Arquivo histórico de dezembro.** O arquivo externo `transferencia-ponto-guias.zip` reúne a pasta neutra `kit/`, o plano, o guia do Ads Post, o I/O Guidance e o modelo de relatório. As instruções para agentes e o README do blog estão em `referencias/` com a extensão adicional `.txt`, para adaptar ao projeto de destino. O manifesto SHA-256 permite verificar os arquivos extraídos. Os exemplos de resultados ficam fora do pacote. Para a próxima transferência, gere outro kit com `npm run ads:kit` e use o [roteiro vigente](update-02-01.md#transferencia). Salve também os demais trabalhos locais da CMYK antes de mudar de projeto.
 
 **Quando o proprietário trocar o remoto** — Confira o endereço de destino antes de buscar qualquer referência. A nova `origin/master` deve ser a produção da Ponto. O nome local `ponto` pode designar uma versão anterior. Confira a pasta de trabalho e guarde mudanças pendentes da CMYK, inclusive arquivos ainda sem rastreamento. Não use reset na CMYK. O caminho sugerido abre outra pasta a partir da produção da Ponto e mantém a pasta atual intacta.
 
@@ -160,5 +162,5 @@ A nova árvore compartilha a configuração de remotos do repositório. Para man
 
 1. Preserve o catálogo, o domínio, as credenciais, as categorias e os dados do destino. Preencha o perfil neutro com os termos de controle de ponto, jornada, registro eletrônico e escalas. Revise a ilustração e seus direitos de uso. Não reutilize a lista de exclusões da escola, que bloqueia esses assuntos.
 2. A amostra entregue pelo proprietário, de 28/12, tinha 28 registros de bibliotecas, 26 com texto. O filtro isolado encontrou cinco correspondências para “relógio de ponto”, nove para “escala 5x2” e nenhuma para “programação web”, antes da deduplicação. O gerador recusou a amostra. Mantenha essa proteção. Esses números servem para testar o filtro e não medem anúncios ativos ou desempenho.
-3. Execute `npm run ads:check`, os testes do destino e a [conferência da coleta](#rascunho). Valide anúncios e notícias em comandos distintos. Use `npm run ads:post -- --search "relógio de ponto"` com o GET público e sem credenciais de IA na primeira conferência. Uma consulta incompleta deve ficar identificada.
+3. Execute `npm run ads:check`, os testes do destino e a [conferência da coleta](#rascunho). Valide anúncios e notícias em comandos distintos. Com autorização de rede, use `npm run ads:post -- --search "relógio de ponto" --sem-ia` na primeira conferência. Uma consulta incompleta deve ficar identificada.
 4. Antes de ativar o Decap ou as Actions, revise origens, escopos, autorizações, rotas, fuso, limites, cobertura comercial, SEO e exclusão de rascunhos. A geração, o agendamento e a publicação do kit começam desligados. Não houve operação Git, alteração da Ponto ou publicação nesta preparação.

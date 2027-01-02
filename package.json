@@ -27,6 +27,7 @@
     "preview:drafts": "node .workspace/scripts/preview-drafts.cjs",
     "clean": "node .workspace/scripts/clean-site.cjs",
     "update": "npm run update -w blog",
+    "updates": "node .workspace/guidance/updates.cjs",
     "develop": "npm run dev",
     "dev": "node .workspace/scripts/dev-site.cjs",
     "sync": "node .workspace/scripts/build-site.cjs sync",

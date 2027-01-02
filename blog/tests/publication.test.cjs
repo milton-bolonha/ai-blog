@@ -103,6 +103,17 @@ test("arquivos de ambiente são removidos apenas do export novo e cópias remane
   assert.equal(verifyPublicExport(directory, policy), 1);
 });
 
+test("os registros de atualização não podem sair no site, mesmo copiados fora da pasta interna", t => {
+  const { root, write, directory } = fixture(t);
+  const policy = loadPolicy(root);
+  for (const file of [".workspace/updates/cmyk/mudanca.json", "blog/privado.LOG", "update-01-2027.md", "blog/update-cmyk-historico.md"]) {
+    write("out/" + file, "interno");
+    assert.throws(() => verifyPublicExport(directory, policy), /instruções internas/);
+    fs.unlinkSync(path.join(directory, file));
+  }
+  assert.equal(verifyPublicExport(directory, policy), 1);
+});
+
 test("instruções de módulos ficam nas fontes e a página continua disponível no export", t => {
   const { root, write, directory } = fixture(t);
   const policy = loadPolicy(root);

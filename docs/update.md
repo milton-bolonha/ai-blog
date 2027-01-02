@@ -2,6 +2,8 @@
 
 Integração local de 27 de dezembro de 2026. A escola continua vendendo **Arte-Final para Designers — Manual de Impressão Digital e Offset** e os kits pelo domínio `arte.instituto.app`.
 
+Para a próxima passagem entre projetos, consulte [o diário e a proposta de arquitetura](update-02-01.md) e rode `npm run updates`. As contagens de cada etapa abaixo foram mantidas como histórico.
+
 ## Sumário
 
 1. [Base e recuperação](#base)
@@ -211,7 +213,7 @@ O Chrome em 390 e 1440 px passou pelos fluxos de contato, navegação, artigos, 
 <a id="janeiro-2027"></a>
 ## 12. Conferência de janeiro
 
-A [atualização de janeiro](update-01-2027.md) registra 209 testes locais, a geração de 42 campanhas e o diretório público com 73 links conferidos. A [proposta para o manual e os kits](concorrencia/escola-arte-final-br-2027-01-01.md) reúne os resultados das sete pesquisas em português do Brasil. Configure [GA4 e Search Console](google.md) para comparar as hipóteses com os dados da escola. O [login do Decap](decap.md) pode usar o GitHub por OAuth.
+A primeira rodada da [atualização de janeiro](update-01-2027.md) registrou 209 testes locais, a geração de 42 campanhas e o diretório público com 73 links conferidos. Consulte a [conferência de 2 de janeiro](update-02-01.md#verificacao) para as contagens após a integração do CRM. Hoje o lote de imagens é opcional e separado do build. A [proposta para o manual e os kits](concorrencia/escola-arte-final-br-2027-01-01.md) reúne os resultados das sete pesquisas em português do Brasil. Configure [GA4 e Search Console](google.md) para comparar as hipóteses com os dados da escola. O [login do Decap](decap.md) pode usar o GitHub por OAuth.
 
 ## CRM da escola
 

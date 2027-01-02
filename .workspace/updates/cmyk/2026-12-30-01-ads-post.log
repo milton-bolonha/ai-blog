@@ -1,0 +1,9 @@
+{
+  "versao": 1,
+  "resumo": "Ads Post separa anúncios de notícias e exporta um kit neutro para cada negócio.",
+  "modulos": ["ads-post", "blog"],
+  "arquivos": ["docs/update-30-12.md", "blog/src/lib/ads-post", ".workspace/scripts/ads-kit.cjs", "blog/tests/ads-kit.test.cjs"],
+  "testes": ["Registro histórico de dezembro. O kit gerou rascunho e capa de uma confeitaria com fontes simuladas."],
+  "pendencias": ["Gerar o kit com as fontes atuais. Adaptar origem HTTPS, perfil, regras editoriais, autor e capa. Testar com --sem-ia e reservar --rascunho para uma geração autorizada."],
+  "destinos": ["ponto", "boiler"]
+}

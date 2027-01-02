@@ -2,7 +2,7 @@
 
 > Arquivo de planejamento da escola em `950ed91:docs/update-cmyk-historico.md`. As caixas de seleção e as referências técnicas abaixo representam a situação anterior. Consulte a [entrega CMYK](update.md) para o estado atual. Os caminhos que só existiam na outra edição aparecem como texto.
 
-Roteiro anterior. Para continuar a atualização, consulte o [plano das duas edições](update.md).
+Roteiro anterior. Consulte o [inventário de transferência](update-01-2027.md#inventário-técnico) e o [diário por edição](update-02-01.md) para continuar o trabalho na Ponto e no Boiler.
 
 **Estado — somente planejamento.** A branch de destino ainda precisa ser inventariada. Este plano usa a implementação da Ponto Digital Ribeirão como referência técnica e o histórico da loja como referência editorial. Nenhuma etapa abaixo foi executada na `cmyk`.
 

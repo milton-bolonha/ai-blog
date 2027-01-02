@@ -16,6 +16,7 @@ Como fazer uma mudança na edição CMYK sem perder a identidade da escola, a le
 10. [Cidades, mensuração e revisão de conteúdo](#marketing)
 11. [Agentes de edição e descoberta pública](#agentes)
 12. [Transferência para a Ponto e o Boiler](#transferencia)
+13. [Histórico e recibos entre edições](#updates)
 
 <a id="cadastro"></a>
 ## Cadastro e ambientes
@@ -189,6 +190,8 @@ Cruze os termos com o acervo antes de criar uma URL. A geração local autorizad
 <a id="transferencia"></a>
 ## Transferência para a Ponto e o Boiler
 
+Comece com `npm run updates -- ponto` ou `npm run updates -- boiler` e o [diário de entregas](update-02-01.md). Compare os IDs com a base efetiva da edição. Registre o resultado de cada integração no destino.
+
 Use `npm run guidance -- ler transferencia` e o [registro de janeiro](update-01-2027.md). Faça a passagem primeiro para a Ponto, confira os testes dessa edição e só então repita o procedimento no Boiler. Uma cópia dos documentos serve de roteiro. A execução depende das fontes, das dependências e das etapas de build descritas abaixo.
 
 1. **Inventário da edição.** Confira o domínio, o catálogo, o contato, o conteúdo, os termos e a área de atendimento do destino. Na Ponto, distinga fabricantes de relógios, revendas e software. No Boiler, separe as alternativas de criação de sites e os públicos que precisam lançar um negócio. Não substitua artigos, preços, rotas, variáveis ou identidade visual pela cópia de outra edição.
@@ -197,3 +200,10 @@ Use `npm run guidance -- ler transferencia` e o [registro de janeiro](update-01-
 4. **SEO e aquisição.** Compare `npm run seo`, `npm run funil` e `npm run marketing` no mesmo intervalo. Marque fontes ausentes e lacunas. Ajuste URLs que já atendam à intenção antes de criar outras. Verifique a página de destino, a ligação ao produto e a ação de retorno. Obtenha autorização separada para sincronizar contas ou consumir créditos.
 5. **Campanhas.** Leve o compositor, os dados do Story, o índice público de títulos e slugs, a tela privada `/dashboard/redes/<slug>`, o gerador local, as dependências e o verificador do lote. Troque as cores, a marca e o domínio. Rode `npm run build` e confira o download sob demanda no CRM antes de gerar qualquer campanha. Para validar o lote local separado, rode `npm run multicanal:imagens` e `npm run test:campanhas`. Confira o manifesto `.build/multicanal/imagens.json`, uma sequência em ZIP e uma arte avulsa com legenda, texto legível e links da edição. Verifique a exclusão de rascunhos e agendados. A saída privada permanece fora do site.
 6. **Descoberta e validação.** Atualize os dois AGENTS, o I/O Guidance e o gerador de `llms.txt` a partir da oferta local. Confira os cartões de SEO, o sitemap, a leitura das páginas públicas por WebMCP, a validação AMP, os links internos, o compartilhamento com e sem suporte nativo e a proteção da área interna. Registre resultados e pendências de cada edição. Uma migração técnica não autoriza a publicação.
+
+<a id="updates"></a>
+## Histórico e recibos entre edições
+
+Leia o [formato e os exemplos](update-02-01.md#registro). Cada entrega com alterações recebe um JSON em `.workspace/updates/<edicao>/AAAA-MM-DD-NN-assunto.log`. Use a data local e a primeira sequência livre do dia, de 01 a 99. Mantenha os registros anteriores. Separe mudanças que podem ser aplicadas independentemente. Informe o resultado observado, falhas e o que ainda falta conferir.
+
+`npm run updates` lê os arquivos presentes no repositório. `npm run updates -- ponto` filtra por destino. Para confirmar uma transferência, crie um recibo que cite a origem. Reúna os recibos com os registros de origem ao sincronizar projetos. Rode `npm run test:guidance` e confira a listagem outra vez. Os registros não executam comandos nem alteram as outras edições. Use apenas dados técnicos, sem segredos ou materiais de clientes.

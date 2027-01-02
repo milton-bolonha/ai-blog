@@ -33,7 +33,7 @@ A chamada de IA pode gerar cobrança. O terminal aceita também `OPENAI_API_KEY`
 | Comparar títulos sem redigir nem criar imagem | `npm run ads:titulos` |
 | Listar anúncios sem usar IA mesmo com a chave configurada | `npm run ads:post -- --search "impressão offset" --sem-ia` |
 | Consultar portais de notícias sem usar IA | `npm run ads:noticias -- "programação web"` |
-| Direcionar a pesquisa de anúncios | `npm run ads:post -- --search "adesivo de vitrine"` |
+| Pesquisar por termo e gerar artigo e capa no acervo local | `npm run ads:post -- --search "adesivo de vitrine"` |
 | Conservar um título e sugerir uma data | `npm run ads:post -- --title "Como imprimir adesivo de vitrine com leitura pela rua?" --publish-at 2030-07-10T08:30:00-03:00` |
 | Ignorar determinadas fontes na rodada | `npm run ads:post -- --disable google,linkedin` |
 | Ver ajuda sem consultar serviços | `npm run ads:post -- --help` |
@@ -49,7 +49,7 @@ Use `--rascunho` para manter apenas a saída privada. Consultas com `--sem-ia`, 
 <a id="pesquisa-publica"></a>
 ## Conferir anúncios e pesquisar notícias
 
-**Anúncios** — `npm run ads:post -- --search "programação web"` consulta uma origem por rodada, na [ordem configurada](#importacao). Sem integração nem lote, faz um GET no [Ad Repository](https://www.adsrepository.com/ads). Exibe as redes encontradas, trechos e links para os cartões. Um resultado pode ficar fora da pauta da escola mesmo quando contém os termos.
+**Anúncios** — `npm run ads:post -- --search "programação web" --sem-ia` consulta uma origem por rodada, na [ordem configurada](#importacao). Sem integração nem lote, faz um GET no [Ad Repository](https://www.adsrepository.com/ads). Exibe as redes encontradas, trechos e links para os cartões. Um resultado pode ficar fora da pauta da escola mesmo quando contém os termos.
 
 O terminal mostra até dez peças com todos os termos relevantes no título ou no texto, antes do filtro do setor. O arquivo local `resultados.txt` lista as demais peças com texto em grupo separado. O JSON identifica os dois conjuntos em `matches` e `other`. A busca explícita exige os termos completos para gerar. O gerador mantém a verificação de setor, anunciante, independência e duplicidade. Com IA configurada, uma pauta elegível pode consumir créditos. A busca de notícias nunca é acionada em caso de falha.
 

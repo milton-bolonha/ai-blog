@@ -1,0 +1,9 @@
+{
+  "versao": 1,
+  "resumo": "SEO, cidades, eventos, funil e radar usam o acervo e o perfil de mercado da edição.",
+  "modulos": ["seo", "landing", "blog", "radar", "marketing"],
+  "arquivos": ["docs/update-01-2027.md", ".workspace/scripts/marketing", ".workspace/scripts/radar.cjs", ".workspace/scripts/radar-market.cjs", "content/measurement", ".workspace/scripts/generate-llms.cjs"],
+  "testes": ["Registro histórico de janeiro. Relatórios locais, consentimento e links públicos verificados na CMYK, com medição simulada."],
+  "pendencias": ["Adaptar produtos, segmentos e eventos. Preservar o catálogo unificado da Ponto. Verificar as contas da edição apenas com autorização."],
+  "destinos": ["ponto", "boiler"]
+}

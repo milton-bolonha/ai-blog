@@ -71,7 +71,7 @@ function makeKit() {
   copy(".workspace/scripts/ads-profile-template.cjs", engine + "profile.cjs");
   for (const directory of ["content/posts", "content/pages", "assets"]) write(directory + "/.gitkeep", "");
   json("content/settings/adsPost.json", starter());
-  json("content/settings/business.json", { brandName: "", brandDescription: "", brandKeywords: [] });
+  json("content/settings/business.json", { siteUrl: "", brandName: "", brandDescription: "", brandKeywords: [] });
   json("content/settings/ai.json", { gptModel: "", body: "" });
   json("package.json", manifest());
   write(".gitignore", ".build/\nnode_modules/\n.env*\n");
@@ -81,13 +81,13 @@ function makeKit() {
     "Use Node 26.15.1. Em projeto existente, mescle scripts e dependências. Preserve os cadastros do destino.",
     "Em pasta nova, rode `npm install` e `npm run test:ads`. O kit começa desativado.",
     "Preencha business.json, ai.json e adsPost.json em content/settings. Troque o tema e ajuste os limites.",
+    "Em business.json, informe em siteUrl a origem HTTPS da edição sem barra final para identificar as pesquisas.",
     "Em blog/src/lib/ads-post/profile.cjs, defina terms, categories, author e o texto alternativo da capa.",
     "Forneça assets/ads-cover.png do negócio. Adapte host.cjs se os caminhos ou o leitor de Markdown forem diferentes.",
     "Rode npm run ads:check. Confirme que o acervo lido é o do destino.", "",
     "## Usar", "",
     "Para geração local, habilite enabled e manualEnabled em adsPost.json. Mantenha a agenda desligada.",
-    "Use npm run ads:post -- --search \"seu tema\". Sem integração, o GET do Ad Repository consulta uma página pública por rodada.",
-    "Acrescente --sem-ia para consultar sem chamar a IA, mesmo com chave configurada. A busca aparece antes da comparação.",
+    "Comece com npm run ads:post -- --search \"seu tema\" --sem-ia para consultar sem gerar artigo. Sem integração, o GET do Ad Repository consulta uma página pública por rodada.",
     "Se a IA falhar, confira relatorio.json e resultados.txt na pasta da rodada local. A reserva de IA é mantida.",
     "A seleção vazia habilita todas as fontes. As exclusões da rodada prevalecem. Notícias permanecem separadas.",
     "META_AD_LIBRARY_TOKEN e ADS_PROVIDER_URL são opcionais para consultas autorizadas. O GET público não habilita publicação remota.",

@@ -35,12 +35,13 @@ Estas instruções são internas. O [blog local](http://localhost:3001/blog/) de
 
 ## Transferência para Ponto e Boiler
 
-1. Comece pelo [roteiro de janeiro](update-01-2027.md#transferência-para-ponto-e-boiler). A ordem é Ponto Digital Ribeirão e depois StartUp Kit I/O.
+1. Comece com `npm run updates -- ponto` e confira o [roteiro de janeiro](update-01-2027.md#transferência-para-ponto-e-boiler). Depois da Ponto Digital Ribeirão, consulte `npm run updates -- boiler` para o StartUp Kit I/O.
 2. Confira o [inventário técnico](update-01-2027.md#inventário-técnico). O [kit de Ads Post](update-30-12.md#kit) cobre a geração editorial. Radar, SEO, campanhas, compartilhamento, CRM e instruções dos agentes têm dependências próprias.
-3. Registre o [aceite de cada edição](update-01-2027.md#aceite-por-edição) antes de avançar. Cada empresa mantém sua identidade, credenciais, contatos e histórico separados.
+3. Registre o [aceite de cada edição](update-01-2027.md#aceite-por-edição) com um [recibo no diário](update-02-01.md#registro) antes de avançar. Cada empresa mantém sua identidade, credenciais, contatos e histórico separados.
 
 ## Histórico da integração
 
+- [2 de janeiro de 2027 · registros por edição e proposta de arquitetura modular](update-02-01.md)
 - [Janeiro de 2027 · operar e transferir marketing, relatórios, Decap e campanhas](update-01-2027.md)
 
 O [plano original da CMYK](update-cmyk-historico.md) registra os objetivos. O [relatório de integração](update.md) reúne o comparativo, a validação e as decisões da escola. A cópia local do Git mantém os documentos de transferência da Ponto. Para consultar o texto integral daquela edição sem mudar de branch, use na raiz um dos comandos abaixo.

@@ -48,6 +48,8 @@ Ao preparar material de campanha para uma leitura pública, rode `npm run multic
 
 ## Passagem para a Ponto e o Boiler
 
+Registre também as entregas editoriais no [diário da edição](../docs/update-02-01.md#registro), seguindo o [AGENTS da raiz](../AGENTS.md#registro-de-mudanças). Use um registro por entrega, inclusive para lotes. Confira `npm run updates` antes de transferir e registre o aceite no destino. Preserve o texto dos rascunhos e os relatórios nas áreas privadas.
+
 Siga o [roteiro de transferência](../docs/guidance.md#transferencia) primeiro na Ponto e depois no Boiler. Em cada edição, compare os termos de busca do negócio com os artigos existentes. O [Ads Post](../docs/ads-post.md) e o [radar](../docs/radar.md) ajudam a propor assuntos. A equipe pode usar o **Centro de Inteligência** privado para escolher a dúvida do segmento e a demonstração. No blog, publique apenas as informações verificadas que ajudam o leitor. Mantenha estratégia comercial, lista de empresas pesquisadas, mensagens de prospecção e origens privadas fora de artigos, Stories, legendas e dados estruturados.
 
 Reconfigure logotipo, tipografia, cores, endereço nas artes, links comerciais, categorias, trilha e oficinas. Leve o compositor, o leitor de dados dos Stories, o índice público de títulos e slugs em `/blog/amp/indice-social.json`, a tela privada `crm/inteligencia/Redes.tsx` e os comandos separados de geração e validação do lote. Teste o download no CRM sem lote prévio. Confira um artigo público do próprio destino e verifique se itens privados e futuros ficaram de fora.

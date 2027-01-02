@@ -1,0 +1,9 @@
+{
+  "versao": 1,
+  "resumo": "Histórico por edição, recibos de integração, proteção do export e correção do roteiro de transferência do Ads Post.",
+  "modulos": ["guidance", "export", "ads-post", "documentacao"],
+  "arquivos": ["docs/update-02-01.md", "docs/update.md", "docs/update-30-12.md", "docs/update-01-2027.md", "docs/update-cmyk-historico.md", "docs/guidance.md", "docs/README.md", "docs/ads-post.md", "docs/decap.md", "AGENTS.md", "blog/AGENTS.md", "README.md", ".workspace/guidance/updates.cjs", ".workspace/guidance/guidance.test.cjs", ".workspace/scripts/verify-public-export.cjs", ".workspace/scripts/ads-kit.cjs", "blog/tests/ads-kit.test.cjs", "blog/tests/publication.test.cjs", ".github/workflows/verify-site.yml", "package.json", ".gitignore"],
+  "testes": ["Lint, build local e 301 testes aprovados. Export verificado em 32 combinações de rota e largura, com 44 Stories AMP válidos.", "O leitor separa os recibos por edição e recusa recibos sem origem válida. A CI foi conferida localmente, sem execução remota."],
+  "pendencias": ["Levar os registros de origem e os comandos de verificação. Confirmar cada integração com recibo próprio. A separação em pacotes é uma proposta."],
+  "destinos": ["ponto", "boiler"]
+}
