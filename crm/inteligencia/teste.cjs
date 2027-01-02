@@ -138,6 +138,7 @@ async function main() {
       await find.fill('sem resposta')
       await submit.click()
       await expect(page.getByRole('alert')).toContainText('fonte de anúncios')
+      await expect(page.getByText(/Mostrando a pesquisa salva de “impressão de adesivos”/)).toBeVisible()
       await generate.click()
       await expect(headline).not.toHaveValue('Gráfica com entrega rápida')
       await expect(page.getByRole('button', { name: /Sugestão ·/ })).toHaveAttribute('aria-pressed', 'true')

@@ -1,6 +1,6 @@
 // Operação comum à Function autenticada e à prévia local. Sem dados de sessão no coletor.
 import { randomUUID } from 'node:crypto'
-import { collectAds } from './coleta.js'
+import { AdSourceError, collectAds } from './coleta.js'
 import { validReferences, type SearchEntry } from './referencias.js'
 
 export interface History {
@@ -37,6 +37,8 @@ export async function adSearch(req: Request, context: Context, history: History,
     report = await collect(term, context.site, context.market)
     if (!validReferences(report)) throw Error('unavailable')
   } catch (error) {
+    if (error instanceof AdSourceError)
+      return problem(error.reason === 'timeout' ? 504 : 502, error.explanation)
     if (error instanceof Error && error.message === 'disabled')
       return problem(403, 'Pesquisa desativada no cadastro de anúncios desta edição.')
     if (error instanceof Error && error.message === 'unsupported')

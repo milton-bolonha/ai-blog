@@ -65,6 +65,7 @@ export default function AnunciosPesquisados({ client, market, choose }: {
   const [active, setActive] = useState('')
   const [loading, setLoading] = useState(true)
   const [pending, setPending] = useState(false)
+  const [fromHistory, setFromHistory] = useState(false)
   const [error, setError] = useState('')
   const [expanded, setExpanded] = useState(false)
   const current = items.find(item => item.id === active) ?? items[0]
@@ -82,12 +83,16 @@ export default function AnunciosPesquisados({ client, market, choose }: {
     if (pending || loading || term.trim().length < 3) return
     setPending(true)
     setError('')
+    setFromHistory(false)
     try {
       const { entry, saved } = await client.post<Result>(endpoint, { term: term.trim() })
       setItems(old => [entry, ...old.filter(item => key(item.report.term) !== key(entry.report.term))].slice(0, 20))
       setActive(entry.id)
       if (!saved) setError('Pesquisa concluída, mas não foi possível salvá-la. Você pode criar seu anúncio agora.')
     } catch (e) {
+      const found = items.find(item => key(item.report.term) === key(term))
+      if (found) setActive(found.id)
+      setFromHistory(true)
       setError(message(e))
     } finally {
       setPending(false)
@@ -109,13 +114,16 @@ export default function AnunciosPesquisados({ client, market, choose }: {
         <small>Ad Repository · {market} · Até 20 anúncios por consulta, sem créditos de IA. Use termos comerciais, sem dados pessoais.</small>
       </form>
       {error && <p role="alert">{error}</p>}
+      {fromHistory && current && <p className="ic-note">
+        Mostrando a pesquisa salva de “{current.report.term}” de {current.report.date}. Você pode usá-la para criar sua arte.
+      </p>}
       {pending && <p role="status">Consultando a fonte. A pesquisa anterior continua disponível.</p>}
       {loading ? <p role="status">Carregando pesquisas…</p> : !!items.length && <>
         <h3>Pesquisas recentes</h3>
         <div className="ad-history">
           {items.slice(0, expanded ? items.length : 5).map(item =>
             <button type="button" key={item.id} aria-pressed={current === item}
-              onClick={() => { setActive(item.id); setTerm(item.report.term) }}>
+              onClick={() => { setActive(item.id); setTerm(item.report.term); setError(''); setFromHistory(false) }}>
               {item.report.term || item.report.date}
             </button>)}
           {items.length > 5 && <button type="button" className="ad-more" aria-expanded={expanded}

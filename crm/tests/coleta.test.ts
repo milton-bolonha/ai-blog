@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import business from '../../content/settings/business.json' with { type: 'json' }
 import settings from '../../content/settings/adsPost.json' with { type: 'json' }
-import { collectAds } from '../inteligencia/coleta.js'
+import { AdSourceError, collectAds } from '../inteligencia/coleta.js'
 import { validReferences } from '../inteligencia/referencias.js'
 import { query } from '../inteligencia/fonte-publica.cjs'
 
@@ -55,6 +55,26 @@ test('não consultar o provedor quando a edição, a pesquisa ou a fonte não pe
   const rows = await query(term, { ...settings, sources: { linkedin: true } }, source, new Date())
   assert.equal(rows.matches.length, 0)
   assert.equal(rows.other.length, 1)
+})
+
+test('identifica falhas temporárias sem revelar dados da fonte, chaves ou a consulta', async () => {
+  for (const [reason, read] of [
+    ['timeout', () => { throw new DOMException('interno', 'TimeoutError') }],
+    ['connection', () => { throw Error('interno') }],
+    ['busy', () => new Response('interno', { status: 429 })],
+    ['denied', () => new Response('interno', { status: 403 })],
+    ['server', () => new Response('interno', { status: 503 })],
+    ['response', () => new Response('interno')],
+    ['size', () => html(' '.repeat(2_000_001))],
+    ['format', () => html(filter + 'captcha')]
+  ] as const) {
+    await assert.rejects(collectAds(term, siteUrl, market, async () => read()), error => {
+      assert.ok(error instanceof AdSourceError)
+      assert.equal(error.reason, reason)
+      assert.doesNotMatch(error.explanation, /interno|impressão de adesivos/)
+      return true
+    })
+  }
 })
 
 test('distingue zero resultados de falha ou resposta não comprovada, sem repassar erros internos', async () => {

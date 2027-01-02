@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { adSearch, type History } from '../inteligencia/pesquisa.js'
+import { AdSourceError } from '../inteligencia/coleta.js'
 import { readReferences, validReferences, type SearchEntry } from '../inteligencia/referencias.js'
 import { teamHistory } from '../server/ads-history.js'
 import { privateRoutes } from '../server/handler.js'
@@ -51,6 +52,12 @@ test('salva e reabre sem nova consulta, distingue fonte indisponível e históri
   for (const [message, code] of [['disabled', 403], ['unsupported', 422], ['foo', 502]] as const) {
     const err = await adSearch(request('capa dura'), ctx, history, async () => { throw Error(message) })
     assert.equal(err.status, code)
+  }
+  for (const [reason, code, detail] of [['timeout', 504, /8 segundos/], ['busy', 502, /429/]] as const) {
+    const err = await adSearch(request('capa dura'), ctx, history, async () => { throw new AdSourceError(reason) })
+    assert.equal(err.status, code)
+    assert.match((await err.json()).error, detail)
+    assert.equal(items.length, 1)
   }
   const failed = await adSearch(request('capa dura'), ctx, { ...history, save: async () => { throw Error() } }, async () => report)
   assert.equal((await failed.json()).saved, false)

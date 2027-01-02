@@ -22,7 +22,11 @@ Com `npm run dev` na raiz, use estes atalhos no computador que está executando 
 
 A prévia executa a interface original com indicadores vazios, sem Atlas ou contas da equipe. As ferramentas de marketing usam os materiais reais da escola. O atalho encaminha a uma porta temporária local e dispensa copiar códigos. Salve o endereço da porta 3000. Se parar o servidor, reabra pelo atalho após reiniciá-lo. `npm run crm:inteligencia` inicia a prévia avulsa usando o último acervo preparado. Execute `npm run dev` ou `npm run build` antes para ter os Stories.
 
-O painel publicado começa em `/login` e requer a conta convidada, o vínculo com o projeto e a passkey. `npm run crm` na porta 3002 apenas encaminha ao login publicado do domínio da escola. A demonstração opcional `npm run crm:demo` usa uma base de teste temporária na porta 3003 com dados fictícios, sem acesso ao Centro. Não faz parte de `npm run dev`.
+**Quem pode abrir a prévia?** O atalho de desenvolvimento aceita navegação local e entrega ao navegador uma chave temporária para o servidor em `127.0.0.1`. Qualquer pessoa usando este computador pode abrir o atalho e consultar o histórico local enquanto o servidor estiver ligado. Evite expor o servidor em túneis públicos e encerre-o com `Ctrl+C` ao terminar. A chave da prévia não autoriza acesso à API publicada.
+
+**Quem pode entrar online?** A API da escola exige uma sessão válida inclusive para ler o histórico e pesquisar anúncios. Sem sessão, o painel encaminha para `/login`. O primeiro acesso exige uma conta convidada no Netlify Identity, vínculo ativo no CRM da escola, código de ativação e cadastro da passkey. Nos próximos acessos, a pessoa confirma a passkey após se identificar.
+
+`npm run crm` na porta 3002 apenas encaminha ao login publicado do domínio da escola. A demonstração opcional `npm run crm:demo` usa uma base de teste temporária na porta 3003 com dados fictícios, sem acesso ao Centro. Não faz parte de `npm run dev`.
 
 ## Requisitos
 

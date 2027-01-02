@@ -6,6 +6,26 @@ import { readReferences, type References } from './referencias.js'
 
 const maxHtml = 2_000_000
 
+// A CLI encapsula os erros do GET. Retenha apenas a categoria conhecida no
+// painel, sem levar URLs, conteúdo externo ou detalhes internos para a resposta.
+const failures = {
+  timeout: 'O Ad Repository demorou mais de 8 segundos para responder. Tente novamente.',
+  connection: 'O servidor do CRM não conseguiu se conectar ao Ad Repository. Tente novamente em instantes.',
+  busy: 'O Ad Repository limitou as consultas (HTTP 429). Aguarde antes de pesquisar novamente.',
+  denied: 'O Ad Repository recusou o acesso. A pesquisa não foi atualizada.',
+  server: 'O Ad Repository está temporariamente indisponível. Tente novamente mais tarde.',
+  size: 'A resposta do Ad Repository excedeu 2 MB. Tente um termo mais específico.',
+  format: 'A fonte de anúncios devolveu uma página que o CRM não conseguiu validar para esta busca e país.',
+  response: 'O Ad Repository não devolveu uma página de anúncios. Tente novamente em instantes.'
+} as const
+
+export class AdSourceError extends Error {
+  constructor(readonly reason: keyof typeof failures) {
+    super('unavailable')
+  }
+  get explanation() { return failures[this.reason] }
+}
+
 async function page(url: URL, fetchImpl: typeof fetch) {
   if (url.origin !== 'https://www.adsrepository.com' || url.pathname !== '/ads' || url.username || url.password)
     throw Error('unavailable')
@@ -16,7 +36,9 @@ async function page(url: URL, fetchImpl: typeof fetch) {
   if (!res.ok || !res.body || !/^text\/html(?:\s*;|$)/i.test(res.headers.get('content-type') || '') ||
       Number(res.headers.get('content-length')) > maxHtml) {
     await res.body?.cancel().catch(() => {})
-    throw Error('unavailable')
+    const reason = res.status === 429 ? 'busy' : [401, 403].includes(res.status) ? 'denied'
+      : res.status >= 500 ? 'server' : Number(res.headers.get('content-length')) > maxHtml ? 'size' : 'response'
+    throw new AdSourceError(reason)
   }
   // Limitar também a resposta descomprimida, inclusive sem Content-Length.
   const reader = res.body.getReader()
@@ -27,7 +49,7 @@ async function page(url: URL, fetchImpl: typeof fetch) {
       const { done, value } = await reader.read()
       if (done) break
       size += value.byteLength
-      if (size > maxHtml) throw Error('unavailable')
+      if (size > maxHtml) throw new AdSourceError('size')
       chunks.push(value)
     }
   } finally {
@@ -43,14 +65,25 @@ export async function collectAds(term: string, site: string, market: string, fet
     throw Error('unsupported')
   }
   const now = new Date()
+  let transport: AdSourceError | undefined
   try {
-    const rows = await query(term, settings, url => page(url, fetchImpl), now)
+    const rows = await query(term, settings, async url => {
+      try {
+        return await page(url, fetchImpl)
+      } catch (error) {
+        transport = error instanceof AdSourceError ? error : new AdSourceError(
+          error instanceof Error && error.name === 'TimeoutError' ? 'timeout' : 'connection'
+        )
+        throw transport
+      }
+    }, now)
     const report = readReferences({
       mode: 'pesquisa', site, market, started: now.toISOString(), source: 'publico', archive: { term }, ...rows
     }, site, market)
     if (report?.term) return report
   } catch (error) {
+    if (transport) throw transport
     if (error instanceof Error && ['disabled', 'unsupported'].includes(error.message)) throw error
   }
-  throw Error('unavailable')
+  throw new AdSourceError('format')
 }

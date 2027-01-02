@@ -61,15 +61,45 @@ test('limites em bytes, formatos de transporte e filtros ambíguos são verifica
   assert.equal(await checkRequest(filtered, origin), null)
 })
 
+test('a Function publicada exige sessão para o painel e os anúncios, inclusive com a chave da prévia', async (t) => {
+  const previous = process.env
+  process.env = { ...env, CRM_SITE_ID: env.SITE_ID, CRM_ENABLED: 'true' }
+  t.after(() => { process.env = previous })
+  const ctx = {
+    site: { id: env.SITE_ID },
+    deploy: { context: 'production', published: true }
+  } as Parameters<typeof api>[1]
+  const network = t.mock.method(globalThis, 'fetch', async () => assert.fail('Consulta externa indevida'))
+  const ready = t.mock.method(database, 'ready', async () => assert.fail('Acesso indevido ao banco'))
+  const url = origin + '/api/'
+  const localOnly = { Authorization: 'Bearer ' + 'x'.repeat(43) }
+  for (const headers of [{}, localOnly]) {
+    for (const req of [
+      new Request(url + 'me', { headers }),
+      new Request(url + 'entradas', { headers }),
+      new Request(url + 'inteligencia/anuncios', { headers }),
+      post('inteligencia/anuncios', '{"term":"impressão offset"}', headers)
+    ]) {
+      const response = await api(req, ctx)
+      assert.equal(response.status, 401)
+      assert.match(response.headers.get('Cache-Control') ?? '', /no-store/)
+    }
+  }
+  process.env.CRM_ENABLED = 'false'
+  assert.equal((await api(new Request(url + 'inteligencia/anuncios'), ctx)).status, 404)
+  assert.equal(ready.mock.callCount(), 0)
+  assert.equal(network.mock.callCount(), 0)
+})
+
 test('uma sessão sem CSRF de aba válido é recusada antes do Identity e do banco', async (t) => {
   const fetch = t.mock.method(globalThis, 'fetch', async () => assert.fail('Consulta ao Identity'))
   const cookie = { Cookie: '__Host-crm=' + 'a'.repeat(43) }
-  for (const path of ['entradas', 'meu-dia', 'auth/passkeys', 'sincronizacao']) {
+  for (const path of ['entradas', 'meu-dia', 'auth/passkeys', 'sincronizacao', 'inteligencia/anuncios']) {
     const result = await auth(new Request(origin + '/api/' + path, { headers: cookie }), forbiddenDb, env)
     assert.ok(result instanceof Response)
     assert.equal(result.status, 401)
   }
-  for (const path of ['auth/begin', 'auth/verify', 'auth/logout', 'busca', 'sincronizacao/reconciliar']) {
+  for (const path of ['auth/begin', 'auth/verify', 'auth/logout', 'busca', 'sincronizacao/reconciliar', 'inteligencia/anuncios']) {
     const request = post(path, '{}', { ...cookie, 'X-CSRF-Token': 'inválido' })
     const result = await auth(request, forbiddenDb, env)
     assert.ok(result instanceof Response)
