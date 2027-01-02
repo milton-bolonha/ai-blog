@@ -4,7 +4,7 @@ import './centro.css'
 
 const Studio = lazy(() => import('./Studio.js'))
 
-type Client = { get<T>(path: string): Promise<T> }
+export type Client = Pick<import('../src/api.js').Api, 'get' | 'post'>
 type Segment = Intelligence['segments'][number]
 type Profile = Intelligence['profiles'][number]
 const sections = ['Segmentos', 'Empresas', 'Equipamentos'] as const
@@ -148,7 +148,7 @@ export default function Centro({ client, adsRoute = false }: { client: Client; a
       <button type="button" className="ic-copy" onClick={() => setRetry(n => n + 1)}>Tentar novamente</button>
     </div> : !data ? <p role="status">Carregando segmentos e empresas…</p>
       : adsRoute ? <Suspense fallback={<p role="status">Abrindo editor…</p>}>
-        <Studio data={data} />
+        <Studio data={data} client={client} />
       </Suspense> : <Market data={data} />}
   </section>
 }

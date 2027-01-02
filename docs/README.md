@@ -17,8 +17,9 @@ Para acompanhar o percurso do leitor até o pedido, siga o [passo a passo de GA4
 | Analisar buscas e decidir qual artigo melhorar | [Marketing e Search Console](marketing.md) |
 | Acompanhar leituras, pedidos e vendas | [Eventos e consentimento](mensuracao.md) e [funil](funil.md) |
 | Comparar anúncios ou preparar uma newsletter | [Radar](radar.md) e [multicanal](multicanal.md) |
+| Abrir o painel da escola | [CRM e ativação](../crm/README.md), [prévia local de Meu dia](http://localhost:3000/dashboard/) com `npm run dev` |
 | Investigar compradores, marcas e revendas | [Mapa de mercado](radar.md#separar-empresas-e-possíveis-clientes), [equipamentos](radar.md#comparar-equipamentos) e [Centro de Inteligência](update-01-2027.md#centro-de-inteligência-e-limites-de-acesso) |
-| Preparar artes de um artigo para redes sociais | [Carrossel, quadrado, Story e resumo](multicanal.md#imagens) e [verificação do lote de imagens](update-01-2027.md#execução-local) |
+| Preparar artes de um artigo no CRM | [Carrossel, quadrado, Story e resumo](multicanal.md#imagens) e [verificação do lote de imagens](update-01-2027.md#execução-local) |
 | Separar as instruções internas do diretório público | [Agentes, llms.txt e WebMCP](guidance.md#agentes) |
 | Alterar uma oferta, página, imagem ou artigo | [I/O Guidance](guidance.md) |
 | Conhecer o blog, editar um artigo e conferir o rascunho | [README do blog](../blog/README.md) |

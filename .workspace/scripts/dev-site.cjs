@@ -70,5 +70,11 @@ function stop(code) {
 }
 process.on("SIGINT", () => stop(0));
 process.on("SIGTERM", () => stop(0));
-if (scope !== blogWorkspace) start("landing-page", "3000");
+if (scope !== blogWorkspace) {
+  start("landing-page", "3000");
+  console.log("CRM · Prévia local      http://localhost:3000/dashboard/");
+  console.log("Centro de Inteligência  http://localhost:3000/dashboard/inteligencia/");
+  console.log("Anúncios                http://localhost:3000/dashboard/ads/");
+  console.log("Imagens para redes      http://localhost:3000/dashboard/redes/");
+}
 if (scope !== "landing") start(blogWorkspace, "3001");

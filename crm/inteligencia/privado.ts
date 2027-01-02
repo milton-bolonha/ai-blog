@@ -26,6 +26,7 @@ interface Segment {
   reading?: string
   demo?: { label: string; path: string }
   creative?: {
+    terms?: string[]
     product: string
     path: string
     cta: string
@@ -84,6 +85,7 @@ export function snapshot(catalog: Catalog = research, config = business, vendors
     return {
       name, buyer, question, keyword, offer,
       creative: creative?.variants?.length && productURL ? {
+        terms: creative.terms ?? [],
         product: creative.product, url: productURL, cta: creative.cta,
         artwork: /^\/[a-z\d_-]+\.(?:jpg|webp|png)$/i.test(creative.artwork) ? creative.artwork : '',
         variants: creative.variants.map(({ angle, headline, body }) => ({ angle, headline, body }))

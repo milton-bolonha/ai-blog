@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Intelligence } from './privado.js'
-import { readSignals, variantsFor, type Report } from './sinais.js'
+import { variantsFor, type Report } from './sinais.js'
 import { destination, drawAd, heights } from './arte.js'
+import AnunciosPesquisados, { type Inspiration } from './AnunciosPesquisados.js'
+import { inspire, suggestAudience } from './inspiracao.js'
+import type { Client } from './Centro.js'
+import { Megaphone, Search } from 'lucide-react'
 
 type Segment = Intelligence['segments'][number]
 type Creative = NonNullable<Segment['creative']>
@@ -23,10 +27,11 @@ function download(blob: Blob, name: string) {
   setTimeout(() => URL.revokeObjectURL(a.href), 30000)
 }
 
-function Editor({ data, ad, reading }: {
-  data: Intelligence; ad: Creative; reading?: Report['segments'][number]
+function Editor({ data, ad, reading, idea }: {
+  data: Intelligence; ad: Creative; reading?: Report['segments'][number]; idea?: ReturnType<typeof inspire>
 }) {
   const variants = variantsFor(ad, reading)
+  if (idea) variants.unshift(idea)
   const [drafts, setDrafts] = useState(() => variants.map(row => ({ ...row, cta: ad.cta })))
   const [active, setActive] = useState(0)
   const [height, setHeight] = useState<number>(1350)
@@ -78,11 +83,11 @@ function Editor({ data, ad, reading }: {
       <span className="ic-key">{ad.product}</span>
       <h3>Argumento do anúncio</h3>
       <div className="ic-options" role="group" aria-label="Argumento">
-        {variants.map((row, i) => <button type="button" key={row.angle}
+        {variants.map((row, i) => <button type="button" key={row.angle + i}
           onClick={() => setActive(i)} aria-pressed={active === i}>
-          {String.fromCharCode(65 + i)} · {row.angle}</button>)}
+          {idea && i === 0 ? 'Sugestão' : String.fromCharCode(65 + i - Number(!!idea))} · {row.angle}</button>)}
       </div>
-      <p className="ic-note">{reading?.total
+      <p className="ic-note">{idea && active === 0 ? idea.reason : reading?.total
         ? count(hits) + ' com esse argumento em ' + reading.total + ' do segmento. Frequência não mede vendas.'
         : 'Sem evidências para este segmento. A ordem segue a sugestão editorial.'}</p>
       <label htmlFor="ic-headline">Título</label>
@@ -114,46 +119,70 @@ function Editor({ data, ad, reading }: {
   </div>
 }
 
-export default function Studio({ data }: { data: Intelligence & { signals?: Report } }) {
+export default function Studio({ data, client }: { data: Intelligence & { signals?: Report }; client: Client }) {
   const options = data.segments.filter(s => s.creative)
   const [selected, setSelected] = useState(() => {
     try {
       const position = sessionStorage.getItem('ic-segment')
+      sessionStorage.removeItem('ic-segment')
       return position === null ? '' : data.segments[Number(position)]?.name ?? ''
     } catch { return '' }
   })
-  const [report, setReport] = useState(data.signals)
-  const [error, setError] = useState('')
-  const item = options.find(o => o.name === selected) ?? options[0]
-  const reading = report?.segments.find(r => r.name === item?.name)
-  async function load(file?: File) {
-    if (!file) return
-    try {
-      if (file.size > 64000) throw Error()
-      const result = readSignals(JSON.parse(await file.text()), data.site, data.market, data.segments.map(s => s.name))
-      if (!result) throw Error()
-      setReport(result)
-      setError('')
-    } catch { setError('Use sinais.json do radar desta edição, com até 64 KB.') }
+  const [editing, setEditing] = useState(Boolean(selected))
+  const [reference, setReference] = useState<Inspiration>()
+  const [revision, setRevision] = useState(0)
+  const editorTitle = useRef<HTMLHeadingElement>(null)
+  const suggestion = reference && !selected ? suggestAudience(options, reference.row, reference.term) : ''
+  const item = options.find(o => o.name === (selected || suggestion)) ?? options[0]
+  const reading = data.signals?.segments.find(r => r.name === item?.name)
+  let idea: ReturnType<typeof inspire> | undefined
+  if (item && reference) {
+    try { idea = inspire(item, reference.row, reference.term) } catch { /* usar as propostas cadastradas */ }
   }
+
+  function create(inspiration: Inspiration) {
+    setReference(inspiration)
+    setRevision(n => n + 1)
+    setEditing(true)
+    requestAnimationFrame(() => {
+      editorTitle.current?.focus({ preventScroll: true })
+      editorTitle.current?.scrollIntoView({ block: 'center' })
+    })
+  }
+
   return <div className="ic-studio">
-    <a href="/dashboard">← Voltar ao painel</a>
-    <h2>Ads → Ads</h2>
-    <p>Escolha o público, ajuste o anúncio e baixe a arte e a legenda. As edições ficam nesta tela e se perdem ao trocar de público ou de pesquisa.</p>
-    <div className="ic-tools">
-      <label>Público<select value={item?.name ?? ''} onChange={e => setSelected(e.target.value)}>
-        {options.map(s => <option key={s.name}>{s.name}</option>)}
-      </select></label>
-      <details><summary>{report ? 'Radar de ' + new Date(report.generatedAt).toLocaleDateString('pt-BR') : 'Usar pesquisa do radar'}</summary>
-        <p>Selecione sinais.json gerado pelo radar. A leitura fica neste navegador.</p>
-        <input type="file" aria-label="Importar sinais" accept=".json" onChange={e => {
-          void load(e.target.files?.[0])
-          e.target.value = ''
-        }} />
-        {error && <p role="alert">{error}</p>}
-      </details>
+    <div className="ad-toolbar">
+      <div role="group" aria-label="Ferramentas de anúncios" className="ic-nav">
+        <button type="button" aria-pressed={!editing} onClick={() => setEditing(false)}>
+          <Search size={16} aria-hidden /> Pesquisar anúncios
+        </button>
+        <button type="button" aria-pressed={editing} onClick={() => setEditing(true)}>
+          <Megaphone size={16} aria-hidden /> Meu anúncio
+        </button>
+      </div>
+      <a href="/dashboard/inteligencia">Centro de Inteligência</a>
     </div>
-    {item?.creative ? <Editor key={item.name + (report?.generatedAt ?? '')} data={data}
-      ad={item.creative} reading={reading} /> : <p role="status">Nenhuma oferta cadastrada para anúncios.</p>}
+    <div hidden={editing}>
+      <AnunciosPesquisados client={client} market={data.market} choose={create} />
+    </div>
+    <div hidden={!editing}>
+      <h2 tabIndex={-1} ref={editorTitle}>{reference ? 'Seu anúncio a partir da referência' : 'Crie um anúncio para o seu público'}</h2>
+      {reference && <div className="ad-source">
+        <div><strong>{reference.row.advertiser || reference.row.name}</strong>
+          <p>{reference.row.title}</p></div>
+        <button type="button" className="ic-reset" onClick={() => setReference(undefined)}>Remover referência</button>
+      </div>}
+      {reference && !idea && <p role="alert">Não foi possível gerar uma variação. Confira as propostas desta oferta.</p>}
+      <p>Ajuste o público, o texto e o formato. Baixe a arte antes de mudar de público, gerar outra sugestão ou sair.</p>
+      <div className="ic-tools">
+        <label>Público<select value={item?.name ?? ''} onChange={e => setSelected(e.target.value)}>
+          {options.map(s => <option key={s.name}>{s.name}</option>)}
+        </select></label>
+        {suggestion && <small>Público sugerido pelos termos da referência e da busca.</small>}
+        {data.signals && <span className="ic-key">Radar de {new Date(data.signals.generatedAt).toLocaleDateString('pt-BR')}</span>}
+      </div>
+      {item?.creative ? <Editor key={JSON.stringify([item.name, revision, !!idea])} data={data}
+        ad={item.creative} reading={reading} idea={idea} /> : <p role="status">Nenhuma oferta cadastrada para anúncios.</p>}
+    </div>
   </div>
 }

@@ -40,7 +40,7 @@ function getPublishedPaths(manifest, output) {
   const paths = new Set();
   const indexedCities = new Set([...indexableCityIds(directory.cities)].map(id => "/cities/" + id));
   for (const route of routes) {
-    if (excluded.has(route) || route.startsWith("/games/")) continue;
+    if (excluded.has(route) || route.startsWith("/games/") || /^\/(?:dashboard|login|_crm)(?:\/|$)/.test(route)) continue;
     if (route.startsWith("/cities/") && !indexedCities.has(route)) continue;
     const file = path.join(output, route, "index.html");
     if (fs.existsSync(file)) paths.add(route);

@@ -22,6 +22,12 @@ const { pricingSection } = fromBuild("landing-page/content/home/pricing.json");
 const trail = buildReadingTrail(posts);
 const tutorials = trail.filter(post => post.tutorial);
 const queue = latestStories(posts);
+const { socialIndex } = require("./social-index.cjs");
+const articlesForSocial = socialIndex(path.join(out, "blog/amp"));
+if (articlesForSocial.length !== queue.length ||
+    !isDeepStrictEqual(JSON.parse(fs.readFileSync(path.join(out, "blog/amp/indice-social.json"), "utf8")), articlesForSocial)) {
+  throw Error("Índice de artes do CRM incompatível com os Stories publicados.");
+}
 const article = post => "/blog/" + encodeURIComponent(post.slug) + "/";
 const story = post => "/blog/amp/" + encodeURIComponent(post.slug) + ".stories.amp.html";
 const articles = new Map(posts.map(post => [article(post), post]));

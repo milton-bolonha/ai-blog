@@ -9,7 +9,7 @@ const { createExportServer } = require("../../.workspace/scripts/serve-export.cj
 const { chromium, expect } = createRequire(require.resolve("../../landing-page/package.json"))("@playwright/test");
 const root = path.resolve(__dirname, "../../.build/cmyk/landing-page/out");
 const folder = path.resolve(root, "../../../evidencias-cmyk");
-const slug = "calcular-lombada-de-livro";
+const slug = "o-que-e-arte-final";
 const post = "/blog/" + slug + "/";
 const story = require(path.join(root, "blog/amp", slug + ".stories.json"));
 const controls = { Carrossel: 1350, Quadrado: 1080, Story: 1920, Resumo: 1350 };
@@ -37,12 +37,28 @@ async function check(browser, baseURL, width) {
     Object.defineProperty(navigator, "share", { value: async ({ files }) => { window.received = files.map(f => f.name); } });
   }, width === 390);
   await page.goto(post);
-  const open = page.getByRole("button", { name: "Imagens para redes", exact: true });
-  const modal = page.getByRole("dialog", { name: "Imagens para redes" });
-  const button = name => modal.getByRole("button", { name, exact: true });
-  const single = modal.getByRole("link", { name: "Baixar imagem PNG" });
-  await open.click();
-  await expect(modal).toBeVisible();
+  await expect(page.getByRole("button", { name: "Imagens para redes" })).toHaveCount(0);
+  await page.locator(".story-link").click();
+  const reader = page.getByRole("dialog", { name: "Leitor de stories" });
+  await reader.getByRole("button", { name: "Próxima tela", exact: true }).click();
+  await expect(reader.getByRole("button", { name: "Compartilhar imagens do story" })).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(reader).toHaveCount(0);
+
+  // A sessão da equipe e a reescrita de SPA da Netlify existem só neste contexto de teste.
+  await page.route(baseURL + "/api/me", route => route.fulfill({
+    json: { role: "manager", name: "Equipe", id: "test", csrf: "local-test" }
+  }));
+  await page.route(baseURL + "/dashboard/redes**", route => route.fulfill({
+    path: path.join(root, "dashboard/index.html"), contentType: "text/html"
+  }));
+  await page.goto("/dashboard/redes");
+  await page.getByRole("searchbox", { name: "Buscar artigo" }).fill("arte finalista");
+  await page.locator('a[href="/dashboard/redes/' + slug + '"]').click();
+  const editor = page.getByRole("region", { name: "Imagens para redes" });
+  const button = name => editor.getByRole("button", { name, exact: true });
+  const single = editor.getByRole("link", { name: "Baixar imagem PNG" });
+  await expect(editor).toBeVisible();
   for (const [name, height] of Object.entries(controls)) {
     await button(name).click();
     await expect(single).toBeVisible();
@@ -62,27 +78,24 @@ async function check(browser, baseURL, width) {
         assert.equal(sent.length, story.pages.length);
         assert.ok(sent[1].endsWith("02.png"));
       } else await expect(button("Compartilhar imagem")).toHaveCount(0);
-      await expect(modal.locator("img")).toBeVisible();
+      await expect(editor.locator("img")).toBeVisible();
       await page.screenshot({ path: path.join(folder, "imagens-" + width + ".png") });
     }
-    assert.equal(await modal.evaluate(el => el.scrollWidth <= el.clientWidth + 1), true);
+    assert.equal(await editor.evaluate(el => el.scrollWidth <= el.clientWidth + 1), true);
   }
-  await page.keyboard.press("Escape");
-  await expect(modal).toHaveCount(0);
-  await expect(open).toBeFocused();
-  await page.locator(".story-link").click();
-  const reader = page.getByRole("dialog", { name: "Leitor de stories" });
-  await reader.getByRole("button", { name: "Próxima tela", exact: true }).click();
-  await reader.getByRole("button", { name: "Compartilhar imagens do story" }).click();
-  await expect(single).toHaveAttribute("download", /story-02\.png$/);
-  await button("Fechar imagens").click();
-  await expect(reader).toBeVisible();
-  await expect(page.locator("dialog[open]")).toHaveCount(1);
-  await page.keyboard.press("Escape");
-  await expect(reader).toHaveCount(0);
+  // A foto do primeiro artigo redirecionava da porta 3001 para a 3000.
+  // Mesmo sem essa foto, o desenho CMYK local precisa continuar exportável.
+  await page.route(baseURL + "/box-1.jpg", route => route.fulfill({
+    status: 307, headers: { Location: "http://127.0.0.1:1/box-1.jpg" }
+  }));
+  await button("Story").click();
+  await expect(single).toHaveAttribute("download", /story-01\.png$/);
+  size(await download(page, single), 1920);
+  await page.getByRole("link", { name: "Todos os artigos" }).click();
+  await expect(page.getByRole("searchbox", { name: "Buscar artigo" })).toBeVisible();
   assert.deepEqual(errors, []);
   await context.close();
-  console.log(width + "px · quatro formatos, imagens, ZIP, legenda, compartilhamento e retorno ao story OK");
+  console.log(width + "px · artigo e Story sem editor. No CRM, quatro formatos, ZIP, legenda e compartilhamento OK");
 }
 
 async function main() {

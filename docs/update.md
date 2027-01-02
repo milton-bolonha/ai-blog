@@ -16,6 +16,7 @@ Integração local de 27 de dezembro de 2026. A escola continua vendendo **Arte-
 10. [Aulas em páginas próprias e revisão do blog](#paginas-aulas)
 11. [Cidades, conversões e marketing](#marketing)
 12. [Conferência de janeiro](#janeiro-2027) e [roteiro de transferência](update-01-2027.md)
+13. [CRM da escola](#crm-da-escola)
 
 <a id="base"></a>
 ## 1. Base e recuperação
@@ -65,7 +66,7 @@ O `llms.txt` é gerado pelo build. As consultas WebMCP são somente de leitura n
 <a id="escopo"></a>
 ## 5. C3 · Escopo da escola
 
-- O CRM, o banco, a autenticação da Ponto e o workshop da Portaria 671 ficam fora desta edição.
+- Na etapa inicial, a integração excluiu o CRM da Ponto. A [versão atual](#crm-da-escola) inclui o CRM com configuração própria da escola. Banco, contas e workshop da Portaria 671 da Ponto permanecem separados.
 - A escola aprovou um [workshop de fechamento de PDF](workshop.md) com oito exercícios, questões e certificado de participação. Não foi criado preço avulso ou barreira de acesso aos apps. Caso algum material exija acesso exclusivo, será necessário definir a autorização antes de anunciá-lo como restrito.
 - As posições de anúncio são opcionais. Não foram instaladas etiquetas comerciais de outra marca, ativados anúncios, feitos pedidos nem configurados serviços externos.
 - O [I/O Guidance](guidance.md) foi adaptado para CMYK. O leitor, as três referências da Vercel e o MWG 1.0.5 são ferramentas de desenvolvimento.
@@ -211,3 +212,12 @@ O Chrome em 390 e 1440 px passou pelos fluxos de contato, navegação, artigos, 
 ## 12. Conferência de janeiro
 
 A [atualização de janeiro](update-01-2027.md) registra 209 testes locais, a geração de 42 campanhas e o diretório público com 73 links conferidos. A [proposta para o manual e os kits](concorrencia/escola-arte-final-br-2027-01-01.md) reúne os resultados das sete pesquisas em português do Brasil. Configure [GA4 e Search Console](google.md) para comparar as hipóteses com os dados da escola. O [login do Decap](decap.md) pode usar o GitHub por OAuth.
+
+## CRM da escola
+
+A CMYK incorpora a interface de atendimento, o Centro de Inteligência e as ferramentas para campanhas. Com `npm run dev` na raiz, abra [Meu dia](http://localhost:3000/dashboard/). A prévia funciona sem MongoDB, chaves manuais ou contatos fictícios. Ao pesquisar anúncios, salva o resultado localmente. A fila pode estar vazia.
+
+- No [Centro de Inteligência](http://localhost:3000/dashboard/inteligencia), localize um dos seis segmentos da escola, a pergunta de diagnóstico, a demonstração e a oferta.
+- Em [Anúncios](http://localhost:3000/dashboard/ads), escolha uma referência do histórico ou faça uma busca e clique em **Gerar meu anúncio**. Confira o [roteiro de transferência da pesquisa](update-01-2027.md#pesquisa-e-criação-de-anúncios-no-crm). Em [Imagens para redes](http://localhost:3000/dashboard/redes), selecione um artigo ou abra `/dashboard/redes/<slug>`. As artes são geradas no navegador da equipe. Os Stories e o compartilhamento de links permanecem no blog público.
+
+O build inclui as telas do painel. Consulte a [configuração de produção](../crm/README.md) antes de habilitar o acesso por `/login`. A escola decide separadamente se deseja encaminhar contatos ao CRM. Siga o [roteiro de janeiro](update-01-2027.md#centro-de-inteligência-e-limites-de-acesso) para validar a separação entre prévia, sessão autenticada e informações públicas em cada edição.

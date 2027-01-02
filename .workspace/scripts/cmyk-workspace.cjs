@@ -103,6 +103,23 @@ function renderSiteFiles(base) {
   fs.writeFileSync(path.join(base, "landing-page/public/robots.txt"),
     "User-agent: *\nAllow: /\nDisallow: /blog/admin/\nDisallow: /blog/draft/\nSitemap: " + siteUrl + "/sitemap.xml\nSitemap: " + siteUrl + "/blog/sitemaps.xml\n");
 }
+// Somente a cópia de desenvolvimento recebe a prévia. O build usa o CRM autenticado.
+function installLocalDashboard() {
+  const base = path.join(repo, ".build", "cmyk-dev");
+  const pages = path.join(base, "landing-page", "src", "pages");
+  if (fs.realpathSync(pages) !== path.join(fs.realpathSync(repo), path.relative(repo, pages)) ||
+      fs.readFileSync(path.join(base, ".cmyk-workspace"), "utf8") !== "cmyk-dev") {
+    throw new Error("Área de desenvolvimento não reconhecida.");
+  }
+  const folder = path.join(pages, "dashboard");
+  const page = path.join(folder, "[[...parts]].tsx");
+  fs.mkdirSync(folder, { recursive: true });
+  if (!fs.lstatSync(folder).isDirectory() || fs.lstatSync(page, { throwIfNoEntry: false })?.isSymbolicLink()) {
+    throw new Error("Destino do painel local inválido.");
+  }
+  fs.copyFileSync(path.join(repo, "crm/inteligencia/atalho.tsx"), page);
+}
+
 function prepare(mode) {
   const base = cleanWorkspace(mode);
   fs.mkdirSync(base, { recursive: true });
@@ -119,7 +136,10 @@ function prepare(mode) {
   renderSiteFiles(base);
   const { publishFonts } = require("./portal-fonts.cjs");
   publishFonts(path.join(base, "landing-page/public"));
-  if (mode === "cmyk-dev") publishFonts(path.join(base, "content/public"));
+  if (mode === "cmyk-dev") {
+    publishFonts(path.join(base, "content/public"));
+    installLocalDashboard();
+  }
   return base;
 }
 
@@ -137,5 +157,5 @@ function generateBlog(base) {
 
 module.exports = {
   repo, next, env, blogWorkspace, workspaces, normalizeTarget,
-  cleanWorkspace, prepare, renderSiteFiles, run, generateBlog, sources, destinations, copyFile,
+  cleanWorkspace, prepare, installLocalDashboard, renderSiteFiles, run, generateBlog, sources, destinations, copyFile,
 };

@@ -2,7 +2,6 @@ import dynamic from "next/dynamic";
 import { useSyncExternalStore } from "react";
 import { storyHash, storyPosition } from "../lib/story-position.cjs";
 import StoryStrip from "./StoryStrip";
-import SocialButton from "./SocialButton";
 
 const StoryDialog = dynamic(() => import("./StoryDialog"), { ssr: false });
 const eventName = "blog-story-change";
@@ -66,7 +65,6 @@ export function ArticleStory({ slug, related, title }) {
       </svg>
       Ver Web Story
     </a>
-    <SocialButton key={slug} slug={slug} />
     {dialog}
   </>;
 }

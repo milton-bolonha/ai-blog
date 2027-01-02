@@ -2,9 +2,13 @@ import { CopyButton } from "@/components/commons/CopyButton";
 import type { CityInquiry } from "@/lib/city-services";
 import React, { useEffect, useRef, useState } from "react";
 import { BOOK_SLUG, CONTACT_EMAIL, contactProducts, purchaseMessage, WHATSAPP_URL } from "@/lib/contacts";
-import { submitContact } from "@/lib/submit-contact";
+import { CRM_CONTACT_PATH, submitContact } from "@/lib/submit-contact";
 import { track } from "../../../../content/measurement/events.cjs";
 import { FaEnvelope, FaWhatsapp, FaClipboardList } from "react-icons/fa";
+
+const formEndpoint = process.env.NEXT_PUBLIC_NETLIFY_FUNCTION_URL;
+const requestCallback = formEndpoint === CRM_CONTACT_PATH;
+const emptyDetails = { name: "", email: "", whatsapp: "" };
 
 export interface Contact {
   name: string;
@@ -36,7 +40,7 @@ export default function ContactSection({
   cityInquiry,
   onProductChange,
 }: ContactSectionProps) {
-  const [details, setDetails] = useState({ name: "", email: "" });
+  const [details, setDetails] = useState(emptyDetails);
   // Rascunhos existem somente enquanto este contato estiver aberto.
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const draftKey = cityInquiry?.id ?? product;
@@ -50,6 +54,7 @@ export default function ContactSection({
   const activePanel = chosenPanel ?? (cityInquiry || !whatsappContact ? "form" : "whatsapp");
 
   const busy = useRef(false);
+  const requestId = useRef<string | undefined>(undefined);
   const warning = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
@@ -79,9 +84,12 @@ export default function ContactSection({
     setStatus("sending");
     try {
       const honeypot = String(new FormData(form).get("bot-field") ?? "");
-      await submitContact({ ...details, message, honeypot, product,
-        cityId: cityInquiry?.cityId, serviceId: cityInquiry?.serviceId }, process.env.NEXT_PUBLIC_NETLIFY_FUNCTION_URL);
-      setDetails({ name: "", email: "" });
+      // Uma falha de rede pode acontecer depois da gravação. Repita com a mesma chave.
+      if (requestCallback) requestId.current ??= crypto.randomUUID();
+      await submitContact({ ...details, message, honeypot, product, requestId: requestId.current,
+        cityId: cityInquiry?.cityId, serviceId: cityInquiry?.serviceId }, formEndpoint);
+      requestId.current = undefined;
+      setDetails(emptyDetails);
       setDrafts(previous => ({ ...previous, [draftKey]: "" }));
       setStatus("success");
     } catch {
@@ -205,11 +213,13 @@ export default function ContactSection({
                       {formTitle}
                     </PanelHeading>
                     <p className="text-xs text-zinc-500 font-sans">
-                      Preencha os dados para falar com a equipe.
+                      {requestCallback
+                        ? "A escola registrará sua solicitação e usará seu telefone para retornar o contato."
+                        : "Preencha os dados para falar com a equipe."}
                     </p>
                   </div>
                 </div>
-                <form data-lead-form="" className="space-y-5" onSubmit={handleSubmit} aria-busy={status === "sending"}>
+                <form data-lead-form="" method="post" className="space-y-5" onSubmit={handleSubmit} aria-busy={status === "sending"}>
                   <label hidden>Deixe em branco<input type="text" name="bot-field" autoComplete="off" tabIndex={-1} /></label>
                   <div>
                     <label
@@ -224,6 +234,7 @@ export default function ContactSection({
                       name="name"
                       value={details.name}
                       autoComplete="name"
+                      maxLength={100}
                       pattern={".*\\S.*"}
                       title="Informe seu nome."
                       disabled={status === "sending"}
@@ -233,12 +244,32 @@ export default function ContactSection({
                       required
                     />
                   </div>
+                  {requestCallback && <div>
+                    <label htmlFor="telefone" className="block text-xs uppercase tracking-wider font-bold text-zinc-700 mb-2 font-sans">
+                      Telefone com DDD
+                    </label>
+                    <input
+                      type="tel"
+                      id="telefone"
+                      name="whatsapp"
+                      autoComplete="tel"
+                      value={details.whatsapp}
+                      required
+                      maxLength={24}
+                      pattern={String.raw`(?:\+?55\s*)?\(?[1-9]\d\)?\s*(?:9\d{4}|[2-5]\d{3})[\s\-.]?\d{4}`}
+                      title="Informe um telefone brasileiro com DDD, como (16) 91234-5678."
+                      placeholder="(16) 91234-5678"
+                      disabled={status === "sending"}
+                      onChange={handleChange}
+                      className="w-full p-3.5 rounded-xl bg-white text-zinc-900 placeholder-zinc-400 border border-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#ffd400] transition-all font-sans text-sm"
+                    />
+                  </div>}
                   <div>
                     <label
                       htmlFor="email"
                       className="block text-xs uppercase tracking-wider font-bold text-zinc-700 mb-2 font-sans"
                     >
-                      E-mail Principal:
+                      {requestCallback ? "E-mail (opcional)" : "E-mail Principal:"}
                     </label>
                     <input
                       type="email"
@@ -246,12 +277,13 @@ export default function ContactSection({
                       name="email"
                       value={details.email}
                       autoComplete="email"
+                      maxLength={254}
                       spellCheck={false}
                       disabled={status === "sending"}
                       onChange={handleChange}
                       className="w-full p-3.5 rounded-xl bg-white text-zinc-900 placeholder-zinc-400 border border-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#ffd400] transition-all font-sans text-sm"
                       placeholder="seu.email@exemplo.com"
-                      required
+                      required={!requestCallback}
                     />
                   </div>
                   <div>
@@ -265,6 +297,7 @@ export default function ContactSection({
                       id="message"
                       name="message"
                       rows={4}
+                      maxLength={requestCallback ? 1200 : undefined}
                       value={message}
                       disabled={status === "sending"}
                       aria-describedby="mensagem-aviso"
@@ -282,10 +315,12 @@ export default function ContactSection({
                     disabled={status === "sending"}
                     className="w-full bg-[#09090b] text-[#ffd400] hover:bg-[#ffd400] hover:text-black font-bold py-4 px-6 rounded-xl transition-all duration-300 shadow-md uppercase tracking-wider text-xs"
                   >
-                    {status === "sending" ? "Enviando…" : "Enviar mensagem"}
+                    {status === "sending" ? "Enviando…" : requestCallback ? "Solicitar retorno" : "Enviar mensagem"}
                   </button>
                   <p ref={warning} tabIndex={-1} role="status" className="text-sm text-zinc-700">
-                    {status === "success" && "Mensagem enviada. A equipe responderá pelo e-mail informado."}
+                    {status === "success" && (requestCallback
+                      ? "Mensagem enviada. A equipe entrará em contato pelo telefone informado."
+                      : "Mensagem enviada. A equipe responderá pelo e-mail informado.")}
                     {status === "error" && <>Falha no envio. Tente novamente ou escreva para <a className="underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</>}
                   </p>
                 </form>

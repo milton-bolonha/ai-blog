@@ -15,6 +15,7 @@ const types = {
 };
 
 async function resolveFile(root, pathname) {
+  if (/^\/dashboard\/(?:ads|inteligencia|redes(?:\/[a-z0-9-]+)?)\/?$/.test(pathname)) pathname = "/dashboard/";
   const parts = pathname.split("/").filter(Boolean);
   if (parts.some(part => part.startsWith(".") || /[\\:\x00]/.test(part))) return null;
   let file = path.join(root, ...parts);

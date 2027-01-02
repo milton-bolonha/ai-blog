@@ -13,7 +13,7 @@
 | Objetivo | Entrada | Saída |
 | --- | --- | --- |
 | Promover um kit, um serviço ou o manual | Ads → Ads na área privada ou `npm run ads:ads` | Criativo comercial e legenda com link do produto |
-| Ensinar a partir de um artigo existente | **Imagens para redes** no artigo ou Story | PNG ou sequência em ZIP feita no navegador |
+| Ensinar a partir de um artigo existente | [Imagens para redes no CRM](multicanal.md#imagens) | PNG ou sequência em ZIP feita no navegador |
 | Gerar os formatos de um acervo local | `npm run multicanal:imagens` após o build | Pacotes privados em `.build/multicanal/` |
 | Escrever um artigo usando anúncios como pesquisa | [Ads Post](ads-post.md) | Artigo e capa, com uso de IA conforme a configuração |
 
@@ -21,11 +21,19 @@ O editor de anúncios usa a oferta e as imagens da própria empresa. Nenhum dos 
 
 ## Criar pelo navegador
 
-1. Na CMYK, execute `npm run crm:inteligencia` na raiz. Abra o segundo link completo impresso no terminal. Ele leva a `/dashboard/ads` em uma porta temporária de `127.0.0.1`. A chave some do endereço depois do acesso. Evite compartilhar a URL inicial. Ctrl+C encerra o servidor.
-2. Outra entrada fica em **Centro de Inteligência → Segmentos**. Escolha uma ficha e clique em **Ads → Ads · Criar anúncio**. Em um CRM já integrado a rota usa a sessão da equipe.
-3. Escolha um dos seis públicos e o argumento A ou B. Ajuste título, texto e chamada. Veja o destino do produto e confira a arte em **Feed** (1080 × 1350), **Quadrado** (1080 × 1080) ou **Story** (1080 × 1920).
-4. Use **Baixar PNG** e **Baixar legenda**. O dispositivo faz a composição a pedido. Trocar o público, trocar a pesquisa ou sair da página descarta as alterações. Para preservar uma versão, baixe os dois arquivos antes de mudar.
-5. A versão local lê os sinais do radar ao abrir. Se fizer uma pesquisa com a página aberta, recarregue ou selecione o arquivo atualizado em **Radar**. No CRM de outro ambiente, abra **Usar pesquisa do radar** e selecione `.build/radar/BR/sinais.json` do mesmo negócio. O navegador valida domínio, país e segmentos e trabalha em memória. Nunca use o relatório bruto.
+1. Abra [Anúncios no CRM local](http://localhost:3000/dashboard/ads/) com o ambiente de desenvolvimento iniciado. Em produção, entre em `/login` e escolha **Anúncios** no menu da equipe. Veja a [ativação da escola](../crm/README.md). Não existe rota pública de campanhas no blog.
+2. A última pesquisa abre sozinha. Clique em um termo de **Pesquisas recentes** para reabrir a coleta sem consultar a fonte. **Ver todas** mostra até 20 pesquisas distintas. As coletas antigas sem identificação de marca recebem um aviso.
+3. Para uma nova busca, digite de 3 a 100 caracteres e clique em **Pesquisar**. O servidor consulta uma página do Ad Repository, com até 20 peças. O termo e o país vão para essa fonte externa. Use apenas temas comerciais. A busca respeita os controles da edição em [adsPost.json](../content/settings/adsPost.json). Notícias e métricas de desempenho ficam fora. A lista distingue resultados com todos os termos e outras referências. Uma falha da fonte preserva o histórico.
+4. Clique em **Gerar meu anúncio** no cartão desejado. O editor compara as palavras da referência e da busca com os públicos e argumentos cadastrados. A sugestão é formada com os textos e materiais da marca. Quando não há relação clara, o editor informa que usou a ordem do cadastro. Confira a oferta e escolha outro público se necessário.
+5. Para começar sem referência, use **Meu anúncio** ou escolha uma ficha no [Centro de Inteligência](http://localhost:3000/dashboard/inteligencia) e clique em **Ads → Ads · Criar anúncio**. Escolha um argumento, edite título, texto e chamada. Veja o destino e confira a arte em **Feed** (1080 × 1350), **Quadrado** (1080 × 1080) ou **Story** (1080 × 1920).
+6. Use **Baixar PNG** e **Baixar legenda**. Alternar entre pesquisa e editor preserva as edições nesta tela. Baixe antes de mudar de público, remover a referência, gerar outra sugestão, atualizar ou sair.
+
+### Onde as buscas são guardadas
+
+- Na prévia, o CRM lê automaticamente as rodadas compatíveis em `.build/ads/<país>/` e mantém um histórico próprio nessa área ignorada pelo Git. Os sinais agregados do radar local são opcionais e lidos automaticamente quando disponíveis.
+- Na publicação, o servidor lê e grava as pesquisas da equipe na coleção `crm_ad_searches` do banco da edição. O servidor não tem acesso aos relatórios no computador. Nenhum arquivo local é enviado automaticamente.
+- A consulta nova exige uma ação e aceita até seis tentativas por minuto por equipe ou por processo local. O histórico não consome essa cota. A geração usa regras da marca e composição no dispositivo, sem chamadas pagas de IA. Uma referência não comprova vendas nem representa um anúncio ativo.
+- Os relatórios em arquivo continuam disponíveis para a rotina de terminal. O painel funciona sem escolher arquivos ou executar comandos de campanha.
 
 ## Criar pelo terminal
 

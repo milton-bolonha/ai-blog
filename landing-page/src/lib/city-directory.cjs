@@ -1,7 +1,7 @@
 // Um mesmo cadastro para a geração estática, o formulário e o sitemap.
 const directory = require("../../content/cities.json");
-const { pricingSection } = require("../../content/home/pricing.json");
-const products = new Set(["arte-final-para-designers", ...pricingSection.plans.map(plan => plan.slug)]);
+const { manual, pricingSection } = require("../../content/home/pricing.json");
+const products = new Set([manual.slug, ...pricingSection.plans.map(plan => plan.slug)]);
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const plain = (text, max) => typeof text === "string" && text.trim() && text.length <= max && !/[<>\r\n]/.test(text);
 const normalized = text => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]/g, "");

@@ -131,6 +131,21 @@ function integrate(root, { check = false } = {}) {
   for (const file of ["crm/inteligencia/Centro.tsx", "crm/inteligencia/privado.ts"]) checkedFile(root, file);
   const before = {};
   for (const file of Object.keys(replacements)) before[file] = fs.readFileSync(checkedFile(root, file), "utf8");
+  // A versão com rotas compartilhadas já contém a navegação completa.
+  // Não tente aplicar as substituições do painel antigo a essa versão.
+  if (before["crm/src/main.tsx"].includes("import { dashboardRoute }")) {
+    const routes = fs.readFileSync(checkedFile(root, "crm/src/routes.ts"), "utf8");
+    checkedFile(root, "crm/inteligencia/Redes.tsx");
+    const complete = ["inteligencia", "ads", "redes"].every(slug =>
+      routes.includes("'/dashboard/" + slug + "'") && before["netlify.toml"].includes('from = "/dashboard/' + slug + '"'));
+    if (!complete || !before["crm/src/App.tsx"].includes("<Centro ") ||
+        !before["crm/src/App.tsx"].includes("<Redes ") ||
+        !before["crm/server/handler.ts"].includes("source !== 'identity'") ||
+        !before["crm/netlify/functions/api.ts"].includes("privateRoutes(req, database, user, 'identity')")) {
+      throw Error("Integração parcial do CRM. Confira as rotas, a autenticação e o menu antes de continuar.");
+    }
+    return [];
+  }
   const after = prepare(before);
   const pending = Object.keys(after).filter(file => before[file] !== after[file]);
   if (check) return pending;

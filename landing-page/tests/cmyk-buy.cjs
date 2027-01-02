@@ -80,8 +80,8 @@ async function shop(browser, base, width) {
       if (url.origin !== base) return route.abort();
       if (["GET", "HEAD"].includes(request.method())) return route.continue();
       if (request.method() !== "POST") return route.abort();
-      posts.push({ path: url.pathname, data: request.postDataJSON() });
-      return route.fulfill({ status: posts.length === 1 ? 503 : 200, json: { ok: posts.length > 1 } });
+      posts.push({ path: url.pathname, data: request.postDataJSON(), id: request.headers()["idempotency-key"] });
+      return route.fulfill({ status: posts.length === 1 ? 503 : 200, json: { received: posts.length > 1 } });
     });
     await context.addInitScript(() => {
       localStorage.setItem("hasSeenImmersiveModal", "true");
@@ -172,7 +172,13 @@ async function shop(browser, base, width) {
     await expect(page.locator("#message")).toHaveValue(draft);
     await page.locator("#name").fill("Leitora de teste");
     await page.locator("#email").fill("leitura@example.invalid");
-    const send = page.getByRole("button", { name: "Enviar mensagem" });
+    const callback = await page.locator("#telefone").isVisible();
+    const send = page.getByRole("button", { name: callback ? "Solicitar retorno" : "Enviar mensagem" });
+    if (callback) {
+      await send.click();
+      await expect(page.locator("#telefone")).toBeFocused();
+      await page.locator("#telefone").fill("(16) 91234-5678");
+    }
     const trap = page.locator('#contato input[name="bot-field"]');
     await expect(trap).toHaveAttribute("tabindex", "-1");
     await expect(trap).toBeHidden();
@@ -191,6 +197,14 @@ async function shop(browser, base, width) {
     await expect(page.locator("#message")).toHaveValue("");
     expect(posts).toHaveLength(2);
     expect(posts[0].data.message).toBe(draft);
+    if (callback) {
+      expect(posts[0].path).toBe("/receber/contato");
+      expect(posts[0].data.assunto).toBe("kit-premium");
+      expect(posts[0].data.whatsapp).toBe("(16) 91234-5678");
+      expect(posts[0].id).toBeTruthy();
+      expect(posts[1].id).toBe(posts[0].id);
+      await expect(page.locator("#telefone")).toHaveValue("");
+    }
 
     await visit("/catalogo/");
     await checkPage();

@@ -5,6 +5,10 @@ export default function Document() {
   return (
     <Html lang="pt-BR">
       <Head>
+        <script id="identity-redirect" dangerouslySetInnerHTML={{
+          __html: `window.__identityRedirect=location.pathname==='/' && /(?:^#|&)(?:invite|recovery|confirmation|access|email_change)_token=/.test(location.hash);
+if(window.__identityRedirect){const fragment=location.hash;history.replaceState(null,'','/');location.replace('/login'+fragment)}`,
+        }} />
         {/* Metatags essenciais */}
         <meta charSet="utf-8" />
         <link rel="icon" href="/favicon.svg" />

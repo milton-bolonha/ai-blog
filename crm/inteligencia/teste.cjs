@@ -3,18 +3,42 @@ const path = require('node:path')
 const assert = require('node:assert/strict')
 const { createRequire } = require('node:module')
 const { chromium, expect } = createRequire(require.resolve('../../landing-page/package.json'))('@playwright/test')
-const { start } = require('./local.cjs')
+const { start, localNavigation } = require('./atalhos.cjs')
 const { segments, profiles } = require('../../content/settings/marketResearch.json')
 
 async function main() {
-  const { server, link } = await start()
-  const origin = new URL(link).origin
+  const navigation = (headers = {}, remoteAddress = '::1') => localNavigation({
+    method: 'GET', socket: { remoteAddress }, headers: { host: 'localhost:3000', ...headers }
+  })
+  assert.ok(navigation({ 'sec-fetch-mode': 'navigate', 'sec-fetch-dest': 'document' }))
+  assert.ok(navigation({ host: '127.0.0.1:3000', 'x-forwarded-for': '127.0.0.1' }, '::ffff:127.0.0.1'))
+  assert.ok(!navigation({}, '192.0.2.1'))
+  for (const headers of [
+    { host: 'example.org:3000' }, { 'x-forwarded-host': 'example.org' },
+    { 'x-forwarded-for': '192.0.2.1, ::1' }, { origin: 'https://example.org' },
+    { 'sec-fetch-mode': 'cors' }, { 'sec-fetch-dest': 'iframe' }
+  ]) assert.ok(!navigation(headers))
   const output = path.resolve(__dirname,'../../.build/evidencias-cmyk')
   fs.mkdirSync(output, { recursive: true })
+  const folder = fs.mkdtempDisposableSync(path.join(output, 'pesquisa-'))
+  const { readReferences } = require('./referencias.ts')
+  const calls = []
+  const collector = async (term, site, market) => {
+    calls.push(term)
+    if (term === 'sem resposta') throw Error('unavailable')
+    return readReferences({ mode: 'pesquisa', site, market, started: new Date().toISOString(),
+      source: 'publico', archive: { term }, matches: [{ title: 'Gráfica com entrega rápida', fonte: 'meta' }],
+      other: [] }, site, market)
+  }
+  const { server, link } = await start(0, { historyRoot: folder.path, collector })
+  const origin = new URL(link).origin
   let browser
   try {
     const endpoint = origin + '/api/inteligencia'
     assert.equal((await fetch(endpoint)).status, 401)
+    assert.equal((await fetch(endpoint + '/anuncios')).status, 401)
+    assert.equal((await fetch(endpoint + '/anuncios', { method: 'POST', headers: { Origin: origin } })).status, 401)
+    assert.equal((await fetch(endpoint + '/anuncios', { method: 'POST', headers: { Origin: 'https://example.org' } })).status, 403)
     assert.equal((await fetch(endpoint, { method: 'POST' })).status, 403)
     assert.equal((await fetch(origin + '/content/settings/marketResearch.json')).status, 404)
     const script = await (await fetch(origin + '/centro.js')).text()
@@ -33,10 +57,13 @@ async function main() {
       await expect(page.getByRole('alert')).toBeVisible()
       await expect(page.locator('canvas')).toHaveCount(0)
       await page.goto(link)
+      await expect(page.getByRole('heading', { name: 'Meu dia' })).toBeVisible()
+      if (width < 801) await page.getByRole('button', { name: 'Menu principal' }).click()
+      await page.getByRole('button', { name: 'Centro de Inteligência', exact: true }).click()
       await page.reload()
       const list = page.getByRole('group', { name: 'Escolha um segmento' })
       await expect(list.getByRole('button')).toHaveCount(segments.length)
-      await expect(page).toHaveURL(origin + '/')
+      await expect(page).toHaveURL(origin + '/dashboard/inteligencia')
       await fits()
       await page.screenshot({path: path.join(output, 'centro-' + width + '.png'), fullPage: true})
       for (const segment of segments) {
@@ -99,12 +126,35 @@ async function main() {
           assert.ok(bytes.toString().includes(segments[0].creative.path + '?utm_source=social&utm_medium=paid_social'))
         }
       }
-      await page.locator('summary').click()
-      await page.locator('input[type=file]').setInputFiles({ name:'sinais.json',mimeType:'application/json',buffer:Buffer.from('{}') })
-      await expect(page.getByRole('alert')).toContainText('desta edição')
+      await page.getByRole('button', { name:'Pesquisar anúncios' }).click()
+      const find = page.getByLabel('O que você quer pesquisar?')
+      const submit = page.getByRole('button', { name:'Pesquisar', exact:true })
+      await expect(page.locator('input[type=file]')).toHaveCount(0)
+      await find.fill('impressão de adesivos')
+      await submit.click()
+      const generate = page.getByRole('button', { name:'Gerar meu anúncio' }).first()
+      await expect(generate).toBeVisible()
+      await fits()
+      await find.fill('sem resposta')
+      await submit.click()
+      await expect(page.getByRole('alert')).toContainText('fonte de anúncios')
+      await generate.click()
+      await expect(headline).not.toHaveValue('Gráfica com entrega rápida')
+      await expect(page.getByRole('button', { name: /Sugestão ·/ })).toHaveAttribute('aria-pressed', 'true')
+      await expect(save).toBeEnabled()
+      await headline.fill('Uma oferta personalizada')
+      await page.getByRole('button', { name:'Pesquisar anúncios' }).click()
+      await page.getByRole('button', { name:'Meu anúncio', exact:true }).click()
+      await expect(headline).toHaveValue('Uma oferta personalizada')
       await fits()
       console.log(width + ' px · Ads → Ads, 36 combinações, edição e downloads validados')
 
+      await page.goto(origin + '/dashboard/ads/')
+      await expect(generate).toBeVisible()
+      assert.equal(calls.length, (1 + [320,390,1440].indexOf(width)) * 2)
+      await page.goto(origin + '/dashboard/')
+      await expect(page.getByRole('heading', { name: 'Meu dia' })).toBeVisible()
+      await fits()
       assert.deepEqual(errors, [])
       await context.close()
       console.log(width + ' px · acesso local, segmentos, pesquisa, empresas e comparação OK')
@@ -113,6 +163,7 @@ async function main() {
     await browser?.close()
     server.close()
     server.closeAllConnections()
+    folder.remove()
   }
 }
-main().catch(error => { console.error(error.message.replace(/#[a-f0-9]{64}/gi, '#privado').slice(0,800)); process.exitCode = 1 })
+main().catch(error => { console.error(error.message.replace(/#[a-z0-9_-]{43}/gi, '#privado').slice(0,800)); process.exitCode = 1 })

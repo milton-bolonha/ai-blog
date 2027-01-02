@@ -1,6 +1,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const parseFrontmatter = require("../../blog/src/lib/parse-frontmatter.mjs").default;
+const { verifySeoReferences } = require("./crm-seo.cjs");
 
 const repository = path.resolve(__dirname, "../..");
 const textExtensions = new Set([".html", ".htm", ".js", ".json", ".map", ".xml", ".txt", ".md", ".webmanifest"]);
@@ -128,6 +129,7 @@ function verifyPublicExport(directory, policy, blogExport = false) {
     const extension = path.extname(file).toLowerCase();
     if (!textExtensions.has(extension)) continue;
     const source = fs.readFileSync(file, "utf8");
+    verifySeoReferences(relative, source, blogExport);
     if (leaf === "llms.txt") {
       for (const [, href] of source.matchAll(/\]\(([^)\s]+)\)/g)) {
         if (isReservedRoute(new URL(href, "https://example.invalid").pathname, policy, blogExport)) {

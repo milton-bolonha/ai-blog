@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.cache/
+.local/
+.netlify/
+*.log
+.env.cmyk.local

@@ -8,7 +8,6 @@ import business from "@/content/settings/business.json";
 import styles from "../styles/StoryDialog.module.scss";
 
 import { loadStory } from "../lib/load-story";
-import SocialButton from "./SocialButton";
 
 // Keep only the current story and its neighbour. A slow or failed prefetch
 // must never block the current story or overwrite a later selection.
@@ -86,7 +85,6 @@ export default function StoryDialog({ stories, index, slide, move, close, showSt
   const touch = useRef(null);
   const surface = useRef(null);
   const [paused, setPaused] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  const [sharing, setSharing] = useState(false);
   const { slug, title } = stories[index];
   const articlePath = "/blog/" + encodeURIComponent(slug) + "/";
   // The fragment changes with the slide. Restore the tutorial only on its original article.
@@ -182,7 +180,6 @@ export default function StoryDialog({ stories, index, slide, move, close, showSt
               <path d={paused ? "M6 4v16l13-8z" : "M5 4h5v16H5zM14 4h5v16h-5z"} />
             </svg>
           </button>}
-          {page && <SocialButton key={slug} slug={slug} story={story} slide={position} onToggle={setSharing} />}
           <button type="button" aria-label="Fechar stories" onClick={() => close()}>
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <path d="M4 4l12 12M16 4 4 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -193,7 +190,7 @@ export default function StoryDialog({ stories, index, slide, move, close, showSt
           {story?.pages.map((_, i) => (
             <span key={slug + ":" + i} data-complete={i < position || !timed}>
               {timed && i === position && <SlideClock duration={storyDurationMs(page, last ? next.title : undefined)}
-                paused={paused || sharing} onElapsed={advance} />}
+                paused={paused} onElapsed={advance} />}
             </span>
           ))}
         </div>

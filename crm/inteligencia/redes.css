@@ -1,0 +1,77 @@
+.ic.rs .rs-article {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 14px;
+  padding: 18px;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+.ic.rs .rs-article:hover { border-color: #967531; }
+.ic.rs .rs-back { display: inline-flex; gap: 6px; align-items: center; margin-block-end: 12px; }
+.ic.rs .ic-options { margin-block: 20px; }
+.rs-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+.rs-preview {
+  display: grid;
+  place-items: center;
+  min-height: 180px;
+  background: radial-gradient(#cecfc9 1px, transparent 1px) 0 0 / 10px 10px, #eeede9;
+  border-radius: 14px;
+  padding: 15px;
+}
+.rs-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(65dvh, 660px);
+  object-fit: contain;
+}
+.rs-actions { display: grid; gap: 10px; }
+.rs-actions [role=status]:empty { display: none; }
+.ic.rs .rs-caption {
+  white-space: pre-line;
+  padding: 16px;
+  background: var(--bg, #f5f6f8);
+  border-radius: 10px;
+  font-size: 14px;
+  user-select: text;
+}
+.ic.rs .rs-actions :is(button, a) {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  min-height: 44px;
+  border: 1px solid var(--ic-line);
+  border-radius: 10px;
+  font-weight: 650;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+}
+.ic.rs .rs-actions button:disabled { cursor: default; opacity: .6; }
+.ic.rs .rs-actions :is(button:enabled, a):hover { border-color: #967531; }
+.rs-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 4px;
+  text-align: center;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.ic.rs .rs-pager button { min-width: 44px; }
+@container (max-width: 690px) {
+  .rs-gallery { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .ic.rs .ic-detail { padding: 14px; }
+  .ic.rs .ic-options { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 4px; }
+  .ic.rs .ic-options button { padding-inline: 3px; }
+  .rs-preview { padding: 8px; }
+  .rs-preview img { max-height: 43dvh; }
+}

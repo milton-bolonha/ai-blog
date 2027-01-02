@@ -5,10 +5,10 @@ export const CONTACT_EMAIL = business.brandEmail;
 const phoneDigits = business.brandPhone.replace(/\D/g, "");
 export const WHATSAPP_URL = /^\d{8,15}$/.test(phoneDigits) ? `https://wa.me/${phoneDigits}` : "";
 
-export const BOOK_SLUG = "arte-final-para-designers";
+export const BOOK_SLUG = pricing.manual.slug;
 
 export const contactProducts = [
-  { slug: BOOK_SLUG, name: "Arte-Final para Designers" },
+  pricing.manual,
   ...pricing.pricingSection.plans.map(({ slug, name }) => ({ slug, name })),
 ];
 
@@ -20,7 +20,7 @@ export const ACQUISITION_URL = purchaseUrl(BOOK_SLUG);
 
 export function purchaseMessage(product?: string | string[]) {
   if (product === BOOK_SLUG) {
-    return "Olá! Quero comprar o livro Arte-Final para Designers. Como faço para garantir meu exemplar?";
+    return `Olá! Quero comprar o livro ${pricing.manual.name}. Como faço para garantir meu exemplar?`;
   }
   const plan = pricing.pricingSection.plans.find(item => item.slug === product);
   if (!plan) return "";

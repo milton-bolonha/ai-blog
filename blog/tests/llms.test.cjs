@@ -66,11 +66,8 @@ test("llms explica o uso de cada kit com os preços e itens da edição e orient
   assert.match(text, /A solicitação não conclui a compra/);
 });
 
-test("llms indica os quatro formatos reais e o download mesmo sem compartilhamento nativo", async () => {
-  const { formats } = await import("../src/lib/social-cards.mjs");
-  const text = overview([], options).split("## Como compartilhar uma leitura")[1];
-  assert.ok(text.includes("Imagens para redes"));
-  for (const format of formats) assert.ok(text.includes(format.label), format.label);
-  assert.match(text, /Baixar imagem PNG.+Baixar todas em ZIP.+Copiar legenda e link/);
-  assert.match(text, /Quando o aparelho permitir.+confirme o envio/);
+test("llms explica a leitura pública sem encaminhar o visitante para as ferramentas da equipe", () => {
+  const text = overview([], options);
+  assert.match(text, /botões de compartilhamento.+Ver Web Story/);
+  assert.doesNotMatch(text, /Imagens para redes|Baixar imagem PNG|Baixar todas em ZIP|\/dashboard\//i);
 });

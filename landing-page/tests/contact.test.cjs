@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
 if (!process.features.typescript) require("tsx/cjs");
-const { submitContact } = require("../src/lib/submit-contact.ts");
+const { CRM_CONTACT_PATH, submitContact } = require("../src/lib/submit-contact.ts");
 const expectedOrigin = { source_path: "", article_slug: "", product_id: "", channel: "form", placement: "direct",
   city_id: "", service_id: "" };
 function checkLead(fields, expected) {
@@ -62,4 +62,32 @@ test("o endpoint de e-mail configurado pode receber JSON somente na origem do si
   const [target, request] = fetch.mock.calls[0].arguments;
   assert.equal(target, "https://example.org/.netlify/functions/send-email");
   checkLead(JSON.parse(request.body), message);
+});
+
+test("o pedido de retorno é explícito e só confirma com o recibo da escola", async t => {
+  const requestId = crypto.randomUUID();
+  const details = { name: "Pessoa", email: "", message: "Pedido", whatsapp: "(16) 91234-5678" };
+  const contact = { ...details, requestId, product: "kit-premium", extra: "interno" };
+  const send = patch => submitContact({ ...contact, ...patch }, CRM_CONTACT_PATH);
+  const fetch = t.mock.method(globalThis, "fetch", async () => Response.json({ ok: true }));
+  for (const invalid of [{ requestId: "" }, { whatsapp: " " }, { honeypot: "spam" }]) {
+    await assert.rejects(send(invalid));
+  }
+  assert.equal(fetch.mock.callCount(), 0);
+  await assert.rejects(send({}), /confirmar/);
+  fetch.mock.mockImplementation(async () => Response.json({ received: true }));
+  await send({});
+  assert.equal(fetch.mock.callCount(), 2);
+  for (const call of fetch.mock.calls) {
+    const [target, request] = call.arguments;
+    assert.equal(target, "/receber/contato");
+    assert.equal(request.method, "POST");
+    assert.equal(request.credentials, "omit");
+    assert.equal(request.mode, "same-origin");
+    assert.equal(request.redirect, "error");
+    assert.equal(request.headers["Idempotency-Key"], requestId);
+    assert.deepEqual(JSON.parse(request.body), { ...details, assunto: "kit-premium", "bot-field": "" });
+  }
+  await send({ product: "" });
+  assert.equal(JSON.parse(fetch.mock.calls[2].arguments[1].body).assunto, "geral");
 });

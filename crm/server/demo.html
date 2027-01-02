@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CRM local · {{brandName}}</title>
+    <link rel="icon" href="/marca.svg" />
+    <link rel="stylesheet" href="/demo.css" />
+  </head>
+  <body class="auth-page">
+    <main class="auth-wrap">
+      <div class="auth-logo"><img src="/marca.svg" width="39" height="39" alt="" />{{brandName}}</div>
+      <section class="auth-card">
+        <small>CRM · Dados fictícios</small>
+        <h1>Demonstração local</h1>
+        <p>Explore o painel como gestor. Use apenas exemplos. Reiniciar o servidor apaga as alterações.</p>
+        <form method="post" action="/demo/start">
+          <button class="auth-submit">Abrir demonstração</button>
+        </form>
+      </section>
+      <p class="auth-tip">O painel da empresa exige convite e passkey.</p>
+    </main>
+  </body>
+</html>

@@ -9,13 +9,13 @@ O gerador prepara uma newsletter e seis versões sociais para cada artigo públi
 3. [Revisar as redes sociais](#redes)
 4. [Acompanhar os resultados](#resultados)
 5. [Manter o gerador](#manutencao)
-6. [Baixar e compartilhar imagens](#imagens)
+6. [Baixar e compartilhar imagens pelo CRM](#imagens)
 7. [Gerar e verificar o lote local](#lote)
 
 <a id="gerar"></a>
 ## Gerar os materiais
 
-Para baixar uma arte, abra **Imagens para redes** no [artigo ou leitor de Stories](#imagens). O navegador prepara as imagens quando você pede. Não é preciso preparar campanhas no computador antes de usar o botão do site.
+A equipe baixa as artes pelo [CRM](#imagens). O navegador compõe as imagens quando você pede, sem lote prévio. Quem lê o blog continua vendo os Stories e pode compartilhar o link do artigo.
 
 Para a equipe, use o [ambiente do projeto](../README.md#inicio) e rode na raiz o comando correspondente à tarefa.
 
@@ -86,9 +86,9 @@ O [comando local](../.workspace/scripts/multicanal.cjs) lê o acervo, confere a 
 Os [testes do gerador](../blog/tests/multicanal.test.cjs) fazem parte de `npm run test:local`. Eles cobrem a seleção por data e visibilidade, os metadados da campanha, o bloqueio a caminhos inválidos, os textos tratados como dados e a ausência de chamadas externas.
 
 <a id="imagens"></a>
-## Baixar e compartilhar imagens
+## Baixar e compartilhar imagens pelo CRM
 
-1. No artigo, abra **Imagens para redes**. No leitor de Stories do blog, o atalho do cabeçalho abre a mesma ferramenta na tela em leitura. O Story pausa enquanto o diálogo estiver aberto. A versão AMP independente segue o formato próprio do Google.
+1. Rode `npm run dev` na raiz e abra [Imagens para redes](http://localhost:3000/dashboard/redes). Busque um artigo por título ou slug. Para ir direto a uma leitura, use `/dashboard/redes/<slug>`, como no [exemplo da lombada](http://localhost:3000/dashboard/redes/calcular-lombada-de-livro). No site publicado, a equipe entra por `/login` após a [ativação do CRM da escola](../crm/README.md).
 2. Escolha o formato. Percorra a prévia e baixe o PNG atual. Nas sequências, o ZIP contém as telas numeradas e `legenda.txt`. Para uma única arte, **Resumo** reúne o título e os principais tópicos.
 3. Copie a legenda com o endereço do artigo. Em aparelhos compatíveis, use o compartilhamento de uma ou de todas as imagens e escolha o aplicativo. O destino pode aceitar apenas parte dos formatos. Se o botão não aparecer, baixe os PNGs e anexe-os na ordem. Instagram, Facebook ou LinkedIn recebem o conteúdo pelo aplicativo escolhido. Quem publica é a pessoa que confirma o envio.
 
@@ -102,7 +102,7 @@ Os [testes do gerador](../blog/tests/multicanal.test.cjs) fazem parte de `npm ru
 <a id="lote"></a>
 ## Gerar e verificar o lote local
 
-`npm run build` exporta o site com suas capas e Stories. Nenhum build local, da Netlify ou da CI gera o lote de campanhas. A etapa opcional da equipe usa `@napi-rs/canvas`, a fonte Inter e imagens locais. O desenho é compartilhado com o diálogo do artigo. A geração em lote dispensa Chrome, contas sociais e IA.
+`npm run build` exporta o site com suas capas e Stories. Nenhum build local, da Netlify ou da CI gera o lote de campanhas. A etapa opcional da equipe usa `@napi-rs/canvas`, a fonte Inter e imagens locais. O desenho é compartilhado com o editor do CRM. A geração em lote dispensa Chrome, contas sociais e IA.
 
 1. Confira se o último export integrado corresponde à edição e às leituras atuais. Rode `npm run build` se ele estiver ausente ou desatualizado. Refaça o export quando mudar o conteúdo ou a identidade.
 2. Para um artigo, rode `npm run multicanal:imagens -- calcular-lombada-de-livro`. Troque o slug pelo desejado. O comando gera a newsletter, os textos e quatro ZIPs em `.build/multicanal/<slug>/imagens/`, inclusive um para o resumo. A newsletter e os textos ficam um nível acima. Uma execução por slug preserva o índice do último lote completo.
@@ -111,6 +111,6 @@ Os [testes do gerador](../blog/tests/multicanal.test.cjs) fazem parte de `npm ru
 
 O arquivo `campanha.json` guarda a assinatura dos insumos e de cada ZIP. Se o texto, o Story, as imagens, a marca, a fonte ou o renderizador mudarem, ou um pacote falhar na verificação, a próxima execução de `npm run multicanal:imagens` recompõe a campanha afetada. O lote pode reaproveitar pacotes íntegros e atuais. Os ZIPs permanecem fora da pasta publicada.
 
-O [compositor](../blog/src/lib/social-cards.mjs) usa os mesmos dados de Story no navegador e no [lote local](../.workspace/scripts/multicanal-imagens.cjs). Edite `storyHighlights` com a chave igual ao subtítulo do artigo para mostrar um exemplo curto em cada quadro. Confira o [exemplo da lombada](../content/posts/calcular-lombada-de-livro.md). Mantenha a unidade de medida e o contexto. O leitor só carrega o compositor sob demanda. Não há credencial social, disparo automático nem cópia dos ZIPs no site.
+O [compositor](../blog/src/lib/social-cards.mjs) usa os mesmos dados de Story no navegador e no [lote local](../.workspace/scripts/multicanal-imagens.cjs). Edite `storyHighlights` com a chave igual ao subtítulo do artigo para mostrar um exemplo curto em cada quadro. Confira o [exemplo da lombada](../content/posts/calcular-lombada-de-livro.md). Mantenha a unidade de medida e o contexto. O editor do painel usa o índice de títulos e slugs em `/blog/amp/indice-social.json`. O artigo e o leitor de Stories ficam livres da interface de geração de artes. Não há credencial social, disparo automático nem cópia dos ZIPs no site.
 
 Na primeira verificação da CMYK, o Node 26.15.1 gerou materiais para 42 artigos. O Chrome local, sem rede, abriu os 42 HTMLs em 320, 390 e 1440 px sem transbordamento horizontal. As 178 referências a páginas e imagens conferidas por largura apontavam para o export local. A entrega em caixas de e-mail e a publicação em redes sociais continuam sob controle da equipe.

@@ -1,257 +1,78 @@
-# Portfolio Milton Bolonha
-
-Um portfolio pessoal moderno e responsivo desenvolvido com Next.js, TypeScript e Tailwind CSS, implementando as melhores práticas de desenvolvimento web.
-
-## 🚀 Características
-
-
-1. Open the terminal and navigate to the directory where you want to clone the repository, then run the following command:
-    ```bash
-    git clone https://github.com/guicirelli/landing-page.cirelli
-    ```
-   
-2. Enter the project directory:
-    ```bash
-    cd portfolio
-    ```
-3. Install the dependencies using Yarn:
-    ```bash
-    yarn
-    ```
-4. Run the project
-    ```bash
-    yarn dev
-    ```
-
-- **Design Moderno**: Interface limpa e profissional com suporte a tema light/dark
-- **Responsivo**: Otimizado para todos os dispositivos (mobile-first)
-- **Performance**: Carregamento rápido com otimizações de SEO e lazy loading
-- **Acessibilidade**: Conformidade com padrões WCAG 2.1
-- **Configurável**: Sistema de configuração baseado em JSONs
-- **Tipografia**: Fonte Inter Variable para melhor legibilidade
-- **SEO Otimizado**: Meta tags dinâmicas e structured data
-
-
-## 🛠️ Tecnologias Utilizadas
-
-- **Framework**: Next.js 13.5.7
-- **Linguagem**: TypeScript
-- **Estilização**: Tailwind CSS
-- **Tema**: next-themes
-- **Ícones**: React Icons
-- **Fontes**: Inter Variable (@fontsource-variable/inter)
-- **Autenticação**: Clerk (opcional)
-
-## 📁 Estrutura do Projeto
-
-```
-src/
-├── components/
-│   ├── commons/
-│   │   ├── Header/
-│   │   ├── Footer.tsx
-│   │   ├── Layout.tsx
-│   │   ├── PageSection.tsx
-│   │   ├── ThemeProvider.tsx
-│   │   └── ThemeToggle.tsx
-│   ├── Home/
-│   │   └── Inicio.tsx
-│   └── icons/
-├── lib/
-│   ├── settings.js
-│   └── posts.ts
-├── pages/
-│   ├── index.tsx
-│   ├── sobre.tsx
-│   ├── projetos.tsx
-│   ├── contato.tsx
-│   └── posts/
-├── styles/
-│   └── globals.css
-└── types/
-    └── Home.d.ts
-
-content/
-└── settings/
-    ├── business.json
-    ├── general.json
-    ├── theme.json
-    ├── logos.json
-    ├── mainMenu.json
-    └── linkTree.json
-```
-
-## ⚙️ Configuração
-
-### 1. Instalação
-
-```bash
-# Clone o repositório
-git clone https://github.com/guicirelli/portfolio.git
-
-# Entre na pasta do projeto
-cd portfolio
-
-# Instale as dependências
-npm install
-```
-
-### 2. Configuração das Variáveis de Ambiente
-
-Crie um arquivo `.env.local` na raiz do projeto:
+# Landing da Escola de Artes Gráficas e Design
 
-```env
-# Clerk (opcional - para autenticação)
-NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=your_clerk_key_here
+A landing apresenta o manual **Arte-Final para Designers**, os kits e os aplicativos de produção gráfica. O catálogo reúne as ofertas. Os artigos, tutoriais e workshops ficam no [blog](../blog/README.md).
 
-# Configurações do site
-NEXT_PUBLIC_SITE_URL=https://guilherme-cirelli.dev
-CONTACT_EMAIL=guilherme@cirelli.dev
-```
+## Sumário
 
-### 3. Personalização
+- [Abrir a loja](#abrir)
+- [Testar o caminho de compra](#compra)
+- [Ver os aplicativos e o blog](#pratica)
+- [Encontrar o conteúdo e o código](#mapa)
+- [Conferir anúncios e métricas](#campanhas)
+- [Validar o site antes da publicação](#validacao)
 
-Edite os arquivos JSON em `content/settings/` para personalizar:
+<a id="abrir"></a>
+## Abrir a loja
 
-- **business.json**: Informações da empresa/pessoa
-- **general.json**: Configurações gerais do site
-- **theme.json**: Cores e configurações visuais
-- **logos.json**: URLs das imagens e logos
-- **mainMenu.json**: Menu de navegação
-- **linkTree.json**: Links das redes sociais
+Use Node.js **26.15.1** e npm. Execute os comandos na **raiz do repositório**. Em uma cópia limpa, siga a [instalação dos dois workspaces](../README.md#inicio).
 
-## 🚀 Executando o Projeto
+| Comando | Onde abrir |
+| --- | --- |
+| `npm run dev` | [Loja na porta 3000](http://localhost:3000/) e [blog na porta 3001](http://localhost:3001/blog/) |
+| `npm run dev -w landing-page` | Somente a [landing](http://localhost:3000/). Para seguir links até o blog, prefira o comando anterior |
+| `npm run build` e depois `npm start` | Último site integrado em [127.0.0.1:3000](http://127.0.0.1:3000/), inclusive [o blog](http://127.0.0.1:3000/blog/) |
 
-### Desenvolvimento
+Encerre o servidor com Ctrl+C antes de reutilizar a porta 3000. O painel privado tem um comando e uma porta próprios.
 
-```bash
-npm run dev
-```
+<a id="compra"></a>
+## Testar o caminho de compra
 
-Acesse [http://localhost:3000](http://localhost:3000) no seu navegador.
+1. Na [página inicial](http://localhost:3000/), confira a apresentação, as seções do menu e as ofertas.
+2. Abra o [catálogo](http://localhost:3000/catalogo/) e compare o [manual](http://localhost:3000/catalogo/arte-final-para-designers/), o [Kit Completo](http://localhost:3000/catalogo/kit-completo/) e o [Kit Premium](http://localhost:3000/catalogo/kit-premium/).
+3. Escolha o Kit Premium. Confira o produto selecionado e a mensagem no [contato correspondente](http://localhost:3000/contato/?produto=kit-premium). Para uma conferência manual, pare antes do envio.
+4. Comece também pela página de [serviços](http://localhost:3000/servicos/) ou pela [lista de cidades](http://localhost:3000/cities/). Escolha um destino e um serviço e confira o assunto no contato. Veja o [guia de cidades](../docs/cities.md).
 
-### Produção
+<a id="pratica"></a>
+## Ver os aplicativos e o blog
 
-```bash
-# Build do projeto
-npm run build
+| Experiência | Rotas de desenvolvimento |
+| --- | --- |
+| Produção e montagem | [Ordem de produção](http://localhost:3000/apps/op/) · [Modelagem](http://localhost:3000/apps/modelagem/) · [Imposição](http://localhost:3000/apps/imposicao/) |
+| Livros e arquivos | [Livro e lombada](http://localhost:3000/apps/livro/) · [Preflight](http://localhost:3000/apps/preflight/) |
+| Leituras e exercícios | [Trilha](http://localhost:3001/blog/trilha/) · [Tutoriais](http://localhost:3001/blog/tutoriais/) · [Workshop de PDF](http://localhost:3001/blog/workshop/) · [Workshop de capa dura](http://localhost:3001/blog/workshop/capa-dura/) |
 
-# Iniciar servidor de produção
-npm run start
-```
+Para conferir uma jornada completa, abra o [artigo sobre lombada](http://localhost:3001/blog/calcular-lombada-de-livro/), experimente a ferramenta Livro e siga o link da oferta. No artigo, **Imagens para redes** gera uma arte ou uma sequência para download no próprio navegador.
 
-## 📱 Páginas Disponíveis
+<a id="mapa"></a>
+## Encontrar o conteúdo e o código
 
-- **/** - Página inicial com hero section e posts
-- **/sobre** - Página sobre mim com habilidades e experiência
-- **/projetos** - Galeria de projetos desenvolvidos
-- **/contato** - Formulário de contato e informações
-- **/posts/[slug]** - Posts individuais do blog
+| Quero alterar | Fontes |
+| --- | --- |
+| Nome da escola, domínio e canais | [Cadastro da empresa](../content/settings/business.json) |
+| Página inicial e animações | [Composição da página](src/pages/index.tsx) · [Seções](src/components/Home/) |
+| Planos e perguntas | [Preços e itens](content/home/pricing.json) · [Perguntas](content/home/faq.json) |
+| Produtos e aplicativos | [Catálogo](src/lib/graphic-catalog.ts) · [Fichas](src/pages/catalogo/) · [Apps](src/pages/apps/) |
+| Destinos e serviços | [Cidades](content/cities.json) · [Serviços por cidade](src/lib/city-services.ts) |
+| Contato e mensagem | [Tela de contato](src/pages/contato.tsx) · [Envio](src/lib/submit-contact.ts) |
+| SEO, medição e consulta assistida | [SEO](src/lib/seoSettings.ts) · [Analytics](src/lib/analytics.ts) · [Ferramenta do catálogo](src/lib/catalog-tool.ts) |
 
-## 🎨 Sistema de Tema
+Edite as fontes acima. As cópias de trabalho em `.build/` são geradas novamente na compilação.
 
-O projeto inclui um sistema completo de tema light/dark:
+<a id="campanhas"></a>
+## Conferir anúncios e métricas
 
-- Toggle automático baseado na preferência do sistema
-- Persistência da escolha do usuário
-- Transições suaves entre temas
-- Cores adaptáveis em todos os componentes
+Para ver uma peça comercial da escola, rode `npm run crm:inteligencia` na raiz e abra o segundo link temporário. Selecione **Gráficas rápidas e de produção**, compare as duas propostas e confira se a legenda leva ao Kit Premium. Veja o [teste guiado](../README.md#testar) e o [guia Ads → Ads](../docs/ads-ads.md).
 
-## 📝 Sistema de Configuração
+Para gerar arquivos pelo terminal, use `npm run ads:ads -- --segmento "Gráficas"`. O terminal mostra a pasta local de saída. O comando `npm run ads:post` tem outro objetivo e pode consumir créditos de IA para escrever um artigo. Confira a [pesquisa editorial](../blog/README.md#pesquisa) antes de usá-lo.
 
-O projeto utiliza um sistema de configuração baseado em arquivos JSON que permite:
+Os links de campanha ajudam a identificar a origem da visita. Consulte [mensuração](../docs/mensuracao.md) e [funil](../docs/funil.md) para distinguir clique, contato e venda confirmada.
 
-- Alterar cores e temas sem modificar código
-- Gerenciar menu de navegação dinamicamente
-- Configurar informações de contato e redes sociais
-- Personalizar logos e imagens
+<a id="validacao"></a>
+## Validar o site antes da publicação
 
-## 🔧 Componentes Reutilizáveis
+- `npm run test:local` confere tipos, regras de negócio e testes do projeto.
+- `npm run build` monta o site em `.build/cmyk/landing-page/out/`. A Netlify publica apenas esse diretório. Os lotes de imagens, newsletters e relatórios ficam fora dele.
+- `npm run test:export` percorre a loja, o blog, os apps e os fluxos de compra simulados no site compilado.
+- `npm run test:inteligencia` verifica separadamente o painel local e o editor de anúncios.
 
-### PageSection
-Componente flexível para criar seções de página:
-
-```tsx
-<PageSection
-  title="Título da Seção"
-  subtitle="Subtítulo opcional"
-  numColumns={3}
-  bgColor="bg-gray-50 dark:bg-gray-800"
-  ctaBtnText="Botão Principal"
-  ctaBtnLink="/link"
->
-  {/* Conteúdo da seção */}
-</PageSection>
-```
-
-### ThemeToggle
-Botão para alternar entre temas light/dark:
-
-```tsx
-<ThemeToggle />
-```
-
-## 📊 SEO e Performance
-
-- Meta tags dinâmicas baseadas no conteúdo
-- Structured data para melhor indexação
-- Lazy loading de imagens
-- Otimizações de Core Web Vitals
-- Sitemap automático
-
-## 🎯 Acessibilidade
-
-- Navegação por teclado
-- ARIA labels em componentes interativos
-- Contraste de cores adequado
-- Suporte a screen readers
-- Foco visível em elementos interativos
-
-## 📱 Responsividade
-
-- Design mobile-first
-- Breakpoints otimizados para todos os dispositivos
-- Menu hamburger para mobile
-- Grid responsivo em todas as seções
-
-## 🚀 Deploy
-
-### Vercel (Recomendado)
-
-1. Conecte seu repositório ao Vercel
-2. Configure as variáveis de ambiente
-3. Deploy automático a cada push
-
-### Netlify
-
-1. Build command: `npm run build`
-2. Publish directory: `out`
-3. Configure as variáveis de ambiente
-
-### Outros Provedores
-
-O projeto pode ser deployado em qualquer provedor que suporte Next.js.
-
-## 🤝 Contribuindo
-
-1. Fork o projeto
-2. Crie uma branch para sua feature (`git checkout -b feature/AmazingFeature`)
-3. Commit suas mudanças (`git commit -m 'Add some AmazingFeature'`)
-4. Push para a branch (`git push origin feature/AmazingFeature`)
-5. Abra um Pull Request
-
-## 📄 Licença
-
-Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
-
-## 📞 Contato
-
-**Milton Bolonha**
-
-- Email: miltonbolonha@gmail.com
-- LinkedIn: [linkedin.com/in/miltonbolonha](https://linkedin.com/in/miltonbolonha)
-- GitHub: [github.com/milton-bolonha](https://github.com/milton-bolonha)
-
----
-
-Desenvolvido com ❤️ por Milton Bolonha
+Consulte a [verificação completa](../README.md#verificacao), a [configuração da Netlify](../netlify.toml), o [índice da documentação](../docs/README.md) e a [licença](../LICENSE).

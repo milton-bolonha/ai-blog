@@ -156,16 +156,26 @@ export function paint(canvas, { story, format, index, brand, host, logo, image }
 }
 
 // Imagens externas ou indisponíveis recebem uma ilustração CMYK local.
-async function loadArt(src) {
+async function loadArt(src, signal) {
+  let objectURL;
   try {
     const url = new URL(src, location.origin);
     if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) return null;
+    // Um redirecionamento para outra porta contaminaria o canvas e bloquearia o PNG.
+    const response = await fetch(url, {
+      mode: "same-origin", credentials: "omit", redirect: "error",
+      signal: AbortSignal.any([signal, AbortSignal.timeout(12000)]),
+    });
+    if (!response.ok || !response.headers.get("content-type")?.startsWith("image/")) return null;
+    objectURL = URL.createObjectURL(await response.blob());
     const img = new Image();
-    img.src = url.href;
+    img.src = objectURL;
     await img.decode();
     return img;
   } catch {
     return null;
+  } finally {
+    if (objectURL) URL.revokeObjectURL(objectURL);
   }
 }
 
@@ -173,13 +183,13 @@ export async function prepareCards({ story, format, brand, host, mark, signal, o
   const pages = format.id === "summary" ? story.pages.slice(0, 1) : story.pages;
   const canvas = document.createElement("canvas");
   const fonts = [500, 700, 850].map(weight => document.fonts.load(weight + " 42px " + font, "Impressão gráfica").catch(() => []));
-  const [logo] = await Promise.all([loadArt(mark), ...fonts]);
-  let previous;
-  let image;
+  let previous = pages[0].image;
+  const [logo, cover] = await Promise.all([loadArt(mark, signal), loadArt(previous, signal), ...fonts]);
+  let image = cover;
   for (const [index, page] of pages.entries()) {
     signal.throwIfAborted();
     if (previous !== page.image) {
-      image = await loadArt(page.image);
+      image = await loadArt(page.image, signal);
       previous = page.image;
     }
     signal.throwIfAborted();

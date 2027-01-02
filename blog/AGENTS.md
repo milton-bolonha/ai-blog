@@ -38,7 +38,7 @@ Use `storyHighlights` com os subtítulos exatos e uma explicação que faça sen
 
 Para campanhas diretas, use [Ads → Ads](../docs/ads-ads.md), `npm run ads:ads` ou o editor privado `/dashboard/ads`. Mantenha esse fluxo fora da geração de artigos e da publicação automática.
 
-O leitor cria as próprias imagens em **Imagens para redes** no artigo e no leitor de Stories do blog. Teste o PNG, a sequência em ZIP, a cópia da legenda com o link e o retorno ao slide anterior. O compartilhamento pelo aparelho depende do navegador. Preserve a opção de baixar mesmo sem compartilhamento nativo. Confira as instruções públicas de uso no `llms.txt`. O Story AMP independente mantém o formato compatível com o validador.
+A equipe cria artes no CRM em [Imagens para redes](http://localhost:3000/dashboard/redes) ou em `/dashboard/redes/<slug>`. Teste PNG, sequência em ZIP, cópia da legenda com link e compartilhamento opcional pelo aparelho. Preserve o download mesmo sem suporte nativo. No blog, mantenha o compartilhamento de links, os Stories e a compatibilidade do AMP. Deixe o editor e os atalhos do CRM fora dos artigos, do leitor de Stories e do `llms.txt`. Não crie `/blog/ads`.
 
 Ao preparar material de campanha para uma leitura pública, rode `npm run multicanal -- SLUG` e abra `.build/multicanal/SLUG/`. Confira `newsletter.html`, `newsletter.txt` e `canais.md`. O [guia multicanal](../docs/multicanal.md) explica como usar `canais.json` para integrar uma ferramenta de edição.
 
@@ -50,7 +50,7 @@ Ao preparar material de campanha para uma leitura pública, rode `npm run multic
 
 Siga o [roteiro de transferência](../docs/guidance.md#transferencia) primeiro na Ponto e depois no Boiler. Em cada edição, compare os termos de busca do negócio com os artigos existentes. O [Ads Post](../docs/ads-post.md) e o [radar](../docs/radar.md) ajudam a propor assuntos. A equipe pode usar o **Centro de Inteligência** privado para escolher a dúvida do segmento e a demonstração. No blog, publique apenas as informações verificadas que ajudam o leitor. Mantenha estratégia comercial, lista de empresas pesquisadas, mensagens de prospecção e origens privadas fora de artigos, Stories, legendas e dados estruturados.
 
-Reconfigure logotipo, tipografia, cores, endereço nas artes, links comerciais, categorias, trilha e oficinas. Leve o compositor, a interface de compartilhamento e os comandos separados de geração e validação do lote. Teste o download no navegador sem lote prévio. Confira um artigo público do próprio destino e verifique se itens privados e futuros ficaram de fora.
+Reconfigure logotipo, tipografia, cores, endereço nas artes, links comerciais, categorias, trilha e oficinas. Leve o compositor, o leitor de dados dos Stories, o índice público de títulos e slugs em `/blog/amp/indice-social.json`, a tela privada `crm/inteligencia/Redes.tsx` e os comandos separados de geração e validação do lote. Teste o download no CRM sem lote prévio. Confira um artigo público do próprio destino e verifique se itens privados e futuros ficaram de fora.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
